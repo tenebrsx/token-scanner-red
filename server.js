@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { CONFIG, STATES } from './src/config.js';
 import { runScan } from './src/engine/scanner.js';
 import { evaluateToken } from './src/engine/stateMachine.js';
+import { computeMeanReversionScore } from './src/engine/meanReversion.js';
 import { fetchAndBacktest } from './src/backtest/runner.js';
 import { getPaperScorecard } from './src/backtest/paperLogger.js';
 import { getWalletBScorecard } from './src/backtest/shadowWalletB.js';
@@ -16,7 +17,26 @@ import { getWalletEScorecard } from './src/backtest/shadowWalletE.js';
 import { getWalletE1mScorecard } from './src/backtest/shadowWalletE1m.js';
 import { getWalletEManualScorecard, setWalletEManualAutoTrade, openWalletEManualTrade, closeWalletEManualTrade } from './src/backtest/shadowWalletEManual.js';
 import { getManualWalletScorecard, openManualWalletTrade, closeManualWalletTrade } from './src/backtest/manualWalletM.js';
+import { getWalletSqueezeScorecard } from './src/backtest/shadowWalletSqueeze.js';
+import { getWalletSqueeze2Scorecard } from './src/backtest/shadowWalletSqueeze2.js';
+import { getWalletKScorecard } from './src/backtest/shadowWalletK.js';
+import { getWalletCascadeScorecard } from './src/backtest/shadowWalletCascade.js';
+import { getWalletTrendScorecard, refreshShadowWalletTrend } from './src/backtest/shadowWalletTrend.js';
+import { getWalletResMomScorecard, refreshShadowWalletResMom } from './src/backtest/shadowWalletResMom.js';
+import { getWalletP1Scorecard, refreshShadowWalletP1, tickShadowLimitOrdersFast } from './src/backtest/shadowWalletPerpCvd.js';
+import { getWalletU1Scorecard, refreshShadowWalletU1 } from './src/backtest/shadowWalletU1.js';
+import { DEFAULT_LIVE_TAPE_DIR } from './src/engine/liveTape.js';
+import { getIndicatorMonitorSnapshot } from './src/engine/indicatorMonitor.js';
+import {
+  loadManualShortWatchlist,
+  serializeWatchlist,
+  addManualShortWatch,
+  removeManualShortWatch,
+  restoreDismissedShortWatches
+} from './src/engine/manualShortWatchlist.js';
 import { lookupSingleToken } from './src/exchanges/singleLookup.js';
+import { fetchChartKlines } from './src/exchanges/chartKlines.js';
+import { getProviderHealth, probeAllProviders, LIVE_FALLBACK_CHAIN } from './src/exchanges/index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -66,6 +86,18 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
+    if (pathname === '/api/sources') {
+      const probe = url.searchParams.get('probe') === '1';
+      const providers = probe ? await probeAllProviders() : getProviderHealth();
+      return sendJson(res, 200, {
+        defaultSource: CONFIG.defaultSource,
+        fallbackChain: LIVE_FALLBACK_CHAIN,
+        liveCount: providers.filter((p) => p.status === 'ok').length,
+        providers,
+        timestamp: new Date().toISOString()
+      });
+    }
+
     if (pathname === '/api/scan') {
       const source = url.searchParams.get('source') || CONFIG.defaultSource;
       const limit = Number(url.searchParams.get('limit') || CONFIG.scanLimit);
@@ -112,6 +144,93 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/paper/e1m') {
       const scorecardE1m = await getWalletE1mScorecard();
       return sendJson(res, 200, scorecardE1m);
+    }
+
+    if (pathname === '/api/paper/squeeze') {
+      const scorecardSqz = await getWalletSqueezeScorecard();
+      return sendJson(res, 200, scorecardSqz);
+    }
+
+    if (pathname === '/api/paper/squeeze2') {
+      const scorecardSqz2 = await getWalletSqueeze2Scorecard();
+      return sendJson(res, 200, scorecardSqz2);
+    }
+
+    if (pathname === '/api/paper/k') {
+      const scorecardK = await getWalletKScorecard();
+      return sendJson(res, 200, scorecardK);
+    }
+
+    if (pathname === '/api/paper/cascade') {
+      const scorecardC1 = await getWalletCascadeScorecard();
+      return sendJson(res, 200, scorecardC1);
+    }
+
+    if (pathname === '/api/paper/trend') {
+      if (url.searchParams.get('refresh') === '1') {
+        await refreshShadowWalletTrend({ force: true, source: url.searchParams.get('source') || 'mexc' });
+      }
+      const scorecardT1 = await getWalletTrendScorecard();
+      return sendJson(res, 200, scorecardT1);
+    }
+
+    if (pathname === '/api/paper/resmom') {
+      if (url.searchParams.get('refresh') === '1') {
+        await refreshShadowWalletResMom({ force: true, source: url.searchParams.get('source') || 'auto' });
+      }
+      const scorecardR1 = await getWalletResMomScorecard();
+      return sendJson(res, 200, scorecardR1);
+    }
+
+    if (pathname === '/api/paper/perpcvd') {
+      if (url.searchParams.get('refresh') === '1') {
+        await refreshShadowWalletP1({ force: true });
+      }
+      const scorecardP1 = await getWalletP1Scorecard();
+      return sendJson(res, 200, scorecardP1);
+    }
+
+    if (pathname === '/api/paper/u1') {
+      if (url.searchParams.get('refresh') === '1') {
+        await refreshShadowWalletU1();
+      }
+      const scorecardU1 = await getWalletU1Scorecard();
+      return sendJson(res, 200, scorecardU1);
+    }
+
+    if (pathname === '/api/paper/health') {
+      const [p1, u1, c1, t1, r1, tapeFiles] = await Promise.all([
+        getWalletP1Scorecard().catch(() => null),
+        getWalletU1Scorecard().catch(() => null),
+        getWalletCascadeScorecard().catch(() => null),
+        getWalletTrendScorecard().catch(() => null),
+        getWalletResMomScorecard().catch(() => null),
+        fs.readdir(DEFAULT_LIVE_TAPE_DIR).then((names) =>
+          Promise.all(names.filter((n) => n.endsWith('.jsonl.gz')).sort().slice(-7).map(async (n) => {
+            const st = await fs.stat(path.join(DEFAULT_LIVE_TAPE_DIR, n));
+            return { file: n, sizeMb: Number((st.size / (1024 * 1024)).toFixed(2)), updatedAt: st.mtime.toISOString() };
+          }))
+        ).catch(() => [])
+      ]);
+      return sendJson(res, 200, {
+        ts: new Date().toISOString(),
+        wallets: {
+          P1: p1 ? { equity: p1.equity, roiPct: p1.roiPct, openCount: p1.openCount, lastRefreshAt: p1.lastRefreshAt, lastError: p1.lastError, fundingClocks: p1.lastCoverage?.fundingClocks ?? 0, perpDislocSkipped: p1.lastCoverage?.perpDislocSkipped ?? 0 } : null,
+          U1: u1 ? { equity: u1.equity, roiPct: u1.roiPct, weights: u1.weights, health: u1.health, lastUpdateAt: u1.lastUpdateAt } : null,
+          C3: c1?.books?.C3 ? { equity: c1.books.C3.equity, activeEpisode: Boolean(c1.books.C3.activeEpisode) } : null,
+          T1: t1 ? { equity: t1.equity, exposurePct: t1.exposurePct, lastRefreshAt: t1.lastRefreshAt ?? null } : null,
+          R1: r1 ? { equity: r1.equity, openCount: r1.openCount, lastRefreshAt: r1.lastRefreshAt ?? null } : null
+        },
+        execTelemetry: p1?.execTelemetry ? { ...p1.execTelemetry, bySymbol: undefined } : null,
+        dislocations: p1?.dislocations || [],
+        limitShadow: p1?.limitShadow || null,
+        liveTape: tapeFiles
+      });
+    }
+
+    if (pathname === '/api/monitor') {
+      const monitorData = await getIndicatorMonitorSnapshot();
+      return sendJson(res, 200, monitorData);
     }
 
     if (pathname === '/api/paper/e-manual' && req.method === 'GET') {
@@ -174,10 +293,65 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
+    if (pathname === '/api/watchlist/short') {
+      if (req.method === 'GET') {
+        const store = await loadManualShortWatchlist();
+        return sendJson(res, 200, serializeWatchlist(store));
+      }
+      if (req.method === 'POST') {
+        try {
+          const body = await readJsonBody(req);
+          if (body?.action === 'restore') {
+            return sendJson(res, 200, await restoreDismissedShortWatches({ symbol: body.symbol || '' }));
+          }
+          if (body?.action === 'dismiss') {
+            return sendJson(res, 200, await removeManualShortWatch({ symbol: body.symbol, kind: 'auto' }));
+          }
+          const updated = await addManualShortWatch({
+            symbol: body?.symbol,
+            source: body?.source || CONFIG.defaultSource,
+            price: body?.price || 0,
+            peakPrice: body?.peakPrice || 0,
+            note: body?.note || ''
+          });
+          return sendJson(res, 200, updated);
+        } catch (err) {
+          return sendJson(res, 400, { error: err.message || 'Invalid watchlist request' });
+        }
+      }
+      if (req.method === 'DELETE') {
+        try {
+          const symbol = url.searchParams.get('symbol') || '';
+          const kind = url.searchParams.get('kind') || 'manual';
+          return sendJson(res, 200, await removeManualShortWatch({ symbol, kind }));
+        } catch (err) {
+          return sendJson(res, 400, { error: err.message || 'Failed to remove watchlist item' });
+        }
+      }
+    }
+
+    if (pathname === '/api/chart') {
+      try {
+        const symbol = url.searchParams.get('symbol') || '';
+        const source = url.searchParams.get('source') || CONFIG.defaultSource;
+        const interval = url.searchParams.get('interval') || '15';
+        const limit = Number(url.searchParams.get('limit') || 180);
+        const startMs = url.searchParams.get('startMs') ? Number(url.searchParams.get('startMs')) : null;
+        const endMs = url.searchParams.get('endMs') ? Number(url.searchParams.get('endMs')) : null;
+        const chart = await fetchChartKlines({ symbol, source, interval, limit, startMs, endMs });
+        return sendJson(res, 200, chart);
+      } catch (err) {
+        return sendJson(res, 400, { error: err.message || 'Failed to load chart klines' });
+      }
+    }
+
     if (pathname === '/api/lookup') {
       const symbol = url.searchParams.get('symbol') || '';
       const source = url.searchParams.get('source') || CONFIG.defaultSource;
       const result = await lookupSingleToken({ symbol, source });
+      if (result?.token && !result.token.meanReversion) {
+        result.token.meanReversion = computeMeanReversionScore(result.token);
+      }
       return sendJson(res, 200, result);
     }
 
@@ -208,7 +382,10 @@ const server = http.createServer(async (req, res) => {
     try {
       const content = await fs.readFile(fullPath);
       const ext = path.extname(fullPath);
-      res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+      res.writeHead(200, {
+        'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+        'Cache-Control': 'no-store'
+      });
       res.end(content);
     } catch {
       return sendJson(res, 404, { error: 'Not found' });
@@ -220,7 +397,7 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(CONFIG.port, '127.0.0.1', () => {
   console.log(`\n[token-scanner] Active-Read Indication System running at http://localhost:${CONFIG.port}`);
-  console.log(`[token-scanner] Default source: ${CONFIG.defaultSource.toUpperCase()} (switchable in UI: MEXC / Binance / Sim)`);
+  console.log(`[token-scanner] Default source: ${CONFIG.defaultSource.toUpperCase()} (Auto Multi-Exchange / Gate / MEXC / OKX / Bitget / HL DEX / Binance / Sim)`);
 
   // Background forward-test loop: keeps scanning & grading paper trades even when no browser tab is open
   const bgMs = Number(process.env.BACKGROUND_SCAN_MS || 60_000);
@@ -229,6 +406,21 @@ server.listen(CONFIG.port, '127.0.0.1', () => {
     const tick = () => runScan({ source: CONFIG.defaultSource, force: true }).catch(() => {});
     tick();
     setInterval(tick, bgMs);
+    const trendTick = () => refreshShadowWalletTrend({ source: 'auto' }).catch(() => {});
+    trendTick();
+    setInterval(trendTick, 3_600_000);
+    const resMomTick = () => refreshShadowWalletResMom({ source: 'auto' }).catch(() => {});
+    setTimeout(resMomTick, 15_000);
+    setInterval(resMomTick, 900_000);
+    const p1Tick = () => refreshShadowWalletP1().catch(() => {});
+    setTimeout(p1Tick, 25_000);
+    setInterval(p1Tick, 900_000);
+    const u1Tick = () => refreshShadowWalletU1().catch(() => {});
+    setTimeout(u1Tick, 35_000);
+    setInterval(u1Tick, 300_000);
+    const limShadowTick = () => tickShadowLimitOrdersFast().catch(() => {});
+    setTimeout(limShadowTick, 40_000);
+    setInterval(limShadowTick, 60_000);
   } else {
     console.log('');
   }

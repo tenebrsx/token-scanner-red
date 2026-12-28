@@ -132,8 +132,8 @@ export function computeCandleCVDProxy(candles = [], lookback = 12) {
 /**
  * Computes minutes until next funding settlement (standard 00:00, 08:00, 16:00 UTC or custom timestamp)
  */
-export function computeFundingClock(nextFundingTimeMs) {
-  const now = Date.now();
+export function computeFundingClock(nextFundingTimeMs, nowMs = Date.now()) {
+  const now = Number.isFinite(nowMs) ? nowMs : Date.now();
   let target = nextFundingTimeMs;
   if (!target || target <= now) {
     const d = new Date(now);

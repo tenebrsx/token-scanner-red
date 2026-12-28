@@ -18,7 +18,11 @@ async function fetchJson(url, timeoutMs = 8000) {
  * Fetches top moving USDT perpetual futures from Binance Futures + Spot public APIs,
  * including live whale vs. retail ratios, funding velocity, OI history, aggTrade CVD, and spoof-flip tracking.
  */
-export async function fetchBinanceUniverse(limit = CONFIG.scanLimit) {
+/**
+ * Fetches top moving USDT perpetual futures PLUS full-universe 24h breadth rows
+ * (zero extra API calls — reuses `/ticker/24hr` and `/premiumIndex`).
+ */
+export async function fetchBinanceUniverseWithMeta(limit = CONFIG.scanLimit) {
   const fBase = CONFIG.endpoints.binanceFuturesBase;
   const [tickers, premiums] = await Promise.all([
     fetchJson(`${fBase}/ticker/24hr`),
@@ -29,7 +33,7 @@ export async function fetchBinanceUniverse(limit = CONFIG.scanLimit) {
   const btc = tickers.find((t) => t.symbol === 'BTCUSDT');
   const btcChangePct = btc ? Number(btc.priceChangePercent || 0) : 0;
 
-  const candidates = tickers
+  const allUsdt = tickers
     .filter((t) => t.symbol.endsWith('USDT') && !t.symbol.includes('_'))
     .map((t) => {
       const prem = premiumMap.get(t.symbol) || {};
@@ -37,16 +41,22 @@ export async function fetchBinanceUniverse(limit = CONFIG.scanLimit) {
         symbol: t.symbol,
         price: Number(t.lastPrice || 0),
         change24hPct: Number(t.priceChangePercent || 0),
+        ret24Pct: Number(t.priceChangePercent || 0),
         quoteVolume24h: Number(t.quoteVolume || 0),
         fundingRate: Number(prem.lastFundingRate || 0),
         nextFundingTimeMs: Number(prem.nextFundingTime || 0),
         markPrice: Number(prem.markPrice || t.lastPrice || 0),
-        indexPrice: Number(prem.indexPrice || t.lastPrice || 0)
+        indexPrice: Number(prem.indexPrice || t.lastPrice || 0),
+        flatBars: Number(t.highPrice) > 0 && Number(t.highPrice) === Number(t.lowPrice) ? 24 : 0
       };
     })
+    .filter((t) => t.price > 0);
+
+  const universeRows = allUsdt.filter((t) => t.symbol !== 'BTCUSDT');
+
+  const candidates = allUsdt
     .filter(
       (t) =>
-        t.price > 0 &&
         t.quoteVolume24h >= CONFIG.min24hQuoteVolume &&
         Math.abs(t.change24hPct) >= CONFIG.minAbs24hChangePct
     )
@@ -63,7 +73,15 @@ export async function fetchBinanceUniverse(limit = CONFIG.scanLimit) {
     })
   );
 
-  return enriched.filter(Boolean);
+  return {
+    snapshots: enriched.filter(Boolean),
+    universeRows
+  };
+}
+
+export async function fetchBinanceUniverse(limit = CONFIG.scanLimit) {
+  const { snapshots } = await fetchBinanceUniverseWithMeta(limit);
+  return snapshots;
 }
 
 async function enrichBinanceToken(t, btcChangePct) {
@@ -82,7 +100,7 @@ async function enrichBinanceToken(t, btcChangePct) {
     perpTradesRes,
     spotTradesRes
   ] = await Promise.allSettled([
-    fetchJson(`${fBase}/klines?symbol=${t.symbol}&interval=15m&limit=60`),
+    fetchJson(`${fBase}/klines?symbol=${t.symbol}&interval=15m&limit=290`),
     fetchJson(`${sBase}/klines?symbol=${t.symbol}&interval=15m&limit=36`),
     fetchJson(`${fBase}/depth?symbol=${t.symbol}&limit=20`),
     fetchJson(`${fDataBase}/openInterestHist?symbol=${t.symbol}&period=15m&limit=12`),

@@ -1,7 +1,7 @@
-import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONFIG } from '../config.js';
+import { readJsonStoreSafe, writeJsonStoreAtomic } from './safeJsonStore.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '../..');
@@ -95,30 +95,25 @@ function emptyStore() {
 }
 
 export async function loadWalletDStore(storePath = DEFAULT_STORE_PATH) {
-  try {
-    const raw = await fs.readFile(storePath, 'utf8');
-    const parsed = JSON.parse(raw);
-    return {
-      ...emptyStore(),
-      ...parsed,
-      openTrades: Array.isArray(parsed.openTrades) ? parsed.openTrades : [],
-      closedTrades: Array.isArray(parsed.closedTrades) ? parsed.closedTrades : [],
-      watchlist: parsed.watchlist && typeof parsed.watchlist === 'object' ? parsed.watchlist : {},
-      watchlistCooldowns: parsed.watchlistCooldowns && typeof parsed.watchlistCooldowns === 'object' ? parsed.watchlistCooldowns : {},
-      fundArmed: parsed.fundArmed && typeof parsed.fundArmed === 'object' ? parsed.fundArmed : {},
-      fundCooldowns: parsed.fundCooldowns && typeof parsed.fundCooldowns === 'object' ? parsed.fundCooldowns : {},
-      posPreCooldowns: parsed.posPreCooldowns && typeof parsed.posPreCooldowns === 'object' ? parsed.posPreCooldowns : {},
-      lossCooldowns: parsed.lossCooldowns && typeof parsed.lossCooldowns === 'object' ? parsed.lossCooldowns : {},
-      lastFundingMeta: parsed.lastFundingMeta && typeof parsed.lastFundingMeta === 'object' ? parsed.lastFundingMeta : {}
-    };
-  } catch {
-    return emptyStore();
-  }
+  const parsed = await readJsonStoreSafe(storePath);
+  if (!parsed) return emptyStore();
+  return {
+    ...emptyStore(),
+    ...parsed,
+    openTrades: Array.isArray(parsed.openTrades) ? parsed.openTrades : [],
+    closedTrades: Array.isArray(parsed.closedTrades) ? parsed.closedTrades : [],
+    watchlist: parsed.watchlist && typeof parsed.watchlist === 'object' ? parsed.watchlist : {},
+    watchlistCooldowns: parsed.watchlistCooldowns && typeof parsed.watchlistCooldowns === 'object' ? parsed.watchlistCooldowns : {},
+    fundArmed: parsed.fundArmed && typeof parsed.fundArmed === 'object' ? parsed.fundArmed : {},
+    fundCooldowns: parsed.fundCooldowns && typeof parsed.fundCooldowns === 'object' ? parsed.fundCooldowns : {},
+    posPreCooldowns: parsed.posPreCooldowns && typeof parsed.posPreCooldowns === 'object' ? parsed.posPreCooldowns : {},
+    lossCooldowns: parsed.lossCooldowns && typeof parsed.lossCooldowns === 'object' ? parsed.lossCooldowns : {},
+    lastFundingMeta: parsed.lastFundingMeta && typeof parsed.lastFundingMeta === 'object' ? parsed.lastFundingMeta : {}
+  };
 }
 
 export async function saveWalletDStore(store, storePath = DEFAULT_STORE_PATH) {
-  await fs.mkdir(path.dirname(storePath), { recursive: true });
-  await fs.writeFile(storePath, JSON.stringify(store, null, 2), 'utf8');
+  await writeJsonStoreAtomic(storePath, store);
 }
 
 function calcLegPnlPct(direction, entryPrice, exitPrice) {

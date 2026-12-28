@@ -1,7 +1,7 @@
-import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONFIG } from '../config.js';
+import { readJsonStoreSafe, writeJsonStoreAtomic } from './safeJsonStore.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '../..');
@@ -20,22 +20,17 @@ function emptyStore() {
 }
 
 export async function loadManualWalletStore(storePath = DEFAULT_STORE_PATH) {
-  try {
-    const raw = await fs.readFile(storePath, 'utf8');
-    const parsed = JSON.parse(raw);
-    return {
-      startedAt: parsed.startedAt || new Date().toISOString(),
-      openTrades: Array.isArray(parsed.openTrades) ? parsed.openTrades : [],
-      closedTrades: Array.isArray(parsed.closedTrades) ? parsed.closedTrades : []
-    };
-  } catch {
-    return emptyStore();
-  }
+  const parsed = await readJsonStoreSafe(storePath);
+  if (!parsed) return emptyStore();
+  return {
+    startedAt: parsed.startedAt || new Date().toISOString(),
+    openTrades: Array.isArray(parsed.openTrades) ? parsed.openTrades : [],
+    closedTrades: Array.isArray(parsed.closedTrades) ? parsed.closedTrades : []
+  };
 }
 
 export async function saveManualWalletStore(store, storePath = DEFAULT_STORE_PATH) {
-  await fs.mkdir(path.dirname(storePath), { recursive: true });
-  await fs.writeFile(storePath, JSON.stringify(store, null, 2), 'utf8');
+  await writeJsonStoreAtomic(storePath, store);
 }
 
 function calcLegPnlPct(direction, entryPrice, exitPrice) {

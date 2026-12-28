@@ -5,7 +5,41 @@
  */
 import { CONFIG } from '../config.js';
 import { evaluateToken } from '../engine/stateMachine.js';
+import { computeMeanReversionScore } from '../engine/meanReversion.js';
+import { evaluateMeanReversionV3 } from '../engine/meanReversionV3.js';
+import { computeKrutonsMetrics } from '../engine/krutonsMetrics.js';
+import { evaluateSqueezeSurge15m } from '../engine/strategies/squeezeSurge15m.js';
+import { evaluateLongWatch } from '../engine/longWatch.js';
 import { computeCandleCVDProxy, computeTradeCVD } from '../engine/microstructure.js';
+import { lookupSingleTokenCrossExchange } from './aggregator.js';
+import { isProviderCoolingDown } from './http.js';
+
+function evaluateLookupSnapshot(snapshot) {
+  const evaluated = evaluateToken(snapshot);
+  evaluated.squeezeSurge15m = evaluateSqueezeSurge15m(snapshot);
+  const lastBar = Array.isArray(snapshot.candles) ? snapshot.candles.at(-1) : null;
+  const ret15Pct = lastBar && lastBar.open > 0 ? ((lastBar.close - lastBar.open) / lastBar.open) * 100 : 0;
+  const rng15 = lastBar ? Math.max(1e-9, lastBar.high - lastBar.low) : 1;
+  const closePosPct = lastBar ? ((lastBar.close - lastBar.low) / rng15) * 100 : 50;
+  evaluated.meanReversion = computeMeanReversionScore(evaluated, {
+    ret15Pct,
+    closePosPct,
+    candles: snapshot.candles
+  });
+  evaluated.meanReversionV3 = evaluateMeanReversionV3(snapshot, evaluated);
+  evaluated.krutons = computeKrutonsMetrics(snapshot.candles, {
+    fundingRate: snapshot.fundingRate || 0,
+    quoteVolume24h: snapshot.quoteVolume24h || 0,
+    spotCvdSlope: snapshot.spotCvdSlope || 0,
+    perpCvdSlope: snapshot.perpCvdSlope || 0
+  });
+  evaluated.longWatch = evaluateLongWatch({
+    snapshot,
+    squeezeSurge15m: evaluated.squeezeSurge15m,
+    twoMin: { hasWindow: false, ret2mPct: null, windowSec: 0, samples: 0 }
+  });
+  return evaluated;
+}
 
 async function fetchJson(url, timeoutMs = 8000) {
   const controller = new AbortController();
@@ -59,7 +93,7 @@ async function lookupBinance(rawSymbol) {
   ] = await Promise.allSettled([
     fetchJson(`${fBase}/premiumIndex?symbol=${sym}`),
     fetchJson(`${fBase}/ticker/24hr?symbol=BTCUSDT`),
-    fetchJson(`${fBase}/klines?symbol=${sym}&interval=15m&limit=60`),
+    fetchJson(`${fBase}/klines?symbol=${sym}&interval=15m&limit=290`),
     fetchJson(`${sBase}/klines?symbol=${sym}&interval=15m&limit=36`),
     fetchJson(`${fBase}/depth?symbol=${sym}&limit=20`),
     fetchJson(`${fDataBase}/openInterestHist?symbol=${sym}&period=15m&limit=12`),
@@ -160,7 +194,7 @@ async function lookupBinance(rawSymbol) {
 
   const perpSpotBasisPct = indexPrice > 0 ? ((markPrice - indexPrice) / indexPrice) * 100 : 0;
 
-  return evaluateToken({
+  return evaluateLookupSnapshot({
     symbol: sym,
     exchange: 'BINANCE',
     price,
@@ -255,7 +289,7 @@ async function lookupMexc(rawSymbol) {
   const fairPrice = Number(t.fairPrice || price);
   const perpSpotBasisPct = indexPrice > 0 ? ((fairPrice - indexPrice) / indexPrice) * 100 : 0;
 
-  return evaluateToken({
+  return evaluateLookupSnapshot({
     symbol: sym,
     exchange: 'MEXC',
     price,
@@ -286,7 +320,34 @@ async function lookupMexc(rawSymbol) {
 }
 
 export async function lookupSingleToken({ symbol, source = CONFIG.defaultSource } = {}) {
-  const src = String(source || 'binance').toLowerCase();
-  const token = src === 'mexc' ? await lookupMexc(symbol) : await lookupBinance(symbol);
-  return { readOnly: true, source: src === 'mexc' ? 'mexc' : 'binance', token };
+  const src = String(source || 'auto').toLowerCase();
+
+  // If Binance Futures is requested directly and not blocked, try it first before multi-exchange fallback
+  if (src === 'binance' && !isProviderCoolingDown('binance')) {
+    try {
+      const token = await lookupBinance(symbol);
+      return { readOnly: true, source: 'binance', fallbackUsed: false, token };
+    } catch {
+      // fall through to multi-exchange lookup
+    }
+  }
+
+  try {
+    const res = await lookupSingleTokenCrossExchange(symbol, src === 'sim' ? 'auto' : src);
+    const token = evaluateLookupSnapshot(res.snapshot);
+    return {
+      readOnly: true,
+      source: res.source,
+      requestedSource: src,
+      fallbackUsed: src !== 'auto' && src !== 'sim' && res.source !== src,
+      token
+    };
+  } catch (err) {
+    // Final direct MEXC fallback in case ticker cache missed a brand-new contract
+    if (src === 'mexc') {
+      const token = await lookupMexc(symbol);
+      return { readOnly: true, source: 'mexc', fallbackUsed: false, token };
+    }
+    throw err;
+  }
 }

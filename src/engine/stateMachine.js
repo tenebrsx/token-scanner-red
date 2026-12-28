@@ -48,12 +48,14 @@ export function evaluateToken(snapshot) {
     spoofFlipDetected = false,
     liqFlushDetected = false,
     hasOnChainData = true,    // set false by live feeds until Layer 5 on-chain API is wired
+    dataSources = null,       // cross-exchange provenance & consensus metadata (additive)
     cexNetInflowScore = 0,    // -100 (heavy outflows/accumulation) to +100 (heavy CEX deposits/dump risk)
     mmWalletDepositAlert = false,
     btcRelativeStrengthPct = 0, // Coin % move minus BTC % move over recent window
     sectorLaggardAlert = false,
     pumpAgeLegs = 1,          // 1 = fresh, 2 = mature, 3+ = blow-off decay
-    activePosition = null     // optional: { side: 'LONG'|'SHORT', invalidationPrice }
+    activePosition = null,    // optional: { side: 'LONG'|'SHORT', invalidationPrice }
+    evaluatedAtMs = Date.now()
   } = snapshot;
 
   // --- Compute Layer 4 (Price, VWAP, Z-Score, Volatility, Volume Profile, Structure) ---
@@ -71,7 +73,7 @@ export function evaluateToken(snapshot) {
 
   // --- Compute Layer 2 & 3 (Order Book, Funding Clock, Liquidations, Quadrant) ---
   const book = analyzeOrderBook(orderBook.bids, orderBook.asks, price);
-  const fundingClock = computeFundingClock(nextFundingTimeMs);
+  const fundingClock = computeFundingClock(nextFundingTimeMs, evaluatedAtMs);
   const liqMagnets = estimateLiquidationMagnets(
     price,
     structure.recentSwingHigh || price * 1.03,
@@ -354,6 +356,7 @@ export function evaluateToken(snapshot) {
     layerScores,
     effectiveWeights: w,
     hasOnChainData,
+    dataSources,
     quadrant,
     vetoes,
     triggeredRules,

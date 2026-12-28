@@ -1,9 +1,12 @@
 export const CONFIG = {
   port: Number(process.env.PORT || 3040),
-  defaultSource: (process.env.DEFAULT_SOURCE || 'mexc').toLowerCase(),
+  defaultSource: (process.env.DEFAULT_SOURCE || 'auto').toLowerCase(),
   scanLimit: Number(process.env.SCAN_LIMIT || 18),
   min24hQuoteVolume: Number(process.env.MIN_24H_QUOTE_VOLUME || 5_000_000),
   minAbs24hChangePct: Number(process.env.MIN_ABS_24H_CHANGE_PCT || 8),
+  // MEXC futures report lower quote volume per alt than Binance; use dedicated floors so the board stays populated
+  mexcMin24hQuoteVolume: Number(process.env.MEXC_MIN_24H_QUOTE_VOLUME || 500_000),
+  mexcMinAbs24hChangePct: Number(process.env.MEXC_MIN_ABS_24H_CHANGE_PCT || 5),
 
   // 7-Layer Conviction Weights (Sum = 100)
   weights: {
@@ -27,10 +30,16 @@ export const CONFIG = {
   },
 
   endpoints: {
+    gateFuturesBase: 'https://api.gateio.ws/api/v4/futures/usdt',
     mexcContractBase: 'https://contract.mexc.com/api/v1/contract',
     mexcSpotBase: 'https://api.mexc.com/api/v3',
+    okxBase: 'https://www.okx.com/api/v5',
+    bitgetFuturesBase: 'https://api.bitget.com/api/v2/mix/market',
+    hyperliquidInfoUrl: 'https://api.hyperliquid.xyz/info',
+    binanceSpotVisionBase: 'https://data-api.binance.vision/api/v3',
     binanceFuturesBase: 'https://fapi.binance.com/fapi/v1',
-    binanceSpotBase: 'https://api.binance.com/api/v3'
+    binanceSpotBase: 'https://api.binance.com/api/v3',
+    bybitBase: 'https://api.bybit.com'
   }
 };
 

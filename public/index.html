@@ -19,12 +19,20 @@
     <div class="controls">
       <div class="segmented" id="viewSwitcher">
         <button data-view="scanner" class="seg-btn active">Live Scanner</button>
+        <button data-view="monitor" class="seg-btn">Monitor</button>
         <button data-view="paper" class="seg-btn">Paper Scorecard <span id="paperBadge" class="mini-badge">0</span></button>
       </div>
-      <div class="segmented" id="sourceSwitcher">
-        <button data-source="mexc" class="seg-btn active">MEXC Live</button>
-        <button data-source="binance" class="seg-btn">Binance Live</button>
-        <button data-source="sim" class="seg-btn">9-State Sim</button>
+      <div class="source-wrap">
+        <select id="sourceSelect" class="source-select" aria-label="Market data source">
+          <option value="auto" selected>Auto Multi-Exchange</option>
+          <option value="gate">Gate.io Perps</option>
+          <option value="mexc">MEXC Perps</option>
+          <option value="okx">OKX Swaps</option>
+          <option value="bitget">Bitget Perps</option>
+          <option value="hyperliquid">Hyperliquid DEX</option>
+          <option value="binance">Binance Futures</option>
+          <option value="sim">9-State Sim</option>
+        </select>
       </div>
       <label class="toggle">
         <input type="checkbox" id="autoRefresh" checked />
@@ -51,6 +59,57 @@
       </div>
     </section>
 
+    <section id="breadthBar" class="breadth-bar">
+      <div class="breadth-left">
+        <span class="breadth-title">Market breadth</span>
+        <span id="breadthRegimeBadge" class="badge badge-slate">Normal</span>
+        <span id="breadthStats" class="sub-val">Waiting for full-universe scan…</span>
+      </div>
+      <div id="breadthHint" class="sub-val">Cascade entry activates at 15% of active perps down 15% or more in 24h (1× max, 48h hold)</div>
+    </section>
+
+    <section id="providerBar" class="provider-bar" aria-label="Exchange feed status">
+      <div id="providerList" class="provider-list">
+        <span class="sub-val">Checking exchange feeds…</span>
+      </div>
+      <button type="button" id="probeProvidersBtn" class="btn-ghost prov-probe-btn" title="Check all exchange API endpoints">Check feeds</button>
+    </section>
+
+    <section id="liveLongWatchStrip" class="wl-strip lw-strip">
+      <div class="wl-strip-head">
+        <div class="wl-strip-title-wrap">
+          <span class="wl-strip-title">Long watchlist</span>
+          <span id="liveLwCount" class="mini-badge">0 active</span>
+          <span id="liveLwMeta" class="sub-val"></span>
+        </div>
+        <span class="sub-val">Strong long (+8% / 15m + SqueezeScore 70+) · Watch (+5% / 2m) · Quiet 24h volume wake-up</span>
+      </div>
+      <div id="liveLwItems" class="wl-strip-items">
+        <span class="sub-val">Watching live scans for +8% 15m squeezes, +5% 2m spikes, and quiet-range volume wake-ups.</span>
+      </div>
+    </section>
+
+    <section id="liveWatchlistStrip" class="wl-strip">
+      <div class="wl-strip-head">
+        <div class="wl-strip-title-wrap">
+          <span class="wl-strip-title">Shorts watchlist</span>
+          <span id="liveWlCount" class="mini-badge">0 armed</span>
+          <span id="liveWlMeta" class="sub-val"></span>
+        </div>
+        <div class="wl-actions">
+          <form id="manualWlForm" class="wl-add-form">
+            <input id="manualWlInput" type="text" placeholder="Add coin (e.g. SOL)" autocomplete="off" />
+            <button type="submit" class="btn-secondary wl-add-btn">+ Watch</button>
+          </form>
+          <button type="button" id="restoreWlBtn" class="btn-ghost hidden" title="Show auto-armed coins you hid from this strip">Restore hidden</button>
+          <span class="sub-val wl-note">Manual adds never affect Wallet C-1m</span>
+        </div>
+      </div>
+      <div id="liveWlItems" class="wl-strip-items">
+        <span class="lw-empty">Loading shorts watchlist…</span>
+      </div>
+    </section>
+
     <main class="layout">
       <section class="table-panel">
         <div class="table-wrap">
@@ -60,6 +119,7 @@
                 <th>Token</th>
                 <th>Active State</th>
                 <th>Conviction</th>
+                <th>Mean Rev</th>
                 <th>24h</th>
                 <th>Funding / Clock</th>
                 <th>Spot vs Perp CVD</th>
@@ -68,7 +128,7 @@
               </tr>
             </thead>
             <tbody id="scannerBody">
-              <tr><td colspan="8" class="empty-cell">Scanning market…</td></tr>
+              <tr><td colspan="9" class="empty-cell">Scanning market…</td></tr>
             </tbody>
           </table>
         </div>
@@ -82,6 +142,63 @@
       </aside>
     </main>
   </div>
+
+  <!-- VIEW 3: INDICATOR MONITOR -->
+  <section id="monitorView" class="monitor-view hidden">
+    <div class="paper-head">
+      <div>
+        <h2>Live Indicator Accuracy Monitor</h2>
+        <p class="muted" id="monitorMeta">Forward-testing live calls against 12-month historical benchmarks (H2 2025 + H1 2026). Rules stay frozen during observation.</p>
+      </div>
+      <div class="controls">
+        <button id="refreshMonitorBtn" class="btn-primary">Refresh Monitor</button>
+      </div>
+    </div>
+
+    <div id="monitorSummary" class="mon-summary"></div>
+
+    <div class="mon-table-wrap">
+      <table class="mon-table">
+        <thead>
+          <tr>
+            <th>Indicator</th>
+            <th>Calls (Open)</th>
+            <th>1h Hit / Avg</th>
+            <th>4h Hit / Avg</th>
+            <th>12h Hit / Avg</th>
+            <th>12m Historical Benchmark</th>
+          </tr>
+        </thead>
+        <tbody id="monitorBody">
+          <tr><td colspan="6" class="empty-cell">Loading live indicator stats…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mon-recent">
+      <h3>Recent tracked calls (12h per-coin cooldown)</h3>
+      <div class="mon-table-wrap">
+        <table class="mon-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Token</th>
+              <th>Indicator</th>
+              <th>Score</th>
+              <th>Entry</th>
+              <th>1h</th>
+              <th>4h</th>
+              <th>12h</th>
+              <th>Max Up / Drop</th>
+            </tr>
+          </thead>
+          <tbody id="monitorRecentBody">
+            <tr><td colspan="9" class="empty-cell">Waiting for first live signal…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
   <!-- VIEW 2: PAPER SCORECARD -->
   <section id="paperView" class="paper-view hidden">
@@ -98,6 +215,14 @@
           <button data-wallet="D" class="seg-btn">Wallet D (v2) <span id="walletDBadge" class="mini-badge">0</span></button>
           <button data-wallet="E" class="seg-btn">Wallet E (5x) <span id="walletEBadge" class="mini-badge">0</span></button>
           <button data-wallet="M" class="seg-btn">Wallet M (Manual) <span id="walletMBadge" class="mini-badge">0</span></button>
+          <button data-wallet="S" class="seg-btn">Wallet S (Surge 15m) <span id="walletSBadge" class="mini-badge">0</span></button>
+          <button data-wallet="S2" class="seg-btn">Wallet S2 (5m→10m) <span id="walletS2Badge" class="mini-badge">0</span></button>
+          <button data-wallet="K" class="seg-btn">Wallet K (Sniper v2) <span id="walletKBadge" class="mini-badge">0</span></button>
+          <button data-wallet="C1" class="seg-btn">Wallet C1 (Cascade) <span id="walletC1Badge" class="mini-badge">0</span></button>
+          <button data-wallet="T1" class="seg-btn">Wallet T1 (Trend) <span id="walletT1Badge" class="mini-badge">0</span></button>
+          <button data-wallet="R1" class="seg-btn">Wallet R1 (ResMom) <span id="walletR1Badge" class="mini-badge">0</span></button>
+          <button data-wallet="P1" class="seg-btn">Wallet P1 (PerpCVD) <span id="walletP1Badge" class="mini-badge">0</span></button>
+          <button data-wallet="U1" class="seg-btn">Wallet U1 (Unified) <span id="walletU1Badge" class="mini-badge">≤1×</span></button>
         </div>
         <button id="refreshPaperBtn" class="btn-primary">Refresh Scorecard</button>
       </div>
@@ -118,6 +243,34 @@
         </label>
       </div>
       <div id="execModeSub" class="sub-val"></div>
+    </div>
+    <div id="p1SleeveBar" class="exec-mode-bar hidden">
+      <div class="exec-mode-left">
+        <span class="exec-mode-title">Wallet P1 sleeve</span>
+        <div class="segmented" id="p1SleeveSwitcher" style="flex-wrap:wrap">
+          <button data-p1-sleeve="P1_SMART_S3" class="seg-btn">S3 anchor</button>
+          <button data-p1-sleeve="P1_HYB_GATESPOT" class="seg-btn active">Hybrid Gate+Spot</button>
+          <button data-p1-sleeve="P1_LIVE_NONBIN" class="seg-btn">Live non-Binance</button>
+          <button data-p1-sleeve="P1_CROWD_BLEND" class="seg-btn">Crowd blend</button>
+          <button data-p1-sleeve="P1_HYB_NOBH" class="seg-btn">Hybrid no-BH</button>
+          <button data-p1-sleeve="P1_FAST_Q10_3T" class="seg-btn">Fast 3T q10</button>
+          <button data-p1-sleeve="P1_CLV_BLEND" class="seg-btn">CLV 85/15</button>
+          <button data-p1-sleeve="P1_FAST_Q10_3T_CLV" class="seg-btn">Fast 3T CLV</button>
+        </div>
+      </div>
+      <div id="p1SleeveSub" class="sub-val"></div>
+    </div>
+    <div id="u1SleeveBar" class="exec-mode-bar hidden">
+      <div class="exec-mode-left">
+        <span class="exec-mode-title">Wallet U1 book</span>
+        <div class="segmented" id="u1SleeveSwitcher">
+          <button data-u1-book="U1_SUPER_X" class="seg-btn active">SUPER-X C1·48h</button>
+          <button data-u1-book="U1_SUPER_G" class="seg-btn">SUPER-G +CLV15</button>
+          <button data-u1-book="U1_SUPER_D" class="seg-btn">SUPER-D 20/20</button>
+          <button data-u1-book="U1_BAL_LEGACY" class="seg-btn">U1 BAL legacy</button>
+        </div>
+      </div>
+      <div id="u1SleeveSub" class="sub-val"></div>
     </div>
     <div id="paperKpis" class="kpi-grid"></div>
 
@@ -185,7 +338,7 @@
                 <th>Token</th>
                 <th>State / Side</th>
                 <th>Entry → Live</th>
-                <th>Hard SL</th>
+                <th id="paperOpenSlHeader">Hard SL</th>
                 <th>TP1 / TP2</th>
                 <th>Opened</th>
               </tr>
@@ -298,6 +451,39 @@
         <div id="tcStatusOverlay" class="tc-status hidden"></div>
       </div>
       <div id="tcStatsBar" class="tc-stats-bar"></div>
+    </div>
+  </div>
+
+  <!-- FULL-WIDTH TRADINGVIEW CHART MODAL -->
+  <div id="tvChartModal" class="tv-modal hidden" role="dialog" aria-modal="true" aria-labelledby="tvModalTitle">
+    <div class="tv-modal-shell">
+      <div class="tv-modal-head">
+        <div class="tv-modal-title-wrap">
+          <strong id="tvModalTitle">Chart</strong>
+          <span id="tvModalTicker" class="sub-val"></span>
+        </div>
+        <div class="tv-toolbar">
+          <div class="segmented" id="tvModalEngine">
+            <button type="button" data-engine="native" class="seg-btn active">Native</button>
+            <button type="button" data-engine="tv" class="seg-btn">TradingView</button>
+          </div>
+          <div class="segmented" id="tvModalTf">
+            <button type="button" data-tf="1" class="seg-btn">1m</button>
+            <button type="button" data-tf="5" class="seg-btn">5m</button>
+            <button type="button" data-tf="15" class="seg-btn active">15m</button>
+            <button type="button" data-tf="60" class="seg-btn">1h</button>
+            <button type="button" data-tf="240" class="seg-btn">4h</button>
+            <button type="button" data-tf="D" class="seg-btn">1D</button>
+          </div>
+          <div class="segmented" id="tvModalMarket">
+            <button type="button" data-market="perp" class="seg-btn active">Perp (.P)</button>
+            <button type="button" data-market="spot" class="seg-btn">Spot</button>
+          </div>
+          <a id="tvModalExternal" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="text-decoration:none;padding:5px 10px">Open TradingView</a>
+          <button type="button" id="tvModalClose" class="btn-primary">Close</button>
+        </div>
+      </div>
+      <div id="tvModalContainer" class="tv-modal-canvas"></div>
     </div>
   </div>
 

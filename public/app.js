@@ -1,4 +1,4 @@
-let currentSource = 'mexc';
+let currentSource = 'auto';
 let activeView = 'scanner';
 let activeWallet = 'A'; // Top-level tab: 'A' | 'B' | 'C' (v1) | 'D' (v2) | 'E' (5x) | 'M' (Manual)
 const execModeByWallet = { C: 'LIVE', D: 'LIVE', E: 'LIVE' }; // 'LIVE' | '1M'
@@ -20,6 +20,33 @@ let latestPaperCardE = null;
 let latestPaperCardE1m = null;
 let latestPaperCardEManual = null;
 let latestPaperCardM = null;
+let latestPaperCardS = null;
+let latestPaperCardS2 = null;
+let latestPaperCardK = null;
+let latestPaperCardC1 = null;
+let latestPaperCardT1 = null;
+let latestPaperCardR1 = null;
+let latestPaperCardP1Raw = null;
+let latestPaperCardP1 = null;
+let latestPaperCardU1 = null;
+let latestPaperCardU1Raw = null;
+let activeP1Sleeve = 'P1_HYB_GATESPOT';
+let activeU1Book = 'U1_SUPER_X';
+let manualWatchlistData = { items: [], dismissed: [] };
+let latestAutoWatchlistCard = null;
+let tvScriptPromise = null;
+const tvState = {
+  engine: 'native', // 'native' | 'tv'
+  interval: '15',
+  market: 'perp', // 'perp' | 'spot'
+  inlineVisible: true,
+  inlineKey: null,
+  inlineEl: null,
+  modalOpen: false,
+  modalSymbol: null,
+  modalExchange: null,
+  modalToken: null
+};
 
 function getEffectiveWalletKey() {
   if (activeWallet === 'C') return execModeByWallet.C === '1M' ? 'C1M' : 'C';
@@ -303,6 +330,40 @@ function applyLiveTick(symbol, livePrice, eventMs) {
   }
 }
 
+function renderProviderBar(providers = []) {
+  const listEl = $('providerList');
+  if (!listEl) return;
+  if (!Array.isArray(providers) || !providers.length) return;
+  listEl.innerHTML = providers.map((p) => {
+    const dotCls = p.status === 'ok' ? 'ok' : p.status === 'blocked' ? 'blocked' : (p.status === 'degraded' || p.status === 'cooldown') ? 'degraded' : '';
+    const detail = p.status === 'ok'
+      ? `${p.contractCount ? `${p.contractCount}` : 'ok'}${p.latencyMs != null ? ` ${p.latencyMs}ms` : ''}`
+      : p.status === 'blocked'
+        ? `blocked ${p.lastStatus || ''}`.trim()
+        : p.status === 'cooldown'
+          ? `cooldown ${p.cooldownRemainingSec || 0}s`
+          : p.status === 'degraded'
+            ? 'degraded'
+            : 'idle';
+    const title = `${p.label}: ${p.status}${p.lastStatus ? ` (HTTP ${p.lastStatus})` : ''}${p.lastError ? ` — ${p.lastError}` : ''} | Fields: ${(p.capabilities || []).join(', ')}`;
+    return `<span class="prov-pill" title="${title.replace(/"/g, '&quot;')}"><span class="prov-dot ${dotCls}"></span><strong>${p.label}</strong> ${detail}</span>`;
+  }).join('');
+}
+
+async function probeProviders() {
+  const btn = $('probeProvidersBtn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Checking…'; }
+  try {
+    const res = await fetch('/api/sources?probe=1', { cache: 'no-store' });
+    const data = await res.json();
+    if (Array.isArray(data?.providers)) renderProviderBar(data.providers);
+  } catch {
+    // ignore transient probe errors
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Check feeds'; }
+  }
+}
+
 async function fetchScan(force = false) {
   $('refreshBtn').textContent = 'Scanning…';
   $('refreshBtn').disabled = true;
@@ -319,10 +380,19 @@ async function fetchScan(force = false) {
       banner.classList.add('hidden');
     }
 
-    $('scanMeta').textContent = `Source: ${data.source.toUpperCase()} · ${data.totalScanned} tokens · Updated ${new Date(data.scannedAt).toLocaleTimeString()}`;
+    if (Array.isArray(data.providers) && data.providers.length) {
+      renderProviderBar(data.providers);
+    }
+
+    const venueSuffix = data.source === 'auto' && Array.isArray(data.activeVenues) && data.activeVenues.length
+      ? ` (${data.activeVenues.length} venues)`
+      : '';
+    $('scanMeta').textContent = `${data.source.toUpperCase()}${venueSuffix} · ${data.totalScanned} tokens · ${new Date(data.scannedAt).toLocaleTimeString()}`;
 
     renderFilters(data);
+    renderLongWatchStrip(data);
     renderTable(data);
+    fetchLiveWatchlistStrip();
     if (activeView === 'paper' && (activeWallet === 'M' || getEffectiveWalletKey() === 'EMANUAL')) {
       renderManualSignalsTable();
     }
@@ -408,6 +478,130 @@ function renderAbCompareBar() {
       </div>
     </div>` : '';
 
+  const s = latestPaperCardS;
+  const ws = s?.wallet;
+  const clsS = ws ? (ws.equity > ws.startingBalance ? 'pos' : ws.equity < ws.startingBalance ? 'neg' : '') : '';
+  const cardSHtml = s && ws ? `
+    <div class="ab-card ${activeWallet === 'S' ? 'active' : ''}" data-pick="S">
+      <div class="ab-top">
+        <span class="ab-title">Wallet S · Surge 15m</span>
+        <span id="ab-eq-S" class="ab-eq ${clsS}">$${ws.equity.toFixed(2)}</span>
+      </div>
+      <div class="sub-val">
+        Return <strong id="ab-ret-S">${ws.returnPct > 0 ? '+' : ''}${ws.returnPct}%</strong> ·
+        ${s.openCount} open / ${s.closedCount} closed · WR ${s.winRatePct}% (PF ${s.profitFactor}) ·
+        15m ≥+8% Squeeze
+      </div>
+    </div>` : '';
+
+  const s2 = latestPaperCardS2;
+  const ws2 = s2?.wallet;
+  const clsS2 = ws2 ? (ws2.equity > ws2.startingBalance ? 'pos' : ws2.equity < ws2.startingBalance ? 'neg' : '') : '';
+  const cardS2Html = s2 && ws2 ? `
+    <div class="ab-card ${activeWallet === 'S2' ? 'active' : ''}" data-pick="S2">
+      <div class="ab-top">
+        <span class="ab-title">Wallet S2 · 5m→10m</span>
+        <span id="ab-eq-S2" class="ab-eq ${clsS2}">$${ws2.equity.toFixed(2)}</span>
+      </div>
+      <div class="sub-val">
+        Return <strong id="ab-ret-S2">${ws2.returnPct > 0 ? '+' : ''}${ws2.returnPct}%</strong> ·
+        ${s2.openCount} open / ${s2.closedCount} closed · WR ${s2.winRatePct}% (PF ${s2.profitFactor}) ·
+        WL: <strong>${(s2.watchlistEntries || []).length}</strong> (${s2.ignoredFadeCount || 0} faded)
+      </div>
+    </div>` : '';
+
+  const k = latestPaperCardK;
+  const wk = k?.wallet;
+  const clsK = wk ? (wk.equity > wk.startingBalance ? 'pos' : wk.equity < wk.startingBalance ? 'neg' : '') : '';
+  const cardKHtml = k && wk ? `
+    <div class="ab-card ${activeWallet === 'K' ? 'active' : ''}" data-pick="K">
+      <div class="ab-top">
+        <span class="ab-title">Wallet K · Sniper v2</span>
+        <span id="ab-eq-K" class="ab-eq ${clsK}">$${wk.equity.toFixed(2)}</span>
+      </div>
+      <div class="sub-val">
+        Return <strong id="ab-ret-K">${wk.returnPct > 0 ? '+' : ''}${wk.returnPct}%</strong> ·
+        ${k.openCount} open / ${k.closedCount} closed · WR ${k.winRatePct}% (PF ${k.profitFactor}) ·
+        3x/10%/33% · WL:${(k.watchlistEntries || []).length}
+      </div>
+    </div>` : '';
+
+  const c1 = latestPaperCardC1;
+  const wc1 = c1?.wallet;
+  const clsC1 = wc1 ? (wc1.equity > wc1.startingBalance ? 'pos' : wc1.equity < wc1.startingBalance ? 'neg' : '') : '';
+  const cardC1Html = c1 && wc1 ? `
+    <div class="ab-card ${activeWallet === 'C1' ? 'active' : ''}" data-pick="C1">
+      <div class="ab-top">
+        <span class="ab-title">Wallet C1 · Cascade</span>
+        <span id="ab-eq-C1" class="ab-eq ${clsC1}">$${wc1.equity.toFixed(2)}</span>
+      </div>
+      <div class="sub-val">
+        Return <strong id="ab-ret-C1">${wc1.returnPct > 0 ? '+' : ''}${wc1.returnPct}%</strong> ·
+        ${c1.openCount} leg(s) / ${c1.closedCount} ep · WR ${c1.winRatePct}% (PF ${c1.profitFactor}) ·
+        0.5× reserve · Flush ${c1.lastBreadth?.flushBreadthPct ?? 0}%
+      </div>
+    </div>` : '';
+
+  const t1 = latestPaperCardT1;
+  const wt1 = t1?.wallet;
+  const clsT1 = wt1 ? (wt1.equity > wt1.startingBalance ? 'pos' : wt1.equity < wt1.startingBalance ? 'neg' : '') : '';
+  const cardT1Html = t1 && wt1 ? `
+    <div class="ab-card ${activeWallet === 'T1' ? 'active' : ''}" data-pick="T1">
+      <div class="ab-top">
+        <span class="ab-title">Wallet T1 · Trend</span>
+        <span id="ab-eq-T1" class="ab-eq ${clsT1}">$${wt1.equity.toFixed(2)}</span>
+      </div>
+      <div class="sub-val">
+        Return <strong id="ab-ret-T1">${wt1.returnPct > 0 ? '+' : ''}${wt1.returnPct}%</strong> ·
+        ${t1.activeLongs ?? 0}/10 long · Exp ${t1.exposurePct ?? 0}% · SMA(50) Vol25%
+      </div>
+    </div>` : '';
+
+  const r1 = latestPaperCardR1;
+  const wr1 = r1?.wallet;
+  const clsR1 = wr1 ? (wr1.equity > wr1.startingBalance ? 'pos' : wr1.equity < wr1.startingBalance ? 'neg' : '') : '';
+  const cardR1Html = r1 && wr1 ? `
+    <div class="ab-card ${activeWallet === 'R1' ? 'active' : ''}" data-pick="R1">
+      <div class="ab-top">
+        <span class="ab-title">Wallet R1 · ResMom</span>
+        <span id="ab-eq-R1" class="ab-eq ${clsR1}">$${wr1.equity.toFixed(2)}</span>
+      </div>
+      <div class="sub-val">
+        Return <strong id="ab-ret-R1">${wr1.returnPct > 0 ? '+' : ''}${wr1.returnPct}%</strong> ·
+        ${r1.tranchesActive ?? 0}/7 tr · ${r1.openLongs ?? 0}L/${r1.openShorts ?? 0}S · SL+60%
+      </div>
+    </div>` : '';
+
+  const p1 = latestPaperCardP1;
+  const wp1 = p1?.wallet;
+  const clsP1 = wp1 ? (wp1.equity > wp1.startingBalance ? 'pos' : wp1.equity < wp1.startingBalance ? 'neg' : '') : '';
+  const cardP1Html = p1 && wp1 ? `
+    <div class="ab-card ${activeWallet === 'P1' ? 'active' : ''}" data-pick="P1">
+      <div class="ab-top">
+        <span class="ab-title">Wallet P1 · PerpCVD</span>
+        <span id="ab-eq-P1" class="ab-eq ${clsP1}">$${wp1.equity.toFixed(2)}</span>
+      </div>
+      <div class="sub-val">
+        Return <strong id="ab-ret-P1">${wp1.returnPct > 0 ? '+' : ''}${wp1.returnPct}%</strong> ·
+        ${p1.tranchesActive ?? 0}/${p1.tranchesTotal ?? 7} tr · ${p1.openLongs ?? 0}L/${p1.openShorts ?? 0}S · ${p1.shortLabel || 'Hybrid'}
+      </div>
+    </div>` : '';
+
+  const u1 = latestPaperCardU1;
+  const wu1 = u1?.wallet;
+  const clsU1 = wu1 ? (wu1.equity > wu1.startingBalance ? 'pos' : wu1.equity < wu1.startingBalance ? 'neg' : '') : '';
+  const cardU1Html = u1 && wu1 ? `
+    <div class="ab-card ${activeWallet === 'U1' ? 'active' : ''}" data-pick="U1">
+      <div class="ab-top">
+        <span class="ab-title">Wallet U1 · ${u1.shortLabel || 'SUPER-D'}</span>
+        <span id="ab-eq-U1" class="ab-eq ${clsU1}">$${wu1.equity.toFixed(2)}</span>
+      </div>
+      <div class="sub-val">
+        Return <strong id="ab-ret-U1">${wu1.returnPct > 0 ? '+' : ''}${wu1.returnPct}%</strong> ·
+        P1 ${Math.round((u1.weights?.p1 || 0) * 100)}% · T1 ${Math.round((u1.weights?.t1 || 0) * 100)}% · ${u1.cascadeBook || 'C3'} ${Math.round((u1.weights?.c3 || 0) * 100)}%
+      </div>
+    </div>` : '';
+
   $('abCompareBar').innerHTML = `
     <div class="ab-card ${activeWallet === 'A' ? 'active' : ''}" data-pick="A">
       <div class="ab-top">
@@ -435,6 +629,14 @@ function renderAbCompareBar() {
     ${cardDHtml}
     ${cardEHtml}
     ${cardMHtml}
+    ${cardSHtml}
+    ${cardS2Html}
+    ${cardKHtml}
+    ${cardC1Html}
+    ${cardT1Html}
+    ${cardR1Html}
+    ${cardP1Html}
+    ${cardU1Html}
   `;
 
   $('abCompareBar').querySelectorAll('.ab-card').forEach((el) => {
@@ -699,7 +901,15 @@ function renderActiveWalletDetails() {
     E: latestPaperCardE,
     E1M: latestPaperCardE1m,
     EMANUAL: latestPaperCardEManual,
-    M: latestPaperCardM
+    M: latestPaperCardM,
+    S: latestPaperCardS,
+    S2: latestPaperCardS2,
+    K: latestPaperCardK,
+    C1: latestPaperCardC1,
+    T1: latestPaperCardT1,
+    R1: latestPaperCardR1,
+    P1: latestPaperCardP1,
+    U1: latestPaperCardU1
   };
   const card = cardMap[effKey];
   if (!card) return;
@@ -756,6 +966,67 @@ function renderActiveWalletDetails() {
   const isE = effKey === 'E' || isE1m || isEManual;
   const isComp = isC || isD || isE;
   const isM = effKey === 'M';
+  const isS = effKey === 'S';
+  const isS2 = effKey === 'S2';
+  const isK = effKey === 'K';
+  const isC1 = effKey === 'C1';
+  const isT1 = effKey === 'T1';
+  const isR1 = effKey === 'R1';
+  const isP1 = effKey === 'P1';
+  const isU1 = effKey === 'U1';
+  const p1Bar = $('p1SleeveBar');
+  if (p1Bar) {
+    if (isP1 && latestPaperCardP1Raw) {
+      p1Bar.classList.remove('hidden');
+      $('p1SleeveSwitcher')?.querySelectorAll('[data-p1-sleeve]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.p1Sleeve === activeP1Sleeve);
+      });
+      const cov = latestPaperCardP1Raw.lastCoverage || {};
+      const sls = latestPaperCardP1Raw.sleeves || {};
+      const fmtSl = (id, lbl) => {
+        const s = sls[id];
+        return s ? `${lbl} <strong>$${Number(s.equity).toFixed(0)}</strong> (${s.roiPct > 0 ? '+' : ''}${s.roiPct}%)` : `${lbl} —`;
+      };
+      const refText = latestPaperCardP1Raw.lastRefreshAt
+        ? `Updated ${new Date(latestPaperCardP1Raw.lastRefreshAt).toLocaleTimeString()}`
+        : 'Waiting for first refresh';
+      const ex = latestPaperCardP1Raw.execTelemetry;
+      const execTxt = ex?.booksSampled
+        ? ` · L2 ${ex.medianSpreadBps ?? '—'}bp · ±1% $${Math.round((ex.medianDepth1PctUsd || 0) / 1000)}k · safe20 $${Math.round((ex.medianMaxSafe20bpUsd || 0) / 1000)}k · 100k ${ex.medianImpact100kBps ?? '—'}bp · save ${ex.medianLimitSavingsBps ?? '—'}bp (${ex.booksSampled})`
+        : '';
+      const dlList = latestPaperCardP1Raw.dislocations || [];
+      const dlTip = dlList.map((d) => `${d.symbol} ${d.maxDevPct}% (${(d.outliers || []).map((o) => o.venue).join('/')})`).join(', ');
+      const dlTxt = dlList.length > 0 ? ` · <span class="neg" title="${dlTip.replace(/"/g, '&quot;')}">Disloc ${dlList.length}</span>` : '';
+      const ls = latestPaperCardP1Raw.limitShadow;
+      const limTxt = ls && (ls.pendingCount > 0 || ls.totalClosed > 0)
+        ? (ls.totalClosed > 0
+          ? ` · Lim30 ${ls.makerFills}/${ls.totalClosed} (${ls.makerFillRatePct}%) ${ls.avgSavedBps >= 0 ? '+' : ''}${ls.avgSavedBps}bp${ls.pendingCount ? ` (${ls.pendingCount}p)` : ''}`
+          : ` · Lim30 ${ls.pendingCount} pend`)
+        : '';
+      $('p1SleeveSub').innerHTML = `${fmtSl('P1_SMART_S3', 'S3')} · ${fmtSl('P1_HYB_GATESPOT', 'Hyb')} · ${fmtSl('P1_LIVE_NONBIN', 'Live')} · ${fmtSl('P1_CROWD_BLEND', 'Crowd')} · ${fmtSl('P1_HYB_NOBH', 'noBH')} · ${fmtSl('P1_FAST_Q10_3T', '3T')} · ${fmtSl('P1_CLV_BLEND', 'CLV')} · ${fmtSl('P1_FAST_Q10_3T_CLV', '3T-CLV')} · Pool ${latestPaperCardP1Raw.lastPoolCount || 0} (S3:${cov.s3 || 0} G:${cov.gate || 0} O:${cov.okx || 0} Sp:${cov.spot || 0} LSR:${cov.retailLs || 0} FC:${cov.fundingClocks || 0})${execTxt}${limTxt}${dlTxt} · ${refText}`;
+    } else {
+      p1Bar.classList.add('hidden');
+    }
+  }
+  const u1Bar = $('u1SleeveBar');
+  if (u1Bar) {
+    if (isU1 && latestPaperCardU1Raw) {
+      u1Bar.classList.remove('hidden');
+      $('u1SleeveSwitcher')?.querySelectorAll('[data-u1-book]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.u1Book === activeU1Book);
+      });
+      const bks = latestPaperCardU1Raw.books || {};
+      const fmtBk = (id, lbl) => {
+        const b = bks[id];
+        if (!b) return `${lbl} —`;
+        const cls = b.equity > 10000 ? 'pos' : b.equity < 10000 ? 'neg' : '';
+        return `${lbl} <strong class="${cls}">$${Number(b.equity).toFixed(0)}</strong>`;
+      };
+      $('u1SleeveSub').innerHTML = `${fmtBk('U1_SUPER_D', 'SUPER-D')} · ${fmtBk('U1_SUPER_G', 'SUPER-G')} · ${fmtBk('U1_SUPER_X', 'SUPER-X')} · ${fmtBk('U1_BAL_LEGACY', 'BAL-leg')} · Switch fee 7bp · Hard cap ≤1.0×`;
+    } else {
+      u1Bar.classList.add('hidden');
+    }
+  }
   const started = card.startedAt ? new Date(card.startedAt).toLocaleString() : '—';
   const w = card.wallet || {
     startingBalance: 1000,
@@ -769,8 +1040,24 @@ function renderActiveWalletDetails() {
     leverage: 3,
     notionalUsd: 300
   };
-  const label = isM
-    ? `Wallet M (Manual Human Execution · Wallet A Rules): $${w.startingBalance} start · $${w.positionMarginUsd}×${w.leverage}x ($${w.notionalUsd}/trade) · Manual open/close + Auto SL/TP1(BE)/TP2/8h`
+  const label = isU1
+    ? `Wallet U1 · ${card.bookLabel || 'SUPER-D 20/20'} (Paper-Only · <=1.0x · ${card.bookId === 'U1_SUPER_X' ? '7Y ~$1.26M · SR 2.98 · 23/24 roll12m+' : card.bookId === 'U1_SUPER_G' ? '7Y $999,643 · SR 2.80 · DSR 100.0%' : card.bookId === 'U1_BAL_LEGACY' ? '7Y $422,237 · SR 2.37 · DSR 99.6%' : '7Y $867,289 · SR 2.70 · DSR 100.0%'}): ${card.cascadeBook || 'C3'} cascade (≤${Math.round((card.c3ReserveMax ?? 0.2) * 100)}%) + T1 Liquid-10 SMA50 (≤${Math.round((card.t1CapMax ?? 0.2) * 100)}%) + ${card.p1Label || 'P1 ENS 50/50'} · 7bp switch fee${card.health ? ` · Health ${card.health.status}${card.health.realizedSr != null ? ` (SR ${card.health.realizedSr})` : ` (${card.health.days}/${card.health.minDays}d)`}` : ''}`
+    : isP1
+    ? `Wallet P1 (${card.sleeveLabel || activeP1Sleeve} · Paper-Only · <=1.0x · ${card.sleeveId === 'P1_FAST_Q10_3T' || card.sleeveId === 'P1_FAST_Q10_3T_CLV' ? '3T q10% no-BH' : card.sleeveId === 'P1_HYB_NOBH' || card.sleeveId === 'P1_CLV_BLEND' ? '7T q15% no-BH' : '7T q15% + BTC Hedge'}): Top-75 active perps · Multi-EWM(3/7/21d) MAD RobZ(±4.0)${card.sleeveId === 'P1_CLV_BLEND' || card.sleeveId === 'P1_FAST_Q10_3T_CLV' ? ' + CLV 85/15' : ''} + √|z| + adv^0.25 + InvVol + PeakDef(-5%) + ChopExit + BTC VolCap(${Math.round((card.lastBtcVolScale ?? 1) * 100)}%) · net β ${Number(card.lastNetBeta ?? 0).toFixed(2)} · SL+60% · 14bps RT`
+    : isR1
+    ? `Wallet R1 (RM50_7T Residual Momentum · Paper-Only · 4/4 Blind WF): Top-50 liquid perps · 30d β-adj [t-21..t-2] vs BTC · 7 daily tranches · 10L/10S · short SL+60% · 14bps RT`
+    : isT1
+    ? `Wallet T1 (Liquid-10 Trend · 6Y Plateau 28/30 SR>0.50): Closed UTC 1d > SMA(50) · 20d Vol25% target · max 10%/coin (zero leverage) · 10bps RT · paired with C3 (96h LIQ20)`
+    : isC1
+    ? `Wallet C1 (Systemic Cascade · 6Y Verified 2021–2026): ≥15% active perps ≤-15% in 24h · zero SL · max 1.0× (C1: 48h DROP50 0.5× · C3: 96h LIQ20 0.5× challenger)`
+    : isK
+    ? `Wallet K (SNIPER v2 MAXP · +10% 24h, -5% peak drop held 15m, OB≥60, vol≥80, mom<95, fund -0.05% to 0% · TP: FP240+NRP80 · SL: SPK30+DEC240 P50): $${w.startingBalance} start · 3x lev · 10% risk / 33% cap · TP1 -8% / TP2 -22% / 24h`
+    : isS2
+    ? `Wallet S2 (SQUEEZE_5M_10M · 5m ≥+5% → 10m/15m >+5% & fund<0% & uWick≤20%): $${w.startingBalance} start · 3x lev · 5% risk cap · SL -5% / TP1 +8% (BE) / TP2 +18% / 8h`
+    : isS
+      ? `Wallet S (SQUEEZE_SURGE_15M · Closed ≥+8% 15m + Score ≥70): $${w.startingBalance} start · 3x lev · 5% risk cap · SL -5% / TP1 +8% (BE) / TP2 +18% / 8h`
+    : isM
+      ? `Wallet M (Manual Human Execution · Wallet A Rules): $${w.startingBalance} start · $${w.positionMarginUsd}×${w.leverage}x ($${w.notionalUsd}/trade) · Manual open/close + Auto SL/TP1(BE)/TP2/8h`
     : isEManual
       ? `Wallet E · Manual (Auto-Trade ${card.autoTradeEnabled ? 'ON' : 'OFF'}): 5x Q1 Core-5 · 10% Comp ($${w.positionMarginUsd}×${w.leverage}x · cap $250) · 16.5% SL Cap · 65% TP1 · Manual close any trade anytime`
       : isE1m
@@ -796,8 +1083,30 @@ function renderActiveWalletDetails() {
   const uCls = w.unrealizedPnlUsd > 0 ? 'pos' : w.unrealizedPnlUsd < 0 ? 'neg' : '';
   const wrCls = card.winRatePct >= 55 ? 'pos' : card.closedCount ? 'warn' : '';
 
-  const sixthKpi = isM
-    ? `<div class="kpi"><div class="label">Manual Execution</div><div class="value">${card.manualOpensCount || 0} Taken</div><div class="sub-val">${card.manualClosesCount || 0} manual · ${card.autoClosesCount || 0} auto SL/TP exits</div></div>`
+  const c3EqNow = latestPaperCardC1?.books?.C3?.equity ?? 10000;
+  const t1EqNow = latestPaperCardT1?.wallet?.equity ?? 10000;
+  const r1EqNow = latestPaperCardR1?.wallet?.equity ?? 10000;
+  const t1RoiFrac = (t1EqNow - 10000) / 10000;
+  const r1RoiFrac = (r1EqNow - 10000) / 10000;
+  const c3RoiFrac = (c3EqNow - 10000) / 10000;
+  const dualEqNow = 10000 * (1 + c3RoiFrac + 0.5 * t1RoiFrac);
+  const triEqNow = 10000 * (1 + (2 / 3) * c3RoiFrac + (1 / 3) * t1RoiFrac + (1 / 3) * r1RoiFrac);
+  const sixthKpi = isU1
+    ? `<div class="kpi"><div class="label">Sleeve weights (≤1.0×)</div><div class="value">P1 ${Math.round((card.weights?.p1 || 0) * 100)}% · T1 ${Math.round((card.weights?.t1 || 0) * 100)}%</div><div class="sub-val">${card.cascadeBook || 'C3'} ${Math.round((card.weights?.c3 || 0) * 100)}% · Cash ${Math.round((card.weights?.cash || 0) * 100)}% · MaxDD ${card.maxDrawdownPct || 0}% · SwFee $${(card.totalSwitchFeesUsd || 0).toFixed(2)}</div></div>`
+    : isP1
+    ? `<div class="kpi"><div class="label">Sleeve stats &amp; coverage</div><div class="value">${card.tranchesActive}/${card.tranchesTotal || 7} tr · ${card.openLongs}L/${card.openShorts}S</div><div class="sub-val">Price ${fmtUsdSigned(card.realizedPriceUsd)} · Fund ${fmtUsdSigned(card.realizedFundingUsd)} · Fees $${card.totalFeesUsd.toFixed(2)} · Chop ${card.chopExitCount || 0} · SL ${card.shortSlCount || 0}</div></div>`
+    : isR1
+    ? `<div class="kpi"><div class="label">TRI (C3 + T1 + R1, ≤1×)</div><div class="value ${triEqNow > 10000 ? 'pos' : triEqNow < 10000 ? 'neg' : ''}">$${triEqNow.toFixed(2)}</div><div class="sub-val">${card.tranchesActive}/7 tr · Price ${fmtUsdSigned(card.realizedPriceUsd)} · Fund ${fmtUsdSigned(card.realizedFundingUsd)} (L ${fmtUsdSigned(card.longFundingUsd)} / S ${fmtUsdSigned(card.shortFundingUsd)}) · SL ${card.shortSlCount}</div></div>`
+    : isT1
+    ? `<div class="kpi"><div class="label">Dual-Sleeve (C3 + 0.5× T1)</div><div class="value ${dualEqNow > 10000 ? 'pos' : dualEqNow < 10000 ? 'neg' : ''}">$${dualEqNow.toFixed(2)}</div><div class="sub-val">${card.activeLongs}/10 long · Exp ${card.exposurePct}% · Idle ${card.idleCashPct}% · Fees $${card.totalFeesUsd.toFixed(2)}</div></div>`
+    : isC1
+    ? `<div class="kpi"><div class="label">Cascade Breadth / Sub-books</div><div class="value ${card.lastBreadth?.flushBreadthPct >= 15 ? 'pos' : ''}">${card.lastBreadth?.flushBreadthPct ?? 0}% / ${card.lastBreadth?.activeCount ?? 0}</div><div class="sub-val">C3 $${(card.books?.C3?.equity ?? 10000).toFixed(0)} · C0 $${(card.books?.C0?.equity ?? 10000).toFixed(0)} · C2 $${(card.books?.C2?.equity ?? 10000).toFixed(0)}</div></div>`
+    : isS2
+    ? `<div class="kpi"><div class="label">5m Funnel (Arm / Fade / Rej)</div><div class="value">${card.armedCount || 0} / ${card.ignoredFadeCount || 0} / ${card.ignoredRejectCount || 0}</div><div class="sub-val">${(card.watchlistEntries || []).length} currently armed · Liq ${card.liqCount || 0}</div></div>`
+    : isS
+      ? `<div class="kpi"><div class="label">Surge Subsets (75+ / F&lt;0)</div><div class="value">${card.subsets?.tier75?.trades || 0} / ${card.subsets?.fundNegUw20?.trades || 0}</div><div class="sub-val">Seen ${card.seenCandidates || 0} · Low-score skipped ${card.skippedLowScore || 0} · Liq ${card.liqCount || 0}</div></div>`
+    : isM
+      ? `<div class="kpi"><div class="label">Manual Execution</div><div class="value">${card.manualOpensCount || 0} Taken</div><div class="sub-val">${card.manualClosesCount || 0} manual · ${card.autoClosesCount || 0} auto SL/TP exits</div></div>`
     : isEManual
       ? `<div class="kpi"><div class="label">Auto-Trade Control</div><div class="value ${card.autoTradeEnabled ? 'pos' : 'warn'}">${card.autoTradeEnabled ? 'AUTO ON' : 'AUTO OFF'}</div><div class="sub-val">${card.manualOpensCount || 0} manual · ${card.manualClosesCount || 0} man-close · PL1 ${card.profitLocksCount || 0} · Liq ${card.liqCount || 0}</div></div>`
       : isE
@@ -813,7 +1122,7 @@ function renderActiveWalletDetails() {
   $('paperKpis').innerHTML = `
     <div class="kpi"><div class="label">Wallet Equity</div><div id="kpi-equity" class="value ${eqCls}">$${w.equity.toFixed(2)}</div><div id="kpi-equity-sub" class="sub-val">${w.returnPct > 0 ? '+' : ''}${w.returnPct}% total</div></div>
     <div class="kpi"><div class="label">Available / Margin</div><div class="value">$${w.availableBalance.toFixed(0)}</div><div class="sub-val">$${w.marginInUse.toFixed(0)} in ${card.openCount} open${isComp ? ` · Next $${w.positionMarginUsd}` : ''}</div></div>
-    <div class="kpi"><div class="label">Realized PnL</div><div class="value ${rCls}">${fmtUsdSigned(w.realizedPnlUsd)}</div><div class="sub-val">${card.closedCount} closed trades</div></div>
+    <div class="kpi"><div class="label">Realized PnL</div><div class="value ${rCls}">${fmtUsdSigned(w.realizedPnlUsd)}</div><div class="sub-val">${card.closedCount} ${(isT1 || isU1) ? 'daily snaps' : isC1 ? 'episodes' : (isR1 || isP1) ? 'closed legs' : 'closed trades'}</div></div>
     <div class="kpi"><div class="label">Unrealized PnL</div><div id="kpi-upnl" class="value ${uCls}">${fmtUsdSigned(w.unrealizedPnlUsd)}</div><div class="sub-val">Live mark-to-market</div></div>
     <div class="kpi"><div class="label">Win Rate / PF</div><div class="value ${wrCls}">${card.winRatePct}%</div><div class="sub-val">PF: ${card.profitFactor}</div></div>
     ${sixthKpi}
@@ -887,9 +1196,28 @@ function renderActiveWalletDetails() {
     }
   }
 
+  if ($('paperOpenSlHeader')) $('paperOpenSlHeader').textContent = isU1 ? 'SL / Role' : isT1 ? 'SMA(50)' : (isR1 || isP1) ? 'SL +60%' : 'Hard SL';
   // Open trades
   if (!card.openTrades?.length) {
-    const emptyMsg = isM
+    const emptyMsg = isU1
+      ? 'Initializing unified sleeve weights across P1 Hybrid, T1 Trend, and C3 Cascade.'
+      : isP1
+      ? (card.lastError
+        ? `Last Wallet P1 refresh error: ${card.lastError}. Retrying on the next 15m cycle.`
+        : 'Waiting for first daily UTC tranche rotation across Top-75 liquid perps (S3 d-2..d-29 plus live Gate/OKX/Spot feeds).')
+      : isR1
+      ? 'Waiting for first daily UTC tranche rebalance across Top-50 liquid crypto perps (staggers 1 tranche per day over 7 days).'
+      : isT1
+      ? 'Waiting for first daily UTC close across Liquid-10 majors (BTC..LTC).'
+      : isC1
+      ? `No active cascade episode — watching ${card.lastBreadth?.activeCount ?? 0} active perps (${card.lastBreadth?.down15Count ?? 0} down ≤-15%, ${card.lastBreadth?.flushBreadthPct ?? 0}% breadth vs 15% trigger). Sub-books: C1 48h DROP50 ($${(card.books?.C1?.equity ?? 10000).toFixed(2)}) · C3 96h LIQ20 ($${(card.books?.C3?.equity ?? 10000).toFixed(2)}) · C0 PureHold 1× ($${(card.books?.C0?.equity ?? 10000).toFixed(2)}) · C2 1stGreen 1× ($${(card.books?.C2?.equity ?? 10000).toFixed(2)}).`
+      : isK
+      ? 'No open Wallet K trades — watching +10% gainers dropping ≥5% below 24h peak (15m hold, OB≥60, vol≥80, mom<95, fund -0.05% to 0%).'
+      : isS2
+      ? 'No open Wallet S2 trades — watching closed 5m ≥+5% bars for 10m/15m >+5% + neg funding + upper wick ≤20%.'
+      : isS
+      ? 'No open Wallet S trades — waiting for a closed ≥+8% 15m candle ($10M+ vol, SqueezeScore ≥70).'
+      : isM
       ? 'No open Wallet M trades — click Take Trade above or Open in Wallet M from the Live Scanner Inspector.'
       : isEManual
         ? (card.autoTradeEnabled
@@ -914,8 +1242,8 @@ function renderActiveWalletDetails() {
         const calc = calcTradeUnrealized(tr, curP, margin, lev);
         const uPct = tr.unrealizedPnlPct ?? calc.pct;
         const uUsd = tr.unrealizedPnlUsd ?? calc.usd;
-        const liveStateSub = (isB || isComp) && tr.currentScannerState
-          ? `<div class="sub-val">Now: ${tr.currentScannerState.replace(/_/g, ' ')}</div>`
+        const liveStateSub = (isB || isComp || isP1 || isR1) && tr.currentScannerState
+          ? `<div class="sub-val">${isP1 || isR1 ? '' : 'Now: '}${tr.currentScannerState.replace(/_/g, ' ')}</div>`
           : '';
         const slTag = tr.lock2Active ? ' (PL2)' : tr.lockActive ? ' (PL)' : tr.tp1Filled ? ' (BE)' : tr.trailed ? ' (TR)' : '';
         const originTag = isEManual ? ` · <strong>${tr.openedManually ? 'MANUAL' : 'AUTO'}</strong>` : '';
@@ -927,8 +1255,8 @@ function renderActiveWalletDetails() {
           <td><div class="sym">${tr.symbol}</div><div class="sub-val">${tr.exchange} · $${margin}×${lev}x${originTag}</div></td>
           <td><span class="badge ${tr.direction === 'SHORT' ? 'badge-rose' : 'badge-emerald'}">${tr.state.replace(/_/g, ' ')}</span>${liveStateSub}</td>
           <td>${fmtPrice(tr.entryPrice)} → <strong id="live-price-${tr.symbol}">${fmtPrice(curP)}</strong><div id="live-pnl-${tr.symbol}" class="sub-val ${uUsd >= 0 ? 'pos' : 'neg'}">${fmtUsdSigned(uUsd)} (${uPct > 0 ? '+' : ''}${Number(uPct).toFixed(2)}%)</div></td>
-          <td class="${tr.lockActive || tr.lock2Active ? 'pos' : 'neg'}">${fmtPrice(tr.stopLoss)}${slTag}</td>
-          <td class="pos">${fmtPrice(tr.tp1)} / ${fmtPrice(tr.tp2)}</td>
+          <td class="${tr.lockActive || tr.lock2Active ? 'pos' : 'neg'}">${tr.stopLoss > 0 ? `${fmtPrice(tr.stopLoss)}${slTag}` : '<span class="sub-val">—</span>'}</td>
+          <td>${tr.tp1 > 0 || tr.tp2 > 0 ? `<span class="pos">${fmtPrice(tr.tp1)} / ${fmtPrice(tr.tp2)}</span>` : `<span class="sub-val">${isP1 || isR1 ? '7d rot' : '—'}</span>`}</td>
           <td class="sub-val">${closeCell}</td>
         </tr>
       `;
@@ -1016,11 +1344,595 @@ function renderActiveWalletDetails() {
   }
 }
 
+function normalizeWalletS(raw) {
+  if (!raw) return null;
+  const startBal = Number(raw.startBalance || 1000);
+  const open = (raw.openTrades || []).map((t) => ({
+    ...t,
+    state: t.tier75 ? 'SURGE_15M_75' : 'SURGE_15M_70',
+    entryTime: t.openedAt || new Date(t.openedAtMs || Date.now()).toISOString(),
+    leverage: t.leverage || 3,
+    unrealizedPnlUsd: t.unrealizedUsd ?? 0,
+    unrealizedPnlPct: t.entryPrice > 0 ? (((t.lastPrice || t.entryPrice) - t.entryPrice) / t.entryPrice) * 100 : 0
+  }));
+  const closed = (raw.recentClosed || []).map((t) => ({
+    ...t,
+    state: t.tier75 ? 'SURGE_15M_75' : 'SURGE_15M_70',
+    entryTime: t.openedAt || new Date(t.openedAtMs || Date.now()).toISOString(),
+    exitTime: t.closedAt || new Date(t.closedAtMs || Date.now()).toISOString(),
+    netPnlUsd: t.pnlUsd ?? 0,
+    netPnlPct: t.pnlPct ?? 0,
+    exitReason: t.exitReason || 'CLOSED'
+  }));
+  const marginInUse = open.reduce((sum, t) => sum + Number(t.marginUsd || 0), 0);
+  return {
+    startedAt: raw.startedAt,
+    wallet: {
+      startingBalance: startBal,
+      equity: Number(raw.equity ?? startBal),
+      availableBalance: Math.max(0, Number(raw.equity ?? startBal) - marginInUse),
+      marginInUse,
+      realizedPnlUsd: Number(raw.realizedUsd || 0),
+      unrealizedPnlUsd: Number(raw.unrealizedUsd || 0),
+      returnPct: Number(raw.roiPct || 0),
+      positionMarginUsd: Math.round(startBal * 0.25),
+      leverage: 3,
+      notionalUsd: Math.round(startBal * 0.75)
+    },
+    openCount: raw.openCount ?? open.length,
+    closedCount: raw.totalTrades ?? closed.length,
+    winRatePct: raw.winRatePct ?? 0,
+    profitFactor: raw.profitFactor ?? 0,
+    seenCandidates: raw.seenCandidates || 0,
+    skippedLowScore: raw.skippedLowScore || 0,
+    liqCount: raw.liqCount || 0,
+    subsets: raw.subsets || {},
+    openTrades: open,
+    closedTrades: closed
+  };
+}
+
+function normalizeWalletS2(raw) {
+  if (!raw) return null;
+  const startBal = Number(raw.startBalance || 1000);
+  const open = (raw.openTrades || []).map((t) => ({
+    ...t,
+    state: t.state || `SQUEEZE_5M_${t.windowMin || 10}M`,
+    entryTime: t.openedAt || new Date(t.openedAtMs || Date.now()).toISOString(),
+    leverage: t.leverage || 3,
+    unrealizedPnlUsd: t.unrealizedUsd ?? 0,
+    unrealizedPnlPct: t.entryPrice > 0 ? (((t.lastPrice || t.entryPrice) - t.entryPrice) / t.entryPrice) * 100 : 0
+  }));
+  const closed = (raw.recentClosed || []).map((t) => ({
+    ...t,
+    state: t.state || `SQUEEZE_5M_${t.windowMin || 10}M`,
+    entryTime: t.openedAt || new Date(t.openedAtMs || Date.now()).toISOString(),
+    exitTime: t.closedAt || new Date(t.closedAtMs || Date.now()).toISOString(),
+    netPnlUsd: t.pnlUsd ?? 0,
+    netPnlPct: t.pnlPct ?? 0,
+    exitReason: t.exitReason || 'CLOSED'
+  }));
+  const marginInUse = open.reduce((sum, t) => sum + Number(t.marginUsd || 0), 0);
+  return {
+    startedAt: raw.startedAt,
+    wallet: {
+      startingBalance: startBal,
+      equity: Number(raw.equity ?? startBal),
+      availableBalance: Math.max(0, Number(raw.equity ?? startBal) - marginInUse),
+      marginInUse,
+      realizedPnlUsd: Number(raw.realizedUsd || 0),
+      unrealizedPnlUsd: Number(raw.unrealizedUsd || 0),
+      returnPct: Number(raw.roiPct || 0),
+      positionMarginUsd: Math.round(startBal * 0.25),
+      leverage: 3,
+      notionalUsd: Math.round(startBal * 0.75)
+    },
+    openCount: raw.openCount ?? open.length,
+    closedCount: raw.totalTrades ?? closed.length,
+    winRatePct: raw.winRatePct ?? 0,
+    profitFactor: raw.profitFactor ?? 0,
+    armedCount: raw.armedCount || 0,
+    ignoredFadeCount: raw.ignoredFadeCount || 0,
+    ignoredRejectCount: raw.ignoredRejectCount || 0,
+    liqCount: raw.liqCount || 0,
+    watchlistEntries: raw.watchlistEntries || [],
+    openTrades: open,
+    closedTrades: closed
+  };
+}
+
+function normalizeWalletK(raw) {
+  if (!raw) return null;
+  const startBal = Number(raw.startBalance || 1000);
+  const open = (raw.openTrades || []).map((t) => ({
+    ...t,
+    state: t.state || `SHORT_${t.matchTag || t.profile || 'OB'}`,
+    entryTime: t.openedAt || new Date(t.openedAtMs || Date.now()).toISOString(),
+    leverage: t.leverage || 3,
+    unrealizedPnlUsd: t.unrealizedUsd ?? 0,
+    unrealizedPnlPct: t.entryPrice > 0 ? ((t.entryPrice - (t.lastPrice || t.entryPrice)) / t.entryPrice) * 100 : 0
+  }));
+  const closed = (raw.recentClosed || []).map((t) => ({
+    ...t,
+    state: t.state || `SHORT_${t.matchTag || t.profile || 'OB'}`,
+    entryTime: t.openedAt || new Date(t.openedAtMs || Date.now()).toISOString(),
+    exitTime: t.closedAt || new Date(t.closedAtMs || Date.now()).toISOString(),
+    netPnlUsd: t.pnlUsd ?? 0,
+    netPnlPct: t.pnlPct ?? 0,
+    exitReason: t.exitReason || 'CLOSED'
+  }));
+  const marginInUse = open.reduce((sum, t) => sum + Number(t.marginUsd || 0), 0);
+  return {
+    startedAt: raw.startedAt,
+    wallet: {
+      startingBalance: startBal,
+      equity: Number(raw.equity ?? startBal),
+      availableBalance: Math.max(0, Number(raw.equity ?? startBal) - marginInUse),
+      marginInUse,
+      realizedPnlUsd: Number(raw.realizedUsd || 0),
+      unrealizedPnlUsd: Number(raw.unrealizedUsd || 0),
+      returnPct: Number(raw.roiPct || 0),
+      positionMarginUsd: Math.round(startBal * 0.33),
+      leverage: 3,
+      notionalUsd: Math.round(startBal * 0.99)
+    },
+    openCount: raw.openCount ?? open.length,
+    closedCount: raw.totalTrades ?? closed.length,
+    winRatePct: raw.winRatePct ?? 0,
+    profitFactor: raw.profitFactor ?? 0,
+    armedCount: raw.armedCount || 0,
+    expiredCount: raw.expiredCount || 0,
+    origCount: raw.origCount || 0,
+    sniperCount: raw.sniperCount || 0,
+    bothCount: raw.bothCount || 0,
+    liqCount: raw.liqCount || 0,
+    watchlistEntries: raw.watchlistEntries || [],
+    openTrades: open,
+    closedTrades: closed
+  };
+}
+
+function normalizeWalletC1(raw) {
+  if (!raw) return null;
+  const startBal = Number(raw.startBalance || 10000);
+  const bC1 = raw.books?.C1 || {};
+  const openTrades = [];
+  for (const key of ['C1', 'C3', 'C0', 'C2']) {
+    const b = raw.books?.[key];
+    if (b?.activeEpisode) {
+      openTrades.push({
+        id: b.activeEpisode.id,
+        symbol: `${key} (${b.label})`,
+        exchange: `${b.activeEpisode.legCount} legs · ${(b.activeEpisode.source || 'binance').toUpperCase()}`,
+        state: 'SYSTEMIC_CASCADE',
+        direction: 'LONG',
+        entryPrice: b.activeEpisode.allocatedUsd,
+        lastPrice: b.activeEpisode.allocatedUsd + (b.unrealizedUsd || 0),
+        stopLoss: 0,
+        tp1: 0,
+        tp2: 0,
+        marginUsd: b.activeEpisode.allocatedUsd,
+        leverage: key === 'C1' || key === 'C3' ? 0.5 : 1,
+        entryTime: b.activeEpisode.startedAt,
+        unrealizedPnlUsd: b.unrealizedUsd || 0,
+        unrealizedPnlPct: b.activeEpisode.allocatedUsd > 0 ? ((b.unrealizedUsd || 0) / b.activeEpisode.allocatedUsd) * 100 : 0
+      });
+    }
+  }
+  const closedTrades = (bC1.closedEpisodes || []).map((ep) => ({
+    id: ep.id,
+    symbol: `CASCADE (${ep.legCount} legs)`,
+    exchange: `${ep.breadthPct}% · ${(ep.source || 'binance').toUpperCase()}`,
+    state: 'SYS_FLUSH_LONG',
+    direction: 'LONG',
+    entryPrice: ep.endEquity - ep.pnlTakerUsd,
+    exitPrice: ep.endEquity,
+    entryTime: ep.startedAt,
+    exitTime: ep.closedAt,
+    netPnlUsd: ep.pnlTakerUsd,
+    netPnlPct: ep.eqRetPct,
+    exitReason: `${ep.holdHours || 48}h · MAE ${ep.medMaePct}%/${ep.maxMaePct}%`
+  }));
+  const allocated = bC1.activeEpisode?.allocatedUsd || 0;
+  return {
+    startedAt: raw.startedAt,
+    lastBreadth: raw.lastBreadth,
+    books: raw.books,
+    wallet: {
+      startingBalance: startBal,
+      equity: Number(bC1.equity ?? startBal),
+      availableBalance: Math.max(0, Number(bC1.equity ?? startBal) - allocated),
+      marginInUse: allocated,
+      realizedPnlUsd: Number(bC1.realizedUsd || 0),
+      unrealizedPnlUsd: Number(bC1.unrealizedUsd || 0),
+      returnPct: Number(bC1.roiPct || 0),
+      positionMarginUsd: Math.round((bC1.equity ?? startBal) * 0.025),
+      leverage: 1,
+      notionalUsd: Math.round((bC1.equity ?? startBal) * 0.50)
+    },
+    openCount: (bC1.openLegs || 0) + (bC1.pendingLegs || 0),
+    closedCount: bC1.episodeCount || 0,
+    winRatePct: bC1.winRatePct || 0,
+    profitFactor: bC1.profitFactor || 0,
+    openTrades,
+    closedTrades
+  };
+}
+
+function normalizeWalletT1(raw) {
+  if (!raw) return null;
+  const startBal = Number(raw.startBalance || 10000);
+  const eq = Number(raw.equity ?? startBal);
+  const allocTotal = (raw.positions || []).reduce((s, p) => s + Number(p.allocatedUsd || 0), 0);
+  const openTrades = (raw.positions || []).map((p) => ({
+    id: `T1-${p.symbol}`,
+    symbol: p.symbol,
+    exchange: `${(p.source || 'mexc').toUpperCase()} · ${p.portfolioWeightPct}%`,
+    state: p.signalLong ? 'TREND_LONG' : 'CASH',
+    direction: p.signalLong ? 'LONG' : 'WAIT',
+    entryPrice: p.lastClose || 0,
+    lastPrice: p.livePrice || p.lastClose || 0,
+    stopLoss: p.sma50 || 0,
+    tp1: 0,
+    tp2: 0,
+    marginUsd: p.allocatedUsd || 0,
+    leverage: 1,
+    entryTime: p.updatedAt || raw.lastRefreshAt,
+    unrealizedPnlUsd: p.unrealizedUsd || 0,
+    unrealizedPnlPct: p.unrealizedPct || 0
+  }));
+  const closedTrades = (raw.dailyLog || []).map((d) => ({
+    id: `T1-D-${d.day}`,
+    symbol: `LIQ10 (${d.exposurePct}% exp)`,
+    exchange: d.rebalanced ? 'REBAL' : 'HOLD',
+    state: 'DAILY_CLOSE',
+    direction: 'LONG',
+    entryPrice: d.equity - d.dayPnlUsd,
+    exitPrice: d.equity,
+    entryTime: `${d.day}T00:00:00Z`,
+    exitTime: `${d.day}T23:59:59Z`,
+    netPnlUsd: d.dayPnlUsd,
+    netPnlPct: d.equity - d.dayPnlUsd > 0 ? (d.dayPnlUsd / (d.equity - d.dayPnlUsd)) * 100 : 0,
+    exitReason: `fee $${d.dayFeeUsd}`
+  }));
+  return {
+    startedAt: raw.startedAt,
+    activeLongs: raw.activeLongs || 0,
+    exposurePct: raw.exposurePct || 0,
+    idleCashPct: raw.idleCashPct ?? 100,
+    totalFeesUsd: raw.totalFeesUsd || 0,
+    wallet: {
+      startingBalance: startBal,
+      equity: eq,
+      availableBalance: Math.max(0, eq - allocTotal),
+      marginInUse: allocTotal,
+      realizedPnlUsd: Number(raw.realizedUsd || 0),
+      unrealizedPnlUsd: Number(raw.unrealizedUsd || 0),
+      returnPct: Number(raw.roiPct || 0),
+      positionMarginUsd: Math.round(eq * 0.1),
+      leverage: 1,
+      notionalUsd: Math.round(eq * (raw.exposurePct || 0) / 100)
+    },
+    openCount: raw.activeLongs || 0,
+    closedCount: (raw.dailyLog || []).length,
+    winRatePct: (raw.dailyLog || []).length
+      ? Number((((raw.dailyLog || []).filter((x) => x.dayPnlUsd > 0).length / raw.dailyLog.length) * 100).toFixed(1))
+      : 0,
+    profitFactor: 0,
+    openTrades,
+    closedTrades
+  };
+}
+
+function normalizeWalletR1(raw) {
+  if (!raw) return null;
+  const eq = Number(raw.equity ?? 10000);
+  const startBal = Number(raw.startBalance ?? 10000);
+  const openLegs = raw.openLegs || [];
+  const allocTotal = openLegs.reduce((a, l) => a + Number(l.notionalUsd || 0), 0);
+  const openTrades = openLegs.map((l) => ({
+    id: l.id,
+    symbol: `${l.symbol} (T${l.trancheId})`,
+    exchange: (l.source || 'MEXC').toUpperCase(),
+    state: `RM ${l.resMomPct > 0 ? '+' : ''}${l.resMomPct}% · β${l.beta}`,
+    direction: l.direction,
+    entryPrice: l.entryPrice,
+    lastPrice: l.lastPrice,
+    stopLoss: l.stopPrice || 0,
+    tp1: 0,
+    tp2: 0,
+    marginUsd: l.notionalUsd,
+    leverage: 1,
+    entryTime: l.openedAt,
+    unrealizedPnlUsd: l.unrealizedUsd,
+    unrealizedPnlPct: l.unrealizedPct,
+    currentScannerState: `fund ${l.fundEarnedUsd >= 0 ? '+' : ''}$${Number(l.fundEarnedUsd || 0).toFixed(2)} (${l.lastFundRatePct}%)`
+  }));
+  const closedTrades = (raw.closedLog || []).map((c) => ({
+    id: c.id,
+    symbol: `${c.symbol} (T${c.trancheId})`,
+    exchange: (c.source || 'MEXC').toUpperCase(),
+    state: c.exitReason,
+    direction: c.side,
+    entryPrice: c.entryPrice,
+    exitPrice: c.exitPrice,
+    entryTime: c.entryTime,
+    exitTime: c.exitTime,
+    netPnlUsd: c.netPnlUsd,
+    netPnlPct: c.netPnlPct,
+    exitReason: `${c.exitReason} (P:${c.pricePnlUsd >= 0 ? '+' : ''}${c.pricePnlUsd} F:${c.fundingPnlUsd >= 0 ? '+' : ''}${c.fundingPnlUsd})`
+  }));
+  return {
+    startedAt: raw.startedAt,
+    tranchesActive: raw.tranchesActive || 0,
+    openLongs: raw.openLongs || 0,
+    openShorts: raw.openShorts || 0,
+    shortSlCount: raw.shortSlCount || 0,
+    realizedPriceUsd: Number(raw.realizedPriceUsd || 0),
+    realizedFundingUsd: Number(raw.realizedFundingUsd || 0),
+    longFundingUsd: Number(raw.longFundingUsd || 0),
+    shortFundingUsd: Number(raw.shortFundingUsd || 0),
+    totalFeesUsd: Number(raw.totalFeesUsd || 0),
+    wallet: {
+      startingBalance: startBal,
+      equity: eq,
+      availableBalance: Math.max(0, eq - allocTotal),
+      marginInUse: allocTotal,
+      realizedPnlUsd: Number(((raw.realizedPriceUsd || 0) + (raw.realizedFundingUsd || 0)).toFixed(2)),
+      unrealizedPnlUsd: Number(raw.unrealizedPriceUsd || 0),
+      returnPct: Number(raw.roiPct || 0),
+      positionMarginUsd: Math.round(eq / 70),
+      leverage: 1,
+      notionalUsd: Math.round(allocTotal)
+    },
+    openCount: openLegs.length,
+    closedCount: raw.closedCount || 0,
+    winRatePct: raw.winRatePct || 0,
+    profitFactor: raw.profitFactor || 0,
+    openTrades,
+    closedTrades
+  };
+}
+
+const P1_SLEEVE_LABELS = {
+  P1_SMART_S3: ['S3 anchor', 'S3'],
+  P1_HYB_GATESPOT: ['Hybrid Gate+Spot', 'Hybrid'],
+  P1_LIVE_NONBIN: ['Live non-Binance', 'Live'],
+  P1_CROWD_BLEND: ['Crowd blend', 'Crowd'],
+  P1_HYB_NOBH: ['Hybrid no-BH', 'Hyb-noBH'],
+  P1_FAST_Q10_3T: ['Fast 3T q10', '3T-q10'],
+  P1_CLV_BLEND: ['CLV 85/15 7T', 'CLV-7T'],
+  P1_FAST_Q10_3T_CLV: ['Fast 3T CLV', '3T-CLV']
+};
+
+function normalizeWalletP1(raw, sleeveId = activeP1Sleeve) {
+  if (!raw) return null;
+  const chosenId = raw.sleeves?.[sleeveId] ? sleeveId : (raw.primarySleeve || 'P1_HYB_GATESPOT');
+  const sl = raw.sleeves?.[chosenId] || raw;
+  const [sleeveLabel, shortLabel] = P1_SLEEVE_LABELS[chosenId] || [chosenId, chosenId];
+  const eq = Number(sl.equity ?? 10000);
+  const startBal = Number(sl.startBalance ?? 10000);
+  const openLegs = sl.openLegs || [];
+  const allocTotal = openLegs.reduce((a, l) => a + Number(l.notionalUsd || 0), 0);
+  const openTrades = openLegs.map((l) => ({
+    id: l.id,
+    symbol: `${l.symbol} (T${l.trancheId})`,
+    exchange: (l.source || 'AUTO').toUpperCase(),
+    state: l.isBetaHedge ? `BTC_HEDGE_RV${Number(l.rv20Pct).toFixed(1)}%` : `PCVD_${Number(l.pcvdRank).toFixed(2)}_RV${Number(l.rv20Pct).toFixed(1)}%`,
+    direction: l.direction,
+    entryPrice: l.entryPrice,
+    lastPrice: l.lastPrice,
+    stopLoss: l.stopPrice > 0 ? l.stopPrice : null,
+    tp1: 0,
+    tp2: 0,
+    marginUsd: l.notionalUsd,
+    leverage: 1,
+    entryTime: l.openedAt,
+    unrealizedPnlUsd: l.unrealizedUsd,
+    unrealizedPnlPct: l.unrealizedPct,
+    currentScannerState: `${l.lsrAccount ? `LSR ${Number(l.lsrAccount).toFixed(2)} · ` : ''}fund ${l.fundEarnedUsd >= 0 ? '+' : ''}$${Number(l.fundEarnedUsd || 0).toFixed(2)} (${l.lastFundRatePct ?? 0}%)${l.exec?.ok ? ` · ${l.exec.liquidityGrade} ${l.exec.spreadBps}bp${l.exec.maxSafeOrder20bpUsd ? ` · cap $${Math.round(l.exec.maxSafeOrder20bpUsd / 1000)}k` : ''}` : ''}`
+  }));
+  const closedTrades = (sl.closedLog || []).map((c) => ({
+    id: c.id,
+    symbol: `${c.symbol} (T${c.trancheId})`,
+    exchange: (c.source || 'AUTO').toUpperCase(),
+    state: c.exitReason,
+    direction: c.side,
+    entryPrice: c.entryPrice,
+    exitPrice: c.exitPrice,
+    entryTime: c.entryTime,
+    exitTime: c.exitTime,
+    pnlUsd: c.netPnlUsd,
+    netPnlUsd: c.netPnlUsd,
+    netPnlPct: c.netPnlPct,
+    exitReason: `${c.exitReason} (P:${c.pricePnlUsd >= 0 ? '+' : ''}${c.pricePnlUsd} F:${c.fundingPnlUsd >= 0 ? '+' : ''}${c.fundingPnlUsd})`
+  }));
+  return {
+    startedAt: raw.startedAt,
+    sleeveId: chosenId,
+    sleeveLabel,
+    shortLabel,
+    lastError: raw.lastError || null,
+    lastCoverage: raw.lastCoverage || {},
+    lastPoolCount: raw.lastPoolCount || 0,
+    tranchesActive: sl.tranchesActive || 0,
+    tranchesTotal: sl.tranchesTotal || 7,
+    openLongs: sl.openLongs || 0,
+    openShorts: sl.openShorts || 0,
+    shortSlCount: sl.shortSlCount || 0,
+    chopExitCount: sl.chopExitCount || 0,
+    lastBtcVolScale: sl.lastBtcVolScale ?? 1,
+    lastNetBeta: sl.lastNetBeta ?? 0,
+    realizedPriceUsd: Number(sl.realizedPriceUsd || 0),
+    realizedFundingUsd: Number(sl.realizedFundingUsd || 0),
+    longFundingUsd: Number(sl.longFundingUsd || 0),
+    shortFundingUsd: Number(sl.shortFundingUsd || 0),
+    totalFeesUsd: Number(sl.totalFeesUsd || 0),
+    wallet: {
+      startingBalance: startBal,
+      equity: eq,
+      availableBalance: Math.max(0, eq - allocTotal),
+      marginInUse: allocTotal,
+      realizedPnlUsd: Number(((sl.realizedPriceUsd || 0) + (sl.realizedFundingUsd || 0)).toFixed(2)),
+      unrealizedPnlUsd: Number(sl.unrealizedPriceUsd || 0),
+      returnPct: Number(sl.roiPct || 0),
+      positionMarginUsd: Math.round(eq / 70),
+      leverage: 1,
+      notionalUsd: Math.round(allocTotal)
+    },
+    openCount: openLegs.length,
+    closedCount: sl.closedCount || 0,
+    winRatePct: sl.winRatePct || 0,
+    profitFactor: sl.profitFactor || 0,
+    openTrades,
+    closedTrades,
+    recentClosedTrades: closedTrades
+  };
+}
+
+function normalizeWalletU1(raw, bookId = activeU1Book) {
+  if (!raw) return null;
+  const chosenId = raw.books?.[bookId] ? bookId : (raw.primaryBook || 'U1_SUPER_X');
+  const bk = raw.books?.[chosenId] || raw;
+  const eq = Number(bk.equity ?? 10000);
+  const startBal = Number(bk.startBalance ?? 10000);
+  const w = bk.weights || { p1: 1, t1: 0, c3: 0, cash: 0 };
+  const sEq = bk.lastSleeveEq || {};
+  const p1SleeveIds = Array.isArray(bk.p1Sleeves) && bk.p1Sleeves.length
+    ? bk.p1Sleeves
+    : (chosenId === 'U1_BAL_LEGACY'
+      ? ['P1_HYB_GATESPOT']
+      : chosenId === 'U1_SUPER_D'
+        ? ['P1_HYB_NOBH', 'P1_FAST_Q10_3T']
+        : ['P1_CLV_BLEND', 'P1_FAST_Q10_3T_CLV']);
+
+  const flowName = chosenId === 'U1_BAL_LEGACY'
+    ? 'Flow longs & shorts (v6)'
+    : chosenId === 'U1_SUPER_D'
+      ? 'Flow longs & shorts (CVD)'
+      : 'Flow longs & shorts (CLV)';
+  const casName = bk.cascadeBook === 'C1' ? 'Crash rebound buyer (48h)' : 'Crash rebound buyer (96h)';
+
+  // Aggregate actual live coin positions held inside the backing P1 sleeve(s)
+  const coinMap = new Map();
+  const rawSleeves = latestPaperCardP1Raw?.sleeves || {};
+  const share = p1SleeveIds.length ? (w.p1 || 0) / p1SleeveIds.length : 0;
+  for (const sid of p1SleeveIds) {
+    const sl = rawSleeves[sid];
+    if (!sl || !Array.isArray(sl.openLegs) || share <= 0) continue;
+    const scale = share * (eq / Math.max(1, Number(sl.equity || 10000)));
+    const tag = sid.includes('3T') ? '3d' : '7d';
+    for (const l of sl.openLegs) {
+      const not = Number(l.notionalUsd || 0) * scale;
+      if (not < 0.5) continue;
+      const key = `${l.symbol}:${l.direction}`;
+      const cur = coinMap.get(key) || {
+        symbol: l.symbol,
+        direction: l.direction,
+        source: l.source || 'multi',
+        notional: 0,
+        entryNot: 0,
+        lastPrice: Number(l.lastPrice || l.entryPrice || 0),
+        stopLoss: l.stopPrice > 0 ? Number(l.stopPrice) : null,
+        uPnlUsd: 0,
+        openedAt: l.openedAt || bk.startedAt || raw.startedAt,
+        tags: new Set()
+      };
+      cur.notional += not;
+      cur.entryNot += Number(l.entryPrice || 0) * not;
+      cur.uPnlUsd += Number(l.unrealizedUsd || 0) * scale;
+      if (l.lastPrice > 0) cur.lastPrice = Number(l.lastPrice);
+      if (l.stopPrice > 0) cur.stopLoss = Number(l.stopPrice);
+      cur.tags.add(tag);
+      coinMap.set(key, cur);
+    }
+  }
+  const coinRows = [...coinMap.values()]
+    .sort((a, b) => b.notional - a.notional)
+    .map((c) => {
+      const entryPrice = c.notional > 0 ? c.entryNot / c.notional : c.lastPrice;
+      const uPct = c.notional > 0 ? (c.uPnlUsd / c.notional) * 100 : 0;
+      const tagStr = [...c.tags].sort().reverse().join('+');
+      return {
+        id: `${chosenId}-${c.symbol}-${c.direction}`,
+        symbol: c.symbol,
+        exchange: String(c.source || 'MULTI').toUpperCase(),
+        state: `FLOW ${tagStr} (${c.direction})`,
+        direction: c.direction,
+        entryPrice: Number(entryPrice.toPrecision(6)),
+        lastPrice: Number(c.lastPrice.toPrecision(6)),
+        stopLoss: c.stopLoss,
+        tp1: 0,
+        tp2: 0,
+        marginUsd: Number(c.notional.toFixed(2)),
+        leverage: 1,
+        entryTime: c.openedAt,
+        unrealizedPnlUsd: Number(c.uPnlUsd.toFixed(2)),
+        unrealizedPnlPct: Number(uPct.toFixed(2))
+      };
+    });
+
+  const sleeveRows = [
+    { id: `${chosenId}-P1`, symbol: flowName, exchange: `SLEEVE · ${coinRows.length} live coins`, state: `WT ${Math.round((w.p1 || 0) * 100)}%`, direction: 'LONG', entryPrice: 10000, lastPrice: sEq.p1 ?? 10000, stopLoss: null, tp1: 0, tp2: 0, marginUsd: Math.round(eq * (w.p1 || 0)), leverage: 1, entryTime: bk.startedAt || raw.startedAt, unrealizedPnlUsd: Number((((sEq.p1 ?? 10000) - 10000) * (w.p1 || 0)).toFixed(2)), unrealizedPnlPct: Number((((sEq.p1 ?? 10000) - 10000) / 100).toFixed(2)) },
+    { id: `${chosenId}-T1`, symbol: 'Major coin trend (SMA50)', exchange: 'SLEEVE · 10 majors', state: `WT ${Math.round((w.t1 || 0) * 100)}%`, direction: 'LONG', entryPrice: 10000, lastPrice: sEq.t1 ?? 10000, stopLoss: null, tp1: 0, tp2: 0, marginUsd: Math.round(eq * (w.t1 || 0)), leverage: 1, entryTime: bk.startedAt || raw.startedAt, unrealizedPnlUsd: Number((((sEq.t1 ?? 10000) - 10000) * (w.t1 || 0)).toFixed(2)), unrealizedPnlPct: Number((((sEq.t1 ?? 10000) - 10000) / 100).toFixed(2)) },
+    { id: `${chosenId}-C3`, symbol: casName, exchange: 'SLEEVE · ≥15% crash', state: `WT ${Math.round((w.c3 || 0) * 100)}%`, direction: 'LONG', entryPrice: 10000, lastPrice: sEq.c3 ?? 10000, stopLoss: null, tp1: 0, tp2: 0, marginUsd: Math.round(eq * (w.c3 || 0)), leverage: 1, entryTime: bk.startedAt || raw.startedAt, unrealizedPnlUsd: Number((((sEq.c3 ?? 10000) - 10000) * (w.c3 || 0)).toFixed(2)), unrealizedPnlPct: Number((((sEq.c3 ?? 10000) - 10000) / 100).toFixed(2)) }
+  ];
+  const openTrades = [...sleeveRows, ...coinRows];
+  const closedTrades = (bk.dailyLog || []).map((d) => ({
+    id: `${chosenId}-D-${d.day}`,
+    symbol: `${bk.shortLabel || 'U1'} · ${d.day}`,
+    exchange: `Flow ${Math.round((d.weights?.p1 || 0) * 100)}% · Trend ${Math.round((d.weights?.t1 || 0) * 100)}% · Crash ${Math.round((d.weights?.c3 || 0) * 100)}%`,
+    state: 'DAILY_SNAP',
+    direction: 'PORT',
+    entryPrice: Number((d.equity / (1 + (d.deltaPct || 0) / 100)).toFixed(2)),
+    exitPrice: d.equity,
+    entryTime: `${d.day}T00:00:00Z`,
+    exitTime: `${d.day}T23:59:59Z`,
+    pnlUsd: Number((d.equity - (d.equity / (1 + (d.deltaPct || 0) / 100))).toFixed(2)),
+    netPnlUsd: Number((d.equity - (d.equity / (1 + (d.deltaPct || 0) / 100))).toFixed(2)),
+    netPnlPct: d.deltaPct || 0,
+    exitReason: `swFee $${(d.swFeeUsd || 0).toFixed(2)}`
+  }));
+  return {
+    bookId: chosenId,
+    bookLabel: bk.label || chosenId,
+    shortLabel: bk.shortLabel || chosenId,
+    p1Label: bk.p1Label || '',
+    cascadeBook: bk.cascadeBook || 'C3',
+    c3ReserveMax: bk.c3ReserveMax ?? 0.2,
+    t1CapMax: bk.t1CapMax ?? 0.2,
+    startedAt: bk.startedAt || raw.startedAt,
+    weights: w,
+    health: bk.health || null,
+    maxDrawdownPct: bk.maxDrawdownPct || 0,
+    totalSwitchFeesUsd: bk.totalSwitchFeesUsd || 0,
+    wallet: {
+      startingBalance: startBal,
+      equity: eq,
+      availableBalance: Math.round(eq * (w.cash || 0)),
+      marginInUse: Math.round(eq * (1 - (w.cash || 0))),
+      realizedPnlUsd: Number(bk.realizedUsd || 0),
+      unrealizedPnlUsd: Number(coinRows.reduce((s, r) => s + r.unrealizedPnlUsd, 0).toFixed(2)),
+      returnPct: Number(bk.roiPct || 0),
+      positionMarginUsd: eq,
+      leverage: 1,
+      notionalUsd: Math.round(coinRows.reduce((s, r) => s + r.marginUsd, 0))
+    },
+    openCount: coinRows.length || 3,
+    closedCount: bk.daysTracked || 0,
+    winRatePct: bk.winRatePct || 0,
+    profitFactor: 0,
+    openTrades,
+    closedTrades,
+    recentClosedTrades: closedTrades
+  };
+}
+
 async function fetchPaperScorecard() {
   if (paperInFlight) return;
   paperInFlight = true;
   try {
-    const [resA, resB, resC, resC1m, resD, resD1m, resE, resE1m, resEMan, resM] = await Promise.all([
+    const [resA, resB, resC, resC1m, resD, resD1m, resE, resE1m, resEMan, resM, resS, resS2, resK, resC1, resT1, resR1, resP1, resU1] = await Promise.all([
       fetch('/api/paper', { cache: 'no-store' }),
       fetch('/api/paper/b', { cache: 'no-store' }),
       fetch('/api/paper/c', { cache: 'no-store' }),
@@ -1030,7 +1942,15 @@ async function fetchPaperScorecard() {
       fetch('/api/paper/e', { cache: 'no-store' }),
       fetch('/api/paper/e1m', { cache: 'no-store' }),
       fetch('/api/paper/e-manual', { cache: 'no-store' }),
-      fetch('/api/paper/m', { cache: 'no-store' })
+      fetch('/api/paper/m', { cache: 'no-store' }),
+      fetch('/api/paper/squeeze', { cache: 'no-store' }),
+      fetch('/api/paper/squeeze2', { cache: 'no-store' }),
+      fetch('/api/paper/k', { cache: 'no-store' }),
+      fetch('/api/paper/cascade', { cache: 'no-store' }),
+      fetch('/api/paper/trend', { cache: 'no-store' }),
+      fetch('/api/paper/resmom', { cache: 'no-store' }),
+      fetch('/api/paper/perpcvd', { cache: 'no-store' }),
+      fetch('/api/paper/u1', { cache: 'no-store' })
     ]);
     latestPaperCardA = await resA.json();
     latestPaperCardB = await resB.json();
@@ -1042,6 +1962,16 @@ async function fetchPaperScorecard() {
     latestPaperCardE1m = resE1m.ok ? await resE1m.json() : null;
     latestPaperCardEManual = resEMan.ok ? await resEMan.json() : null;
     latestPaperCardM = resM.ok ? await resM.json() : null;
+    latestPaperCardS = resS.ok ? normalizeWalletS(await resS.json()) : null;
+    latestPaperCardS2 = resS2.ok ? normalizeWalletS2(await resS2.json()) : null;
+    latestPaperCardK = resK.ok ? normalizeWalletK(await resK.json()) : null;
+    latestPaperCardC1 = resC1.ok ? normalizeWalletC1(await resC1.json()) : null;
+    latestPaperCardT1 = resT1.ok ? normalizeWalletT1(await resT1.json()) : null;
+    latestPaperCardR1 = resR1.ok ? normalizeWalletR1(await resR1.json()) : null;
+    latestPaperCardP1Raw = resP1.ok ? await resP1.json() : null;
+    latestPaperCardP1 = latestPaperCardP1Raw ? normalizeWalletP1(latestPaperCardP1Raw, activeP1Sleeve) : null;
+    latestPaperCardU1Raw = resU1.ok ? await resU1.json() : null;
+    latestPaperCardU1 = latestPaperCardU1Raw ? normalizeWalletU1(latestPaperCardU1Raw, activeU1Book) : null;
 
     $('paperBadge').textContent = String((latestPaperCardA.openCount || 0) + (latestPaperCardA.closedCount || 0));
     $('walletBBadge').textContent = String((latestPaperCardB.openCount || 0) + (latestPaperCardB.closedCount || 0));
@@ -1057,6 +1987,30 @@ async function fetchPaperScorecard() {
     if (latestPaperCardM && $('walletMBadge')) {
       $('walletMBadge').textContent = String((latestPaperCardM.openCount || 0) + (latestPaperCardM.closedCount || 0));
     }
+    if (latestPaperCardS && $('walletSBadge')) {
+      $('walletSBadge').textContent = String((latestPaperCardS.openCount || 0) + (latestPaperCardS.closedCount || 0));
+    }
+    if (latestPaperCardS2 && $('walletS2Badge')) {
+      $('walletS2Badge').textContent = String((latestPaperCardS2.openCount || 0) + (latestPaperCardS2.closedCount || 0));
+    }
+    if (latestPaperCardK && $('walletKBadge')) {
+      $('walletKBadge').textContent = String((latestPaperCardK.openCount || 0) + (latestPaperCardK.closedCount || 0));
+    }
+    if (latestPaperCardC1 && $('walletC1Badge')) {
+      $('walletC1Badge').textContent = String((latestPaperCardC1.openCount || 0) + (latestPaperCardC1.closedCount || 0));
+    }
+    if (latestPaperCardT1 && $('walletT1Badge')) {
+      $('walletT1Badge').textContent = String(latestPaperCardT1.activeLongs || 0);
+    }
+    if (latestPaperCardR1 && $('walletR1Badge')) {
+      $('walletR1Badge').textContent = String(latestPaperCardR1.openCount || 0);
+    }
+    if (latestPaperCardP1 && $('walletP1Badge')) {
+      $('walletP1Badge').textContent = String(latestPaperCardP1.openCount || 0);
+    }
+    if (latestPaperCardU1 && $('walletU1Badge')) {
+      $('walletU1Badge').textContent = `${latestPaperCardU1.wallet.returnPct >= 0 ? '+' : ''}${latestPaperCardU1.wallet.returnPct}%`;
+    }
 
     renderAbCompareBar();
     renderActiveWalletDetails();
@@ -1068,7 +2022,25 @@ async function fetchPaperScorecard() {
   }
 }
 
+function renderBreadthBar(data) {
+  const br = data?.systemicBreadth;
+  const badge = $('breadthRegimeBadge');
+  const stats = $('breadthStats');
+  if (!br || !badge || !stats) return;
+  const regMap = {
+    NORMAL: ['badge-slate', 'Normal'],
+    BROAD_RALLY: ['badge-emerald', 'Broad rally'],
+    STRESS_WATCH: ['badge-amber', 'Stress watch'],
+    SYSTEMIC_CASCADE: ['badge-rose', 'Systemic cascade']
+  };
+  const [cls, txt] = regMap[br.regime] || regMap.NORMAL;
+  badge.className = `badge ${cls}`;
+  badge.textContent = txt;
+  stats.textContent = `${br.activeCount} active perps · ${br.down15Count} down ≤-15% (${br.flushBreadthPct}%) · ${br.green24Count} green (${br.altGreen24hPct}%)`;
+}
+
 function renderFilters(data) {
+  renderBreadthBar(data);
   const counts = data.stateCounts || {};
   const pills = [
     { code: 'ALL', label: `All (${data.totalScanned})` },
@@ -1113,7 +2085,7 @@ function renderTable(data) {
     const hint = q
       ? `"${q}" is not in the current top-18 scan — press Enter or click Lookup to inspect it live (read-only).`
       : 'No tokens currently in this state.';
-    $('scannerBody').innerHTML = `<tr><td colspan="8" class="empty-cell">${hint}</td></tr>`;
+    $('scannerBody').innerHTML = `<tr><td colspan="9" class="empty-cell">${hint}</td></tr>`;
     return;
   }
 
@@ -1128,6 +2100,36 @@ function renderTable(data) {
       const vetoHtml = t.vetoes.length
         ? `<div><span class="veto-chip">HARD VETO: NO SHORT</span></div>`
         : '';
+      const lw = t.longWatch;
+      const lwRowHtml = lw && lw.isActive
+        ? `<div><span class="lw-row-chip lw-row-${lw.color}">${
+            lw.stage === 'STRONG_LONG_SURGE'
+              ? `${lw.label} +${lw.squeezeRet15Pct.toFixed(1)}% · ${lw.squeezeScore}`
+              : lw.stage === 'SURGE_15M_RAW'
+                ? `15m +${lw.ret15BestPct.toFixed(1)}%`
+                : lw.stage === 'WATCH_2M'
+                  ? `2m +${Number(lw.ret2mPct || 0).toFixed(1)}%`
+                  : `Vol wake ${lw.volSurgeRatio}×`
+          }</span></div>`
+        : '';
+      const mr = t.meanReversion;
+      const mrCell = mr
+        ? `
+          <div class="mr-cell mr-${mr.color}${mr.squeezeVeto ? ' mr-veto' : ''}">
+            <div class="mr-top">
+              <strong class="mr-num">${mr.score}</strong>
+              <span class="mr-stage">${mr.label}</span>
+            </div>
+            <div class="mr-segs" title="${mr.components.map((c) => `${c.label}: ${c.value}/${c.max}`).join(' | ')}">
+              ${mr.components
+                .map((c) => {
+                  const pct = Math.round((c.value / c.max) * 100);
+                  return `<span class="mr-seg"><i style="width:${pct}%"></i></span>`;
+                })
+                .join('')}
+            </div>
+          </div>`
+        : `<span class="sub-val">—</span>`;
 
       return `
         <tr data-sym="${t.symbol}" class="${t.symbol === selectedSymbol ? 'selected' : ''}">
@@ -1138,6 +2140,7 @@ function renderTable(data) {
           <td>
             <span class="badge badge-${t.state.color}">${t.state.label}</span>
             ${vetoHtml}
+            ${lwRowHtml}
           </td>
           <td>
             <div class="score-wrap">
@@ -1146,6 +2149,7 @@ function renderTable(data) {
             </div>
             <div class="sub-val">L:${t.longScore} / S:${t.shortScore}</div>
           </td>
+          <td>${mrCell}</td>
           <td class="${chgCls}">${t.change24hPct > 0 ? '+' : ''}${t.change24hPct}%</td>
           <td>
             <div class="${fundCls}">${m.fundingRatePct > 0 ? '+' : ''}${m.fundingRatePct}%</div>
@@ -1205,6 +2209,13 @@ function renderInspector(t, isReadOnlyLookup = false) {
     : `<p class="muted" style="margin:0">No special alpha triggers active — baseline positioning only.</p>`;
 
   const roBadge = isReadOnlyLookup ? '<span class="ro-pill">READ-ONLY LOOKUP</span>' : '';
+  const isManualWatched = (manualWatchlistData.items || []).some((x) => x.symbol === t.symbol);
+  const tickerInfo = formatTvTicker(t.symbol, t.exchange, tvState.market);
+  // Preserve mounted chart inline DOM node across 20s auto-refresh when same chart key
+  const desiredTvKey = tvState.inlineVisible ? `${tvState.engine}:${tickerInfo.tvSymbol}:${tvState.interval}` : null;
+  if (tvState.inlineEl && tvState.inlineKey === desiredTvKey && tvState.inlineEl.parentNode) {
+    tvState.inlineEl.parentNode.removeChild(tvState.inlineEl);
+  }
   $('inspectorPanel').innerHTML = `
     <div class="ins-header">
       <div>
@@ -1214,13 +2225,227 @@ function renderInspector(t, isReadOnlyLookup = false) {
       <span class="badge badge-${t.state.color}">${t.state.label}</span>
     </div>
 
+    <div class="ins-actions">
+      <button type="button" id="insWatchToggleBtn" class="btn-secondary ${isManualWatched ? 'btn-watch-active' : ''}">
+        ${isManualWatched ? 'In short watch ×' : '+ Short watch'}
+      </button>
+      <button type="button" id="insExpandChartBtn" class="btn-secondary">Expand chart</button>
+      <button type="button" id="insToggleChartBtn" class="btn-secondary">${tvState.inlineVisible ? 'Hide chart' : 'Show chart'}</button>
+    </div>
+
     ${vetoBlock}
+
+    <div class="card tv-card ${tvState.inlineVisible ? '' : 'hidden'}" id="insTvCard">
+      <div class="tv-card-head">
+        <span class="tv-card-title">${tvState.engine === 'native' ? `Chart · ${t.symbol}` : `TV · ${tickerInfo.tvSymbol}`}</span>
+        <div class="tv-card-controls">
+          <button type="button" class="tv-mini-btn ${tvState.engine === 'native' ? 'active' : ''}" data-inline-eng="native">Native</button>
+          <button type="button" class="tv-mini-btn ${tvState.engine === 'tv' ? 'active' : ''}" data-inline-eng="tv">TV</button>
+          ${['1','5','15','60','240'].map((tf) => `<button type="button" class="tv-mini-btn ${tvState.interval === tf ? 'active' : ''}" data-inline-tf="${tf}">${tf === '60' ? '1h' : tf === '240' ? '4h' : `${tf}m`}</button>`).join('')}
+          ${tvState.engine === 'tv' ? `<button type="button" class="tv-mini-btn ${tvState.market === 'perp' ? 'active' : ''}" data-inline-mkt="perp">Perp</button><button type="button" class="tv-mini-btn ${tvState.market === 'spot' ? 'active' : ''}" data-inline-mkt="spot">Spot</button>` : ''}
+        </div>
+      </div>
+      <div id="tvInlineSlot" class="tv-inline-canvas"></div>
+    </div>
 
     <div class="card">
       <h4>Active Read & Action</h4>
       <p style="margin:0 0 6px;font-weight:600">${t.state.action}</p>
       <p class="muted" style="margin:0">${t.state.summary}</p>
     </div>
+
+    ${(() => {
+      const ds = t.dataSources;
+      if (!ds) return '';
+      const dexLine = ds.dexSource
+        ? `<div class="ds-item"><span>DEX funding (HL)</span><strong>${(Number(ds.dexFundingRate || 0) * 100).toFixed(4)}%</strong></div>`
+        : '';
+      const liqLine = ds.hasRealLiqData
+        ? `<div class="ds-item"><span>15m liquidations</span><strong>${fmtUsd(ds.liveLiqUsd15m || 0)} (${ds.liqSource || 'gate'})</strong></div>`
+        : '';
+      return `
+      <div class="card">
+        <h4>Data sources (${ds.dataPointsCount}/${ds.dataPointsMax} fields, ${ds.venueCount} venues)</h4>
+        <div class="ds-grid">
+          <div class="ds-item"><span>Primary feed</span><strong>${String(ds.primary || t.exchange || '').toUpperCase()}</strong></div>
+          <div class="ds-item"><span>Price spread</span><strong>${ds.crossVenueSpreadBps ?? 0} bps (${(ds.priceVenues || []).length} venues)</strong></div>
+          <div class="ds-item"><span>Total OI (all venues)</span><strong>${fmtUsd(ds.totalCrossVenueOiUsd || 0)}</strong></div>
+          <div class="ds-item"><span>Total 24h volume</span><strong>${fmtUsd(ds.totalCrossVenueVol24h || 0)}</strong></div>
+          <div class="ds-item"><span>Spot CVD source</span><strong>${ds.spotCvdSource || 'proxy'}${ds.spotTakerBuySharePct != null ? ` (${ds.spotTakerBuySharePct}% buy)` : ''}</strong></div>
+          <div class="ds-item"><span>Perp CVD source</span><strong>${ds.perpCvdSource || ds.primary || '—'}</strong></div>
+          <div class="ds-item"><span>Whale L/S source</span><strong>${ds.whaleRatioSource || 'none'}</strong></div>
+          <div class="ds-item"><span>Retail L/S source</span><strong>${ds.retailRatioSource || 'est'}</strong></div>
+          ${liqLine}
+          ${dexLine}
+        </div>
+      </div>`;
+    })()}
+
+    ${(() => {
+      const mr = t.meanReversion;
+      if (!mr) return '';
+      const missingText = mr.missing?.length
+        ? `<div class="mr-missing">Still needed: ${mr.missing.join(', ')}</div>`
+        : '';
+      const vetoNote = mr.squeezeVeto
+        ? `<div class="mr-veto-note">Capped at ${mr.score} while active squeeze guard is on (raw ${mr.rawScore}).</div>`
+        : '';
+      return `
+      <div class="card mr-card mr-${mr.color}${mr.squeezeVeto ? ' mr-veto' : ''}">
+        <div class="mr-card-head">
+          <span class="mr-card-title">Mean reversion readiness</span>
+          <span class="mr-pill">${mr.label}</span>
+        </div>
+        <div class="mr-hero">
+          <span class="mr-score">${mr.score}</span>
+          <span class="mr-denom">/ 100</span>
+          <span class="mr-guidance">${mr.guidance}</span>
+        </div>
+        <div class="mr-track" aria-label="Mean reversion score ${mr.score} out of 100">
+          <div class="mr-fill" style="width:${mr.score}%"></div>
+          <span class="mr-tick" style="left:60%"><em>60</em></span>
+          <span class="mr-tick" style="left:75%"><em>75</em></span>
+          <span class="mr-marker" style="left:${mr.score}%"></span>
+        </div>
+        <div class="mr-scale-legend">
+          <span>Calm</span>
+          <span>Watch</span>
+          <span>Near short</span>
+          <span>Cracking</span>
+        </div>
+        ${vetoNote}
+        <div class="mr-pillars">
+          ${mr.components
+            .map((c) => {
+              const pct = Math.round((c.value / c.max) * 100);
+              return `
+              <div class="mr-pillar">
+                <div class="mr-pillar-meta">
+                  <span class="mr-pillar-name">${c.label}</span>
+                  <span class="mr-pillar-hint">${c.hint}</span>
+                  <strong class="mr-pillar-val">${c.value}/${c.max}</strong>
+                </div>
+                <div class="mr-pillar-bar"><div class="mr-pillar-fill" style="width:${pct}%"></div></div>
+              </div>`;
+            })
+            .join('')}
+        </div>
+        ${missingText}
+        ${(() => {
+          const v3 = t.meanReversionV3;
+          if (!v3) return '';
+          const v3Cls = v3.color === 'rose' ? 'badge-rose' : v3.color === 'amber' ? 'badge-amber' : v3.color === 'orange' ? 'badge-orange' : v3.color === 'sky' ? 'badge-sky' : 'badge-slate';
+          const metricLine = v3.stage === 'HOLDING'
+            ? `66% cont risk (+1.5 ATR) · ${v3.macroWindowHours}h VWAP ${fmtPrice(v3.targetMacroVwap)}`
+            : v3.stage === 'CRACKING'
+              ? `${v3.hitRate24hVwapPct}%→24h VWAP · ${v3.hitRateMacroVwapPct}%→${v3.macroWindowHours}h VWAP (n=${v3.sampleN}) · Inv ${fmtPrice(v3.invalidationPrice)}`
+              : v3.stage === 'STRETCHED'
+                ? `${v3.hitRateMacroVwapPct}%→${v3.macroWindowHours}h VWAP · ${v3.contRiskPct}% cont risk · Inv ${fmtPrice(v3.invalidationPrice)}`
+                : `${v3.reason.replace(/_/g, ' ').toLowerCase()} · ${v3.macroWindowHours}h VWAP ${fmtPrice(v3.targetMacroVwap)}`;
+          const spotTag = v3.spotSellingConfirm ? ' · Spot sell ✓' : '';
+          return `
+          <div class="mrv3-shadow">
+            <div class="mrv3-shadow-head">
+              <span class="sub-val">v3 shadow (read-only context)</span>
+              <span class="badge ${v3Cls}" style="font-size:10px;padding:1px 6px">${v3.label}</span>
+            </div>
+            <div class="mrv3-shadow-meta">${metricLine}${spotTag}</div>
+            <div class="sub-val">${v3.guidance}</div>
+          </div>`;
+        })()}
+      </div>`;
+    })()}
+
+    ${(() => {
+      const lw = t.longWatch;
+      if (!lw) return '';
+      const badgeCls = lw.color === 'emerald' ? 'badge-emerald' : lw.color === 'amber' ? 'badge-amber' : lw.color === 'sky' ? 'badge-sky' : 'badge-slate';
+      const twoMinText = lw.has2mWindow
+        ? `${lw.ret2mPct > 0 ? '+' : ''}${lw.ret2mPct}% (${lw.ret2mWindowSec}s)`
+        : 'Warming up';
+      const dormText = lw.windowHours >= 12
+        ? `${lw.isDormant24h ? 'Dead' : lw.isQuiet24h ? 'Quiet' : 'Active'} · ${lw.priorRangePct}% (${lw.windowHours}h)`
+        : `Short window (${lw.windowHours}h)`;
+      const reasonsHtml = lw.squeezeReasons?.length
+        ? `<ul class="lw-reasons">${lw.squeezeReasons.map((r) => `<li>${r}</li>`).join('')}</ul>`
+        : '';
+      const planHtml = lw.tradePlan
+        ? `<div class="lw-plan">
+            <span>Entry <strong>${fmtPrice(lw.tradePlan.entry)}</strong></span>
+            <span>SL <strong>${fmtPrice(lw.tradePlan.stopLoss)}</strong></span>
+            <span>TP1 <strong>${fmtPrice(lw.tradePlan.tp1)}</strong></span>
+            <span>TP2 <strong>${fmtPrice(lw.tradePlan.tp2)}</strong></span>
+          </div>`
+        : '';
+      const scoreRight = lw.squeezeEnter || lw.ret15RawSurge
+        ? `<span class="sub-val" style="margin-left:auto">SqueezeScore <strong>${lw.squeezeScore}</strong>/100</span>`
+        : '';
+      return `
+      <div class="card lw-card lw-${lw.color}">
+        <div class="lw-card-head">
+          <span class="lw-card-title">Long surge &amp; wake-up</span>
+          ${scoreRight}
+          <span class="badge ${badgeCls}" style="font-size:10px;padding:2px 7px">${lw.label}</span>
+        </div>
+        <p class="muted" style="margin:0;font-size:11.5px">${lw.headline}</p>
+        <div class="lw-metrics-grid">
+          <div class="lw-stat">
+            <div class="lw-stat-label">15m move</div>
+            <div class="lw-stat-val ${lw.ret15BestPct >= 8 ? 'pos' : lw.ret15BestPct < 0 ? 'neg' : ''}">${lw.ret15BestPct > 0 ? '+' : ''}${lw.ret15BestPct}%</div>
+          </div>
+          <div class="lw-stat">
+            <div class="lw-stat-label">2m spike</div>
+            <div class="lw-stat-val ${lw.watch2mHit ? 'pos' : ''}">${twoMinText}</div>
+          </div>
+          <div class="lw-stat">
+            <div class="lw-stat-label">Vol vs med</div>
+            <div class="lw-stat-val ${lw.volSurgeRatio >= 3.5 ? 'pos' : ''}">${lw.volSurgeRatio}×</div>
+          </div>
+        </div>
+        <div class="sub-val" style="margin-top:7px">Prior range: ${dormText} · Closed 15m ${lw.ret15ClosedPct > 0 ? '+' : ''}${lw.ret15ClosedPct}% · Active ${lw.ret15ActivePct > 0 ? '+' : ''}${lw.ret15ActivePct}%</div>
+        ${reasonsHtml}
+        ${planHtml}
+      </div>`;
+    })()}
+
+    ${(() => {
+      const kr = t.krutons;
+      if (!kr || !kr.ready) return '';
+      const dirTag = kr.volDirection === 'BUY_LED' ? 'Buy-led' : kr.volDirection === 'SELL_LED' ? 'Sell-led' : 'Mixed';
+      const rows = [
+        ['Vol regime', kr.volRegime, `${kr.atrPct}% ATR${kr.flags?.sweetSpotAtr ? ' · sweet spot' : ''}`, kr.flags?.sweetSpotAtr ? '#10b981' : '#f59e0b'],
+        ['Vol surge', kr.volScore, `${kr.volRatio}× · ${dirTag}`, kr.flags?.highVolumeSurge ? '#38bdf8' : '#64748b'],
+        ['Trend / mom', kr.momScore, `${kr.regimeLabel.replace(/_/g, ' ')}${kr.flags?.freshSqueezeWindow ? ' · fresh <70' : ''}`, kr.flags?.freshSqueezeWindow ? '#10b981' : '#f59e0b'],
+        ['OB-MR (short)', kr.overboughtMR, `z1h ${kr.zScore1h > 0 ? '+' : ''}${kr.zScore1h} · RSI ${kr.rsi1h}`, kr.flags?.shortObReady ? '#f43f5e' : '#64748b']
+      ];
+      const pill = kr.flags?.shortObReady
+        ? `<span class="badge badge-rose" style="font-size:9.5px;padding:1px 6px">OB-MR ready</span>`
+        : kr.flags?.s2Supercharged && kr.flags?.freshSqueezeWindow
+          ? `<span class="badge badge-emerald" style="font-size:9.5px;padding:1px 6px">Fresh squeeze</span>`
+          : `<span class="badge badge-slate" style="font-size:9.5px;padding:1px 6px">${kr.regimeLabel.replace(/_/g, ' ')}</span>`;
+      const skewBadge = t.skewTrap?.isSkewTrap
+        ? `<span class="skew-trap-pill" title="${t.skewTrap.reason}">Skew trap</span>`
+        : '';
+      return `
+      <div class="card kr-card">
+        <div class="lw-card-head">
+          <span class="lw-card-title">Regime &amp; flow quality${skewBadge}</span>
+          ${pill}
+        </div>
+        <div class="mr-pillars">
+          ${rows.map(([name, val, hint, col]) => `
+            <div class="mr-pillar">
+              <div class="mr-pillar-meta">
+                <span class="mr-pillar-name">${name}</span>
+                <span class="mr-pillar-hint">${hint}</span>
+                <strong class="mr-pillar-val">${val}</strong>
+              </div>
+              <div class="mr-pillar-bar"><div class="mr-pillar-fill" style="width:${val}%;background:${col}"></div></div>
+            </div>`).join('')}
+        </div>
+        <div class="sub-val" style="margin-top:6px">1h window: ${kr.hoursAvailable}h${kr.hasFullEma200 ? '' : ' (EMA200 short-seeded)'} · OS-MR (long): ${kr.oversoldMR}</div>
+      </div>`;
+    })()}
 
     <div class="card">
       <h4>Weighted Conviction Breakdown (${t.convictionScore}/100 · ${t.confidenceTier.replace('_', ' ')})</h4>
@@ -1284,25 +2509,1034 @@ function renderInspector(t, isReadOnlyLookup = false) {
       if (openInM) closeManualTrade({ id: openInM.id, symbol: openInM.symbol, exitPrice: t.price || openInM.lastPrice }, closeBtn);
     });
   }
+
+  // Wire manual Short Watch toggle + Elaborate TradingView Chart
+  $('insWatchToggleBtn')?.addEventListener('click', async () => {
+    if (isManualWatched) {
+      await removeShortWatchItem(t.symbol, 'manual');
+    } else {
+      await addShortWatchItem({
+        symbol: t.symbol,
+        source: String(t.exchange || currentSource).toLowerCase(),
+        price: t.price,
+        peakPrice: t.metrics?.structure?.recentSwingHigh || t.price
+      });
+    }
+    renderInspector(t, isReadOnlyLookup);
+  });
+
+  $('insExpandChartBtn')?.addEventListener('click', () => {
+    openTvChartModal(t.symbol, t.exchange, t);
+  });
+
+  $('insToggleChartBtn')?.addEventListener('click', () => {
+    tvState.inlineVisible = !tvState.inlineVisible;
+    renderInspector(t, isReadOnlyLookup);
+  });
+
+  $('insTvCard')?.querySelectorAll('[data-inline-eng]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tvState.engine = btn.dataset.inlineEng;
+      renderInspector(t, isReadOnlyLookup);
+    });
+  });
+
+  $('insTvCard')?.querySelectorAll('[data-inline-tf]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tvState.interval = btn.dataset.inlineTf;
+      renderInspector(t, isReadOnlyLookup);
+    });
+  });
+
+  $('insTvCard')?.querySelectorAll('[data-inline-mkt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tvState.market = btn.dataset.inlineMkt;
+      renderInspector(t, isReadOnlyLookup);
+    });
+  });
+
+  if (tvState.inlineVisible) {
+    const slot = $('tvInlineSlot');
+    if (slot) {
+      if (tvState.inlineEl && tvState.inlineKey === desiredTvKey) {
+        slot.replaceWith(tvState.inlineEl);
+      } else {
+        slot.id = 'tvInlineMount';
+        tvState.inlineEl = slot;
+        tvState.inlineKey = desiredTvKey;
+        if (tvState.engine === 'native') {
+          mountNativeExchangeChart(slot, {
+            symbol: t.symbol,
+            source: String(t.exchange || currentSource).toLowerCase(),
+            interval: tvState.interval,
+            token: t,
+            compact: true
+          });
+        } else {
+          mountTradingViewWidget(slot, tickerInfo.tvSymbol, {
+            interval: tvState.interval,
+            compact: true
+          });
+        }
+      }
+    }
+  }
 }
 
-// View switching (Live Scanner <-> Paper Scorecard)
+function renderLongWatchStrip(data) {
+  const countEl = $('liveLwCount');
+  const metaEl = $('liveLwMeta');
+  const itemsEl = $('liveLwItems');
+  if (!countEl || !itemsEl) return;
+
+  const tokens = data?.tokens || [];
+  const active = tokens
+    .filter((t) => t.longWatch?.isActive)
+    .sort((a, b) => {
+      const pDiff = (b.longWatch.priority || 0) - (a.longWatch.priority || 0);
+      if (pDiff !== 0) return pDiff;
+      return (b.longWatch.squeezeScore || b.longWatch.ret15BestPct || 0) - (a.longWatch.squeezeScore || a.longWatch.ret15BestPct || 0);
+    });
+
+  const warmed = tokens.filter((t) => t.longWatch?.has2mWindow).length;
+  const s2Arms = latestPaperCardS2?.watchlistEntries || [];
+  const totalLongCount = active.length + s2Arms.length;
+  countEl.textContent = s2Arms.length
+    ? `${active.length} live · ${s2Arms.length} 5m armed`
+    : `${active.length} active`;
+  if (metaEl) {
+    metaEl.textContent = warmed > 0
+      ? `2m tracker live (${warmed}/${tokens.length} coins) · S2 rule: 5m≥+5% → 10m/15m >+5% & f<0 & uW≤20%`
+      : '2m tracker warming up (~60s) · S2 watching 5m≥+5%';
+  }
+
+  if (!totalLongCount) {
+    // Show nearest runner context so the strip stays genuinely useful even when quiet
+    const top15 = [...tokens].sort((a, b) => (b.longWatch?.ret15BestPct || -99) - (a.longWatch?.ret15BestPct || -99))[0];
+    const hint = top15?.longWatch
+      ? `Closest right now: ${top15.symbol} (${top15.longWatch.ret15BestPct > 0 ? '+' : ''}${top15.longWatch.ret15BestPct}% 15m · ${top15.longWatch.volSurgeRatio}× vol · ${top15.longWatch.priorRangePct}% prior range).`
+      : 'Watching live scans for 5m≥+5%→10m/15m squeezes, +8% 15m surges, +5% 2m spikes, and quiet-range volume wake-ups.';
+    itemsEl.innerHTML = `<span class="lw-empty">${hint}</span>`;
+    return;
+  }
+
+  const s2Html = s2Arms.map((a) => {
+    const g = a.gates || {};
+    const dot = (ok, lbl) => `<span class="wl-dot ${ok ? 'met' : ''}">${lbl}</span>`;
+    return `
+      <button type="button" class="wl-chip lw-chip lw-emerald" data-lw-sym="${a.symbol}">
+        <div class="wl-chip-top">
+          <strong>${a.symbol}</strong>
+          <span class="badge badge-emerald" style="font-size:9.5px;padding:1px 6px">5M→10M</span>
+          <span class="lw-score">${a.windowMin || 5}m</span>
+        </div>
+        <div class="wl-chip-mid">
+          <span>5m +${a.armRet5mPct}%</span>
+          <span>Now ${a.totalRetPct > 0 ? '+' : ''}${a.totalRetPct}%</span>
+          <span>uW ${a.upperWickPct}%</span>
+        </div>
+        <div class="wl-chip-dots">
+          ${dot(g.holdOk, '>5%')}
+          ${dot(g.fundOk, 'f<0')}
+          ${dot(g.wickOk, 'uW≤20')}
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  itemsEl.innerHTML = s2Html + active.map((t) => {
+    const lw = t.longWatch;
+    const badgeCls = lw.color === 'emerald' ? 'badge-emerald' : lw.color === 'amber' ? 'badge-amber' : 'badge-sky';
+    const rightVal = lw.squeezeEnter || lw.ret15RawSurge
+      ? `${lw.squeezeScore}/100`
+      : lw.watch2mHit
+        ? `+${Number(lw.ret2mPct || 0).toFixed(1)}%`
+        : `${lw.volSurgeRatio}× vol`;
+    const hrs = lw.windowHours >= 23.5 ? '24h' : `${lw.windowHours}h`;
+    const dormTag = lw.isDormant24h ? `Dead ${hrs}` : lw.isQuiet24h ? `Quiet ${hrs}` : `${lw.priorRangePct}% rng`;
+    return `
+      <button type="button" class="wl-chip lw-chip lw-${lw.color}" data-lw-sym="${t.symbol}">
+        <div class="wl-chip-top">
+          <strong>${t.symbol}</strong>
+          <span class="badge ${badgeCls}" style="font-size:9.5px;padding:1px 6px">${lw.label}</span>
+          <span class="lw-score">${rightVal}</span>
+        </div>
+        <div class="wl-chip-mid">
+          <span>15m ${lw.ret15BestPct > 0 ? '+' : ''}${lw.ret15BestPct}%</span>
+          <span>${lw.has2mWindow ? `2m ${lw.ret2mPct > 0 ? '+' : ''}${lw.ret2mPct}%` : '2m …'}</span>
+          <span>${lw.volSurgeRatio}× vol</span>
+        </div>
+        <div class="wl-chip-dots">
+          <span class="wl-dot ${lw.isQuiet24h ? 'met' : ''}">${dormTag}</span>
+          ${lw.squeezeEnter ? `<span class="wl-dot met">SL ${fmtPrice(lw.tradePlan?.stopLoss)}</span>` : ''}
+          ${lw.watch2mHit ? `<span class="wl-dot met">+5% 2m</span>` : ''}
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  itemsEl.querySelectorAll('.lw-chip[data-lw-sym]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sym = btn.dataset.lwSym;
+      const inTable = lastPayload?.tokens?.find((x) => x.symbol === sym);
+      if (inTable) {
+        pinnedLookupToken = null;
+        selectedSymbol = sym;
+        renderTable(lastPayload);
+        renderInspector(inTable, false);
+      }
+    });
+  });
+}
+
+async function addShortWatchItem({ symbol, source, price = 0, peakPrice = 0, note = '' }) {
+  try {
+    const res = await fetch('/api/watchlist/short', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ symbol, source, price, peakPrice, note })
+    });
+    if (!res.ok) return;
+    manualWatchlistData = await res.json();
+    renderShortsWatchlistStrip();
+  } catch {
+    // Non-blocking
+  }
+}
+
+async function removeShortWatchItem(symbol, kind = 'manual') {
+  try {
+    const res = await fetch(`/api/watchlist/short?symbol=${encodeURIComponent(symbol)}&kind=${encodeURIComponent(kind)}`, {
+      method: 'DELETE'
+    });
+    if (!res.ok) return;
+    manualWatchlistData = await res.json();
+    renderShortsWatchlistStrip();
+  } catch {
+    // Non-blocking
+  }
+}
+
+async function restoreHiddenShortWatches() {
+  try {
+    const res = await fetch('/api/watchlist/short', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'restore' })
+    });
+    if (!res.ok) return;
+    manualWatchlistData = await res.json();
+    renderShortsWatchlistStrip();
+  } catch {
+    // Non-blocking
+  }
+}
+
+function renderShortsWatchlistStrip() {
+  const strip = $('liveWatchlistStrip');
+  const itemsEl = $('liveWlItems');
+  const restoreBtn = $('restoreWlBtn');
+  if (!strip || !itemsEl) return;
+
+  const card = latestAutoWatchlistCard || {};
+  const dismissedSet = new Set((manualWatchlistData.dismissed || []).map((d) => d.symbol));
+  const autoAll = card.watchlistEntries || [];
+  const autoVisible = autoAll.filter((w) => !dismissedSet.has(w.symbol));
+  const autoSymSet = new Set(autoVisible.map((w) => w.symbol));
+  const manualItems = (manualWatchlistData.items || []).filter((m) => !autoSymSet.has(m.symbol));
+  const manualSymSet = new Set((manualWatchlistData.items || []).map((m) => m.symbol));
+
+  const fundCount = (card.fundArmedEntries || []).length;
+  const totalShown = manualItems.length + autoVisible.length;
+  const hiddenCount = autoAll.length - autoVisible.length;
+
+  $('liveWlCount').textContent = `${autoVisible.length} auto · ${manualItems.length} manual`;
+  $('liveWlMeta').textContent = `Funding armed: ${fundCount} · Fired: ${card.watchlistFiresCount || 0} WL / ${card.fundUnwindFiresCount || 0} FU`;
+
+  if (restoreBtn) {
+    if (hiddenCount > 0 || (manualWatchlistData.dismissed || []).length > 0) {
+      restoreBtn.classList.remove('hidden');
+      restoreBtn.textContent = `Restore hidden (${(manualWatchlistData.dismissed || []).length})`;
+    } else {
+      restoreBtn.classList.add('hidden');
+    }
+  }
+
+  strip.classList.remove('hidden');
+  if (!totalShown) {
+    itemsEl.innerHTML = `<span class="lw-empty">No shorts on watchlist right now. Use "+ Watch" above or "+ Short watch" inside any coin inspector.</span>`;
+    return;
+  }
+
+  const dot = (ok, lbl) => `<span class="wl-dot ${ok ? 'met' : ''}" title="${lbl}: ${ok ? 'met' : 'waiting'}">${lbl}</span>`;
+  const tokensBySym = new Map((lastPayload?.tokens || []).map((t) => [t.symbol, t]));
+
+  const manualHtml = manualItems.map((m) => {
+    const live = tokensBySym.get(m.symbol);
+    const refPrice = live?.price || m.addedPrice || 0;
+    const peak = Math.max(m.peakPrice || 0, live?.metrics?.structure?.recentSwingHigh || 0, refPrice);
+    const pullbackPct = peak > 0 && refPrice > 0 ? Math.max(0, ((peak - refPrice) / peak) * 100) : 0;
+    const mins = Math.max(0, (Date.now() - new Date(m.addedAt).getTime()) / 60_000);
+    const vetoClear = live ? !live.vetoes?.some((v) => v.blocks === 'SHORT') : false;
+    const hold15m = mins >= 15;
+    const pullbackOk = pullbackPct >= 1.5;
+    const cvdOk = live ? (live.metrics?.spotCvdSlope ?? 0) < 0 : false;
+    const oiOk = live ? (live.metrics?.oiChangePct ?? 0) < 0 : false;
+    const met = [vetoClear, hold15m, pullbackOk, cvdOk, oiOk].filter(Boolean).length;
+    const midRight = live
+      ? `MR ${live.meanReversion?.score ?? '—'}`
+      : 'not in top 18';
+    return `
+      <div class="wl-chip wl-manual ${met >= 4 ? 'wl-hot' : ''}" data-wl-sym="${m.symbol}" role="button" tabindex="0">
+        <div class="wl-chip-top">
+          <strong>${m.symbol}</strong>
+          <span class="badge badge-purple" style="font-size:9.5px;padding:1px 6px">MANUAL</span>
+          <span class="wl-gates-num">${live ? `${met}/5` : 'live?'}</span>
+          <button type="button" class="wl-chip-remove" data-wl-rm="${m.symbol}" data-wl-kind="manual" title="Remove ${m.symbol} from manual watchlist">×</button>
+        </div>
+        <div class="wl-chip-mid">
+          <span>${refPrice > 0 ? fmtPrice(refPrice) : '—'}</span>
+          <span>-${pullbackPct.toFixed(2)}% peak</span>
+          <span>${midRight}</span>
+        </div>
+        <div class="wl-chip-dots">
+          ${dot(vetoClear, 'Veto')}
+          ${dot(hold15m, '15m')}
+          ${dot(pullbackOk, 'Dip')}
+          ${dot(cvdOk, 'CVD')}
+          ${dot(oiOk, 'OI')}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const scoredAuto = [...autoVisible].map((w) => {
+    const g = w.gates || {};
+    const met = [g.vetoClear, g.hold15m, g.pullback, g.cvd, g.oiFade].filter(Boolean).length;
+    return { w, met };
+  }).sort((a, b) => b.met - a.met);
+
+  const autoHtml = scoredAuto.map(({ w, met }) => {
+    const g = w.gates || {};
+    const trigCls = w.trigger === 'SQUEEZE_TRAP' ? 'badge-red' : w.trigger === 'PARABOLIC_Z' ? 'badge-purple' : 'badge-amber';
+    const isAlsoManual = manualSymSet.has(w.symbol);
+    return `
+      <div class="wl-chip ${met >= 4 ? 'wl-hot' : ''}" data-wl-sym="${w.symbol}" role="button" tabindex="0">
+        <div class="wl-chip-top">
+          <strong>${w.symbol}</strong>
+          <span class="badge ${trigCls}" style="font-size:9.5px;padding:1px 6px">${w.trigger.replace(/_/g, ' ')}</span>
+          ${isAlsoManual ? `<span class="badge badge-purple" style="font-size:9px;padding:1px 4px">PIN</span>` : ''}
+          <span class="wl-gates-num">${met}/5</span>
+          <button type="button" class="wl-chip-remove" data-wl-rm="${w.symbol}" data-wl-kind="auto" title="Hide ${w.symbol} from strip (Wallet C-1m unaffected)">×</button>
+        </div>
+        <div class="wl-chip-mid">
+          <span>-${Number(w.pullbackPct || 0).toFixed(2)}% off peak</span>
+          <span>${Number(w.minsSincePeak || 0).toFixed(0)}m/15m</span>
+          <span>SL ${fmtPrice(w.estSl)}</span>
+        </div>
+        <div class="wl-chip-dots">
+          ${dot(g.vetoClear, 'Veto')}
+          ${dot(g.hold15m, '15m')}
+          ${dot(g.pullback, 'Dip')}
+          ${dot(g.cvd, 'CVD')}
+          ${dot(g.oiFade, 'OI')}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  itemsEl.innerHTML = manualHtml + autoHtml;
+
+  itemsEl.querySelectorAll('.wl-chip-remove[data-wl-rm]').forEach((rmBtn) => {
+    rmBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      removeShortWatchItem(rmBtn.dataset.wlRm, rmBtn.dataset.wlKind);
+    });
+  });
+
+  itemsEl.querySelectorAll('.wl-chip[data-wl-sym]').forEach((chip) => {
+    const openSym = () => {
+      const sym = chip.dataset.wlSym;
+      const inTable = lastPayload?.tokens?.find((x) => x.symbol === sym);
+      if (inTable) {
+        pinnedLookupToken = null;
+        selectedSymbol = sym;
+        renderTable(lastPayload);
+        renderInspector(inTable, false);
+      } else if ($('tokenSearch') && $('lookupBtn')) {
+        $('tokenSearch').value = sym;
+        $('lookupBtn').click();
+      }
+    };
+    chip.addEventListener('click', openSym);
+    chip.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openSym();
+      }
+    });
+  });
+}
+
+async function fetchLiveWatchlistStrip() {
+  try {
+    const [autoRes, manualRes, s2Res] = await Promise.allSettled([
+      fetch('/api/paper/c1m'),
+      fetch('/api/watchlist/short'),
+      fetch('/api/paper/squeeze2')
+    ]);
+    if (autoRes.status === 'fulfilled' && autoRes.value.ok) {
+      latestAutoWatchlistCard = await autoRes.value.json();
+    }
+    if (manualRes.status === 'fulfilled' && manualRes.value.ok) {
+      manualWatchlistData = await manualRes.value.json();
+    }
+    if (s2Res.status === 'fulfilled' && s2Res.value.ok) {
+      latestPaperCardS2 = normalizeWalletS2(await s2Res.value.json());
+      if ($('walletS2Badge')) {
+        $('walletS2Badge').textContent = String((latestPaperCardS2.openCount || 0) + (latestPaperCardS2.closedCount || 0));
+      }
+      if (lastPayload) renderLongWatchStrip(lastPayload);
+    }
+    renderShortsWatchlistStrip();
+  } catch {
+    // Non-blocking strip — fail quietly
+  }
+}
+
+/* --- Elaborate TradingView Chart Integration --- */
+function formatTvTicker(symbol, exchange = 'BINANCE', market = 'perp') {
+  const clean = String(symbol || 'BTCUSDT').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const pair = clean.endsWith('USDT') ? clean : `${clean}USDT`;
+  const rawEx = String(exchange || 'BINANCE').toUpperCase();
+  const ex = rawEx.includes('MEXC') ? 'MEXC'
+    : rawEx.includes('GATE') ? 'GATEIO'
+    : rawEx.includes('OKX') ? 'OKX'
+    : rawEx.includes('BITGET') ? 'BITGET'
+    : 'BINANCE';
+  const suffix = market === 'perp' ? '.P' : '';
+  return {
+    tvSymbol: `${ex}:${pair}${suffix}`,
+    externalUrl: `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(`${ex}:${pair}${suffix}`)}`
+  };
+}
+
+function ensureTradingViewScript() {
+  if (window.TradingView?.widget) return Promise.resolve(true);
+  if (tvScriptPromise) return tvScriptPromise;
+  tvScriptPromise = new Promise((resolve) => {
+    const existing = document.querySelector('script[data-tv-js="1"]');
+    if (existing) {
+      existing.addEventListener('load', () => resolve(Boolean(window.TradingView?.widget)));
+      existing.addEventListener('error', () => resolve(false));
+      return;
+    }
+    const s = document.createElement('script');
+    s.src = 'https://s3.tradingview.com/tv.js';
+    s.async = true;
+    s.dataset.tvJs = '1';
+    s.onload = () => resolve(Boolean(window.TradingView?.widget));
+    s.onerror = () => resolve(false);
+    document.head.appendChild(s);
+  });
+  return tvScriptPromise;
+}
+
+async function mountTradingViewWidget(container, tvSymbol, { interval = '15', compact = false } = {}) {
+  if (!container) return;
+  container.innerHTML = `<div class="tv-inline-fallback">Loading ${tvSymbol} chart…</div>`;
+  const ok = await ensureTradingViewScript();
+  if (!ok || !window.TradingView?.widget) {
+    container.innerHTML = `<div class="tv-inline-fallback">
+      <span>Could not load TradingView library (network or blocker).</span>
+      <a class="btn-secondary" style="text-decoration:none" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(tvSymbol)}" target="_blank" rel="noopener noreferrer">Open on TradingView</a>
+    </div>`;
+    return;
+  }
+  const widgetId = `tvw_${Math.random().toString(36).slice(2, 9)}`;
+  container.innerHTML = `<div id="${widgetId}" style="width:100%;height:100%"></div>`;
+  try {
+    new window.TradingView.widget({
+      container_id: widgetId,
+      autosize: true,
+      symbol: tvSymbol,
+      interval,
+      timezone: 'Etc/UTC',
+      theme: 'dark',
+      style: '1',
+      locale: 'en',
+      toolbar_bg: '#121722',
+      backgroundColor: '#0b0e14',
+      gridColor: '#1b2333',
+      enable_publishing: false,
+      allow_symbol_change: !compact,
+      hide_top_toolbar: compact,
+      hide_side_toolbar: compact,
+      hide_legend: false,
+      hide_volume: false,
+      withdateranges: !compact,
+      save_image: !compact,
+      studies: compact
+        ? ['VWAP@tv-basicstudies', 'RSI@tv-basicstudies']
+        : ['VWAP@tv-basicstudies', 'MAExp@tv-basicstudies', 'RSI@tv-basicstudies'],
+      studies_overrides: {
+        'moving average exponential.length': 20
+      },
+      details: false,
+      calendar: false
+    });
+  } catch (err) {
+    container.innerHTML = `<div class="tv-inline-fallback">Chart init failed: ${err.message}</div>`;
+  }
+}
+
+/* --- Native Elaborate Interactive Exchange Candlestick Chart (VWAP + ±2σ + EMA20/50 + Volume + RSI14 + SL/TP) --- */
+function calcEmaSeries(closes, period) {
+  const k = 2 / (period + 1);
+  const out = [];
+  let prev = closes[0] || 0;
+  for (let i = 0; i < closes.length; i++) {
+    prev = i === 0 ? closes[i] : closes[i] * k + prev * (1 - k);
+    out.push(prev);
+  }
+  return out;
+}
+
+function calcRsiSeries(closes, period = 14) {
+  const out = new Array(closes.length).fill(null);
+  if (closes.length <= period) return out;
+  let avgGain = 0, avgLoss = 0;
+  for (let i = 1; i <= period; i++) {
+    const diff = closes[i] - closes[i - 1];
+    if (diff >= 0) avgGain += diff; else avgLoss -= diff;
+  }
+  avgGain /= period; avgLoss /= period;
+  out[period] = avgLoss === 0 ? 100 : 100 - 100 / (1 + avgGain / avgLoss);
+  for (let i = period + 1; i < closes.length; i++) {
+    const diff = closes[i] - closes[i - 1];
+    const g = diff > 0 ? diff : 0;
+    const l = diff < 0 ? -diff : 0;
+    avgGain = (avgGain * (period - 1) + g) / period;
+    avgLoss = (avgLoss * (period - 1) + l) / period;
+    out[i] = avgLoss === 0 ? 100 : 100 - 100 / (1 + avgGain / avgLoss);
+  }
+  return out;
+}
+
+function calcRollingVwapBands(candles, lookback = 48) {
+  const vwap = [], upper = [], lower = [];
+  for (let i = 0; i < candles.length; i++) {
+    const start = Math.max(0, i - lookback + 1);
+    let pv = 0, vol = 0, sumTp = 0, n = 0;
+    for (let j = start; j <= i; j++) {
+      const c = candles[j];
+      const tp = (c.high + c.low + c.close) / 3;
+      const v = Math.max(c.volume || 0, 1e-9);
+      pv += tp * v; vol += v; sumTp += tp; n++;
+    }
+    const vw = vol > 0 ? pv / vol : candles[i].close;
+    const mean = sumTp / Math.max(1, n);
+    let vSum = 0;
+    for (let j = start; j <= i; j++) {
+      const tp = (candles[j].high + candles[j].low + candles[j].close) / 3;
+      vSum += (tp - mean) ** 2;
+    }
+    const sd = Math.sqrt(vSum / Math.max(1, n));
+    vwap.push(vw);
+    upper.push(vw + 2 * sd);
+    lower.push(vw - 2 * sd);
+  }
+  return { vwap, upper, lower };
+}
+
+async function mountNativeExchangeChart(container, { symbol, source = 'mexc', interval = '15', token = null, compact = false }) {
+  if (!container) return;
+  container.innerHTML = `<div class="tv-inline-fallback">Loading live ${symbol} (${interval === '60' ? '1h' : interval === '240' ? '4h' : interval === 'D' ? '1D' : `${interval}m`}) candles…</div>`;
+  try {
+    const lim = compact ? 140 : 240;
+    const res = await fetch(`/api/chart?symbol=${encodeURIComponent(symbol)}&source=${encodeURIComponent(source)}&interval=${encodeURIComponent(interval)}&limit=${lim}`);
+    const data = await res.json();
+    if (!res.ok || !data?.candles?.length) throw new Error(data?.error || 'No candle data');
+
+    const candles = data.candles;
+    const closes = candles.map((c) => c.close);
+    const ema20 = calcEmaSeries(closes, 20);
+    const ema50 = calcEmaSeries(closes, 50);
+    const rsi14 = calcRsiSeries(closes, 14);
+    const { vwap, upper, lower } = calcRollingVwapBands(candles, 48);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'nc-wrap';
+    wrap.innerHTML = `
+      <div class="nc-hud">
+        <div class="nc-hud-vals" data-nc-readout></div>
+        <div class="nc-legend">
+          <span><i style="background:#38bdf8"></i>VWAP</span>
+          <span><i style="background:#f59e0b"></i>EMA20</span>
+          <span><i style="background:#a855f7"></i>EMA50</span>
+          <span><i style="background:#14b8a6"></i>RSI(14)</span>
+        </div>
+      </div>
+      <div class="nc-canvas-box"><canvas></canvas></div>
+    `;
+    container.innerHTML = '';
+    container.appendChild(wrap);
+
+    const readoutEl = wrap.querySelector('[data-nc-readout]');
+    const box = wrap.querySelector('.nc-canvas-box');
+    const canvas = box.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+
+    const state = {
+      visibleCount: Math.min(candles.length, compact ? 75 : 130),
+      endIdx: candles.length - 1,
+      hoverIdx: -1,
+      hoverY: -1,
+      dragging: false,
+      dragStartX: 0,
+      dragStartEnd: candles.length - 1
+    };
+
+    const plan = token?.tradePlan || null;
+    const levels = [];
+    if (plan && plan.direction && plan.direction !== 'WAIT') {
+      if (plan.entryZone > 0) levels.push({ label: 'Entry', price: plan.entryZone, color: '#38bdf8' });
+      if (plan.hardStopLoss > 0) levels.push({ label: 'SL', price: plan.hardStopLoss, color: '#f43f5e' });
+      if (plan.tp1 > 0) levels.push({ label: 'TP1', price: plan.tp1, color: '#10b981' });
+      if (plan.tp2 > 0) levels.push({ label: 'TP2', price: plan.tp2, color: '#14b8a6' });
+    }
+
+    function updateHud(idx) {
+      const i = Math.max(0, Math.min(candles.length - 1, idx));
+      const c = candles[i];
+      const chg = c.open > 0 ? ((c.close - c.open) / c.open) * 100 : 0;
+      const cls = chg >= 0 ? 'pos' : 'neg';
+      const dt = new Date(c.time);
+      const tStr = `${String(dt.getMonth() + 1).padStart(2, '0')}/${String(dt.getDate()).padStart(2, '0')} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+      readoutEl.innerHTML = `
+        <span>${tStr}</span>
+        <span>O <strong>${fmtPrice(c.open)}</strong></span>
+        <span>H <strong>${fmtPrice(c.high)}</strong></span>
+        <span>L <strong>${fmtPrice(c.low)}</strong></span>
+        <span class="${cls}">C <strong>${fmtPrice(c.close)}</strong> (${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%)</span>
+        <span>VWAP ${fmtPrice(vwap[i])}</span>
+        <span>RSI ${rsi14[i] != null ? rsi14[i].toFixed(1) : '—'}</span>
+      `;
+    }
+
+    function draw() {
+      const rect = box.getBoundingClientRect();
+      const w = Math.max(200, Math.floor(rect.width));
+      const h = Math.max(180, Math.floor(rect.height));
+      const dpr = window.devicePixelRatio || 1;
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#0b0e14';
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 8;
+      const padR = 66;
+      const padT = 10;
+      const padB = 20;
+      const plotW = Math.max(60, w - padL - padR);
+      const totalH = Math.max(120, h - padT - padB);
+      const priceH = Math.floor(totalH * 0.64);
+      const volH = Math.floor(totalH * 0.14);
+      const rsiH = totalH - priceH - volH - 12;
+      const volTop = padT + priceH + 4;
+      const rsiTop = volTop + volH + 8;
+
+      const end = Math.max(state.visibleCount - 1, Math.min(candles.length - 1, Math.round(state.endIdx)));
+      const start = Math.max(0, end - state.visibleCount + 1);
+      const count = end - start + 1;
+      const step = plotW / Math.max(1, count);
+      const bodyW = Math.max(2, Math.min(12, step * 0.68));
+
+      let minP = Infinity, maxP = -Infinity, maxV = 0;
+      for (let i = start; i <= end; i++) {
+        const c = candles[i];
+        if (c.low < minP) minP = c.low;
+        if (c.high > maxP) maxP = c.high;
+        if (upper[i] > maxP) maxP = upper[i];
+        if (lower[i] < minP) minP = lower[i];
+        if (c.volume > maxV) maxV = c.volume;
+      }
+      for (const lv of levels) {
+        if (lv.price >= minP * 0.85 && lv.price <= maxP * 1.15) {
+          if (lv.price < minP) minP = lv.price;
+          if (lv.price > maxP) maxP = lv.price;
+        }
+      }
+      const pSpan = Math.max(maxP - minP, maxP * 0.002 || 1e-9);
+      minP -= pSpan * 0.06;
+      maxP += pSpan * 0.06;
+      const yOf = (p) => padT + ((maxP - p) / (maxP - minP)) * priceH;
+      const xOf = (i) => padL + (i - start + 0.5) * step;
+
+      // Horizontal price grid + labels
+      ctx.font = '10px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textBaseline = 'middle';
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (priceH * g) / 4;
+        const val = maxP - ((maxP - minP) * g) / 4;
+        ctx.strokeStyle = '#172033';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(padL + plotW, y);
+        ctx.stroke();
+        ctx.fillStyle = '#7b8ca8';
+        ctx.fillText(fmtPrice(val).replace('$', ''), padL + plotW + 5, y);
+      }
+
+      // ±2σ VWAP cloud band
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.06)';
+      ctx.beginPath();
+      for (let i = start; i <= end; i++) {
+        const x = xOf(i), y = yOf(upper[i]);
+        if (i === start) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      for (let i = end; i >= start; i--) ctx.lineTo(xOf(i), yOf(lower[i]));
+      ctx.closePath();
+      ctx.fill();
+
+      // Overlay line helper
+      const drawLine = (series, color, width = 1.25, dash = []) => {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.setLineDash(dash);
+        ctx.beginPath();
+        let started = false;
+        for (let i = start; i <= end; i++) {
+          if (series[i] == null) continue;
+          const x = xOf(i), y = yOf(series[i]);
+          if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      };
+      drawLine(upper, 'rgba(56, 189, 248, 0.28)', 1, [3, 3]);
+      drawLine(lower, 'rgba(56, 189, 248, 0.28)', 1, [3, 3]);
+      drawLine(vwap, '#38bdf8', 1.4);
+      drawLine(ema20, '#f59e0b', 1.2);
+      drawLine(ema50, '#a855f7', 1.2);
+
+      // Engine Trade Plan levels (Entry / SL / TP1 / TP2)
+      for (const lv of levels) {
+        if (lv.price < minP || lv.price > maxP) continue;
+        const y = yOf(lv.price);
+        ctx.save();
+        ctx.strokeStyle = lv.color;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(padL + plotW, y);
+        ctx.stroke();
+        ctx.fillStyle = lv.color;
+        ctx.fillText(lv.label, padL + 4, y - 6);
+        ctx.restore();
+      }
+
+      // Candlesticks & Volume bars
+      for (let i = start; i <= end; i++) {
+        const c = candles[i];
+        const x = xOf(i);
+        const up = c.close >= c.open;
+        const col = up ? '#10b981' : '#f43f5e';
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x, yOf(c.high));
+        ctx.lineTo(x, yOf(c.low));
+        ctx.stroke();
+
+        const yO = yOf(c.open), yC = yOf(c.close);
+        const top = Math.min(yO, yC);
+        const bh = Math.max(1.2, Math.abs(yC - yO));
+        ctx.fillStyle = col;
+        ctx.fillRect(x - bodyW / 2, top, bodyW, bh);
+
+        if (maxV > 0) {
+          const vh = Math.max(1, (c.volume / maxV) * volH);
+          ctx.fillStyle = up ? 'rgba(16, 185, 129, 0.35)' : 'rgba(244, 63, 94, 0.35)';
+          ctx.fillRect(x - bodyW / 2, volTop + volH - vh, bodyW, vh);
+        }
+      }
+
+      // Latest price tag
+      const lastC = candles[end];
+      const lastY = yOf(lastC.close);
+      ctx.fillStyle = lastC.close >= lastC.open ? '#10b981' : '#f43f5e';
+      ctx.fillRect(padL + plotW + 1, lastY - 8, padR - 3, 16);
+      ctx.fillStyle = '#06110d';
+      ctx.font = 'bold 10px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.fillText(fmtPrice(lastC.close).replace('$', ''), padL + plotW + 5, lastY);
+
+      // RSI(14) sub-pane
+      ctx.strokeStyle = '#1b2538';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, rsiTop);
+      ctx.lineTo(padL + plotW, rsiTop);
+      ctx.stroke();
+      const yRsi = (v) => rsiTop + ((100 - v) / 100) * rsiH;
+      for (const lv of [70, 30]) {
+        ctx.save();
+        ctx.strokeStyle = lv === 70 ? 'rgba(244,63,94,0.28)' : 'rgba(16,185,129,0.28)';
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(padL, yRsi(lv));
+        ctx.lineTo(padL + plotW, yRsi(lv));
+        ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = '#64748b';
+        ctx.font = '9.5px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillText(String(lv), padL + plotW + 5, yRsi(lv));
+      }
+      ctx.strokeStyle = '#14b8a6';
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      let rStarted = false;
+      for (let i = start; i <= end; i++) {
+        if (rsi14[i] == null) continue;
+        const x = xOf(i), y = yRsi(rsi14[i]);
+        if (!rStarted) { ctx.moveTo(x, y); rStarted = true; } else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Time axis labels
+      ctx.fillStyle = '#7b8ca8';
+      ctx.font = '9.5px -apple-system, BlinkMacSystemFont, sans-serif';
+      const ticks = compact ? 4 : 7;
+      for (let t = 0; t < ticks; t++) {
+        const idx = Math.round(start + (t / Math.max(1, ticks - 1)) * (end - start));
+        const d = new Date(candles[idx].time);
+        const lbl = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        ctx.fillText(lbl, Math.max(padL, xOf(idx) - 14), h - 8);
+      }
+
+      // Crosshair
+      if (state.hoverIdx >= start && state.hoverIdx <= end) {
+        const hx = xOf(state.hoverIdx);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.moveTo(hx, padT);
+        ctx.lineTo(hx, rsiTop + rsiH);
+        ctx.stroke();
+        if (state.hoverY >= padT && state.hoverY <= padT + priceH) {
+          ctx.beginPath();
+          ctx.moveTo(padL, state.hoverY);
+          ctx.lineTo(padL + plotW, state.hoverY);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    updateHud(candles.length - 1);
+    draw();
+
+    const ro = new ResizeObserver(() => draw());
+    ro.observe(box);
+
+    box.addEventListener('mousemove', (e) => {
+      const rect = box.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const plotW = Math.max(60, rect.width - 74);
+      if (state.dragging) {
+        const dx = x - state.dragStartX;
+        const barsShift = Math.round((dx / plotW) * state.visibleCount);
+        state.endIdx = Math.max(state.visibleCount - 1, Math.min(candles.length - 1, state.dragStartEnd - barsShift));
+        draw();
+        return;
+      }
+      const end = Math.round(state.endIdx);
+      const start = Math.max(0, end - state.visibleCount + 1);
+      const frac = Math.max(0, Math.min(1, (x - 8) / plotW));
+      state.hoverIdx = Math.max(start, Math.min(end, Math.round(start + frac * (end - start))));
+      state.hoverY = y;
+      updateHud(state.hoverIdx);
+      draw();
+    });
+    box.addEventListener('mouseleave', () => {
+      state.dragging = false;
+      state.hoverIdx = -1;
+      updateHud(Math.round(state.endIdx));
+      draw();
+    });
+    box.addEventListener('mousedown', (e) => {
+      state.dragging = true;
+      state.dragStartX = e.clientX - box.getBoundingClientRect().left;
+      state.dragStartEnd = state.endIdx;
+    });
+    window.addEventListener('mouseup', () => { state.dragging = false; });
+    box.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const delta = e.deltaY > 0 ? 12 : -12;
+      state.visibleCount = Math.max(25, Math.min(candles.length, state.visibleCount + delta));
+      state.endIdx = Math.max(state.visibleCount - 1, Math.min(candles.length - 1, state.endIdx));
+      draw();
+    }, { passive: false });
+  } catch (err) {
+    container.innerHTML = `<div class="tv-inline-fallback">Could not load live chart: ${err.message}</div>`;
+  }
+}
+
+function renderTvModalChart() {
+  if (!tvState.modalOpen || !tvState.modalSymbol) return;
+  const info = formatTvTicker(tvState.modalSymbol, tvState.modalExchange, tvState.market);
+  $('tvModalTitle').textContent = `${tvState.modalSymbol} · ${tvState.modalExchange}`;
+  $('tvModalTicker').textContent = tvState.engine === 'native' ? `Native live feed · scroll to zoom, drag to pan` : info.tvSymbol;
+  $('tvModalExternal').href = info.externalUrl;
+  $('tvModalEngine')?.querySelectorAll('[data-engine]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.engine === tvState.engine);
+  });
+  $('tvModalMarket')?.classList.toggle('hidden', tvState.engine === 'native');
+  $('tvModalTf')?.querySelectorAll('[data-tf]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.tf === tvState.interval);
+  });
+  $('tvModalMarket')?.querySelectorAll('[data-market]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.market === tvState.market);
+  });
+  if (tvState.engine === 'native') {
+    mountNativeExchangeChart($('tvModalContainer'), {
+      symbol: tvState.modalSymbol,
+      source: String(tvState.modalExchange || currentSource).toLowerCase(),
+      interval: tvState.interval,
+      token: tvState.modalToken,
+      compact: false
+    });
+  } else {
+    mountTradingViewWidget($('tvModalContainer'), info.tvSymbol, {
+      interval: tvState.interval,
+      compact: false
+    });
+  }
+}
+
+function openTvChartModal(symbol, exchange, token = null) {
+  tvState.modalOpen = true;
+  tvState.modalSymbol = symbol;
+  tvState.modalExchange = exchange || currentSource.toUpperCase();
+  tvState.modalToken = token || lastPayload?.tokens?.find((x) => x.symbol === symbol) || null;
+  $('tvChartModal')?.classList.remove('hidden');
+  renderTvModalChart();
+}
+
+function closeTvChartModal() {
+  tvState.modalOpen = false;
+  $('tvChartModal')?.classList.add('hidden');
+  if ($('tvModalContainer')) $('tvModalContainer').innerHTML = '';
+}
+
+async function fetchMonitor() {
+  try {
+    const res = await fetch('/api/monitor');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    renderMonitor(data);
+  } catch (err) {
+    if ($('monitorBody')) {
+      $('monitorBody').innerHTML = `<tr><td colspan="6" class="empty-cell neg">Monitor error: ${err.message}</td></tr>`;
+    }
+  }
+}
+
+function fmtMonHorizon(h) {
+  if (!h || !h.n) return '<span class="sub-val">pending</span>';
+  const retCls = h.avgRetPct > 0 ? 'pos' : h.avgRetPct < 0 ? 'neg' : '';
+  return `<strong class="mon-num">${h.hitPct}%</strong> <span class="sub-val ${retCls}">${h.avgRetPct > 0 ? '+' : ''}${h.avgRetPct}% (n=${h.n})</span>`;
+}
+
+function renderMonitor(data) {
+  const lt = data.liveTape || {};
+  const sw = data.squeezeWallet;
+  $('monitorMeta').textContent = `Tracking ${data.totalCalls} distinct calls across ${data.totalScans} live scans · Last scan: ${data.lastScanAt ? new Date(data.lastScanAt).toLocaleTimeString() : 'waiting…'}`;
+
+  $('monitorSummary').innerHTML = `
+    <div class="mon-stat">
+      <span class="mon-stat-label">Live tape archive</span>
+      <strong class="mon-stat-val">${lt.days || 0} day${lt.days === 1 ? '' : 's'} · ${lt.totalMb || 0} MB</strong>
+      <span class="sub-val">${lt.latestDate ? `Latest ${lt.latestDate} (zero-proxy .jsonl.gz)` : 'Starting capture…'}</span>
+    </div>
+    <div class="mon-stat">
+      <span class="mon-stat-label">Shadow Wallet S (15m Squeeze Surge)</span>
+      <strong class="mon-stat-val">${sw ? `$${sw.equity.toFixed(0)} (${sw.roiPct >= 0 ? '+' : ''}${sw.roiPct}%)` : '—'}</strong>
+      <span class="sub-val">${sw ? `${sw.totalTrades} closed · ${sw.openCount} open · ${sw.seenCandidates} surges seen (${sw.skippedLowScore} filtered)` : 'Initializing…'}</span>
+    </div>
+    <div class="mon-stat">
+      <span class="mon-stat-label">Mean Reversion v2 baseline</span>
+      <strong class="mon-stat-val">61.8% – 68.0%</strong>
+      <span class="sub-val">Lower @ 12h on Trigger ready (68% if fund ≤ -0.35%)</span>
+    </div>
+  `;
+
+  $('monitorBody').innerHTML = (data.indicators || [])
+    .map((ind) => `
+      <tr>
+        <td>
+          <div class="sym" style="font-size:12.5px">${ind.label}</div>
+          <div class="sub-val">Expects ${ind.expectDir === 'UP' ? 'upward continuation' : 'cool-off / drop'}</div>
+        </td>
+        <td class="mon-num">${ind.totalCalls} <span class="sub-val">(${ind.pending} open)</span></td>
+        <td>${fmtMonHorizon(ind.h1)}</td>
+        <td>${fmtMonHorizon(ind.h4)}</td>
+        <td>${fmtMonHorizon(ind.h12)}</td>
+        <td class="sub-val">${ind.histNote}</td>
+      </tr>
+    `)
+    .join('');
+
+  const recent = data.recentCalls || [];
+  if (!recent.length) {
+    $('monitorRecentBody').innerHTML = `<tr><td colspan="9" class="empty-cell">No calls recorded yet — monitor updates automatically every 60s.</td></tr>`;
+    return;
+  }
+  const fmtRet = (v) => (v === null || v === undefined ? '<span class="sub-val">—</span>' : `<span class="${v > 0 ? 'pos' : v < 0 ? 'neg' : ''}">${v > 0 ? '+' : ''}${v}%</span>`);
+  $('monitorRecentBody').innerHTML = recent
+    .map((c) => `
+      <tr>
+        <td class="sub-val">${new Date(c.openedAtMs).toLocaleTimeString()}</td>
+        <td><strong>${c.symbol}</strong></td>
+        <td class="sub-val">${c.key.replace(/^MR_/, 'MR · ')}</td>
+        <td class="mon-num">${c.meta?.score ?? '—'}</td>
+        <td class="mon-num">${fmtPrice(c.entryPrice)}</td>
+        <td>${fmtRet(c.ret1hPct)}</td>
+        <td>${fmtRet(c.ret4hPct)}</td>
+        <td>${fmtRet(c.ret12hPct)}</td>
+        <td class="sub-val"><span class="pos">+${c.maxUpPct || 0}%</span> / <span class="neg">${c.maxDropPct || 0}%</span></td>
+      </tr>
+    `)
+    .join('');
+}
+
+// View switching (Live Scanner <-> Monitor <-> Paper Scorecard)
 $('viewSwitcher').querySelectorAll('.seg-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     $('viewSwitcher').querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
     activeView = btn.dataset.view;
-    if (activeView === 'paper') {
-      $('scannerView').classList.add('hidden');
-      $('paperView').classList.remove('hidden');
-      fetchPaperScorecard();
-    } else {
-      $('paperView').classList.add('hidden');
-      $('scannerView').classList.remove('hidden');
-    }
+    $('scannerView').classList.toggle('hidden', activeView !== 'scanner');
+    $('paperView').classList.toggle('hidden', activeView !== 'paper');
+    $('monitorView').classList.toggle('hidden', activeView !== 'monitor');
+    if (activeView === 'paper') fetchPaperScorecard();
+    else if (activeView === 'monitor') fetchMonitor();
     setupPaperSyncTimer();
   });
 });
+
+if ($('refreshMonitorBtn')) {
+  $('refreshMonitorBtn').addEventListener('click', () => fetchMonitor());
+}
 
 // Top-level wallet switcher (A / B / C / D / M)
 $('walletSwitcher').querySelectorAll('.seg-btn').forEach((btn) => {
@@ -1313,20 +3547,37 @@ $('walletSwitcher').querySelectorAll('.seg-btn').forEach((btn) => {
 $('execModeSwitcher')?.querySelectorAll('.seg-btn').forEach((btn) => {
   btn.addEventListener('click', () => setExecMode(btn.dataset.exec));
 });
+$('p1SleeveSwitcher')?.querySelectorAll('[data-p1-sleeve]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    activeP1Sleeve = btn.dataset.p1Sleeve;
+    if (latestPaperCardP1Raw) {
+      latestPaperCardP1 = normalizeWalletP1(latestPaperCardP1Raw, activeP1Sleeve);
+    }
+    renderAbCompareBar();
+    renderActiveWalletDetails();
+  });
+});
+$('u1SleeveSwitcher')?.querySelectorAll('[data-u1-book]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    activeU1Book = btn.dataset.u1Book;
+    if (latestPaperCardU1Raw) {
+      latestPaperCardU1 = normalizeWalletU1(latestPaperCardU1Raw, activeU1Book);
+    }
+    renderAbCompareBar();
+    renderActiveWalletDetails();
+  });
+});
 $('autoTradeToggleChk')?.addEventListener('change', (e) => {
   toggleWalletEAutoTrade(e.target.checked);
 });
 
 // Source switching
-$('sourceSwitcher').querySelectorAll('.seg-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    $('sourceSwitcher').querySelectorAll('.seg-btn').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentSource = btn.dataset.source;
-    selectedSymbol = null;
-    fetchScan(true);
-  });
+$('sourceSelect')?.addEventListener('change', (e) => {
+  currentSource = e.target.value || 'auto';
+  selectedSymbol = null;
+  fetchScan(true);
 });
+$('probeProvidersBtn')?.addEventListener('click', () => probeProviders());
 
 async function lookupCoin() {
   const raw = ($('tokenSearch').value || '').trim();
@@ -1344,7 +3595,7 @@ async function lookupCoin() {
   btn.textContent = 'Looking up…';
   btn.disabled = true;
   try {
-    const src = currentSource === 'sim' ? 'binance' : currentSource;
+    const src = currentSource === 'sim' ? 'auto' : currentSource;
     const res = await fetch(`/api/lookup?symbol=${encodeURIComponent(raw)}&source=${encodeURIComponent(src)}`, { cache: 'no-store' });
     const data = await res.json();
     if (!res.ok || !data.token) throw new Error(data.error || 'Coin not found');
@@ -1596,13 +3847,14 @@ async function openTradeChartModal(tr, isOpenTrade) {
   const fetchEnd = isOpenTrade ? Date.now() : endMs + 15 * stepMs;
 
   try {
-    const url = `https://fapi.binance.com/fapi/v1/klines?symbol=${encodeURIComponent(tr.symbol)}&interval=${interval}&startTime=${fetchStart}&endTime=${fetchEnd}&limit=1000`;
+    const tfArg = interval === '5m' ? '5' : '1';
+    const url = `/api/chart?symbol=${encodeURIComponent(tr.symbol)}&source=auto&interval=${tfArg}&startMs=${fetchStart}&endMs=${fetchEnd}&limit=1000`;
     const res = await fetch(url);
-    if (!res.ok) throw new Error(`Binance klines HTTP ${res.status} (${tr.symbol} may not be listed on Binance Futures)`);
-    const raw = await res.json();
-    if (!Array.isArray(raw) || !raw.length) throw new Error('No candles returned for this trade window.');
-
-    tcState.candles = raw.map((k) => [Number(k[0]), Number(k[1]), Number(k[2]), Number(k[3]), Number(k[4])]);
+    const payload = await res.json();
+    if (!res.ok || !Array.isArray(payload?.candles) || !payload.candles.length) {
+      throw new Error(payload?.error || `No candles returned for ${tr.symbol}`);
+    }
+    tcState.candles = payload.candles.map((k) => [Number(k.time), Number(k.open), Number(k.high), Number(k.low), Number(k.close)]);
     tcState.entryCandleIdx = Math.max(0, tcState.candles.findIndex((c) => c[0] >= entryMs));
     tcState.idx = tcState.candles.length - 1;
 
@@ -1673,7 +3925,49 @@ $('tcSpeedGroup')?.querySelectorAll('.seg-btn').forEach((btn) => {
     tcState.speed = Number(btn.dataset.spd);
   });
 });
+$('manualWlForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const input = $('manualWlInput');
+  const raw = input?.value?.trim();
+  if (!raw) return;
+  const clean = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const sym = clean.endsWith('USDT') ? clean : `${clean}USDT`;
+  const live = lastPayload?.tokens?.find((t) => t.symbol === sym);
+  await addShortWatchItem({
+    symbol: sym,
+    source: live ? String(live.exchange || currentSource).toLowerCase() : currentSource,
+    price: live?.price || 0,
+    peakPrice: live?.metrics?.structure?.recentSwingHigh || live?.price || 0
+  });
+  input.value = '';
+  const cur = pinnedLookupToken || lastPayload?.tokens?.find((t) => t.symbol === selectedSymbol);
+  if (cur?.symbol === sym) renderInspector(cur, Boolean(pinnedLookupToken));
+});
+$('restoreWlBtn')?.addEventListener('click', restoreHiddenShortWatches);
+
+$('tvModalClose')?.addEventListener('click', closeTvChartModal);
+$('tvChartModal')?.addEventListener('click', (e) => { if (e.target.id === 'tvChartModal') closeTvChartModal(); });
+$('tvModalEngine')?.querySelectorAll('[data-engine]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    tvState.engine = btn.dataset.engine;
+    renderTvModalChart();
+  });
+});
+$('tvModalTf')?.querySelectorAll('[data-tf]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    tvState.interval = btn.dataset.tf;
+    renderTvModalChart();
+  });
+});
+$('tvModalMarket')?.querySelectorAll('[data-market]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    tvState.market = btn.dataset.market;
+    renderTvModalChart();
+  });
+});
+
 window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && tvState.modalOpen) closeTvChartModal();
   if (e.key === 'Escape' && tcState.open) closeTradeChartModal();
 });
 window.addEventListener('resize', () => { if (tcState.open) drawTradeModalCanvas(); });
