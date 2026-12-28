@@ -27,6 +27,8 @@ import { getWalletP1Scorecard, refreshShadowWalletP1, tickShadowLimitOrdersFast 
 import { getWalletU1Scorecard, refreshShadowWalletU1 } from './src/backtest/shadowWalletU1.js';
 import { DEFAULT_LIVE_TAPE_DIR } from './src/engine/liveTape.js';
 import { getIndicatorMonitorSnapshot } from './src/engine/indicatorMonitor.js';
+import { harvestMlDataset, getMlDatasetSnapshot } from './src/engine/mlDatasetLogger.js';
+import { runDailyAudit, getLatestDailyAudit } from './src/engine/dailyAudit.js';
 import {
   loadManualShortWatchlist,
   serializeWatchlist,
@@ -61,6 +63,28 @@ async function readJsonBody(req) {
   let body = '';
   for await (const chunk of req) body += chunk;
   return body ? JSON.parse(body) : {};
+}
+
+async function listLiveTapeFiles() {
+  return fs.readdir(DEFAULT_LIVE_TAPE_DIR).then((names) =>
+    Promise.all(names.filter((n) => n.endsWith('.jsonl.gz')).sort().slice(-7).map(async (n) => {
+      const st = await fs.stat(path.join(DEFAULT_LIVE_TAPE_DIR, n));
+      return { file: n, sizeMb: Number((st.size / (1024 * 1024)).toFixed(2)), updatedAt: st.mtime.toISOString() };
+    }))
+  ).catch(() => []);
+}
+
+async function runAuditAndHarvest() {
+  const mlSnap = await harvestMlDataset();
+  const [p1, u1, c1, t1, tapeFiles] = await Promise.all([
+    getWalletP1Scorecard().catch(() => null),
+    getWalletU1Scorecard().catch(() => null),
+    getWalletCascadeScorecard().catch(() => null),
+    getWalletTrendScorecard().catch(() => null),
+    listLiveTapeFiles()
+  ]);
+  const audit = await runDailyAudit({ p1, u1, c1, t1, mlSnap, tapeFiles });
+  return { audit, mlSnap };
 }
 
 const server = http.createServer(async (req, res) => {
@@ -205,12 +229,7 @@ const server = http.createServer(async (req, res) => {
         getWalletCascadeScorecard().catch(() => null),
         getWalletTrendScorecard().catch(() => null),
         getWalletResMomScorecard().catch(() => null),
-        fs.readdir(DEFAULT_LIVE_TAPE_DIR).then((names) =>
-          Promise.all(names.filter((n) => n.endsWith('.jsonl.gz')).sort().slice(-7).map(async (n) => {
-            const st = await fs.stat(path.join(DEFAULT_LIVE_TAPE_DIR, n));
-            return { file: n, sizeMb: Number((st.size / (1024 * 1024)).toFixed(2)), updatedAt: st.mtime.toISOString() };
-          }))
-        ).catch(() => [])
+        listLiveTapeFiles()
       ]);
       return sendJson(res, 200, {
         ts: new Date().toISOString(),
@@ -224,8 +243,25 @@ const server = http.createServer(async (req, res) => {
         execTelemetry: p1?.execTelemetry ? { ...p1.execTelemetry, bySymbol: undefined } : null,
         dislocations: p1?.dislocations || [],
         limitShadow: p1?.limitShadow || null,
+        limitRepegShadow: p1?.limitRepegShadow || null,
         liveTape: tapeFiles
       });
+    }
+
+    if (pathname === '/api/paper/audit') {
+      if (url.searchParams.get('run') === '1') {
+        const { audit } = await runAuditAndHarvest();
+        return sendJson(res, 200, audit);
+      }
+      const existing = await getLatestDailyAudit();
+      if (existing) return sendJson(res, 200, existing);
+      const { audit } = await runAuditAndHarvest();
+      return sendJson(res, 200, audit);
+    }
+
+    if (pathname === '/api/ml/dataset') {
+      const snap = await getMlDatasetSnapshot();
+      return sendJson(res, 200, snap);
     }
 
     if (pathname === '/api/monitor') {
@@ -421,6 +457,9 @@ server.listen(CONFIG.port, '127.0.0.1', () => {
     const limShadowTick = () => tickShadowLimitOrdersFast().catch(() => {});
     setTimeout(limShadowTick, 40_000);
     setInterval(limShadowTick, 60_000);
+    const auditTick = () => runAuditAndHarvest().catch(() => {});
+    setTimeout(auditTick, 50_000);
+    setInterval(auditTick, 3_600_000);
   } else {
     console.log('');
   }

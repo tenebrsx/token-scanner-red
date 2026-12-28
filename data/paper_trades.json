@@ -10,7 +10,7 @@
       "convictionScore": 79,
       "entryTime": "2026-12-28T02:09:48.541Z",
       "entryPrice": 0.009537,
-      "lastPrice": 0.009392,
+      "lastPrice": 0.009347,
       "stopLoss": 0.0090876,
       "initialStopLoss": 0.0090876,
       "tp1": 0.00977775,
@@ -26,7 +26,7 @@
         "obiPct": 12,
         "quadrant": "REAL_MOMENTUM"
       },
-      "lastUpdatedAt": "2026-12-28T06:01:19.320Z"
+      "lastUpdatedAt": "2026-12-28T06:33:19.648Z"
     },
     {
       "id": "VTHOUSDT-1798423800410",
@@ -64,7 +64,7 @@
       "convictionScore": 74,
       "entryTime": "2026-12-28T02:30:31.802Z",
       "entryPrice": 0.011337,
-      "lastPrice": 0.011417,
+      "lastPrice": 0.011411,
       "stopLoss": 0.0118522,
       "initialStopLoss": 0.0118522,
       "tp1": 0.011061,
@@ -80,7 +80,7 @@
         "obiPct": -24.1,
         "quadrant": "NEUTRAL_CHOP"
       },
-      "lastUpdatedAt": "2026-12-28T06:00:14.451Z"
+      "lastUpdatedAt": "2026-12-28T06:16:26.122Z"
     },
     {
       "id": "AIOTUSDT-1798425708661",
@@ -91,12 +91,12 @@
       "convictionScore": 77,
       "entryTime": "2026-12-28T02:41:48.661Z",
       "entryPrice": 0.05631,
-      "lastPrice": 0.05528,
-      "stopLoss": 0.052984,
+      "lastPrice": 0.05821,
+      "stopLoss": 0.05631,
       "initialStopLoss": 0.052984,
       "tp1": 0.0580918,
       "tp2": 0.0601111,
-      "tp1Filled": false,
+      "tp1Filled": true,
       "snapshotMetrics": {
         "fundingRatePct": -0.0257,
         "fundingVelocityPct": -0.0331,
@@ -107,34 +107,8 @@
         "obiPct": 41.2,
         "quadrant": "REAL_MOMENTUM"
       },
-      "lastUpdatedAt": "2026-12-28T04:57:41.412Z"
-    },
-    {
-      "id": "ZILUSDT-1798428833798",
-      "symbol": "ZILUSDT",
-      "exchange": "MEXC",
-      "state": "STRONG_SHORT",
-      "direction": "SHORT",
-      "convictionScore": 82,
-      "entryTime": "2026-12-28T03:33:53.798Z",
-      "entryPrice": 0.0010838,
-      "lastPrice": 0.0010858,
-      "stopLoss": 0.00111948,
-      "initialStopLoss": 0.00111948,
-      "tp1": 0.00106469,
-      "tp2": 0.00104302,
-      "tp1Filled": false,
-      "snapshotMetrics": {
-        "fundingRatePct": -0.182,
-        "fundingVelocityPct": 0,
-        "oiChangePct": -3.37,
-        "spotCvdSlope": -21.4,
-        "perpCvdSlope": -0.7,
-        "zScore": -0.91,
-        "obiPct": -16.9,
-        "quadrant": "LONG_FLUSH"
-      },
-      "lastUpdatedAt": "2026-12-28T05:28:06.732Z"
+      "lastUpdatedAt": "2026-12-28T06:33:19.648Z",
+      "tp1FilledAt": "2026-12-28T06:28:39.669Z"
     },
     {
       "id": "BANUSDT-1798431564076",
@@ -145,7 +119,7 @@
       "convictionScore": 77,
       "entryTime": "2026-12-28T04:19:24.076Z",
       "entryPrice": 0.05566,
-      "lastPrice": 0.05516,
+      "lastPrice": 0.0555,
       "stopLoss": 0.053654,
       "initialStopLoss": 0.053654,
       "tp1": 0.0567346,
@@ -161,7 +135,7 @@
         "obiPct": 16.4,
         "quadrant": "REAL_MOMENTUM"
       },
-      "lastUpdatedAt": "2026-12-28T06:01:17.066Z"
+      "lastUpdatedAt": "2026-12-28T06:33:01.331Z"
     },
     {
       "id": "SKYAIUSDT-1798436100008",
@@ -172,7 +146,7 @@
       "convictionScore": 74,
       "entryTime": "2026-12-28T05:35:00.008Z",
       "entryPrice": 0.08028,
-      "lastPrice": 0.09163,
+      "lastPrice": 0.08554,
       "stopLoss": 0.08028,
       "initialStopLoss": 0.0760481,
       "tp1": 0.0860507,
@@ -188,8 +162,35 @@
         "obiPct": 11.4,
         "quadrant": "AGGRESSIVE_SHORTS"
       },
-      "lastUpdatedAt": "2026-12-28T06:01:17.066Z",
+      "lastUpdatedAt": "2026-12-28T06:33:19.648Z",
       "tp1FilledAt": "2026-12-28T05:36:05.757Z"
+    },
+    {
+      "id": "PIPPINUSDT-1798438659381",
+      "symbol": "PIPPINUSDT",
+      "exchange": "MEXC",
+      "state": "STRONG_SHORT",
+      "direction": "SHORT",
+      "convictionScore": 80,
+      "entryTime": "2026-12-28T06:17:39.381Z",
+      "entryPrice": 0.01041,
+      "lastPrice": 0.01036,
+      "stopLoss": 0.010948,
+      "initialStopLoss": 0.010948,
+      "tp1": 0.0101218,
+      "tp2": 0.00979514,
+      "tp1Filled": false,
+      "snapshotMetrics": {
+        "fundingRatePct": 0.005,
+        "fundingVelocityPct": 0,
+        "oiChangePct": -5.18,
+        "spotCvdSlope": -8.3,
+        "perpCvdSlope": -25.4,
+        "zScore": -1.78,
+        "obiPct": -41.1,
+        "quadrant": "LONG_FLUSH"
+      },
+      "lastUpdatedAt": "2026-12-28T06:33:19.648Z"
     }
   ],
   "closedTrades": [
@@ -949,6 +950,37 @@
       "exitPrice": 52.9831,
       "exitReason": "TP2_HIT",
       "netPnlPct": 2.663
+    },
+    {
+      "id": "ZILUSDT-1798428833798",
+      "symbol": "ZILUSDT",
+      "exchange": "MEXC",
+      "state": "STRONG_SHORT",
+      "direction": "SHORT",
+      "convictionScore": 82,
+      "entryTime": "2026-12-28T03:33:53.798Z",
+      "entryPrice": 0.0010838,
+      "lastPrice": 0.0011149,
+      "stopLoss": 0.00111948,
+      "initialStopLoss": 0.00111948,
+      "tp1": 0.00106469,
+      "tp2": 0.00104302,
+      "tp1Filled": false,
+      "snapshotMetrics": {
+        "fundingRatePct": -0.182,
+        "fundingVelocityPct": 0,
+        "oiChangePct": -3.37,
+        "spotCvdSlope": -21.4,
+        "perpCvdSlope": -0.7,
+        "zScore": -0.91,
+        "obiPct": -16.9,
+        "quadrant": "LONG_FLUSH"
+      },
+      "lastUpdatedAt": "2026-12-28T06:26:31.099Z",
+      "exitTime": "2026-12-28T06:26:39.654Z",
+      "exitPrice": 0.00111948,
+      "exitReason": "HARD_SL",
+      "netPnlPct": -3.412
     }
   ],
   "vetoesLogged": [
@@ -1455,6 +1487,33 @@
       "fundingRatePct": -0.2227,
       "oiChangePct": 6.29,
       "reason": "Funding is deeply negative (-0.223%) while OI/Spot buyers stay active — shorting here walks directly into a market-maker short squeeze."
+    },
+    {
+      "symbol": "BTWUSDT",
+      "exchange": "GATE",
+      "at": "2026-12-28T06:10:44.616Z",
+      "price": 0.555015,
+      "fundingRatePct": -0.2412,
+      "oiChangePct": 3.57,
+      "reason": "Funding is deeply negative (-0.241%) while OI/Spot buyers stay active — shorting here walks directly into a market-maker short squeeze."
+    },
+    {
+      "symbol": "THEUSDT",
+      "exchange": "MEXC",
+      "at": "2026-12-28T06:18:19.725Z",
+      "price": 0.02229,
+      "fundingRatePct": -0.2005,
+      "oiChangePct": 0.96,
+      "reason": "Funding is deeply negative (-0.200%) while OI/Spot buyers stay active — shorting here walks directly into a market-maker short squeeze."
+    },
+    {
+      "symbol": "OUSDT",
+      "exchange": "MEXC",
+      "at": "2026-12-28T06:33:19.648Z",
+      "price": 0.1641,
+      "fundingRatePct": -0.2902,
+      "oiChangePct": 0.18,
+      "reason": "Funding is deeply negative (-0.290%) while OI/Spot buyers stay active — shorting here walks directly into a market-maker short squeeze."
     }
   ]
 }

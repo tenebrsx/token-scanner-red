@@ -901,3 +901,86 @@ Executed via [phase14_super_hires_1m_headtohead.mjs](file:///Users/tenebrisx/.ge
 | **`ENS 50/50 CLV15 MKT $1M` → `LIM30 $1M`** | **`$1.212M → $1.339M`** | **`+21.2% → +33.9%`** | **`28.8% → 25.5%`** | **`1.19 → 1.70`** | **`71.1 → 2.7 bp`** | `6` | **`2,265 / 144 (94.0%)`** |
 
 - **Honest calibration note:** Staggered `7T/3T` on the `20`-coin `1m` cohort hit `TAC`/`BLESS` stops (`SL: 6` combined, `SR 1.51–1.72`), more realistic than the earlier single-`3d`-rebal `SR 2.59–2.73`. And simulated `LIMIT 30m` maker-fill rate (**`94.0%–94.1%`**) matched our first live `Lim30` batch (**`17/18 = 94.4%`**) within `0.3%`.
+
+
+---
+
+## 29. Phases 15–17: Adversarial Red-Team ("Destroy `SUPER-X`"), Live `CLV` Cache Bug Catch & `V2G` Upgrade (`M_total = 2,120`)
+
+Executed via [phase15_redteam_destroy_superx.mjs](file:///Users/tenebrisx/.gemini/antigravity/brain/30534ddc-7aee-44d9-a10b-7fa18af18fa8/scratch/phase15_redteam_destroy_superx.mjs), [phase16_deep_diagnostics_and_upgrades.mjs](file:///Users/tenebrisx/.gemini/antigravity/brain/30534ddc-7aee-44d9-a10b-7fa18af18fa8/scratch/phase16_deep_diagnostics_and_upgrades.mjs), [phase17a_v2_destroy_7y.mjs](file:///Users/tenebrisx/.gemini/antigravity/brain/30534ddc-7aee-44d9-a10b-7fa18af18fa8/scratch/phase17a_v2_destroy_7y.mjs), and [phase17b_v2_destroy_1m.mjs](file:///Users/tenebrisx/.gemini/antigravity/brain/30534ddc-7aee-44d9-a10b-7fa18af18fa8/scratch/phase17b_v2_destroy_1m.mjs).
+
+### 29.1 Real Live Bugs Caught During Red-Team Audit
+1. **`fetchS3DailyCvd()` legacy cache poisoning (`50.9%` missing `CLV`!):** `1,134 / 2,226` pre-Phase-11 cached files under `~/token_scanner_cache/wallet_p1_s3/` contained `{ c, h, qv, cvd }` with NO `l` / `clv` fields, silently degrading `s3Clv` inside `P1_CLV_BLEND` and `P1_FAST_Q10_3T_CLV` to `gateClv`/`spotClv`. Fixed in [shadowWalletPerpCvd.js](file:///Users/tenebrisx/Downloads/token-scanner/src/backtest/shadowWalletPerpCvd.js) (cache check now requires both `'clv'` and `'l'` own properties) and purged all `1,134` stale files for clean backfill.
+2. **Real cross-venue perp dislocation observed live (`INITUSDT`):** `OKX 0.24518`, `Spot 0.25545`, `Gate 0.20863`, `Bitget 0.18154`, `MEXC 0.18095`, `S3 0.17905` (`~36–41%` venue split). Existing `perpDislocSkipped: 2` already blocked it from entering the 4 newer sleeves; existing older-sleeve legs stayed safely venue-pinned to `okx`.
+3. **Universe survivorship check (`mega_7y/1d`):** `761` total symbols = `696` crypto perps (matching `cryptoAllow`, incl. `29` delisted coins such as `1000BTTC`, `AKRO`, `ANC`, `BZRX`, `EOS`, `BTCST`) + `67` excluded TradFi stock perps.
+
+### 29.2 Phase 15 Destruction Results (`SUPER-X` Actual Live `C1 DROP50 48h` + `T1-10` + `P1 CLV 85/15 ENS`)
+- **Actual live `C1(DROP50, 48h)` beat `phase13`'s `DROP6` proxy AND survived `200 bp`/side crash slippage:**
+  - `DROP6 (7bp)`: `$1,258,732 (103.0%), DD 31.7%, SR 2.98` (worst ep `-28.9%`).
+  - **`C1(DROP50, 7bp)`**: **`$1,275,814 (+103.4%), DD 29.1%, SR 3.04 (3.24 / 2.78), DSR 100.0%`** (`34` eps, `22W`, avg `+1.84%`, worst `-19.8%`).
+  - `C1(DROP50, 50bp / 100bp / 200bp per side)`: **`SR 3.02 / 3.00 / 2.96`** (`$1.239M / $1.198M / $1.119M`).
+  - **`C3(LIQ20, 96h, 7bp / 100bp)`**: **`$1,137,520 / $1,071,876`, `DD 24.9% / 25.2%`, `SR 2.91 / 2.87`**.
+- **Lag decay curve (`P1 ENS` standalone):** `lag0: SR 2.57 ($754k)` · `lag1 / T+1: 2.47 ($621k)` · **`lag2 (pure S3!): 2.35 ($482k, DSR 99.6%)`** · `lag3: 2.20` · `lag5: 1.99` · `lag7: 1.89` · `lag14: 1.02`.
+- **Delisting `-90%` penalty (`13` hits):** `SR 2.57 → 2.56` (`$753.5k → $739.0k`).
+- **Cost stress (`SUPER-X C1 live`):** `7bp: SR 3.04` · `20bp: 2.82 ($894k)` · **`50bp: 2.33 ($394k, DSR 99.6%)`** · `100bp/way: 1.50 ($100k)`.
+- **Broadness & non-luck proof:**
+  - `EX-ETH` (`P1` alone): **`SR 2.36 (2.49 / 2.22), $674k`** · **`EX-TOP5` (no BTC/ETH/BNB/SOL/XRP): `SR 2.20 (2.39 / 2.00), $511k`**.
+  - `Beta BTC = 0.053`, `Beta ETH = 0.051` · `EX-TOP-10-DAYS SR: 2.80` · `EX-TOP-20-DAYS SR: 2.59`.
+  - **Leave-One-Year-Out SR:** `2020:2.64 | 2021:2.93 | 2022:3.46 | 2023:3.00 | 2024:3.18 | 2025:2.93 | 2026:3.14`.
+  - **Forensic PnL (`P1_CLV_7T` / `3T`):** Long `+266.6%` / `+288.3%`, Short `+113.6%` / `+151.0%`, Long fund `+26.4%` / `+46.4%`, Short fund `+29.0%` / `+32.8%`, `dailyTO 10.4% / 14.3%`. Worst coin: `LUNAUSDT -17.8% / -20.4%`! Worst DD: `2022-05-01 → 2022-09-23 (-29.1%, 407d)`.
+- **Cleanly KILLED ideas (`Phase 16`):** `negFund (0.05..0.25)` (`H2 2.44 → 1.96..1.08`), `volPow 0.5 / 0.0 / semiVol`, `maxCoinSideFrac (0.15/0.25)`, `longSl -35%/-50%` wick (`2,464 / 960` false whipsaws).
+
+### 29.3 `V2G` Structural Upgrades — Verified Across BOTH `7Y` (`10k` Boot) AND `5.12M` Real `1m` (`bookDepth`)
+*Critical `1m` catch:* `SL+100%c` (daily-close short SL) beat `SL+100%w` on `7Y` daily bars (`SR 3.11 vs 3.08`), **but LOST on `5.12M` real `1m` bars (`+34.1% SR 1.68` vs `+35.3% SR 1.73`)** because intraday squeezes (`TAC`, `BLESS`) ran past `+100%` before UTC 00:00. Therefore live **`V2G`** keeps **intraday `mark` wick `SL+100%`**, NOT daily-close short SL!
+
+| Config (`SUPER-X`, actual live `C1 DROP50 48h` + `T1-10`, `M=2,120`) | `7Y` End (`CAGR`) | `DD` (`Cal`) | **`SR`** (`H1/H2`) | `6Y` `SR` | `10k` Boot (`P30` / `SRP5`) | `EX-ETH / lag2 / 50bp` | `1m` `LIM30 $10k / $1M` (`SL`) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `V1_LIVE (SL+60w, rv1.5%)` | `$1,275,813 (103.4%)` | `29.1% (3.56)` | `3.04 (3.24/2.78)` | `2.64` | `7.1% / 2.38` | `2.36 / 2.35 / 1.82` | `+34.4% (1.72) / +33.9% (1.70)` (`SL:6`) |
+| **`V2F (SL+100w, rv3%, minD 0.5%)`** | **`$1,545,367 (109.2%)`** | `28.2% (3.88)` | **`3.08 (3.29/2.82)`** | `2.70` | `6.7% / 2.43` | `2.40 / 2.43 / 1.95` | **`+35.3% (1.73) / +34.7% (1.71)` (`SL:3`)** |
+| **`V2G (V2F + longSL -50%c)` *(SHIPPED!)*** | **`$1,599,876 (110.3%)`** | **`21.1% (5.22)`** | **`3.15 (3.42/2.82)`** | **`2.78`** | **`0.7% / 2.54`** | **`2.50 / 2.49 / 1.99`** | **`+35.3% (1.73) / +34.7% (1.71)` (`SL:3, L:0`)** |
+| `V2C (SL+100c+150w, rv3%, minD.5%, lSL-50c)` | `$1,727,245 (112.7%)` | `20.5% (5.50)` | `3.19 (3.47/2.86)` | `2.83` | `0.6% / 2.58` | `2.54 / 2.55 / 2.04` | `+34.1% (1.68) / +33.5% (1.65)` *(rejected on `1m`!)* |
+| `V2C + DD-Brake (12%->0.6×)` *(16/16 plateau)* | `$1,606,186 (110.4%)` | `17.7% (6.24)` | `3.22 (3.53/2.86)` | `—` | `0.5% / 2.61` | `—` | `U1_SUPER_X2G` uses `V2G + 12% Brake` |
+
+- **Long close-SL plateau (`rv3%`, `SL+100w`, `minD 0.5%`, `P1` standalone):** `NONE: DD 22.6%, SR 2.63` · `-40%c: DD 19.3%, SR 2.65` · **`-50%c: DD 19.3%, SR 2.67 (2.85/2.49)`** (`top hits: EVAA, BTW, RIVER, BEAT, LAB, PIPPIN, SIREN, LUNA`) · **`-60%c: DD 19.3%, SR 2.68 (2.83/2.53)`** · `-70%c: DD 19.3%, SR 2.67`.
+- **Future-poisoning proof (`phase17b`):** `PASS (402/402 fills byte-identical before 2026-09-29)`.
+- **Wired live as isolated paper challengers (zero edits to existing `V1` sleeves / `U1_SUPER_X`):** `P1_CLV_7T_V2`, `P1_FAST_3T_V2` ([shadowWalletPerpCvd.js](file:///Users/tenebrisx/Downloads/token-scanner/src/backtest/shadowWalletPerpCvd.js)) + `U1_SUPER_X2` (`V2G`) and `U1_SUPER_X2G` (`V2G + 12% -> 0.6×` DD-Brake) ([shadowWalletU1.js](file:///Users/tenebrisx/Downloads/token-scanner/src/backtest/shadowWalletU1.js)). `97/97` tests passing.
+
+
+---
+
+## 30. Phases 18–19: `V2G` Destruction, Orthogonal 4th-Sleeve Hunt, Execution ML Honesty Check & `REPEG 30+30m` (`M_total = 2,180`)
+
+Executed via [phase18a_destroy_v2g_and_4th_sleeve_hunt.mjs](file:///Users/tenebrisx/.gemini/antigravity/brain/30534ddc-7aee-44d9-a10b-7fa18af18fa8/scratch/phase18a_destroy_v2g_and_4th_sleeve_hunt.mjs), [phase18b_exec_ml_vs_naive_lim30.mjs](file:///Users/tenebrisx/.gemini/antigravity/brain/30534ddc-7aee-44d9-a10b-7fa18af18fa8/scratch/phase18b_exec_ml_vs_naive_lim30.mjs), [phase19a_exec_repeg_and_ev_ml.mjs](file:///Users/tenebrisx/.gemini/antigravity/brain/30534ddc-7aee-44d9-a10b-7fa18af18fa8/scratch/phase19a_exec_repeg_and_ev_ml.mjs), and [phase19b_repeg_full_portfolio_1m.mjs](file:///Users/tenebrisx/.gemini/antigravity/brain/30534ddc-7aee-44d9-a10b-7fa18af18fa8/scratch/phase19b_repeg_full_portfolio_1m.mjs).
+
+### 30.1 `V2G` Stress Audit (`EX-LUNA`, `DD-Brake` Hysteresis & `Self-VolTarget`)
+- **`longSL -50%c` is nearly free tail insurance:** Across `580` exits w/ remaining bars, helped `285/580 (49.1%)`, saved `med 0.00%` (`P10 -27.5%`, `P90 +77.6%`), `mean +1,357.77%` (`EX-LUNA mean +28.13%`). **Without `LUNA`:** `P1 V2G w/ -50%c` = `$976,240, DD 18.6%, SR 2.68 (2.86/2.49)` vs `NO longSL` = `$1,046,806, DD 18.6%, SR 2.69 (2.88/2.50)` (`-0.01 SR` cost in normal markets, **`-7.1 pts DD` & `10×` lower `P30` when a `LUNA` hits!**).
+- **`DD-Brake` hysteresis on `V2G`:** `12%/6% → 0.6×` cut flips `18 → 6`, `$1,388,598 (+106.0%), DD 17.8%, Cal 5.94, SR 3.17 (3.47/2.82), P30 0.7%, SRP5 2.55`.
+- **`Self-VolTarget` risk-dial frontier (`V2G` portfolio realized 20d vol):**
+  - `PURE (no cap)`: `$1,623,047 (110.7%), DD 21.1%, Cal 5.24, SR 3.16 (3.44/2.82), P30 1.0%, SRP5 2.53`
+  - `VT 20%/yr`: `$889,330 (93.0%), DD 17.4%, Cal 5.35, SR 3.19 (3.44/2.86), P30 0.2%, SRP5 2.55`
+  - **`VT 15%/yr`**: **`$583,305 (81.4%), DD 14.6%, Cal 5.56, SR 3.22 (3.46/2.92), 6Y 2.88, P30 0.1%, SRP5 2.59`**
+
+### 30.2 Orthogonal 4th-Sleeve Alpha Hunt (`10` Families + Flipped-Sign Checks — ALL Cleanly KILLED!)
+Every candidate failed standalone `H1`/`H2`, `PO` (`0%` fund), `50bp`, or hurt `SUPER-X2`:
+- `A1 MAX20 (-)` (`SR -0.58`) / `MAX20 (+)` (`PO -0.17, 50bp -0.32`)
+- `A2 SKEW20 (-)` (`SR -0.92`) / `SKEW20 (+)` (`PO -0.16, 50bp -0.84`)
+- `A3 BAB beta30 (-)` (`SR -0.22`) · `A4 LOW_VOL20 (-)` (`SR -0.34`)
+- `A5 CARRY_FUND7 (-fund)` (`H1 +2.02 → H2 -0.36, 26:-61%` — regime death!)
+- `A6 RES_REV_3D (-)` (`SR -1.49`) / `MOM_3D (+)` (`PO +0.16, 50bp -2.32`) / `MOM_7D (+)` (`PO +0.14, 50bp -0.81`)
+- `A7 REL_VOL_FADE (-)` (`SR -1.29`) / `RV_SPIKE (+)` (`PO -0.46, 50bp -4.20`)
+- `A10 CVD_PERSIST 15%` (`V2G SR 2.67 → 2.44`)
+- **`T1_LS_50` (majors long/short):** `rho(V2G)` flipped **`-0.116 → +0.118`**, cutting `SUPER-X2` `SR 3.16 → 2.85`! Kept `T1_LONG_50` (`T1_LONG_ENS 20/50/100` also trailed `3.16 → 3.12`).
+
+### 30.3 Execution ML Honesty Verdict (`39,120` Real `bookDepth` Orders) & **`REPEG 30+30m` Discovery**
+- **Two ML routers tested strictly OOS (`Jul 15 → Oct 15` train, `24h` purge, `Oct 16 → Dec 25` `17,000` real orders):**
+  - `P(fill)` Logistic (`AUC 0.882`, `Brier 0.05488` vs `0.13066`): **`+0.000 bp` vs `ALWAYS LIM 30m`** (`>= 0.70..0.95` were `-0.015` to `-8.096 bp` worse!).
+  - Two-stage `EV-ML` Ridge (`E[savedBps] >= 0`): **`21.48 bp` (`-0.343 bp` WORSE than `ALWAYS LIM 30m`!)**.
+  - **Honest decision:** Do **NOT** put an ML router in front of `LIMIT 30m` on `3–7d` holds!
+- **Parameter-free `REPEG 30+30m` / `REPEG 30+30+60m` (same `0 bp` touch post-only, re-peg once or twice with honest drift charging vs original `ref`):**
+  - **4h-sampled OOS (`17,000` orders):** `$10k`: `fill 85.4% → 90.3%`, cost `21.14 → 20.49 bp` (`-0.65 bp`, `-13.01 bp` vs taker) · `$100k`: cost `49.30 → 45.44 bp` (**`-3.86 bp`, `-75.72 bp` vs taker**).
+  - **Full `V2G` portfolio on `5.12M` `1m` `bookDepth` (`00:00Z` rebalances, `PASS 402/402` poison check):**
+    - `$10k`: `MKT $13,384 (1.68)` · `LIM30 $13,528 (1.73, 94.1%)` · **`REPEG 30+30m $13,538 (1.73, 99.7%)`**
+    - `$100k`: `MKT $132,186 (1.61)` · `LIM30 $135,181 (1.72, 94.1%)` · **`REPEG 30+30m $135,352 (1.73, 99.7%)`** (`+$171` vs `LIM30`, `+$3,166` vs `MKT`)
+    - `$1M`: `MKT $1,217,481 (1.20)` · `LIM30 $1,346,827 (1.71, 94.1%)` · **`REPEG 30+30m $1,353,463 (1.73, 99.7%)`** · **`REPEG 30+30+60m $1,353,543 (1.73, 99.9%)`** (**`+$6,716` vs `LIM30`, `+$136,062` vs `MKT`**).
+  - *Queue-priority caveat:* `1m` OHLC bars cannot model resting FIFO queue depth at `$1M`; real thin-alt orders need slicing (`TWAP`/iceberg) and won't fill at `99.9%` — current live small-size `Lim30` batch is **`25/26 = 96.2%`**.
+  - Added optional additive `repegMax` support (default `0`, preserving pure `LIM 30m` baseline!) to [limitExecutionSim.js](file:///Users/tenebrisx/Downloads/token-scanner/src/engine/limitExecutionSim.js) with honest drift charging vs original `takerRefPrice`.

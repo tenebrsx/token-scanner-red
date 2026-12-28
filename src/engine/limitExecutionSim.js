@@ -51,6 +51,8 @@ export function enqueueLimitShadowOrder(ledger, {
   takerFeeBps = 5,
   makerFeeBps = 2,
   windowMs = LIMIT_SHADOW_WINDOW_MS,
+  repegMax = 0,
+  repegWindowMs = LIMIT_SHADOW_WINDOW_MS,
   nowMs = Date.now()
 } = {}) {
   if (!ledger || !symbol || !execInfo?.ok || !(execInfo.limitPostOnlyPrice > 0) || !(execInfo.mid > 0)) {
@@ -76,6 +78,9 @@ export function enqueueLimitShadowOrder(ledger, {
     takerImpactBps: Number(takerImpactBps.toFixed(2)),
     takerFeeBps,
     makerFeeBps,
+    repegMax: Math.max(0, Number(repegMax || 0)),
+    repegCount: 0,
+    repegWindowMs: Math.max(60_000, Number(repegWindowMs || windowMs)),
     placedAtMs: nowMs,
     expiresAtMs: nowMs + windowMs,
     status: 'PENDING'
@@ -88,9 +93,9 @@ export function enqueueLimitShadowOrder(ledger, {
  * Advances pending shadow orders against live venue-pinned quotes.
  */
 export function tickLimitShadowOrders(ledger, liveByVenue = {}, liveBySym = {}, { nowMs = Date.now() } = {}) {
-  if (!ledger?.pending?.length) return { filled: 0, expired: 0, stillPending: 0 };
+  if (!ledger?.pending?.length) return { filled: 0, expired: 0, repegged: 0, stillPending: 0 };
   const keep = [];
-  let filled = 0, expired = 0;
+  let filled = 0, expired = 0, repegged = 0;
 
   for (const ord of ledger.pending) {
     const vRow = liveByVenue?.[ord.symbol]?.[ord.source];
@@ -100,15 +105,18 @@ export function tickLimitShadowOrders(ledger, liveByVenue = {}, liveBySym = {}, 
     const touched = px > 0 && (isBuy ? px <= ord.touchPrice : px >= ord.touchPrice);
 
     if (touched) {
-      // Maker fill: 2 bp fee, 0 bp slip; compare vs immediate taker (takerFee + takerImpact)
-      const savedBps = (ord.takerFeeBps + ord.takerImpactBps) - ord.makerFeeBps;
+      // Maker fill: 2 bp fee; honestly deduct any drift incurred if order was re-pegged vs original takerRefPrice!
+      const repegDriftBps = (ord.repegCount > 0 && ord.takerRefPrice > 0)
+        ? (isBuy ? ((ord.limitPrice / ord.takerRefPrice) - 1) * 10_000 : (1 - (ord.limitPrice / ord.takerRefPrice)) * 10_000)
+        : 0;
+      const savedBps = (ord.takerFeeBps + ord.takerImpactBps) - (ord.makerFeeBps + repegDriftBps);
       const savedUsd = ord.notionalUsd * (savedBps / 10_000);
       const closed = {
         ...ord,
         status: 'MAKER_FILL',
         fillPrice: ord.limitPrice,
         fillFeeBps: ord.makerFeeBps,
-        adverseDriftBps: 0,
+        adverseDriftBps: Number(repegDriftBps.toFixed(2)),
         savedBps: Number(savedBps.toFixed(2)),
         savedUsd: Number(savedUsd.toFixed(4)),
         filledAtMs: nowMs
@@ -118,6 +126,18 @@ export function tickLimitShadowOrders(ledger, liveByVenue = {}, liveBySym = {}, 
       ledger.totals.sumSavedBps += savedBps;
       ledger.totals.totalSavedUsd += savedUsd;
       filled++;
+    } else if (nowMs >= ord.expiresAtMs && (ord.repegCount || 0) < (ord.repegMax || 0) && px > 0) {
+      // Re-peg post-only quote to live price while preserving original `takerRefPrice` for honest drift accounting
+      const nextCount = (ord.repegCount || 0) + 1;
+      const nextTouch = isBuy ? px * 0.9998 : px * 1.0002;
+      keep.push({
+        ...ord,
+        limitPrice: px,
+        touchPrice: Number(nextTouch.toPrecision(8)),
+        repegCount: nextCount,
+        expiresAtMs: nowMs + (ord.repegWindowMs || LIMIT_SHADOW_WINDOW_MS)
+      });
+      repegged++;
     } else if (nowMs >= ord.expiresAtMs) {
       // Unfilled fallback at +30m: explicitly charge REAL adverse drift vs takerRefPrice!
       const ref = ord.takerRefPrice || px || ord.limitPrice;
@@ -151,7 +171,7 @@ export function tickLimitShadowOrders(ledger, liveByVenue = {}, liveBySym = {}, 
 
   ledger.pending = keep;
   if (ledger.history.length > MAX_HISTORY) ledger.history = ledger.history.slice(0, MAX_HISTORY);
-  return { filled, expired, stillPending: keep.length };
+  return { filled, expired, repegged, stillPending: keep.length };
 }
 
 export function summarizeLimitShadow(ledger) {

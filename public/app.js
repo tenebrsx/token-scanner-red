@@ -30,6 +30,8 @@ let latestPaperCardP1Raw = null;
 let latestPaperCardP1 = null;
 let latestPaperCardU1 = null;
 let latestPaperCardU1Raw = null;
+let latestAuditReport = null;
+let latestMlSnap = null;
 let activeP1Sleeve = 'P1_HYB_GATESPOT';
 let activeU1Book = 'U1_SUPER_X';
 let manualWatchlistData = { items: [], dismissed: [] };
@@ -1003,7 +1005,16 @@ function renderActiveWalletDetails() {
           ? ` · Lim30 ${ls.makerFills}/${ls.totalClosed} (${ls.makerFillRatePct}%) ${ls.avgSavedBps >= 0 ? '+' : ''}${ls.avgSavedBps}bp${ls.pendingCount ? ` (${ls.pendingCount}p)` : ''}`
           : ` · Lim30 ${ls.pendingCount} pend`)
         : '';
-      $('p1SleeveSub').innerHTML = `${fmtSl('P1_SMART_S3', 'S3')} · ${fmtSl('P1_HYB_GATESPOT', 'Hyb')} · ${fmtSl('P1_LIVE_NONBIN', 'Live')} · ${fmtSl('P1_CROWD_BLEND', 'Crowd')} · ${fmtSl('P1_HYB_NOBH', 'noBH')} · ${fmtSl('P1_FAST_Q10_3T', '3T')} · ${fmtSl('P1_CLV_BLEND', 'CLV')} · ${fmtSl('P1_FAST_Q10_3T_CLV', '3T-CLV')} · Pool ${latestPaperCardP1Raw.lastPoolCount || 0} (S3:${cov.s3 || 0} G:${cov.gate || 0} O:${cov.okx || 0} Sp:${cov.spot || 0} LSR:${cov.retailLs || 0} FC:${cov.fundingClocks || 0})${execTxt}${limTxt}${dlTxt} · ${refText}`;
+      const lr = latestPaperCardP1Raw.limitRepegShadow;
+      const rpgTxt = lr && (lr.pendingCount > 0 || lr.totalClosed > 0)
+        ? (lr.totalClosed > 0
+          ? ` · Rpg ${lr.makerFills}/${lr.totalClosed} (${lr.makerFillRatePct}%) ${lr.avgSavedBps >= 0 ? '+' : ''}${lr.avgSavedBps}bp${lr.pendingCount ? ` (${lr.pendingCount}p)` : ''}`
+          : ` · Rpg ${lr.pendingCount}p`)
+        : '';
+      const mlTxt = latestMlSnap
+        ? ` · <span title="Execution ML ${latestMlSnap.execRows || 0}/${latestMlSnap.minRowsReady || 500} · Meta ML ${latestMlSnap.tradeRows || 0}/${latestMlSnap.minRowsReady || 500}">ML ${latestMlSnap.execRows || 0}/${latestMlSnap.minRowsReady || 500}</span>`
+        : '';
+      $('p1SleeveSub').innerHTML = `${fmtSl('P1_SMART_S3', 'S3')} · ${fmtSl('P1_HYB_GATESPOT', 'Hyb')} · ${fmtSl('P1_LIVE_NONBIN', 'Live')} · ${fmtSl('P1_CROWD_BLEND', 'Crowd')} · ${fmtSl('P1_HYB_NOBH', 'noBH')} · ${fmtSl('P1_FAST_Q10_3T', '3T')} · ${fmtSl('P1_CLV_BLEND', 'CLV')} · ${fmtSl('P1_FAST_Q10_3T_CLV', '3T-CLV')} · ${fmtSl('P1_CLV_7T_V2', '7v2')} · ${fmtSl('P1_FAST_3T_V2', '3v2')} · Pool ${latestPaperCardP1Raw.lastPoolCount || 0} (S3:${cov.s3 || 0} G:${cov.gate || 0} O:${cov.okx || 0} Sp:${cov.spot || 0} LSR:${cov.retailLs || 0} FC:${cov.fundingClocks || 0})${execTxt}${limTxt}${rpgTxt}${mlTxt}${dlTxt} · ${refText}`;
     } else {
       p1Bar.classList.add('hidden');
     }
@@ -1022,7 +1033,11 @@ function renderActiveWalletDetails() {
         const cls = b.equity > 10000 ? 'pos' : b.equity < 10000 ? 'neg' : '';
         return `${lbl} <strong class="${cls}">$${Number(b.equity).toFixed(0)}</strong>`;
       };
-      $('u1SleeveSub').innerHTML = `${fmtBk('U1_SUPER_D', 'SUPER-D')} · ${fmtBk('U1_SUPER_G', 'SUPER-G')} · ${fmtBk('U1_SUPER_X', 'SUPER-X')} · ${fmtBk('U1_BAL_LEGACY', 'BAL-leg')} · Switch fee 7bp · Hard cap ≤1.0×`;
+      const aud = latestAuditReport;
+      const audCls = aud?.verdict === 'PASS' ? 'pos' : (aud?.verdict === 'FAIL' ? 'neg' : '');
+      const audTip = aud?.digest ? String(aud.digest).replace(/"/g, '&quot;') : '';
+      const audTxt = aud?.verdict ? ` · <span class="${audCls}" title="${audTip}">Audit ${aud.verdict}</span>` : '';
+      $('u1SleeveSub').innerHTML = `${fmtBk('U1_SUPER_X', 'SUPER-X')} · ${fmtBk('U1_SUPER_X2', 'X2')} · ${fmtBk('U1_SUPER_X2G', 'X2G')} · ${fmtBk('U1_SUPER_G', 'SUPER-G')} · ${fmtBk('U1_SUPER_D', 'SUPER-D')} · ${fmtBk('U1_BAL_LEGACY', 'BAL-leg')} · Switch fee 7bp · Hard cap ≤1.0×${audTxt}`;
     } else {
       u1Bar.classList.add('hidden');
     }
@@ -1041,9 +1056,9 @@ function renderActiveWalletDetails() {
     notionalUsd: 300
   };
   const label = isU1
-    ? `Wallet U1 · ${card.bookLabel || 'SUPER-D 20/20'} (Paper-Only · <=1.0x · ${card.bookId === 'U1_SUPER_X' ? '7Y ~$1.26M · SR 2.98 · 23/24 roll12m+' : card.bookId === 'U1_SUPER_G' ? '7Y $999,643 · SR 2.80 · DSR 100.0%' : card.bookId === 'U1_BAL_LEGACY' ? '7Y $422,237 · SR 2.37 · DSR 99.6%' : '7Y $867,289 · SR 2.70 · DSR 100.0%'}): ${card.cascadeBook || 'C3'} cascade (≤${Math.round((card.c3ReserveMax ?? 0.2) * 100)}%) + T1 Liquid-10 SMA50 (≤${Math.round((card.t1CapMax ?? 0.2) * 100)}%) + ${card.p1Label || 'P1 ENS 50/50'} · 7bp switch fee${card.health ? ` · Health ${card.health.status}${card.health.realizedSr != null ? ` (SR ${card.health.realizedSr})` : ` (${card.health.days}/${card.health.minDays}d)`}` : ''}`
+    ? `Wallet U1 · ${card.bookLabel || 'SUPER-D 20/20'} (Paper-Only · <=1.0x · ${card.bookId === 'U1_SUPER_X2G' ? '7Y ~$1.6M · DD ~18% · Cal ~6.2 · 12% Brake' : card.bookId === 'U1_SUPER_X2' ? '7Y $1.60M · DD 21.1% · SR 3.15 · P30 0.7%' : card.bookId === 'U1_SUPER_X' ? '7Y $1.28M · DD 29.1% · SR 3.04 · LIVE C1 DROP50' : card.bookId === 'U1_SUPER_G' ? '7Y $1.14M · DD 24.9% · SR 2.91 · LIVE C3 LIQ20' : card.bookId === 'U1_BAL_LEGACY' ? '7Y $422,237 · SR 2.37 · DSR 99.6%' : '7Y $867,289 · SR 2.70 · DSR 100.0%'}): ${card.cascadeBook || 'C3'} cascade (≤${Math.round((card.c3ReserveMax ?? 0.2) * 100)}%) + T1 Liquid-10 SMA50 (≤${Math.round((card.t1CapMax ?? 0.2) * 100)}%) + ${card.p1Label || 'P1 ENS 50/50'} · 7bp switch fee${card.health ? ` · Health ${card.health.status}${card.health.realizedSr != null ? ` (SR ${card.health.realizedSr})` : ` (${card.health.days}/${card.health.minDays}d)`}` : ''}`
     : isP1
-    ? `Wallet P1 (${card.sleeveLabel || activeP1Sleeve} · Paper-Only · <=1.0x · ${card.sleeveId === 'P1_FAST_Q10_3T' || card.sleeveId === 'P1_FAST_Q10_3T_CLV' ? '3T q10% no-BH' : card.sleeveId === 'P1_HYB_NOBH' || card.sleeveId === 'P1_CLV_BLEND' ? '7T q15% no-BH' : '7T q15% + BTC Hedge'}): Top-75 active perps · Multi-EWM(3/7/21d) MAD RobZ(±4.0)${card.sleeveId === 'P1_CLV_BLEND' || card.sleeveId === 'P1_FAST_Q10_3T_CLV' ? ' + CLV 85/15' : ''} + √|z| + adv^0.25 + InvVol + PeakDef(-5%) + ChopExit + BTC VolCap(${Math.round((card.lastBtcVolScale ?? 1) * 100)}%) · net β ${Number(card.lastNetBeta ?? 0).toFixed(2)} · SL+60% · 14bps RT`
+    ? `Wallet P1 (${card.sleeveLabel || activeP1Sleeve} · Paper-Only · <=1.0x · ${card.sleeveId === 'P1_FAST_Q10_3T' || card.sleeveId === 'P1_FAST_Q10_3T_CLV' || card.sleeveId === 'P1_FAST_3T_V2' ? '3T q10% no-BH' : card.sleeveId === 'P1_HYB_NOBH' || card.sleeveId === 'P1_CLV_BLEND' || card.sleeveId === 'P1_CLV_7T_V2' ? '7T q15% no-BH' : '7T q15% + BTC Hedge'}): Top-75 active perps · Multi-EWM(3/7/21d) MAD RobZ(±4.0)${card.sleeveId === 'P1_CLV_BLEND' || card.sleeveId === 'P1_FAST_Q10_3T_CLV' || card.sleeveId === 'P1_CLV_7T_V2' || card.sleeveId === 'P1_FAST_3T_V2' ? ' + CLV 85/15' : ''} + √|z| + adv^0.25 + InvVol(${card.sleeveId === 'P1_CLV_7T_V2' || card.sleeveId === 'P1_FAST_3T_V2' ? 'rv3%' : 'rv1.5%'}) + PeakDef(-5%) + ChopExit + BTC VolCap(${Math.round((card.lastBtcVolScale ?? 1) * 100)}%) · net β ${Number(card.lastNetBeta ?? 0).toFixed(2)} · ${card.sleeveId === 'P1_CLV_7T_V2' || card.sleeveId === 'P1_FAST_3T_V2' ? 'SL+100w/-50c · minD 0.5%' : 'SL+60%'} · 14bps RT`
     : isR1
     ? `Wallet R1 (RM50_7T Residual Momentum · Paper-Only · 4/4 Blind WF): Top-50 liquid perps · 30d β-adj [t-21..t-2] vs BTC · 7 daily tranches · 10L/10S · short SL+60% · 14bps RT`
     : isT1
@@ -1702,7 +1717,9 @@ const P1_SLEEVE_LABELS = {
   P1_HYB_NOBH: ['Hybrid no-BH', 'Hyb-noBH'],
   P1_FAST_Q10_3T: ['Fast 3T q10', '3T-q10'],
   P1_CLV_BLEND: ['CLV 85/15 7T', 'CLV-7T'],
-  P1_FAST_Q10_3T_CLV: ['Fast 3T CLV', '3T-CLV']
+  P1_FAST_Q10_3T_CLV: ['Fast 3T CLV', '3T-CLV'],
+  P1_CLV_7T_V2: ['CLV 7T V2G', 'CLV-7v2'],
+  P1_FAST_3T_V2: ['Fast 3T V2G', '3T-v2']
 };
 
 function normalizeWalletP1(raw, sleeveId = activeP1Sleeve) {
@@ -1932,7 +1949,7 @@ async function fetchPaperScorecard() {
   if (paperInFlight) return;
   paperInFlight = true;
   try {
-    const [resA, resB, resC, resC1m, resD, resD1m, resE, resE1m, resEMan, resM, resS, resS2, resK, resC1, resT1, resR1, resP1, resU1] = await Promise.all([
+    const [resA, resB, resC, resC1m, resD, resD1m, resE, resE1m, resEMan, resM, resS, resS2, resK, resC1, resT1, resR1, resP1, resU1, resAudit, resMl] = await Promise.all([
       fetch('/api/paper', { cache: 'no-store' }),
       fetch('/api/paper/b', { cache: 'no-store' }),
       fetch('/api/paper/c', { cache: 'no-store' }),
@@ -1950,7 +1967,9 @@ async function fetchPaperScorecard() {
       fetch('/api/paper/trend', { cache: 'no-store' }),
       fetch('/api/paper/resmom', { cache: 'no-store' }),
       fetch('/api/paper/perpcvd', { cache: 'no-store' }),
-      fetch('/api/paper/u1', { cache: 'no-store' })
+      fetch('/api/paper/u1', { cache: 'no-store' }),
+      fetch('/api/paper/audit', { cache: 'no-store' }).catch(() => null),
+      fetch('/api/ml/dataset', { cache: 'no-store' }).catch(() => null)
     ]);
     latestPaperCardA = await resA.json();
     latestPaperCardB = await resB.json();
@@ -1972,6 +1991,8 @@ async function fetchPaperScorecard() {
     latestPaperCardP1 = latestPaperCardP1Raw ? normalizeWalletP1(latestPaperCardP1Raw, activeP1Sleeve) : null;
     latestPaperCardU1Raw = resU1.ok ? await resU1.json() : null;
     latestPaperCardU1 = latestPaperCardU1Raw ? normalizeWalletU1(latestPaperCardU1Raw, activeU1Book) : null;
+    latestAuditReport = resAudit?.ok ? await resAudit.json() : latestAuditReport;
+    latestMlSnap = resMl?.ok ? await resMl.json() : latestMlSnap;
 
     $('paperBadge').textContent = String((latestPaperCardA.openCount || 0) + (latestPaperCardA.closedCount || 0));
     $('walletBBadge').textContent = String((latestPaperCardB.openCount || 0) + (latestPaperCardB.closedCount || 0));

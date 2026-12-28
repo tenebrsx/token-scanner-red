@@ -83,18 +83,22 @@ export const P1_SLEEVES = [
   'P1_HYB_NOBH',
   'P1_FAST_Q10_3T',
   'P1_CLV_BLEND',
-  'P1_FAST_Q10_3T_CLV'
+  'P1_FAST_Q10_3T_CLV',
+  'P1_CLV_7T_V2',
+  'P1_FAST_3T_V2'
 ];
 
 export const P1_SLEEVE_META = {
-  P1_SMART_S3:        { tranches: 7, quantileFrac: 0.15, betaHedge: true,  clvWeight: 0,    label: 'S3 anchor',        shortLabel: 'S3' },
-  P1_HYB_GATESPOT:    { tranches: 7, quantileFrac: 0.15, betaHedge: true,  clvWeight: 0,    label: 'Hybrid Gate+Spot', shortLabel: 'Hybrid' },
-  P1_LIVE_NONBIN:     { tranches: 7, quantileFrac: 0.15, betaHedge: true,  clvWeight: 0,    label: 'Live non-Binance', shortLabel: 'Live' },
-  P1_CROWD_BLEND:     { tranches: 7, quantileFrac: 0.15, betaHedge: true,  clvWeight: 0,    label: 'Crowd blend',      shortLabel: 'Crowd' },
-  P1_HYB_NOBH:        { tranches: 7, quantileFrac: 0.15, betaHedge: false, clvWeight: 0,    label: 'Hybrid no-BH',     shortLabel: 'Hyb-noBH' },
-  P1_FAST_Q10_3T:     { tranches: 3, quantileFrac: 0.10, betaHedge: false, clvWeight: 0,    label: 'Fast 3T q10',      shortLabel: '3T-q10' },
-  P1_CLV_BLEND:       { tranches: 7, quantileFrac: 0.15, betaHedge: false, clvWeight: 0.15, label: 'CLV 85/15 7T',     shortLabel: 'CLV-7T' },
-  P1_FAST_Q10_3T_CLV: { tranches: 3, quantileFrac: 0.10, betaHedge: false, clvWeight: 0.15, label: 'Fast 3T CLV',      shortLabel: '3T-CLV' }
+  P1_SMART_S3:        { tranches: 7, quantileFrac: 0.15, betaHedge: true,  clvWeight: 0,    rvFloorPct: 1.5, shortSlPct: 60,  longCloseSlPct: 0,  minDeltaW: 0,     label: 'S3 anchor',        shortLabel: 'S3' },
+  P1_HYB_GATESPOT:    { tranches: 7, quantileFrac: 0.15, betaHedge: true,  clvWeight: 0,    rvFloorPct: 1.5, shortSlPct: 60,  longCloseSlPct: 0,  minDeltaW: 0,     label: 'Hybrid Gate+Spot', shortLabel: 'Hybrid' },
+  P1_LIVE_NONBIN:     { tranches: 7, quantileFrac: 0.15, betaHedge: true,  clvWeight: 0,    rvFloorPct: 1.5, shortSlPct: 60,  longCloseSlPct: 0,  minDeltaW: 0,     label: 'Live non-Binance', shortLabel: 'Live' },
+  P1_CROWD_BLEND:     { tranches: 7, quantileFrac: 0.15, betaHedge: true,  clvWeight: 0,    rvFloorPct: 1.5, shortSlPct: 60,  longCloseSlPct: 0,  minDeltaW: 0,     label: 'Crowd blend',      shortLabel: 'Crowd' },
+  P1_HYB_NOBH:        { tranches: 7, quantileFrac: 0.15, betaHedge: false, clvWeight: 0,    rvFloorPct: 1.5, shortSlPct: 60,  longCloseSlPct: 0,  minDeltaW: 0,     label: 'Hybrid no-BH',     shortLabel: 'Hyb-noBH' },
+  P1_FAST_Q10_3T:     { tranches: 3, quantileFrac: 0.10, betaHedge: false, clvWeight: 0,    rvFloorPct: 1.5, shortSlPct: 60,  longCloseSlPct: 0,  minDeltaW: 0,     label: 'Fast 3T q10',      shortLabel: '3T-q10' },
+  P1_CLV_BLEND:       { tranches: 7, quantileFrac: 0.15, betaHedge: false, clvWeight: 0.15, rvFloorPct: 1.5, shortSlPct: 60,  longCloseSlPct: 0,  minDeltaW: 0,     label: 'CLV 85/15 7T',     shortLabel: 'CLV-7T' },
+  P1_FAST_Q10_3T_CLV: { tranches: 3, quantileFrac: 0.10, betaHedge: false, clvWeight: 0.15, rvFloorPct: 1.5, shortSlPct: 60,  longCloseSlPct: 0,  minDeltaW: 0,     label: 'Fast 3T CLV',      shortLabel: '3T-CLV' },
+  P1_CLV_7T_V2:       { tranches: 7, quantileFrac: 0.15, betaHedge: false, clvWeight: 0.15, rvFloorPct: 3.0, shortSlPct: 100, longCloseSlPct: 50, minDeltaW: 0.005, label: 'CLV 7T V2G',       shortLabel: 'CLV-7v2' },
+  P1_FAST_3T_V2:      { tranches: 3, quantileFrac: 0.10, betaHedge: false, clvWeight: 0.15, rvFloorPct: 3.0, shortSlPct: 100, longCloseSlPct: 50, minDeltaW: 0.005, label: 'Fast 3T V2G',      shortLabel: '3T-v2' }
 };
 
 const mean = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0);
@@ -145,6 +149,7 @@ function emptyStore() {
     lastExecTelemetry: null,
     lastDislocations: [],
     limitShadow: emptyLimitShadow(),
+    limitRepegShadow: emptyLimitShadow(),
     lastError: null,
     sleeves
   };
@@ -170,7 +175,13 @@ export async function loadP1Store(storePath = DEFAULT_STORE_PATH) {
       dailyLog: Array.isArray(sp.dailyLog) ? sp.dailyLog : []
     };
   }
-  return { ...base, ...parsed, limitShadow: normalizeLimitShadow(parsed.limitShadow), sleeves };
+  return {
+    ...base,
+    ...parsed,
+    limitShadow: normalizeLimitShadow(parsed.limitShadow),
+    limitRepegShadow: normalizeLimitShadow(parsed.limitRepegShadow),
+    sleeves
+  };
 }
 
 export async function saveP1Store(store, storePath = DEFAULT_STORE_PATH) {
@@ -180,14 +191,14 @@ export async function saveP1Store(store, storePath = DEFAULT_STORE_PATH) {
 /**
  * Pure helper: computes daily realized vol % from close array (trailing 20 returns).
  */
-export function computeRv20Pct(closes = []) {
+export function computeRv20Pct(closes = [], rvFloorPct = 1.5) {
   const rets = [];
   const start = Math.max(1, closes.length - 20);
   for (let i = start; i < closes.length; i++) {
     if (closes[i - 1] > 0 && closes[i] > 0) rets.push(Math.log(closes[i] / closes[i - 1]));
   }
-  if (rets.length < 10) return 5.0;
-  return Math.max(1.5, std(rets) * 100);
+  if (rets.length < 10) return Math.max(rvFloorPct, 5.0);
+  return Math.max(rvFloorPct, std(rets) * 100);
 }
 
 /**
@@ -230,6 +241,7 @@ export function computeP1Rankings(rows = [], dayList = [], {
   advPow = P1_CONFIG.advPow,
   rev3dWeight = P1_CONFIG.rev3dWeight,
   clvWeight = 0,
+  rvFloorPct = 1.5,
   btcCloses = [],
   btcPrice = 0,
   prevLongSyms = [],
@@ -347,7 +359,7 @@ export function computeP1Rankings(rows = [], dayList = [], {
       ? Math.max(-0.35, Math.min(0.35, -Math.log(r.lsrAccount) * retailFadeWeight))
       : 0;
     const score = sigVal + rfAdj;
-    const rv20Pct = computeRv20Pct(r.closes || []);
+    const rv20Pct = computeRv20Pct(r.closes || [], rvFloorPct);
     const beta = computeBetaVsBtc(r.closes || [], btcCloses);
     const closes = r.closes || [];
     const cNow = closes.at(-1) || r.price;
@@ -487,12 +499,20 @@ export function computeP1Rankings(rows = [], dayList = [], {
 export function stepP1Daily(sleeve, ranking, {
   dayMs,
   closePricesBySym = {},
-  nowMs = Date.now()
+  nowMs = Date.now(),
+  shortSlPct = null,
+  longCloseSlPct = null,
+  minDeltaW = null
 } = {}) {
   if (!ranking?.ready) return { rotated: false, reason: 'NOT_READY' };
   if (sleeve.lastCloseDayMs && dayMs <= sleeve.lastCloseDayMs) {
     return { rotated: false, reason: 'ALREADY_ROTATED' };
   }
+
+  const slMeta = P1_SLEEVE_META[sleeve.id] || {};
+  const effShortSlPct = shortSlPct ?? slMeta.shortSlPct ?? P1_CONFIG.shortSlPct;
+  const effLongCloseSlPct = longCloseSlPct ?? slMeta.longCloseSlPct ?? 0;
+  const effMinDeltaW = minDeltaW ?? slMeta.minDeltaW ?? 0;
 
   const trCount = sleeve.tranches.length;
   const slot = Math.floor(dayMs / DAY_MS) % trCount;
@@ -500,28 +520,29 @@ export function stepP1Daily(sleeve, ranking, {
   const prevW = new Map();
   let realizedDelta = 0;
 
-  // 1. Early chop-decay check on OTHER active tranches (cut underwater leg when pcvdRank crosses 0.50)
+  // 1. Early chop-decay & daily-close long collapse guard (`SL-50%C`) on OTHER active tranches
   let chopExits = 0;
   for (const ot of sleeve.tranches) {
     if (!ot.active || ot.id === slot) continue;
     for (const leg of ot.legs) {
       if (leg.stopped) continue;
       const px = closePricesBySym[leg.symbol] || leg.livePrice || leg.entryPrice;
-      const rk = ranking.rankBySym?.[leg.symbol];
-      if (!Number.isFinite(rk) || !(px > 0)) continue;
+      if (!(px > 0)) continue;
       const uRet = leg.side === 'LONG' ? (px / leg.entryPrice - 1) : (1 - px / leg.entryPrice);
-      const decayed = uRet < -0.01 && ((leg.side === 'LONG' && rk < 0.50) || (leg.side === 'SHORT' && rk > 0.50));
-      if (decayed) {
+      const longCollapse = effLongCloseSlPct > 0 && leg.side === 'LONG' && px <= leg.entryPrice * (1 - effLongCloseSlPct / 100);
+      const rk = ranking.rankBySym?.[leg.symbol];
+      const decayed = !longCollapse && Number.isFinite(rk) && uRet < -0.01 && ((leg.side === 'LONG' && rk < 0.50) || (leg.side === 'SHORT' && rk > 0.50));
+      if (longCollapse || decayed) {
         const pnl = leg.notionalUsd * uRet;
         const fee = leg.notionalUsd * (P1_CONFIG.oneWayBps / 10_000);
         realizedDelta += pnl - fee;
         sleeve.totalFeesUsd += fee;
         sleeve.realizedPriceUsd += pnl - fee;
-        sleeve.chopExitCount = (sleeve.chopExitCount || 0) + 1;
-        chopExits++;
+        if (decayed) { sleeve.chopExitCount = (sleeve.chopExitCount || 0) + 1; chopExits++; }
+        if (longCollapse) { sleeve.longSlCount = (sleeve.longSlCount || 0) + 1; }
         leg.stopped = true;
         sleeve.closedLog.unshift({
-          id: `${sleeve.id}-${leg.symbol}-${dayMs}-C`,
+          id: `${sleeve.id}-${leg.symbol}-${dayMs}-${longCollapse ? 'LSL' : 'C'}`,
           trancheId: ot.id,
           symbol: leg.symbol,
           side: leg.side,
@@ -530,7 +551,13 @@ export function stepP1Daily(sleeve, ranking, {
           exitPrice: px,
           entryTime: leg.openedAt,
           exitTime: new Date(nowMs).toISOString(),
-          exitReason: 'CHOP_EXIT',
+          exitReason: longCollapse ? `SL-${effLongCloseSlPct}%C` : 'CHOP_EXIT',
+          pcvdRank: leg.pcvdRank ?? null,
+          rv20Pct: leg.rv20Pct ?? null,
+          beta: leg.beta ?? 1.0,
+          lsrAccount: leg.lsrAccount ?? null,
+          notionalUsd: leg.notionalUsd ?? null,
+          isBetaHedge: Boolean(leg.isBetaHedge),
           pricePnlUsd: Number((pnl - fee).toFixed(2)),
           fundingPnlUsd: Number((leg.fundEarnedUsd || 0).toFixed(2)),
           netPnlUsd: Number((pnl - fee + (leg.fundEarnedUsd || 0)).toFixed(2)),
@@ -561,6 +588,12 @@ export function stepP1Daily(sleeve, ranking, {
         entryTime: leg.openedAt,
         exitTime: new Date(nowMs).toISOString(),
         exitReason: trCount === 3 ? 'ROTATE_3D' : 'ROTATE_7D',
+        pcvdRank: leg.pcvdRank ?? null,
+        rv20Pct: leg.rv20Pct ?? null,
+        beta: leg.beta ?? 1.0,
+        lsrAccount: leg.lsrAccount ?? null,
+        notionalUsd: leg.notionalUsd ?? null,
+        isBetaHedge: Boolean(leg.isBetaHedge),
         pricePnlUsd: Number(pnl.toFixed(2)),
         fundingPnlUsd: Number((leg.fundEarnedUsd || 0).toFixed(2)),
         netPnlUsd: Number((pnl + (leg.fundEarnedUsd || 0)).toFixed(2)),
@@ -572,12 +605,20 @@ export function stepP1Daily(sleeve, ranking, {
   const slotCapital = (sleeve.equity + realizedDelta) / trCount;
   const newLegs = [];
   const newW = new Map();
+  const minDeltaUsd = effMinDeltaW > 0 ? effMinDeltaW * Math.max(0, sleeve.equity + realizedDelta) : 0;
   const pickList = [...ranking.longs, ...ranking.shorts, ...(ranking.btcHedge ? [ranking.btcHedge] : [])];
   for (const x of pickList) {
     const entryPrice = closePricesBySym[x.symbol] || x.price;
     if (!(entryPrice > 0)) continue;
-    const notionalUsd = Math.abs(x.sideWeight) * slotCapital;
+    let notionalUsd = Math.abs(x.sideWeight) * slotCapital;
     if (notionalUsd < 1) continue;
+    if (minDeltaUsd > 0) {
+      const prevSigned = prevW.get(x.symbol) || 0;
+      const sameSide = (x.side === 'LONG' && prevSigned > 0) || (x.side === 'SHORT' && prevSigned < 0);
+      if (sameSide && Math.abs(notionalUsd - Math.abs(prevSigned)) < minDeltaUsd) {
+        notionalUsd = Math.abs(prevSigned);
+      }
+    }
     const signed = x.side === 'LONG' ? notionalUsd : -notionalUsd;
     newW.set(x.symbol, (newW.get(x.symbol) || 0) + signed);
     newLegs.push({
@@ -586,7 +627,7 @@ export function stepP1Daily(sleeve, ranking, {
       weight: Number((x.sideWeight / trCount).toFixed(5)),
       entryPrice,
       livePrice: entryPrice,
-      stopPrice: (!x.isBetaHedge && x.side === 'SHORT') ? Number((entryPrice * (1 + P1_CONFIG.shortSlPct / 100)).toPrecision(6)) : 0,
+      stopPrice: (!x.isBetaHedge && x.side === 'SHORT') ? Number((entryPrice * (1 + effShortSlPct / 100)).toPrecision(6)) : 0,
       pcvdRank: x.pcvdRank,
       rv20Pct: x.rv20Pct,
       beta: x.beta ?? 1.0,
@@ -676,7 +717,13 @@ export function markP1Live(sleeve, liveBySym = {}, { nowMs = Date.now(), liveByV
           exitPrice: row.price,
           entryTime: leg.openedAt,
           exitTime: new Date(nowMs).toISOString(),
-          exitReason: 'SL+60%',
+          exitReason: `SL+${P1_SLEEVE_META[sleeve.id]?.shortSlPct ?? P1_CONFIG.shortSlPct}%`,
+          pcvdRank: leg.pcvdRank ?? null,
+          rv20Pct: leg.rv20Pct ?? null,
+          beta: leg.beta ?? 1.0,
+          lsrAccount: leg.lsrAccount ?? null,
+          notionalUsd: leg.notionalUsd ?? null,
+          isBetaHedge: Boolean(leg.isBetaHedge),
           pricePnlUsd: Number((pnl - fee).toFixed(2)),
           fundingPnlUsd: Number((leg.fundEarnedUsd || 0).toFixed(2)),
           netPnlUsd: Number((pnl - fee + (leg.fundEarnedUsd || 0)).toFixed(2)),
@@ -698,7 +745,13 @@ async function fetchJsonSafe(url, timeoutMs = 6000) {
 
 async function fetchS3DailyCvd(symbol, dayStr) {
   const fp = path.join(S3_CACHE_DIR, `${symbol}-${dayStr}.json`);
-  try { return JSON.parse(await fs.readFile(fp, 'utf8')); } catch {}
+  try {
+    const cached = JSON.parse(await fs.readFile(fp, 'utf8'));
+    // Invalidate legacy pre-Phase-11 cache entries that lacked `l` / `clv` fields
+    if (cached && Object.prototype.hasOwnProperty.call(cached, 'clv') && Object.prototype.hasOwnProperty.call(cached, 'l')) {
+      return cached;
+    }
+  } catch {}
   try {
     const url = `https://data.binance.vision/data/futures/um/daily/klines/${symbol}/1d/${symbol}-1d-${dayStr}.zip`;
     const r = await fetch(url, { signal: AbortSignal.timeout(7000) });
@@ -867,9 +920,11 @@ export async function refreshShadowWalletP1({
         store.lastDislocations = dislocs;
       }
 
-      // Advance any pending LIMIT 30m shadow orders against live venue-pinned quotes
+      // Advance any pending LIMIT 30m & REPEG 30+30m shadow orders against live venue-pinned quotes
       store.limitShadow = normalizeLimitShadow(store.limitShadow);
+      store.limitRepegShadow = normalizeLimitShadow(store.limitRepegShadow);
       tickLimitShadowOrders(store.limitShadow, liveByVenue, liveBySym, { nowMs });
+      tickLimitShadowOrders(store.limitRepegShadow, liveByVenue, liveBySym, { nowMs });
 
       // Mark open legs live across ALL 4 sleeves first (strictly pinned to each leg's entry venue!)
       for (const id of P1_SLEEVES) markP1Live(store.sleeves[id], liveBySym, { nowMs, liveByVenue });
@@ -1026,6 +1081,9 @@ export async function refreshShadowWalletP1({
         const rFastQ10 = computeP1Rankings(rowsHyb, dayList, { btcCloses, btcPrice: btcLivePx, quantileFrac: 0.10, betaHedge: false, ...prevSymsOf(store.sleeves.P1_FAST_Q10_3T) });
         const rClv7T = computeP1Rankings(rowsHyb, dayList, { btcCloses, btcPrice: btcLivePx, clvWeight: 0.15, betaHedge: false, ...prevSymsOf(store.sleeves.P1_CLV_BLEND) });
         const rFastClv = computeP1Rankings(rowsHyb, dayList, { btcCloses, btcPrice: btcLivePx, quantileFrac: 0.10, clvWeight: 0.15, betaHedge: false, ...prevSymsOf(store.sleeves.P1_FAST_Q10_3T_CLV) });
+        // Isolated V2G challenger sleeves (`rvFloor 3%`, `SL+100%w`, `longSL -50%c`, `minDeltaW 0.5%`)
+        const rClv7V2 = computeP1Rankings(rowsHyb, dayList, { btcCloses, btcPrice: btcLivePx, clvWeight: 0.15, rvFloorPct: 3.0, betaHedge: false, ...prevSymsOf(store.sleeves.P1_CLV_7T_V2) });
+        const rFast3V2 = computeP1Rankings(rowsHyb, dayList, { btcCloses, btcPrice: btcLivePx, quantileFrac: 0.10, clvWeight: 0.15, rvFloorPct: 3.0, betaHedge: false, ...prevSymsOf(store.sleeves.P1_FAST_3T_V2) });
 
         stepP1Daily(store.sleeves.P1_SMART_S3, rS3, { dayMs: lastClosedDayMs, closePricesBySym: closePrices, nowMs });
         const hybRot = stepP1Daily(store.sleeves.P1_HYB_GATESPOT, rHyb, { dayMs: lastClosedDayMs, closePricesBySym: closePrices, nowMs });
@@ -1035,8 +1093,10 @@ export async function refreshShadowWalletP1({
         stepP1Daily(store.sleeves.P1_FAST_Q10_3T, rFastQ10, { dayMs: lastClosedDayMs, closePricesBySym: closePrices, nowMs });
         const clv7Rot = stepP1Daily(store.sleeves.P1_CLV_BLEND, rClv7T, { dayMs: lastClosedDayMs, closePricesBySym: closePrices, nowMs });
         const clv3Rot = stepP1Daily(store.sleeves.P1_FAST_Q10_3T_CLV, rFastClv, { dayMs: lastClosedDayMs, closePricesBySym: closePrices, nowMs });
+        const v2_7Rot = stepP1Daily(store.sleeves.P1_CLV_7T_V2, rClv7V2, { dayMs: lastClosedDayMs, closePricesBySym: closePrices, nowMs });
+        const v2_3Rot = stepP1Daily(store.sleeves.P1_FAST_3T_V2, rFast3V2, { dayMs: lastClosedDayMs, closePricesBySym: closePrices, nowMs });
 
-        // Queue shadow LIMIT 30m orders on fresh Hybrid + SUPER-X (CLV 85/15) rotations
+        // Queue shadow LIMIT 30m orders on fresh Hybrid + SUPER-X + SUPER-X2 (V2G) rotations
         const queueRot = (rot, sl, prefix) => {
           if (!rot?.rotated) return;
           const rotTr = sl.tranches[rot.trancheId];
@@ -1052,11 +1112,23 @@ export async function refreshShadowWalletP1({
               execInfo: bySym[l.symbol],
               nowMs
             });
+            enqueueLimitShadowOrder(store.limitRepegShadow, {
+              id: `${prefix}R-${rot.trancheId}-${l.symbol}-${lastClosedDayMs}`,
+              symbol: l.symbol,
+              source: l.source || 'gate',
+              side: l.side === 'SHORT' ? 'SELL' : 'BUY',
+              notionalUsd: l.notionalUsd,
+              execInfo: bySym[l.symbol],
+              repegMax: 1,
+              nowMs
+            });
           }
         };
         queueRot(hybRot, store.sleeves.P1_HYB_GATESPOT, 'P1H');
         queueRot(clv7Rot, store.sleeves.P1_CLV_BLEND, 'P1C7');
         queueRot(clv3Rot, store.sleeves.P1_FAST_Q10_3T_CLV, 'P1C3');
+        queueRot(v2_7Rot, store.sleeves.P1_CLV_7T_V2, 'P1V7');
+        queueRot(v2_3Rot, store.sleeves.P1_FAST_3T_V2, 'P1V3');
       }
 
       // One-time live seed so the shadow LIMIT 30m ledger begins collecting real fill data immediately
@@ -1074,6 +1146,31 @@ export async function refreshShadowWalletP1({
               side: l.side === 'SHORT' ? 'SELL' : 'BUY',
               notionalUsd: l.notionalUsd,
               execInfo: bySym[l.symbol],
+              nowMs
+            });
+          }
+        }
+      }
+
+      // One-time live seed so the shadow REPEG 30+30m ledger runs side-by-side immediately
+      if (!store.limitRepegShadow.pending.length && !store.limitRepegShadow.history.length && store.lastExecTelemetry?.bySymbol) {
+        const bySym = store.lastExecTelemetry.bySymbol;
+        const seedDay = dayKey(nowMs);
+        const seedSl = store.sleeves.P1_CLV_7T_V2?.tranches?.some((t) => t.active)
+          ? store.sleeves.P1_CLV_7T_V2
+          : store.sleeves.P1_HYB_GATESPOT;
+        for (const tr of seedSl.tranches) {
+          if (!tr.active) continue;
+          for (const l of tr.legs) {
+            if (l.stopped || !bySym[l.symbol]) continue;
+            enqueueLimitShadowOrder(store.limitRepegShadow, {
+              id: `SEEDR-${seedDay}-${l.symbol}-${l.side}`,
+              symbol: l.symbol,
+              source: l.source || 'gate',
+              side: l.side === 'SHORT' ? 'SELL' : 'BUY',
+              notionalUsd: l.notionalUsd,
+              execInfo: bySym[l.symbol],
+              repegMax: 1,
               nowMs
             });
           }
@@ -1181,6 +1278,7 @@ export async function getWalletP1Scorecard(storePath = DEFAULT_STORE_PATH) {
     execTelemetry: store.lastExecTelemetry || null,
     dislocations: store.lastDislocations || [],
     limitShadow: summarizeLimitShadow(store.limitShadow),
+    limitRepegShadow: summarizeLimitShadow(store.limitRepegShadow),
     lastError: store.lastError,
     ...primary,
     sleeves
@@ -1196,7 +1294,7 @@ export async function tickShadowLimitOrdersFast({
   nowMs = Date.now()
 } = {}) {
   const store = await loadP1Store(storePath);
-  if (!store.limitShadow?.pending?.length) return { skipped: true };
+  if (!store.limitShadow?.pending?.length && !store.limitRepegShadow?.pending?.length) return { skipped: true };
   const [gateRes, okxRes, mexcRes, bgRes] = await Promise.allSettled([
     fetchGateTickerMap(),
     fetchOkxTickerMap(),
@@ -1215,6 +1313,9 @@ export async function tickShadowLimitOrdersFast({
     }
   }
   const out = tickLimitShadowOrders(store.limitShadow, liveByVenue, liveBySym, { nowMs });
-  if (out.filled > 0 || out.expired > 0) await saveP1Store(store, storePath);
-  return out;
+  const outR = tickLimitShadowOrders(store.limitRepegShadow, liveByVenue, liveBySym, { nowMs });
+  const dirty = out.filled > 0 || out.expired > 0 || out.repegged > 0
+    || outR.filled > 0 || outR.expired > 0 || outR.repegged > 0;
+  if (dirty) await saveP1Store(store, storePath);
+  return { limit: out, repeg: outR };
 }

@@ -35,7 +35,7 @@ export const U1_CONFIG = {
   switchFeeBps: 7
 };
 
-export const U1_BOOKS = ['U1_SUPER_D', 'U1_SUPER_G', 'U1_SUPER_X', 'U1_BAL_LEGACY'];
+export const U1_BOOKS = ['U1_SUPER_D', 'U1_SUPER_G', 'U1_SUPER_X', 'U1_SUPER_X2', 'U1_SUPER_X2G', 'U1_BAL_LEGACY'];
 
 export const U1_BOOK_META = {
   U1_SUPER_D: {
@@ -44,6 +44,7 @@ export const U1_BOOK_META = {
     cascadeBook: 'C3',
     c3ReserveMax: 0.20,
     t1CapMax: 0.20,
+    ddBrake: null,
     p1Sleeves: ['P1_HYB_NOBH', 'P1_FAST_Q10_3T'],
     p1Label: 'P1 ENS 50/50 (7T q15 + 3T q10 no-BH)',
     expectedSr: 2.5
@@ -54,6 +55,7 @@ export const U1_BOOK_META = {
     cascadeBook: 'C3',
     c3ReserveMax: 0.20,
     t1CapMax: 0.20,
+    ddBrake: null,
     p1Sleeves: ['P1_CLV_BLEND', 'P1_FAST_Q10_3T_CLV'],
     p1Label: 'P1 ENS CLV 85/15 (7T q15 + 3T q10)',
     expectedSr: 2.5
@@ -64,9 +66,32 @@ export const U1_BOOK_META = {
     cascadeBook: 'C1',
     c3ReserveMax: 0.20,
     t1CapMax: 0.20,
+    ddBrake: null,
     p1Sleeves: ['P1_CLV_BLEND', 'P1_FAST_Q10_3T_CLV'],
     p1Label: 'P1 ENS CLV 85/15 (7T q15 + 3T q10)',
     expectedSr: 2.7
+  },
+  U1_SUPER_X2: {
+    label: 'SUPER-X2 V2G (C1 48h · rv3% · SL+100w/-50c)',
+    shortLabel: 'SUPER-X2',
+    cascadeBook: 'C1',
+    c3ReserveMax: 0.20,
+    t1CapMax: 0.20,
+    ddBrake: null,
+    p1Sleeves: ['P1_CLV_7T_V2', 'P1_FAST_3T_V2'],
+    p1Label: 'P1 V2G ENS (rv3%, SL+100w/-50c, minD 0.5%)',
+    expectedSr: 2.8
+  },
+  U1_SUPER_X2G: {
+    label: 'SUPER-X2G V2G+Brake (12%->0.6×)',
+    shortLabel: 'X2-Guard',
+    cascadeBook: 'C1',
+    c3ReserveMax: 0.20,
+    t1CapMax: 0.20,
+    ddBrake: { thrPct: 12, scale: 0.6 },
+    p1Sleeves: ['P1_CLV_7T_V2', 'P1_FAST_3T_V2'],
+    p1Label: 'P1 V2G ENS + 12% DD-Brake (0.6×)',
+    expectedSr: 2.9
   },
   U1_BAL_LEGACY: {
     label: 'U1 BAL legacy (30/25 · P1 v6 BH)',
@@ -74,6 +99,7 @@ export const U1_BOOK_META = {
     cascadeBook: 'C3',
     c3ReserveMax: 0.30,
     t1CapMax: 0.25,
+    ddBrake: null,
     p1Sleeves: ['P1_HYB_GATESPOT'],
     p1Label: 'P1 Hybrid (7T q15 RobZ √|z| BH)',
     expectedSr: 2.3
@@ -90,6 +116,7 @@ function emptyBook(id) {
     maxDrawdownPct: 0,
     totalSwitchFeesUsd: 0,
     lastWeights: { c3: 0, t1: 0, p1: 1, cash: 0, gross: 1 },
+    lastScale: 1,
     lastSleeveEq: { c3: null, t1: null, p1: null, p1A: null, p1B: null },
     lastT1ExposureFrac: 0,
     lastUpdateAt: null,
@@ -190,6 +217,7 @@ export function stepU1State(book, {
   p1Ready = true,
   c3ReserveMax = U1_CONFIG.c3ReserveMax,
   t1CapMax = U1_CONFIG.t1CapMax,
+  ddBrake = null,
   nowMs = Date.now()
 } = {}) {
   const safeEq = (v, fb) => (Number.isFinite(v) && v > 0 ? v : fb);
@@ -201,9 +229,11 @@ export function stepU1State(book, {
   const p1Now = useEns ? (0.5 * p1ANow + 0.5 * p1BNow) : safeEq(p1Equity, book.lastSleeveEq.p1 ?? 10_000);
 
   const prev = book.lastSleeveEq;
+  const prevScale = Number.isFinite(book.lastScale) && book.lastScale > 0 ? book.lastScale : 1;
   const initialized = prev.c3 != null && prev.t1 != null && prev.p1 != null;
   let dayDeltaPct = 0;
   let swFeeUsd = 0;
+  let nextScale = prevScale;
 
   if (initialized) {
     const rC3 = prev.c3 > 0 ? c3Now / prev.c3 - 1 : 0;
@@ -212,24 +242,32 @@ export function stepU1State(book, {
       ? 0.5 * (p1ANow / prev.p1A - 1) + 0.5 * (p1BNow / prev.p1B - 1)
       : (prev.p1 > 0 ? p1Now / prev.p1 - 1 : 0);
 
-    // Apply previously held sleeve weights to realized interval returns (strictly causal!)
+    // Apply previously held sleeve weights & DD-Brake scale to realized interval returns (strictly causal!)
     const wPrev = book.lastWeights;
     const prevT1Exp = Number(book.lastT1ExposureFrac ?? 0);
-    const c3Scale = wPrev.c3 > 0 ? wPrev.c3 / 0.50 : 0; // C3 book runs 0.50x internally
+    const c3Scale = wPrev.c3 > 0 ? wPrev.c3 / 0.50 : 0; // C3/C1 book runs 0.50x internally
     const t1Scale = wPrev.t1 > 0 && prevT1Exp > 0 ? Math.min(1, wPrev.t1 / prevT1Exp) : 0;
-    const portRet = c3Scale * rC3 + t1Scale * rT1 + wPrev.p1 * rP1;
+    const portRet = prevScale * (c3Scale * rC3 + t1Scale * rT1 + wPrev.p1 * rP1);
 
-    const wNext = computeU1Weights({ c3Active, t1ExposureFrac, p1Ready, c3ReserveMax, t1CapMax });
-    const dP1 = Math.abs(wNext.p1 - wPrev.p1);
-    swFeeUsd = book.equity * dP1 * (U1_CONFIG.switchFeeBps / 10_000);
+    const eqPreFee = Math.max(0, book.equity * (1 + portRet));
+    const pkNow = Math.max(book.peakEquity || book.startBalance, eqPreFee);
+    const curDdPct = pkNow > 0 ? ((pkNow - eqPreFee) / pkNow) * 100 : 0;
+    nextScale = ddBrake && curDdPct >= ddBrake.thrPct ? ddBrake.scale : 1;
 
-    const nextEq = Math.max(0, book.equity * (1 + portRet) - swFeeUsd);
+    const wNextBase = computeU1Weights({ c3Active, t1ExposureFrac, p1Ready, c3ReserveMax, t1CapMax });
+    const dP1 = Math.abs(wNextBase.p1 - wPrev.p1);
+    const dScale = Math.abs(nextScale - prevScale);
+    swFeeUsd = book.equity * (prevScale * dP1 + dScale) * (U1_CONFIG.switchFeeBps / 10_000);
+
+    const nextEq = Math.max(0, eqPreFee - swFeeUsd);
     dayDeltaPct = book.equity > 0 ? ((nextEq / book.equity) - 1) * 100 : 0;
     book.equity = Number(nextEq.toFixed(2));
     book.totalSwitchFeesUsd = Number(((book.totalSwitchFeesUsd || 0) + swFeeUsd).toFixed(4));
-    book.lastWeights = wNext;
+    book.lastWeights = wNextBase;
+    book.lastScale = nextScale;
   } else {
     book.lastWeights = computeU1Weights({ c3Active, t1ExposureFrac, p1Ready, c3ReserveMax, t1CapMax });
+    book.lastScale = 1;
   }
 
   book.lastSleeveEq = { c3: c3Now, t1: t1Now, p1: Number(p1Now.toFixed(2)), p1A: p1ANow, p1B: p1BNow };
@@ -291,13 +329,13 @@ export async function refreshShadowWalletU1({
         stepU1State(book, {
           c3Equity, c3Active, t1Equity, t1ExposureFrac,
           p1Equity: 10_000, p1Ready: false,
-          c3ReserveMax: meta.c3ReserveMax, t1CapMax: meta.t1CapMax, nowMs
+          c3ReserveMax: meta.c3ReserveMax, t1CapMax: meta.t1CapMax, ddBrake: meta.ddBrake || null, nowMs
         });
       } else {
         stepU1State(book, {
           c3Equity, c3Active, t1Equity, t1ExposureFrac,
           p1SubEquityA: sA.equity, p1SubEquityB: sB.equity, p1Ready: true,
-          c3ReserveMax: meta.c3ReserveMax, t1CapMax: meta.t1CapMax, nowMs
+          c3ReserveMax: meta.c3ReserveMax, t1CapMax: meta.t1CapMax, ddBrake: meta.ddBrake || null, nowMs
         });
       }
     } else {
@@ -306,7 +344,7 @@ export async function refreshShadowWalletU1({
       stepU1State(book, {
         c3Equity, c3Active, t1Equity, t1ExposureFrac,
         p1Equity: s?.equity ?? 10_000, p1Ready,
-        c3ReserveMax: meta.c3ReserveMax, t1CapMax: meta.t1CapMax, nowMs
+        c3ReserveMax: meta.c3ReserveMax, t1CapMax: meta.t1CapMax, ddBrake: meta.ddBrake || null, nowMs
       });
     }
   }
@@ -330,6 +368,8 @@ function summarizeBook(book) {
     cascadeBook: meta.cascadeBook || 'C3',
     c3ReserveMax: meta.c3ReserveMax,
     t1CapMax: meta.t1CapMax,
+    ddBrake: meta.ddBrake || null,
+    lastScale: book.lastScale ?? 1,
     startedAt: book.startedAt,
     startBalance: book.startBalance,
     equity: book.equity,

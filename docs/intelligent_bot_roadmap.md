@@ -133,3 +133,21 @@ flowchart LR
 2. **Final Gate — `30–90D` Live Forward-Test (before any real capital):**
    - Let `Wallet P1 v6 (RobZ ±4.0 √|z|)`, `Wallet U1 BAL`, `Lim30`, and `live_tape/*.jsonl.gz` (`99.94%` state parity across `16,467` tokens) collect `30–90` real UTC rotations (next rotation fires `2026-12-29T00:00Z`): confirm live `makerFillRate%`, adverse drift, `fundingClocks`, `0` stuck exits, and forward `SR > 1.0`.
    - Cleanly rejected along the way: `ROBZ(-funding) carry` (`SR -0.14, 26:-70%`), `Z_THR >= 1.0..1.5`, `REL-VOL robz`, `raw_m`, `DIV_WT`, `TP +30/+45%`, `T1 multi-SMA`, `IDIO_REV`, `SHIFT`, `Z60`, `CONVICTION WT`, `VOL-PARITY L/S`, `SQZ_EXIT`, `CORR_CAP / DISP_FLOOR / SPREAD_MIN`, `topN >= 150`, `WHALE CLIP / TRADE INTENSITY / WHALE-SIGNED FLOW`, `POST-LIST SHORT`, `BASIS MR`, `RETAIL_FADE`, `COIN_DIR_MEMORY`, `WHALE/RET DIV`, `ONLINE SGD ML`, `SPOT_ONLY`, `OBI FADE`, `INTRADAY 15M OB+OI`.
+
+
+### Phases 15–17 Update (Adversarial Red-Team, Real `CLV` Cache Bug Fix & Isolated `V2G` Challengers)
+- **Live bugs caught & fixed:**
+  - `fetchS3DailyCvd()` served `1,134/2,226 (50.9%)` pre-Phase-11 cached files missing `l`/`clv` -> invalidated legacy entries in [shadowWalletPerpCvd.js](file:///Users/tenebrisx/Downloads/token-scanner/src/backtest/shadowWalletPerpCvd.js) and purged all `1,134` stale JSONs for clean backfill.
+  - Observed live `INITUSDT` `~36–41%` cross-venue perp dislocation (`OKX 0.245` / `Spot 0.255` vs `Bitget/MEXC 0.181`); already blocked from new entries by `perpDislocSkipped`.
+- **Phase 15–17 findings (`M_total = 2,120`, see `§29` of `frontier_non_ohlcv_alpha_report.md`):**
+  - Actual live `C1(DROP50, 48h)` beat `DROP6` proxy (`$1,275,813, DD 29.1%, SR 3.04, 200bp SR 2.96`); `P1` alone cleared `EX-ETH (SR 2.36)`, `EX-TOP5 (SR 2.20)`, `lag2d (SR 2.35)`, `delist -90% (SR 2.56)`, `LOYO SR 2.64–3.46`, `EX-TOP-10-DAYS SR 2.80`.
+  - `1m` (`5.12M` bars) caught that daily-close short SL (`SL+100c`) bled vs intraday `mark` wick `SL+100w` (`+34.1% SR 1.68` vs `+35.3% SR 1.73`). Shipped **`V2G`** (`rvFloor 3.0%`, `SL+100%w`, `longSL -50%c`, `minDeltaW 0.5%`): **`7Y $1,599,876 (+110.3%), DD 21.1%, Cal 5.22, SR 3.15 (3.42/2.82), P(DD>=30%) 0.7%, SRP5 2.54`** + **`1m +35.3% (SR 1.73, SL:3)`** (`PASS 402/402` poison check).
+- **Wired live on paper (`97/97` tests):** `P1_CLV_7T_V2`, `P1_FAST_3T_V2` + `U1_SUPER_X2` (`V2G`) and `U1_SUPER_X2G` (`V2G + 12% -> 0.6×` DD-Brake). Zero edits to frozen wallets or `V1` live track records (`U1_SUPER_X` remains primary until forward live-paper parity confirms `V2G`).
+- **ML & Audit live:** [mlDatasetLogger.js](file:///Users/tenebrisx/Downloads/token-scanner/src/engine/mlDatasetLogger.js) (`GET /api/ml/dataset`, `executions.jsonl` + `trades.jsonl`), [dailyAudit.js](file:///Users/tenebrisx/Downloads/token-scanner/src/engine/dailyAudit.js) (`GET /api/paper/audit`, hourly schedule).
+
+
+### Phases 18–19 Update (`V2G` `EX-LUNA` Check, 10-Family Alpha Hunt, Execution ML Verdict & `REPEG 30+30m`)
+- **`EX-LUNA` `longSL -50%c` check:** costs only `-0.01 SR` (`2.69 → 2.68`, identical `18.6%` DD) without `LUNA`, while saving `-7.1 pts` DD (`28.2% → 21.1%`) and `10×` `P30` when a `LUNA`-scale crash hits (kept!). `Self-VolTarget 15%/yr` reached **`DD 14.6%, Cal 5.56, SR 3.22 (3.46/2.92), P30 0.1%, SRP5 2.59`**.
+- **All `10` new 4th-sleeve families + flipped signs rejected** (`MAX20`, `SKEW20`, `BAB`, `LOW_VOL`, `CARRY_FUND7 H2 -0.36`, `RES_REV_3D`, `MOM_3D/7D`, `REL_VOL_FADE`, `CVD_PERSIST`, `T1_LS_50` flipped `rho(V2G)` `-0.116 → +0.118`).
+- **Execution ML honesty verdict (`39,120` real `bookDepth` orders, strict OOS):** `P(fill)` logistic (`AUC 0.882`) = `+0.000 bp` vs `LIM 30m`; two-stage `EV-ML` = `-0.343 bp`. **Parameter-free `REPEG 30+30m` beat both** (`+0.65 bp` @ `$10k`, `+3.86 bp` @ `$100k` on `4h` OOS; `+$6,636` over `LIM 30m` / `+$135,982` over `MKT` at `$1M` on full `V2G` `00:00Z` rebalances, `PASS 402/402` poison check). Live `Lim30` small-size fill rate rose to **`25/26 = 96.2%`**.
+- Added optional additive `repegMax` support (default `0`, preserving pure `LIM 30m` baseline) in [limitExecutionSim.js](file:///Users/tenebrisx/Downloads/token-scanner/src/engine/limitExecutionSim.js).

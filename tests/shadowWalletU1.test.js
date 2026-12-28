@@ -93,8 +93,17 @@ test('stepU1State handles exact 50/50 ENS returns, causal C3 close, switching fe
   await saveU1Store(store, sp);
   const sc = await getWalletU1Scorecard(sp);
   assert.equal(sc.primaryBook, 'U1_SUPER_X');
-  assert.equal(Object.keys(sc.books).length, 4);
+  assert.equal(Object.keys(sc.books).length, 6);
   assert.equal(sc.books.U1_SUPER_X.cascadeBook, 'C1');
+  assert.equal(sc.books.U1_SUPER_X2.p1Sleeves[0], 'P1_CLV_7T_V2');
+  assert.deepEqual(sc.books.U1_SUPER_X2G.ddBrake, { thrPct: 12, scale: 0.6 });
   assert.equal(sc.books.U1_BAL_LEGACY.equity, 9999.7);
   assert.ok(sc.books.U1_SUPER_D.equity > 10_550);
+
+  // Verify DD-Brake scales exposure down after >=12% DD and charges 7bp switch fee
+  const bk = sc.books.U1_SUPER_X2G;
+  const sim = { ...bk, lastWeights: { c3: 0, t1: 0, p1: 1, cash: 0, gross: 1 }, lastSleeveEq: { c3: 10_000, t1: 10_000, p1: 10_000, p1A: 10_000, p1B: 10_000 }, lastScale: 1, peakEquity: 10_000, equity: 10_000, dailyLog: [] };
+  stepU1State(sim, { c3Equity: 10_000, c3Active: false, t1Equity: 10_000, t1ExposureFrac: 0, p1SubEquityA: 8_500, p1SubEquityB: 8_500, p1Ready: true, ddBrake: { thrPct: 12, scale: 0.6 }, nowMs: t2 + 86_400_000 });
+  assert.equal(sim.lastScale, 0.6);
+  assert.ok(sim.equity < 8_500, `Expected switch fee deducted from $8,500, got ${sim.equity}`);
 });

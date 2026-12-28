@@ -226,7 +226,7 @@ test('markP1Live dedupes funding rollovers, triggers SL+60% short stop, and getW
   assert.equal(sc.primarySleeve, 'P1_HYB_GATESPOT');
   assert.equal(sc.shortSlCount, 1);
   assert.ok(sc.longFundingUsd > 0);
-  assert.equal(Object.keys(sc.sleeves).length, 8);
+  assert.equal(Object.keys(sc.sleeves).length, 10);
   assert.equal(sc.sleeves.P1_HYB_GATESPOT.closedLog[0].exitReason, 'SL+60%');
   assert.equal(sc.sleeves.P1_FAST_Q10_3T.tranchesTotal, 3);
   assert.equal(sc.sleeves.P1_CLV_BLEND.tranchesTotal, 7);
@@ -341,4 +341,36 @@ test('computeBetaVsBtc recovers linear beta, EWM10 prioritizes recent flow, buff
   const wSqrt = rRobZ.longs.find((x) => x.symbol === 'ALT5USDT')?.sideWeight || 0;
   const wEq = rRobZEq.longs.find((x) => x.symbol === 'ALT5USDT')?.sideWeight || 0;
   assert.ok(wSqrt > wEq, `Expected sqrt(|robz|) weight (${wSqrt}) > eqWt (${wEq}) for extreme ALT5`);
+});
+
+test('V2G rules apply rvFloorPct=3.0, shortSlPct=100, longCloseSlPct=50, and minDeltaW dust-skip', () => {
+  assert.equal(computeRv20Pct(Array.from({ length: 25 }, () => 100), 3.0), 3.0);
+  const dayList = Array.from({ length: 20 }, (_, i) => new Date(Date.UTC(2026, 11, 1 + i)).toISOString().slice(0, 10));
+  const btc = Array.from({ length: 25 }, (_, i) => 50_000 + i * 20);
+  const rows = Array.from({ length: 20 }, (_, k) => {
+    const cvd = {};
+    for (const dk of dayList) cvd[dk] = (k - 10) / 10;
+    return { symbol: `V${k + 1}USDT`, price: 10, closes: Array.from({ length: 25 }, () => 10), highs: Array.from({ length: 25 }, () => 12), qv7Avg: 15_000_000, dailyCvdByDay: cvd, source: 'gate' };
+  });
+  const rank = computeP1Rankings(rows, dayList, { btcCloses: btc, betaHedge: false, rvFloorPct: 3.0 });
+  assert.ok(rank.longs.every((x) => x.rv20Pct >= 3.0));
+
+  const sl = {
+    id: 'P1_CLV_7T_V2', equity: 10_000, startBalance: 10_000, realizedPriceUsd: 0, realizedFundingUsd: 0,
+    longFundingUsd: 0, shortFundingUsd: 0, totalFeesUsd: 0, rebalanceCount: 0, shortSlCount: 0, longSlCount: 0,
+    chopExitCount: 0, lastCloseDayMs: 0, lastBtcVolScale: 1, closedLog: [], dailyLog: [],
+    tranches: Array.from({ length: 7 }, (_, id) => ({ id, active: false, openedDayMs: 0, legs: [] }))
+  };
+  const d0 = Date.UTC(2026, 11, 20);
+  stepP1Daily(sl, rank, { dayMs: d0, closePricesBySym: {}, nowMs: d0 });
+  const tr0 = sl.tranches[Math.floor(d0 / 86_400_000) % 7];
+  const shortLeg = tr0.legs.find((l) => l.side === 'SHORT');
+  const longLeg = tr0.legs.find((l) => l.side === 'LONG');
+  assert.ok(Math.abs(shortLeg.stopPrice / shortLeg.entryPrice - 2.0) < 0.01, `Expected SL+100%, got ${shortLeg.stopPrice / shortLeg.entryPrice}`);
+
+  // Next day: LONG leg closes at -55% (<= -50%c) -> SL-50%C must trigger on stepP1Daily!
+  const d1 = d0 + 86_400_000;
+  stepP1Daily(sl, rank, { dayMs: d1, closePricesBySym: { [longLeg.symbol]: longLeg.entryPrice * 0.45 }, nowMs: d1 });
+  assert.equal(sl.longSlCount, 1);
+  assert.ok(sl.closedLog.some((c) => c.symbol === longLeg.symbol && c.exitReason === 'SL-50%C'));
 });
