@@ -9,11 +9,11 @@ import { computeMeanReversionScore } from './src/engine/meanReversion.js';
 import { fetchAndBacktest } from './src/backtest/runner.js';
 import { getPaperScorecard } from './src/backtest/paperLogger.js';
 import { getWalletBScorecard } from './src/backtest/shadowWalletB.js';
-import { getWalletCScorecard } from './src/backtest/shadowWalletC.js';
+import { getWalletCScorecard, getWalletCCoreScorecard } from './src/backtest/shadowWalletC.js';
 import { getWalletC1mScorecard } from './src/backtest/shadowWalletC1m.js';
 import { getWalletDScorecard } from './src/backtest/shadowWalletD.js';
 import { getWalletD1mScorecard } from './src/backtest/shadowWalletD1m.js';
-import { getWalletEScorecard } from './src/backtest/shadowWalletE.js';
+import { getWalletEScorecard, getWalletECoreScorecard } from './src/backtest/shadowWalletE.js';
 import { getWalletE1mScorecard } from './src/backtest/shadowWalletE1m.js';
 import { getWalletEManualScorecard, setWalletEManualAutoTrade, openWalletEManualTrade, closeWalletEManualTrade } from './src/backtest/shadowWalletEManual.js';
 import { getManualWalletScorecard, openManualWalletTrade, closeManualWalletTrade } from './src/backtest/manualWalletM.js';
@@ -29,6 +29,8 @@ import { DEFAULT_LIVE_TAPE_DIR } from './src/engine/liveTape.js';
 import { getIndicatorMonitorSnapshot } from './src/engine/indicatorMonitor.js';
 import { harvestMlDataset, getMlDatasetSnapshot } from './src/engine/mlDatasetLogger.js';
 import { runDailyAudit, getLatestDailyAudit } from './src/engine/dailyAudit.js';
+import { buildPreTradeReconciliation, buildExecutionTickets } from './src/engine/preTradeReconcile.js';
+import { runSmartOrderRouterBenchmark, fetchVerifiedContractScales } from './src/engine/smartOrderRouter.js';
 import {
   loadManualShortWatchlist,
   serializeWatchlist,
@@ -74,8 +76,11 @@ async function listLiveTapeFiles() {
   ).catch(() => []);
 }
 
+let lastSorReport = null;
+
 async function runAuditAndHarvest() {
   const mlSnap = await harvestMlDataset();
+  const mlView = await getMlDatasetSnapshot().catch(() => null);
   const [p1, u1, c1, t1, tapeFiles] = await Promise.all([
     getWalletP1Scorecard().catch(() => null),
     getWalletU1Scorecard().catch(() => null),
@@ -83,8 +88,11 @@ async function runAuditAndHarvest() {
     getWalletTrendScorecard().catch(() => null),
     listLiveTapeFiles()
   ]);
-  const audit = await runDailyAudit({ p1, u1, c1, t1, mlSnap, tapeFiles });
-  return { audit, mlSnap };
+  const legs = p1?.sleeves?.P1_CLV_7T_V2?.openLegs || p1?.openLegs || [];
+  const sor = legs.length ? await runSmartOrderRouterBenchmark(legs, { maxSymbols: 18 }).catch(() => null) : null;
+  if (sor) lastSorReport = sor;
+  const audit = await runDailyAudit({ p1, u1, c1, t1, mlSnap, tapeFiles, sor, execUniqueStats: mlView?.execUniqueStats || null });
+  return { audit, mlSnap, sor };
 }
 
 const server = http.createServer(async (req, res) => {
@@ -150,6 +158,11 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, scorecardC1m);
     }
 
+    if (pathname === '/api/paper/c_core') {
+      const scorecardCCore = await getWalletCCoreScorecard();
+      return sendJson(res, 200, scorecardCCore);
+    }
+
     if (pathname === '/api/paper/d') {
       const scorecardD = await getWalletDScorecard();
       return sendJson(res, 200, scorecardD);
@@ -168,6 +181,11 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/paper/e1m') {
       const scorecardE1m = await getWalletE1mScorecard();
       return sendJson(res, 200, scorecardE1m);
+    }
+
+    if (pathname === '/api/paper/e_core') {
+      const scorecardECore = await getWalletECoreScorecard();
+      return sendJson(res, 200, scorecardECore);
     }
 
     if (pathname === '/api/paper/squeeze') {
@@ -192,7 +210,7 @@ const server = http.createServer(async (req, res) => {
 
     if (pathname === '/api/paper/trend') {
       if (url.searchParams.get('refresh') === '1') {
-        await refreshShadowWalletTrend({ force: true, source: url.searchParams.get('source') || 'mexc' });
+        await refreshShadowWalletTrend({ force: true, source: url.searchParams.get('source') || 'auto' });
       }
       const scorecardT1 = await getWalletTrendScorecard();
       return sendJson(res, 200, scorecardT1);
@@ -244,6 +262,11 @@ const server = http.createServer(async (req, res) => {
         dislocations: p1?.dislocations || [],
         limitShadow: p1?.limitShadow || null,
         limitRepegShadow: p1?.limitRepegShadow || null,
+        limitSorRepegShadow: p1?.limitSorRepegShadow || null,
+        limitPassive5Shadow: p1?.limitPassive5Shadow || null,
+        limitQueueShadow: p1?.limitQueueShadow || null,
+        limitQueueExMexcShadow: p1?.limitQueueExMexcShadow || null,
+        limitQueue10kShadow: p1?.limitQueue10kShadow || null,
         liveTape: tapeFiles
       });
     }
@@ -262,6 +285,65 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/ml/dataset') {
       const snap = await getMlDatasetSnapshot();
       return sendJson(res, 200, snap);
+    }
+
+    if (pathname === '/api/paper/reconcile') {
+      const body = req.method === 'POST' ? await readJsonBody(req).catch(() => ({})) : {};
+      const [p1, u1, c1, t1] = await Promise.all([
+        getWalletP1Scorecard().catch(() => null),
+        getWalletU1Scorecard().catch(() => null),
+        getWalletCascadeScorecard().catch(() => null),
+        getWalletTrendScorecard().catch(() => null)
+      ]);
+      const bookId = body.bookId || url.searchParams.get('book') || 'U1_SUPER_X2';
+      const accountEquityUsd = Number(body.accountEquityUsd || url.searchParams.get('equity') || 10_000);
+      const sorBySym = new Map();
+      for (const r of lastSorReport?.routes || []) if (r?.ok && r.symbol) sorBySym.set(r.symbol, r);
+      const report = buildPreTradeReconciliation({
+        p1, u1, c1, t1,
+        sorBySym: sorBySym.size ? sorBySym : null,
+        livePositions: body.livePositions || {},
+        accountEquityUsd,
+        bookId
+      });
+      return sendJson(res, 200, report);
+    }
+
+    if (pathname === '/api/execution/tickets') {
+      const body = req.method === 'POST' ? await readJsonBody(req).catch(() => ({})) : {};
+      const [p1, u1, c1, t1, scales] = await Promise.all([
+        getWalletP1Scorecard().catch(() => null),
+        getWalletU1Scorecard().catch(() => null),
+        getWalletCascadeScorecard().catch(() => null),
+        getWalletTrendScorecard().catch(() => null),
+        fetchVerifiedContractScales().catch(() => null)
+      ]);
+      const bookId = body.bookId || url.searchParams.get('book') || 'U1_SUPER_X6_15';
+      const accountEquityUsd = Number(body.accountEquityUsd || url.searchParams.get('equity') || 10_000);
+      const sorBySym = new Map();
+      for (const r of lastSorReport?.routes || []) if (r?.ok && r.symbol) sorBySym.set(r.symbol, r);
+      const recon = buildPreTradeReconciliation({
+        p1, u1, c1, t1,
+        sorBySym: sorBySym.size ? sorBySym : null,
+        livePositions: body.livePositions || {},
+        accountEquityUsd,
+        bookId
+      });
+      const tickets = buildExecutionTickets({ recon, p1, scales });
+      return sendJson(res, 200, tickets);
+    }
+
+    if (pathname === '/api/paper/sor') {
+      if (url.searchParams.get('cached') === '1' && lastSorReport) {
+        return sendJson(res, 200, lastSorReport);
+      }
+      const p1 = await getWalletP1Scorecard().catch(() => null);
+      const legs = p1?.sleeves?.P1_CLV_7T_V2?.openLegs || p1?.openLegs || [];
+      const maxSymbols = Math.min(25, Math.max(1, Number(url.searchParams.get('limit') || 18)));
+      const excludeVenues = (url.searchParams.get('exclude') || '').split(',').map((s) => s.trim()).filter(Boolean);
+      const report = await runSmartOrderRouterBenchmark(legs, { maxSymbols, excludeVenues });
+      if (!excludeVenues.length) lastSorReport = report;
+      return sendJson(res, 200, report);
     }
 
     if (pathname === '/api/monitor') {

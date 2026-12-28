@@ -58,3 +58,14 @@ test('computeRollingHealth stays honest during warmup and flags drawdown or weak
   assert.equal(dd.status, 'ALERT_DRAWDOWN');
   assert.ok(dd.currentDdPct >= 28);
 });
+
+test('analyzeExecutionBook rejects crossed or locked order books cleanly', () => {
+  const crossed = analyzeExecutionBook([[0.57074, 1000]], [[0.57036, 1000]], { side: 'BUY', notionalUsd: 500 });
+  assert.equal(crossed.ok, false);
+  assert.equal(crossed.liquidityGrade, 'CROSSED_BOOK');
+  assert.equal(crossed.limitPostOnlyPrice, 0);
+
+  const locked = analyzeExecutionBook([[100, 100]], [[100, 100]], { side: 'SELL', notionalUsd: 500 });
+  assert.equal(locked.ok, false);
+  assert.equal(locked.liquidityGrade, 'CROSSED_BOOK');
+});

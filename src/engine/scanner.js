@@ -17,11 +17,11 @@ import { recordShadowWalletResMomScan } from '../backtest/shadowWalletResMom.js'
 import { dispatchTransitionAlerts } from '../alerts/telegram.js';
 import { recordLiveScan } from '../backtest/paperLogger.js';
 import { recordShadowWalletBScan } from '../backtest/shadowWalletB.js';
-import { recordShadowWalletCScan } from '../backtest/shadowWalletC.js';
+import { recordShadowWalletCScan, recordShadowWalletCCoreScan } from '../backtest/shadowWalletC.js';
 import { recordShadowWalletC1mScan } from '../backtest/shadowWalletC1m.js';
 import { recordShadowWalletDScan } from '../backtest/shadowWalletD.js';
 import { recordShadowWalletD1mScan } from '../backtest/shadowWalletD1m.js';
-import { recordShadowWalletEScan } from '../backtest/shadowWalletE.js';
+import { recordShadowWalletEScan, recordShadowWalletECoreScan } from '../backtest/shadowWalletE.js';
 import { recordShadowWalletE1mScan } from '../backtest/shadowWalletE1m.js';
 import { recordShadowWalletEManualScan } from '../backtest/shadowWalletEManual.js';
 import { recordManualWalletMScan } from '../backtest/manualWalletM.js';
@@ -156,10 +156,12 @@ export async function runScan({ source = CONFIG.defaultSource, limit = CONFIG.sc
     recordLiveScan(feed.source, results).catch(() => {});
     recordShadowWalletBScan(feed.source, results).catch(() => {});
     recordShadowWalletCScan(feed.source, results, { snapMetaBySymbol }).catch(() => {});
+    recordShadowWalletCCoreScan(feed.source, results, { snapMetaBySymbol }).catch(() => {});
     recordShadowWalletC1mScan(feed.source, results, { snapMetaBySymbol }).catch(() => {});
     recordShadowWalletDScan(feed.source, results, { snapMetaBySymbol }).catch(() => {});
     recordShadowWalletD1mScan(feed.source, results, { snapMetaBySymbol }).catch(() => {});
     recordShadowWalletEScan(feed.source, results, { snapMetaBySymbol }).catch(() => {});
+    recordShadowWalletECoreScan(feed.source, results, { snapMetaBySymbol }).catch(() => {});
     recordShadowWalletE1mScan(feed.source, results, { snapMetaBySymbol }).catch(() => {});
     recordShadowWalletEManualScan(feed.source, results, { snapMetaBySymbol }).catch(() => {});
     recordManualWalletMScan(feed.source, results).catch(() => {});

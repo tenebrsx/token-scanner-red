@@ -115,6 +115,28 @@ export function analyzeExecutionBook(bids = [], asks = [], {
 
   const bestBid = cleanBids[0][0];
   const bestAsk = cleanAsks[0][0];
+  // Reject crossed/inverted venue books (prevents fake BUY-above-mid limit quotes like Bitget MAGMAUSDT!)
+  if (!(bestBid > 0) || !(bestAsk > 0) || bestBid >= bestAsk) {
+    return {
+      ok: false,
+      bestBid,
+      bestAsk,
+      mid: 0,
+      spreadBps: null,
+      bidDepth02Usd: 0,
+      askDepth02Usd: 0,
+      bidDepth1PctUsd: 0,
+      askDepth1PctUsd: 0,
+      impact10kBps: null,
+      impact100kBps: null,
+      impact1mBps: null,
+      impactTargetBps: null,
+      maxSafeOrder20bpUsd: 0,
+      limitPostOnlyPrice: 0,
+      estLimitSavingsBps: null,
+      liquidityGrade: 'CROSSED_BOOK'
+    };
+  }
   const mid = (bestBid + bestAsk) / 2;
   const spreadBps = mid > 0 ? Number((((bestAsk - bestBid) / mid) * 10_000).toFixed(2)) : 0;
 

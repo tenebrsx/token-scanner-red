@@ -92,18 +92,93 @@ test('stepU1State handles exact 50/50 ENS returns, causal C3 close, switching fe
 
   await saveU1Store(store, sp);
   const sc = await getWalletU1Scorecard(sp);
-  assert.equal(sc.primaryBook, 'U1_SUPER_X');
-  assert.equal(Object.keys(sc.books).length, 6);
+  assert.equal(sc.primaryBook, 'U1_SUPER_X2');
+  assert.equal(Object.keys(sc.books).length, 15);
   assert.equal(sc.books.U1_SUPER_X.cascadeBook, 'C1');
   assert.equal(sc.books.U1_SUPER_X2.p1Sleeves[0], 'P1_CLV_7T_V2');
-  assert.deepEqual(sc.books.U1_SUPER_X2G.ddBrake, { thrPct: 12, scale: 0.6 });
+  assert.deepEqual(sc.books.U1_SUPER_X4.p1Sleeves, ['P1_CLV_7T_V3', 'P1_FAST_3T_V3']);
+  assert.deepEqual(sc.books.U1_SUPER_X4_15.p1Weights, [0.425, 0.425, 0.15]);
+  assert.deepEqual(sc.books.U1_SUPER_X5.p1Sleeves, ['P1_CLV_7T_V4', 'P1_FAST_3T_V4']);
+  assert.deepEqual(sc.books.U1_SUPER_X5_15.p1Sleeves, ['P1_CLV_7T_V4', 'P1_FAST_3T_V4', 'P1_CARRY_2_60_V2']);
+  assert.deepEqual(sc.books.U1_SUPER_X5_15.p1Weights, [0.425, 0.425, 0.15]);
+  assert.deepEqual(sc.books.U1_SUPER_X6.p1Sleeves, ['P1_CLV_7T_V5', 'P1_FAST_3T_V5']);
+  assert.deepEqual(sc.books.U1_SUPER_X6_15.p1Sleeves, ['P1_CLV_7T_V5', 'P1_FAST_3T_V5', 'P1_CARRY_2_60_V3']);
+  assert.deepEqual(sc.books.U1_SUPER_X6_25.p1Weights, [0.375, 0.375, 0.25]);
+  assert.deepEqual(sc.books.U1_SUPER_X3.p1Weights, [0.375, 0.375, 0.25]);
+  assert.deepEqual(sc.books.U1_SUPER_X3_15.p1Weights, [0.425, 0.425, 0.15]);
+  assert.deepEqual(sc.books.U1_SUPER_X2G.ddBrake, { thrPct: 12, exitPct: 6, scale: 0.6 });
   assert.equal(sc.books.U1_BAL_LEGACY.equity, 9999.7);
   assert.ok(sc.books.U1_SUPER_D.equity > 10_550);
 
-  // Verify DD-Brake scales exposure down after >=12% DD and charges 7bp switch fee
+  // Verify DD-Brake hysteresis: enters 0.6x at >=12% DD, holds 0.6x at ~9% DD, exits to 1.0x at <=6% DD
   const bk = sc.books.U1_SUPER_X2G;
   const sim = { ...bk, lastWeights: { c3: 0, t1: 0, p1: 1, cash: 0, gross: 1 }, lastSleeveEq: { c3: 10_000, t1: 10_000, p1: 10_000, p1A: 10_000, p1B: 10_000 }, lastScale: 1, peakEquity: 10_000, equity: 10_000, dailyLog: [] };
-  stepU1State(sim, { c3Equity: 10_000, c3Active: false, t1Equity: 10_000, t1ExposureFrac: 0, p1SubEquityA: 8_500, p1SubEquityB: 8_500, p1Ready: true, ddBrake: { thrPct: 12, scale: 0.6 }, nowMs: t2 + 86_400_000 });
+  stepU1State(sim, { c3Equity: 10_000, c3Active: false, t1Equity: 10_000, t1ExposureFrac: 0, p1SubEquityA: 8_500, p1SubEquityB: 8_500, p1Ready: true, ddBrake: bk.ddBrake, nowMs: t2 + 86_400_000 });
   assert.equal(sim.lastScale, 0.6);
   assert.ok(sim.equity < 8_500, `Expected switch fee deducted from $8,500, got ${sim.equity}`);
+  // Recover to ~9% DD (inside 6..12% hysteresis band) -> MUST stay 0.6x!
+  stepU1State(sim, { c3Equity: 10_000, c3Active: false, t1Equity: 10_000, t1ExposureFrac: 0, p1SubEquityA: 9_500, p1SubEquityB: 9_500, p1Ready: true, ddBrake: bk.ddBrake, nowMs: t2 + 2 * 86_400_000 });
+  assert.equal(sim.lastScale, 0.6, 'Hysteresis must hold 0.6x while DD is between 6% and 12%');
+  // Recover above $9,400 (<=6% DD) -> MUST release back to 1.0x!
+  stepU1State(sim, { c3Equity: 10_000, c3Active: false, t1Equity: 10_000, t1ExposureFrac: 0, p1SubEquityA: 10_500, p1SubEquityB: 10_500, p1Ready: true, ddBrake: bk.ddBrake, nowMs: t2 + 3 * 86_400_000 });
+  assert.equal(sim.lastScale, 1.0, 'Hysteresis must release back to 1.0x once DD <= 6%');
+
+  // Verify 3-sleeve weighted ensemble (U1_SUPER_X3: 0.375*V7 + 0.375*V3 + 0.25*CARRY)
+  const x3 = {
+    id: 'U1_SUPER_X3', startBalance: 10_000, equity: 10_000, peakEquity: 10_000, maxDrawdownPct: 0,
+    totalSwitchFeesUsd: 0, lastWeights: { c3: 0, t1: 0, p1: 1, cash: 0, gross: 1 }, lastScale: 1,
+    lastSleeveEq: { c3: null, t1: null, p1: null, p1A: null, p1B: null }, lastT1ExposureFrac: 0, dailyLog: []
+  };
+  stepU1State(x3, {
+    c3Equity: 10_000, c3Active: false, t1Equity: 10_000, t1ExposureFrac: 0, p1Ready: true, nowMs: t0,
+    p1SubEquities: [
+      { id: 'P1_CLV_7T_V2', equity: 10_000, weight: 0.375 },
+      { id: 'P1_FAST_3T_V2', equity: 10_000, weight: 0.375 },
+      { id: 'P1_CARRY_1_45', equity: 10_000, weight: 0.25 }
+    ]
+  });
+  // Day 2: V7 +0%, V3 +0%, CARRY +8% => exact 0.25 * 8% = +2.0% ($10,200)
+  stepU1State(x3, {
+    c3Equity: 10_000, c3Active: false, t1Equity: 10_000, t1ExposureFrac: 0, p1Ready: true, nowMs: t1,
+    p1SubEquities: [
+      { id: 'P1_CLV_7T_V2', equity: 10_000, weight: 0.375 },
+      { id: 'P1_FAST_3T_V2', equity: 10_000, weight: 0.375 },
+      { id: 'P1_CARRY_1_45', equity: 10_800, weight: 0.25 }
+    ]
+  });
+  assert.ok(Math.abs(x3.equity - 10_200) < 0.05, `Expected exact 3-sleeve return $10,200, got ${x3.equity}`);
+  // Day 3: V7 +4%, V3 -4%, CARRY +0% => exact net 0% ($10,200)
+  stepU1State(x3, {
+    c3Equity: 10_000, c3Active: false, t1Equity: 10_000, t1ExposureFrac: 0, p1Ready: true, nowMs: t2,
+    p1SubEquities: [
+      { id: 'P1_CLV_7T_V2', equity: 10_400, weight: 0.375 },
+      { id: 'P1_FAST_3T_V2', equity: 9_600, weight: 0.375 },
+      { id: 'P1_CARRY_1_45', equity: 10_800, weight: 0.25 }
+    ]
+  });
+  assert.ok(Math.abs(x3.equity - 10_200) < 0.05, `Expected exact offsetting return $10,200, got ${x3.equity}`);
+
+  // Verify U1_SUPER_X3_15 (85/15: 0.425*V7 + 0.425*V3 + 0.15*CARRY)
+  const x315 = {
+    id: 'U1_SUPER_X3_15', startBalance: 10_000, equity: 10_000, peakEquity: 10_000, maxDrawdownPct: 0,
+    totalSwitchFeesUsd: 0, lastWeights: { c3: 0, t1: 0, p1: 1, cash: 0, gross: 1 }, lastScale: 1,
+    lastSleeveEq: { c3: null, t1: null, p1: null, p1A: null, p1B: null }, lastT1ExposureFrac: 0, dailyLog: []
+  };
+  stepU1State(x315, {
+    c3Equity: 10_000, c3Active: false, t1Equity: 10_000, t1ExposureFrac: 0, p1Ready: true, nowMs: t0,
+    p1SubEquities: [
+      { id: 'P1_CLV_7T_V2', equity: 10_000, weight: 0.425 },
+      { id: 'P1_FAST_3T_V2', equity: 10_000, weight: 0.425 },
+      { id: 'P1_CARRY_1_45', equity: 10_000, weight: 0.15 }
+    ]
+  });
+  stepU1State(x315, {
+    c3Equity: 10_000, c3Active: false, t1Equity: 10_000, t1ExposureFrac: 0, p1Ready: true, nowMs: t1,
+    p1SubEquities: [
+      { id: 'P1_CLV_7T_V2', equity: 10_000, weight: 0.425 },
+      { id: 'P1_FAST_3T_V2', equity: 10_000, weight: 0.425 },
+      { id: 'P1_CARRY_1_45', equity: 11_000, weight: 0.15 }
+    ]
+  });
+  assert.ok(Math.abs(x315.equity - 10_150) < 0.05, `Expected exact 85/15 return $10,150, got ${x315.equity}`);
 });

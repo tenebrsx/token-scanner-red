@@ -6,6 +6,7 @@ import path from 'node:path';
 import {
   buildExecutionMlRow,
   buildTradeMlRow,
+  summarizeUniqueExecutionRows,
   harvestMlDataset,
   getMlDatasetSnapshot
 } from '../src/engine/mlDatasetLogger.js';
@@ -155,10 +156,156 @@ test('harvestMlDataset deduplicates across restarts, skips lookahead, and snapsh
     assert.equal(s2.addedExec, 0);
     assert.equal(s2.addedTrades, 0);
 
+    // Candidate snapshot matures strictly at +24h and +72h with zero lookahead
+    const cStore = {
+      lastExecTelemetry: {
+        bySymbol: {
+          APTUSDT: { spreadBps: 3.2, bidDepth1PctUsd: 6000, askDepth1PctUsd: 4000, maxSafeOrder20bpUsd: 9000, impact100kBps: 45, estLimitSavingsBps: 6.2, liquidityGrade: 'THIN' }
+        }
+      },
+      sleeves: {
+        P1_CLV_7T_V2: {
+          tranches: [{ active: true, legs: [{ symbol: 'APTUSDT', side: 'LONG', source: 'gate', livePrice: 10.0, pcvdRank: 0.9, rv20Pct: 5.0, beta: 1.1, notionalUsd: 300, stopped: false }] }]
+        }
+      }
+    };
+    const t0 = Date.parse('2026-12-28T00:00:00Z');
+    const c0 = await harvestMlDataset({ p1Store: cStore, outDir, nowMs: t0 });
+    assert.equal(c0.pendingCandidates, 1);
+    assert.equal(c0.candidateRows, 0);
+
+    cStore.sleeves.P1_CLV_7T_V2.tranches[0].legs[0].livePrice = 11.0; // +10% at 25h
+    const c24 = await harvestMlDataset({ p1Store: cStore, outDir, nowMs: t0 + 25 * 3_600_000 });
+    assert.equal(c24.candidateRows, 0);
+
+    cStore.sleeves.P1_CLV_7T_V2.tranches[0].legs[0].livePrice = 12.0; // +20% at 73h
+    const c72 = await harvestMlDataset({ p1Store: cStore, outDir, nowMs: t0 + 73 * 3_600_000 });
+    assert.equal(c72.candidateRows, 1);
+
     const view = await getMlDatasetSnapshot(outDir);
     assert.equal(view.recentExecutions.length, 2);
     assert.equal(view.recentTrades.length, 1);
     assert.equal(view.recentTrades[0].pcvdRank, 0.92);
+    assert.equal(view.recentCandidates.length, 1);
+    assert.equal(view.recentCandidates[0].fwd24hPct, 10);
+    assert.equal(view.recentCandidates[0].fwd72hPct, 20);
+    assert.equal(view.recentCandidates[0].obi1, 0.2);
+
+    // Dedup cross-sleeve duplicate fallback orders so median stays honest
+    const dup = summarizeUniqueExecutionRows([
+      { id: 'A', symbol: 'BTWUSDT', side: 'BUY', tsPlaced: '2026-12-28T06:18:22Z', status: 'MARKET_FALLBACK', savedBps: -495.66, adverseDriftBps: 495.66 },
+      { id: 'B', symbol: 'BTWUSDT', side: 'BUY', tsPlaced: '2026-12-28T06:18:22Z', status: 'MARKET_FALLBACK', savedBps: -495.66, adverseDriftBps: 495.66 },
+      { id: 'C', symbol: 'SOLUSDT', side: 'BUY', tsPlaced: '2026-12-28T06:18:22Z', status: 'MAKER_FILL', savedBps: 6.0, adverseDriftBps: 0 },
+      { id: 'D', symbol: 'ETHUSDT', side: 'SELL', tsPlaced: '2026-12-28T06:18:22Z', status: 'MAKER_FILL', savedBps: 5.0, adverseDriftBps: 0 }
+    ]);
+    assert.equal(dup.rawCount, 4);
+    assert.equal(dup.uniqueCount, 3);
+    assert.equal(dup.uniqueMakerFills, 2);
+    assert.equal(dup.medianSavedBps, 5);
+    assert.equal(dup.maxFallbackDriftBps, 495.66);
+
+    // Stage 1 arena tables (sor_repeg_executions.jsonl & passive5_executions.jsonl) + no-snapshot fallback
+    const stage1Dir = await makeTempDir('ml-ds-s1-');
+    try {
+      const s1Store = {
+        limitSorRepegShadow: {
+          history: [{
+            id: 'SR-1', symbol: 'SOLUSDT', source: 'okx', side: 'BUY', notionalUsd: 1000,
+            limitPrice: 150, takerRefPrice: 150.02, takerImpactBps: 2.5, takerFeeBps: 5, makerFeeBps: 2,
+            placedAtMs: placed, filledAtMs: placed + 120_000, status: 'MAKER_FILL',
+            adverseDriftBps: 0, savedBps: 5.5, savedUsd: 0.55,
+            sorExMexcVenue: 'bitget', sorSaved10kBps: 4.1, quoteAgeMs: 210, touchCount: 1, liqGrade: 'DEEP'
+          }]
+        },
+        limitPassive5Shadow: {
+          history: [{
+            id: 'P5-1', symbol: 'SOLUSDT', source: 'bitget', side: 'SELL', notionalUsd: 1000,
+            limitPrice: 150.08, takerRefPrice: 150.0, takerImpactBps: 3.0, takerFeeBps: 5, makerFeeBps: 2,
+            placedAtMs: placed, filledAtMs: placed + 240_000, status: 'MAKER_FILL',
+            passiveOffsetBps: 5, adverseDriftBps: -5.33, savedBps: 11.33, savedUsd: 1.133, touchCount: 1
+          }]
+        },
+        limitQueueShadow: {
+          history: [{
+            id: 'Q-1', symbol: 'SOLUSDT', source: 'okx', side: 'BUY', notionalUsd: 1000,
+            limitPrice: 150.0, takerRefPrice: 150.0, takerImpactBps: 10.0, takerFeeBps: 5, makerFeeBps: 2,
+            placedAtMs: placed, filledAtMs: placed + 1_800_000, status: 'PARTIAL_MAKER_FALLBACK',
+            filledMakerUsd: 600, cumThroughVolUsd: 1000, queueAheadInitUsd: 400, queueAheadRemainingUsd: 0,
+            adverseDriftBps: 20, savedBps: 1.27, savedUsd: 0.127, touchCount: 3
+          }]
+        },
+        limitQueueExMexcShadow: {
+          history: [{
+            id: 'QX-1', symbol: 'SOLUSDT', source: 'bitget', side: 'BUY', notionalUsd: 1000,
+            limitPrice: 150.0, takerRefPrice: 150.0, takerImpactBps: 8.0, takerFeeBps: 5, makerFeeBps: 2,
+            placedAtMs: placed, filledAtMs: placed + 120_000, status: 'MAKER_FILL',
+            filledMakerUsd: 1000, cumThroughVolUsd: 1500, queueAheadInitUsd: 300, queueAheadRemainingUsd: 0,
+            adverseDriftBps: 0, savedBps: 6.5, savedUsd: 0.65, touchCount: 1
+          }]
+        },
+        limitQueue10kShadow: {
+          history: [{
+            id: 'Q10K-1', symbol: 'SOLUSDT', source: 'okx', side: 'BUY', notionalUsd: 10_000,
+            limitPrice: 150.0, takerRefPrice: 150.0, takerImpactBps: 14.0, takerFeeBps: 5, makerFeeBps: 2,
+            placedAtMs: placed, filledAtMs: placed + 1_800_000, status: 'PARTIAL_MAKER_FALLBACK',
+            filledMakerUsd: 4000, cumThroughVolUsd: 4500, queueAheadInitUsd: 500, queueAheadRemainingUsd: 0,
+            adverseDriftBps: 25, savedBps: -2.1, savedUsd: -2.1, touchCount: 8
+          }]
+        }
+      };
+      const h1 = await harvestMlDataset({ p1Store: s1Store, outDir: stage1Dir, nowMs: placed + 300_000 });
+      assert.equal(h1.sorRepegExecRows, 1);
+      assert.equal(h1.passive5ExecRows, 1);
+      assert.equal(h1.queueExecRows, 1);
+      assert.equal(h1.queueExMexcExecRows, 1);
+      assert.equal(h1.queue10kExecRows, 1);
+      assert.equal(h1.addedSorRepeg, 1);
+      assert.equal(h1.addedPassive5, 1);
+      assert.equal(h1.addedQueue, 1);
+      assert.equal(h1.addedQueueExm, 1);
+      assert.equal(h1.addedQueue10k, 1);
+      // Remove snapshot.json to test getMlDatasetSnapshot fallback signature
+      await fs.rm(path.join(stage1Dir, 'snapshot.json'));
+      const snapFallback = await getMlDatasetSnapshot(stage1Dir);
+      assert.equal(snapFallback.sorRepegExecRows, 1);
+      assert.equal(snapFallback.passive5ExecRows, 1);
+      assert.equal(snapFallback.queueExecRows, 1);
+      assert.equal(snapFallback.queueExMexcExecRows, 1);
+      assert.equal(snapFallback.queue10kExecRows, 1);
+      assert.equal(snapFallback.queue10kUniqueStats.uniqueCount, 1);
+      assert.equal(snapFallback.recentQueue10kExecutions[0].notionalUsd, 10_000);
+      assert.equal(snapFallback.recentQueue10kExecutions[0].makerFillFrac, 0.4);
+
+      // Anti-leak check: re-pegged orders MUST keep pre-repeg initLimitPrice for spreadBps
+      const repegLeakTest = buildExecutionMlRow({
+        id: 'LEAK-1', symbol: 'BEATUSDT', source: 'mexc', side: 'SELL', notionalUsd: 92.61,
+        initLimitPrice: 0.04858, limitPrice: 0.04777, takerRefPrice: 0.04857,
+        repegCount: 1, repegMax: 1, placedAtMs: placed, filledAtMs: placed + 1_900_000,
+        status: 'MAKER_FILL', adverseDriftBps: 164.71, savedBps: -140.67
+      });
+      assert.ok(repegLeakTest.spreadBps < 10, `Expected pre-repeg spreadBps < 10, got ${repegLeakTest.spreadBps}`);
+      assert.equal(repegLeakTest.initLimitPrice, 0.04858);
+
+      // Legacy re-pegged row missing initLimitPrice MUST NOT copy post-repeg limitPrice or emit poisoned spreadBps
+      const legacyRepegged = buildExecutionMlRow({
+        id: 'LEGACY-RPG-1', symbol: 'BIGTIMEUSDT', source: 'mexc', side: 'BUY', notionalUsd: 64.25,
+        limitPrice: 0.00441, takerRefPrice: 0.0044035,
+        repegCount: 1, repegMax: 1, placedAtMs: placed, filledAtMs: placed + 2_000_000,
+        status: 'MAKER_FILL', adverseDriftBps: 14.76, savedBps: -7.5
+      });
+      assert.equal(legacyRepegged.initLimitPrice, null);
+      assert.equal(legacyRepegged.spreadBps, null);
+      assert.equal(snapFallback.sorRepegUniqueStats.uniqueCount, 1);
+      assert.equal(snapFallback.passive5UniqueStats.uniqueCount, 1);
+      assert.equal(snapFallback.queueUniqueStats.uniqueCount, 1);
+      assert.equal(snapFallback.recentQueueExecutions[0].makerFillFrac, 0.6);
+      assert.equal(snapFallback.recentQueueExecutions[0].status, 'PARTIAL_MAKER_FALLBACK');
+      assert.equal(snapFallback.recentSorRepegExecutions[0].sorExMexcVenue, 'bitget');
+      assert.equal(snapFallback.recentSorRepegExecutions[0].touchCount, 1);
+      assert.equal(snapFallback.recentPassive5Executions[0].passiveOffsetBps, 5);
+    } finally {
+      await fs.rm(stage1Dir, { recursive: true, force: true });
+    }
   } finally {
     await fs.rm(outDir, { recursive: true, force: true });
   }

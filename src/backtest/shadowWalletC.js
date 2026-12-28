@@ -6,6 +6,8 @@ import { readJsonStoreSafe, writeJsonStoreAtomic } from './safeJsonStore.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '../..');
 const DEFAULT_STORE_PATH = path.join(ROOT_DIR, 'data', 'paper_trades_wallet_c.json');
+const CORE_STORE_PATH = path.join(ROOT_DIR, 'data', 'paper_trades_wallet_c_core.json');
+const CORE_EXCLUDE_STATES = ['WATCHLIST_SHORT', 'POS_FUND_PRE'];
 
 const ENTRY_STATES = new Set([
   'FLIP_SHORT',
@@ -138,9 +140,12 @@ export function processScanIntoWalletC(store, tokens = [], {
   maxHoldMs = MAX_HOLD_MS,
   isPriceOnlySync = false,
   snapMetaBySymbol = null,
+  excludeStates = null,
   startingBalance = Number(process.env.PAPER_START_BALANCE || 1000),
   leverage = Number(process.env.PAPER_LEVERAGE || 3)
 } = {}) {
+  const excludedSet = excludeStates ? new Set(excludeStates) : null;
+  const skipWatchlist = Boolean(excludedSet?.has('WATCHLIST_SHORT'));
   if (!store.watchlist || typeof store.watchlist !== 'object') store.watchlist = {};
   if (!store.watchlistCooldowns || typeof store.watchlistCooldowns !== 'object') store.watchlistCooldowns = {};
   if (!store.fundArmed || typeof store.fundArmed !== 'object') store.fundArmed = {};
@@ -384,8 +389,8 @@ export function processScanIntoWalletC(store, tokens = [], {
     }
   }
 
-  // 2a. Arm Mean Reversion Watchlist Sniper
-  for (const token of tokens) {
+  // 2a. Arm Mean Reversion Watchlist Sniper (skipped when WATCHLIST_SHORT excluded, e.g. C-Core challenger)
+  for (const token of skipWatchlist ? [] : tokens) {
     const sym = token.symbol;
     if (!sym || store.watchlist[sym] || (store.watchlistCooldowns[sym] || 0) > nowMs) continue;
     const code = token.state?.code;
@@ -425,7 +430,7 @@ export function processScanIntoWalletC(store, tokens = [], {
   }
 
   // 2b. Evaluate armed Watchlist Sniper & fire WATCHLIST_SHORT
-  for (const [sym, wl] of Object.entries(store.watchlist)) {
+  for (const [sym, wl] of skipWatchlist ? [] : Object.entries(store.watchlist)) {
     if (nowMs - wl.armedAtMs > WATCHLIST_TTL_MS) {
       delete store.watchlist[sym];
       watchlistChanged++;
@@ -625,62 +630,14 @@ export function processScanIntoWalletC(store, tokens = [], {
     }
   }
 
-  // 2d. Funding-Clock Engine #2: POS_FUND_PRE (Pre-8h positive funding >= +0.05%)
-  for (const token of tokens) {
-    const sym = token.symbol;
-    if (!sym || openSymbols.has(sym) || (store.posPreCooldowns[sym] || 0) > nowMs) continue;
-    const minsRem = token.metrics?.fundingClock?.minsRemaining ?? 999;
-    const fundPct = token.metrics?.fundingRatePct ?? 0;
-    const spotCvd = token.metrics?.spotCvdSlope ?? 0;
-    const code = token.state?.code || 'UNKNOWN';
-    const notVetoed = code !== 'SQUEEZE_TRAP' && (!token.vetoes || token.vetoes.length === 0);
-
-    if (minsRem >= 2 && minsRem <= 20 && fundPct >= 0.05 && spotCvd <= -12 && notVetoed) {
-      const price = token.price;
-      const atr = token.metrics?.volRegime?.atr || price * 0.015;
-      const distToLowAtr = getDistToLowAtr(token, atr);
-      if (distToLowAtr < 1.0) continue;
-
-      const sl = Number(Math.min(price + atr * 1.2, price * (1 + SHORT_SL_MAX_PCT)).toPrecision(6));
-      const slDistPct = ((sl - price) / price) * 100;
-      if (slDistPct >= 1.2 && slDistPct <= 6.0) {
-        const tp1 = Number((price - atr * 1.5).toPrecision(6));
-        const tp2 = Number((price - atr * 3.2).toPrecision(6));
-        const ok = tryOpenTrade({
-          id: `C-PF-${sym}-${nowMs}`,
-          symbol: sym,
-          exchange: token.exchange || 'BINANCE',
-          state: 'POS_FUND_PRE',
-          currentScannerState: code,
-          direction: 'SHORT',
-          convictionScore: token.convictionScore || 70,
-          entryTime: new Date(nowMs).toISOString(),
-          entryPrice: price,
-          lastPrice: price,
-          stopLoss: sl,
-          initialStopLoss: sl,
-          tp1,
-          tp2,
-          atr,
-          tp1Filled: false,
-          trailed: false,
-          invalidStreak: 0,
-          exhaustStreak: 0
-        });
-        if (ok) {
-          store.posPreCooldowns[sym] = nowMs + FUND_COOLDOWN_MS;
-          store.posPreFiresCount = (store.posPreFiresCount || 0) + 1;
-          fundChanged++;
-        }
-      }
-    }
-  }
+  // 2d. Funding-Clock Engine #2: POS_FUND_PRE removed (existing closed history preserved).
 
   // 2e. Main Entry States (Champion Filters + Asymmetric SL Caps + Compounding Sizing)
   for (const token of tokens) {
     const code = token.state?.code;
     if (
       !ENTRY_STATES.has(code) ||
+      excludedSet?.has(code) ||
       openSymbols.has(token.symbol) ||
       !token.tradePlan?.stopLoss ||
       !token.tradePlan?.tp1 ||
@@ -923,4 +880,26 @@ export async function getWalletCScorecard(storePath = DEFAULT_STORE_PATH) {
   const store = await loadWalletCStore(storePath);
   await syncWalletCOpenPrices(store, storePath);
   return buildWalletCScorecard(store);
+}
+
+/**
+ * Isolated `Wallet C-Core` challenger (WATCHLIST_SHORT + POS_FUND_PRE vetoed; frozen Wallet C untouched).
+ */
+export async function recordShadowWalletCCoreScan(source, tokens, { snapMetaBySymbol = null, storePath = CORE_STORE_PATH } = {}) {
+  if (source === 'sim' || !Array.isArray(tokens) || !tokens.length) return { skipped: true };
+  const store = await loadWalletCStore(storePath);
+  const delta = processScanIntoWalletC(store, tokens, { isPriceOnlySync: false, snapMetaBySymbol, excludeStates: CORE_EXCLUDE_STATES });
+  await saveWalletCStore(store, storePath);
+  return { skipped: false, ...delta };
+}
+
+export async function getWalletCCoreScorecard(storePath = CORE_STORE_PATH) {
+  const store = await loadWalletCStore(storePath);
+  await syncWalletCOpenPrices(store, storePath);
+  const card = buildWalletCScorecard(store);
+  return {
+    ...card,
+    name: 'Wallet C-Core (Challenger · ex-WATCHLIST_SHORT / ex-POS_FUND_PRE)',
+    rulesSummary: `${card.rulesSummary} · WATCHLIST_SHORT & POS_FUND_PRE vetoed`
+  };
 }

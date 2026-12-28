@@ -151,3 +151,46 @@ flowchart LR
 - **All `10` new 4th-sleeve families + flipped signs rejected** (`MAX20`, `SKEW20`, `BAB`, `LOW_VOL`, `CARRY_FUND7 H2 -0.36`, `RES_REV_3D`, `MOM_3D/7D`, `REL_VOL_FADE`, `CVD_PERSIST`, `T1_LS_50` flipped `rho(V2G)` `-0.116 → +0.118`).
 - **Execution ML honesty verdict (`39,120` real `bookDepth` orders, strict OOS):** `P(fill)` logistic (`AUC 0.882`) = `+0.000 bp` vs `LIM 30m`; two-stage `EV-ML` = `-0.343 bp`. **Parameter-free `REPEG 30+30m` beat both** (`+0.65 bp` @ `$10k`, `+3.86 bp` @ `$100k` on `4h` OOS; `+$6,636` over `LIM 30m` / `+$135,982` over `MKT` at `$1M` on full `V2G` `00:00Z` rebalances, `PASS 402/402` poison check). Live `Lim30` small-size fill rate rose to **`25/26 = 96.2%`**.
 - Added optional additive `repegMax` support (default `0`, preserving pure `LIM 30m` baseline) in [limitExecutionSim.js](file:///Users/tenebrisx/Downloads/token-scanner/src/engine/limitExecutionSim.js).
+
+
+### Phases 20–23 Update (Zero-Beta Kill, Live 4-Venue & `ex-MEXC` `SOR`, Chaos Suite, Meta-Labeler Autopsy & Funding-Bleed Veto)
+- **Kept `50/50` inside `SUPER-X2`:** `50/50`'s mild `-0.064` short BTC beta acts as a crash hedge (`+0.88%/d` on `BTC<=-5%` days). `55/45` (`DD 24.6%, 22:+1%`) and dynamic `βS/(βL+βS)` (`SR 2.97, DD 26.5%`) were cleanly rejected.
+- **Early-boom & fragility cleared (`P1 V2G` / `SUPER-X2`):** `EX-2020 SR 2.78 ($501k)`, `MODERN 5Y SR 2.56`, `RECENT 3Y SR 2.82 (DD 11.1%)`. Funding carry earned rose from `+1.8–5.8%/yr` (`2020–22`) to `+17.1–20.5%/yr` (`2023/25/26`). Worst DD was `2022-04-30→09-23 (-21.1%, BTC -48.7%)`.
+- **Both Macro & Per-Coin ML rejected for live sizing (strict OOS `2024–26`):** Macro Logistic/Ridge lost to raw `1.0x` (`SR 2.65/2.71 vs 2.82`); per-coin Ridge inverted (`+1.18% < +1.68%`); per-coin Logistic `AUC 0.5794` was actually just `isShort` alone (`AUC 0.5827`). Non-ML `Self-VolTarget 15%` beat raw SR both `7Y` (`3.19`, `DD 11.6%`, `P30 0.0%`) and OOS `24–26` (`2.89`, `DD 8.8%`).
+- **`7d` Funding-Bleed Veto (`30–50 bp/d`) held pending wider `1m` / live proof:** strong `7Y` plateau (`>40 bp/d`: `SR 3.22, H2 2.94, PO 2.30, EX-E 2.53, EX5 2.33, 50bp 2.04`), but jagged `1m` small-sample flip (`>30 bp/d: +37.5% SR 1.84` vs `>40 bp/d: +33.1% SR 1.66`, `PASS 404/404` poison check).
+- **Local infrastructure deployed (uncommitted — NO GitHub push!):** [smartOrderRouter.js](file:///Users/tenebrisx/Downloads/token-scanner/src/engine/smartOrderRouter.js) (4v + zero-extra-call `exMEXC` stats, `GET /api/paper/sor`), [preTradeReconcile.js](file:///Users/tenebrisx/Downloads/token-scanner/src/engine/preTradeReconcile.js) (`GET`/`POST /api/paper/reconcile`), offline trainers (`scripts/train_exec_ml.mjs`, `scripts/train_meta_labeler.mjs`), `tests/chaosResilience.test.js`, and 7th hourly check `sor_multi_venue` in [dailyAudit.js](file:///Users/tenebrisx/Downloads/token-scanner/src/engine/dailyAudit.js).
+- **Verified health:** `npm test` **`106/106`** passing · `Audit PASS (7 PASS · 0 WARN · 0 FAIL)` · `Lim30 39/40 (97.5%, +6.17 bp)` · `REPEG 14/14 (100%, +6.08 bp)` · `live_tape 67.45 MB` (`0` bad JSON, `0` NaN, `100%` funding).
+
+
+### Phases 24–26 Update (`24h` Microstructure, Real `2026-12-05` Crash Replay, Capacity Wall, `DD-Brake` Hysteresis Fix & `CHASE-CAP` Kill)
+- **Live bug fixed:** Added missing `exitPct: 6` hysteresis to `U1_SUPER_X2G` `DD-Brake` in [shadowWalletU1.js](file:///Users/tenebrisx/Downloads/token-scanner/src/backtest/shadowWalletU1.js) (`12%` enter → `0.6×`, hold inside `6–12%`, release `<= 6%`), added unit tests in [shadowWalletU1.test.js](file:///Users/tenebrisx/Downloads/token-scanner/tests/shadowWalletU1.test.js), re-verified `npm test` `106/106`, restarted server (`task-4310`).
+- **Real `2026-12-05` `C1`/`C3` `1m` crash replay (`14/20` flushed `<= -15%`, real depth collapsed to `40–54%` of calm):** `$10k` **`+5.21% / +7.67%`**, `$100k` **`+5.14% / +7.61%`**, `$1M` **`+4.76% / +7.24%`** (`11–56 bp` 1-way slip).
+- **Capacity wall (`P1 V2G`, sqrt impact):** stays `SR > 2.0` through `$5M` (`$2.73M/yr`), `SR 1.78` at `$10M` (`$4.74M/yr`), hits ceiling around `$25M` (`SR 1.28`), breaks at `$50M` (`SR 0.79`). Survives **full `-1.0×` inverted funding** (`SR 1.87`, `+58.5%/yr`).
+- **Debiased `2022–2026` cohorts & `7Y` `topN`:** `TOP-50 / 75 / 100` form a flat plateau (`SR 2.31–2.34` on `2022–26`; `60: SR 2.73`, live `75: SR 2.67` w/ highest `H2` & `lag2` `2.49`). `TOP-25` alone collapsed in `2024–26` (`SR 0.92`).
+- **`24h` UTC microstructure:** deepest/lowest-drift hour is **`12Z`** (`imp100k 42.9 bp`, `drft 27.1 bp`); worst drift `14Z–16Z` (US open); `00:05Z` slightly calmer than `00:01Z`.
+- **Live `BTWUSDT` `-495.66 bp` event & `CHASE-CAP` kill (`39,360` real `1m` orders):** real `OKX` move (`+4.96%` in `30m`, Gate funding `-22.9 bp/interval`). Every `CHASE-CAP` (`25–200 bp`) performed **monotonically worse** than `LIM30 (NO CAP)`. **`REPEG 30+30 (NO CAP)` swept every metric** (`$10k: 12.75 bp, P95 71.3 bp, max 650 bp` · `$100k: 25.48 bp, P95 289.4 bp, max 702 bp`).
+
+
+### Phase 27 Update (`C1` Plateau, `VT 15%` Band, Crash Correlation, Black-Swan Contagion, Passive Offset & Deduped Audit)
+- **`C1` plateau (`SR 3.13–3.16`)**, **`X2G` (`DD-Brake 12%/6%`, `6` flips, `Cal 5.92`, `$1.37M`)** beat `VT 15%` on Calmar & equity while `VT 15% band=0.05` (`405` flips, `DD 11.6%, P20 0.7%, P30 0.0%`) remains the clean low-vol dial.
+- **Crash orthogonality verified:** `rho(P1, C1)` deepened from `-0.114` (all days) to **`-0.228`** on `BTC <= -5%` crash days (`n=107`). Black-swan `3× -15%` contagion still held **`SR 2.68, DD 32.8%`**.
+- **Passive offset (`39,360` real `1m` orders):** rejected crossing-limit artifact `off=-2 bp`; `REPEG 30+30+60 +5 bp` passive cut mean cost to `$10k: 11.77 bp` / `$100k: 24.39 bp` (`94.8%` maker), while `off=0 bp` keeps tighter `P95` (`71.3 / 233.5 bp`).
+- **Live hygiene upgraded:** S3 cache `2,184` files (`0` missing `clv`, `0` bad JSON). Added `summarizeUniqueExecutionRows()` ([mlDatasetLogger.js](file:///Users/tenebrisx/Downloads/token-scanner/src/engine/mlDatasetLogger.js)) -> `[uniq ..., med ...bp]` in `dailyAudit.js` `exec_lim30_parity`.
+
+
+### Phase 28 Update (Nested Blind Walk-Forward, `lag2d + 50bp` Torture & Full Live Audit)
+- **Strict expanding walk-forward (`2022–2026`, `9`-cell grid `(topN, wClv)` picked from `< year` only):** **`$168,241 (+76.1%/yr), DD 17.9%, SR 2.12`** (vs fixed live `N75_C15`: **`$168,456, DD 18.2%, SR 2.34`** — staying fixed beats chasing last year's winner).
+- **`SUPER-X2` double-torture:** `lag2d + 7 bp`: **`$1.16M, SR 3.00`** · `lag2d + 50 bp`: **`$402k, SR 2.36`**. Live gross stays hard-capped `<= 1.00×`.
+- **Full integrity verified:** `18/18` `data/paper_trades*.json` stores `0` `NaN`/`Infinity`; `V2G` call sites audited line-by-line; offline ML trainers refuse cleanly (`44/500`, `0/500`); `npm test` `106/106`; `Audit PASS (7 PASS · 0 WARN · 0 FAIL)`.
+
+
+### Phase 29 Update (Forward Expectation Bands, All-Wallet Live Audit & ML Trainer Smoke Tests)
+- **Empirical `20k`-path forward bands (`SUPER-X2` `2022–26` modern):** `30d`: `P50 +4.4%` (`P5 -5.3%`, `P(Loss) 23.6%`) · `90d`: `P50 +14.4%` (`P5 -4.1%`, `P(Loss) 10.7%`) · `365d`: `P50 +75.8%` (`P5 +22.6%`, `DD P95 19.0%`, `P(Loss) 0.5%`). Full `7Y`: `365d P50 +109.3%` (`P(Loss) 0.1%`).
+- **Live wallet contrast (`data/*.json`):** legacy intraday/flip wallets bled (`Wallet E -$6.31`, `E-1m -$24.69`, `E-Manual -$153.36 / 1 LIQ`, `C-1m -$36.04`, `D-1m -$34.04`, `S -$54.20`, `S2 -$39.68`; only `A +3.98%` & `C +$18.15` positive).
+- **Operational readiness:** both offline ML trainers smoke-tested cleanly (`600` synthetic rows, `72`-row purge gap verified); `stepP1Daily` turnover/stop accounting and `stepU1State` same-day restart idempotency verified.
+
+
+### Phase 30 Capstone (Alpha-Decay Test, `BTC` Regimes & `verify_readiness.mjs`)
+- **Zero statistically significant alpha decay:** `2020–26` return slope `t = -1.16` (SR `t = -0.53`); `2022–26` return slope **`+0.114%/mo (t = +2.00)`** (`65/82 = 79.3%` green months, worst `-14.2%`).
+- **All-weather regimes:** `BTC > SMA50` `SR 3.52` · `BTC <= SMA50` **`SR 2.77`**; all `4` quarters `SR 1.90–4.88`; all `7` days of week positive (`+0.09%` to `+0.36%/d`).
+- **Weekly check CLI:** `node scripts/verify_readiness.mjs` -> **`READINESS: OK`** (`7P/0W/0F`, `RECONCILE: READY`, `2,184` S3 files clean, `18/18` paper stores clean).

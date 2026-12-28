@@ -678,53 +678,7 @@ export function processScanIntoWalletD(store, tokens = [], {
     }
   }
 
-  // 2d. POS_FUND_PRE
-  for (const token of tokens) {
-    const sym = token.symbol;
-    if (!sym || openSymbols.has(sym) || (store.posPreCooldowns[sym] || 0) > nowMs) continue;
-    const minsRem = token.metrics?.fundingClock?.minsRemaining ?? 999;
-    const fundPct = token.metrics?.fundingRatePct ?? 0;
-    const spotCvd = token.metrics?.spotCvdSlope ?? 0;
-    const code = token.state?.code || 'UNKNOWN';
-    const notVetoed = code !== 'SQUEEZE_TRAP' && (!token.vetoes || token.vetoes.length === 0);
-
-    if (minsRem >= 2 && minsRem <= 20 && fundPct >= 0.05 && spotCvd <= -12 && notVetoed) {
-      const price = token.price;
-      const atr = token.metrics?.volRegime?.atr || price * 0.015;
-      if (getDistToLowAtr(token, atr) < 1.0) continue;
-
-      const sl = Number((price + atr * 1.2).toPrecision(6));
-      const slDistPct = ((sl - price) / price) * 100;
-      if (slDistPct >= 1.2 && slDistPct <= 6.0) {
-        const ok = tryOpenTrade({
-          id: `D-PF-${sym}-${nowMs}`,
-          symbol: sym,
-          exchange: token.exchange || 'BINANCE',
-          state: 'POS_FUND_PRE',
-          currentScannerState: code,
-          direction: 'SHORT',
-          convictionScore: token.convictionScore || 70,
-          entryTime: new Date(nowMs).toISOString(),
-          entryPrice: price,
-          lastPrice: price,
-          stopLoss: sl,
-          initialStopLoss: sl,
-          tp1: Number((price - atr * 1.5).toPrecision(6)),
-          tp2: Number((price - atr * 3.2).toPrecision(6)),
-          atr,
-          tp1Filled: false,
-          trailed: false,
-          invalidStreak: 0,
-          exhaustStreak: 0
-        });
-        if (ok) {
-          store.posPreCooldowns[sym] = nowMs + FUND_COOLDOWN_MS;
-          store.posPreFiresCount = (store.posPreFiresCount || 0) + 1;
-          fundChanged++;
-        }
-      }
-    }
-  }
+  // 2d. POS_FUND_PRE removed (existing closed history preserved).
 
   // 2e. Main Entry States (Uncapped Short SL + 20% Symmetric Catastrophe Cap + BTC Veto + 60m Loss Cooldown)
   for (const token of tokens) {

@@ -1009,6 +1009,95 @@ tbody tr.selected { background: rgba(56, 189, 248, 0.11); }
   gap: 10px;
   flex-wrap: wrap;
 }
+
+/* Compact 15-book Wallet U1 live A/B leaderboard */
+.u1-lb-card {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+}
+.u1-lb-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.u1-lb-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.u1-lb-meta {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--muted);
+  margin-left: 8px;
+}
+.u1-lb-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.u1-lb-sort select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 12px;
+}
+.u1-lb-table {
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  border-collapse: collapse;
+}
+.u1-lb-table th {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+.u1-lb-table th.num,
+.u1-lb-table td.num {
+  text-align: right;
+  white-space: nowrap;
+}
+.u1-lb-table tbody tr {
+  cursor: pointer;
+  border-left: 2px solid transparent;
+}
+.u1-lb-table tbody tr:hover {
+  background: var(--panel-alt);
+}
+.u1-lb-table tbody tr.u1-lb-active {
+  background: rgba(56, 189, 248, 0.08);
+  border-left-color: var(--accent);
+}
+.u1-lb-table td {
+  padding: 5px 8px;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(35, 44, 63, 0.55);
+  white-space: nowrap;
+}
+.u1-lb-foot {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+.u1-lb-health-ok { color: var(--emerald); font-weight: 600; }
+.u1-lb-health-warn { color: var(--amber); font-weight: 600; }
+.u1-lb-health-bad { color: var(--rose); font-weight: 600; }
+.u1-lb-health-wait { color: var(--muted); }
 .exec-mode-title {
   font-size: 11.5px;
   font-weight: 700;

@@ -90,3 +90,39 @@ test('runDailyAudit returns WARN on stale refresh, low Lim30 fill rate (n>=30), 
   assert.equal(r.checks.find((c) => c.name === 'exec_lim30_parity').status, 'WARN');
   assert.equal(r.checks.find((c) => c.name === 'ml_dataset_tape').status, 'WARN');
 });
+
+test('runDailyAudit records u1Comparison, fundingClockPct, REPEG parity, and 4v vs exMEXC SOR check', async () => {
+  const nowMs = Date.parse('2026-12-28T06:00:00Z');
+  const inp = healthyInputs(nowMs);
+  inp.p1.lastCoverage = { fundingClocks: 1, perpDislocSkipped: 2 };
+  inp.p1.limitRepegShadow = { makerFills: 14, totalClosed: 14, pendingCount: 1, makerFillRatePct: 100, avgSavedBps: 6.08 };
+  inp.p1.limitSorRepegShadow = { makerFills: 12, totalClosed: 13, pendingCount: 2, makerFillRatePct: 92.3, avgSavedBps: 8.4 };
+  inp.p1.limitPassive5Shadow = { makerFills: 10, totalClosed: 11, pendingCount: 4, makerFillRatePct: 90.9, avgSavedBps: 11.2 };
+  inp.u1.books.U1_SUPER_X2 = {
+    id: 'U1_SUPER_X2', equity: 10025.5, roiPct: 0.26, c3ReserveMax: 0.20, t1CapMax: 0.20,
+    daysTracked: 1, maxDrawdownPct: 0.05, health: { status: 'WARMING_UP' },
+    weights: { c3: 0, t1: 0, p1: 1, cash: 0, gross: 1 }
+  };
+  const sor = {
+    symbolsSampled: 18,
+    switchedVenueCount: 14,
+    dislocatedVenuesExcluded: 1,
+    bestVenueWins: { mexc: 9, bitget: 6, okx: 2, gate: 1 },
+    medians: { pinnedImp10kBps: 14.9, bestImp10kBps: 4.7, savedImp10kBps: 6.1, pinnedImp100kBps: 84.9, splitImp100kBps: 18.9, pinnedSafe20Usd: 12400, totalSafe20Usd: 123700 },
+    exMexc: { medians: { pinnedImp10kBps: 16.2, bestImp10kBps: 9.6, savedImp10kBps: 2.1, pinnedSafe20Usd: 17300, totalSafe20Usd: 47400 } }
+  };
+  const r = await runDailyAudit({ ...inp, sor, persist: false });
+  assert.equal(r.verdict, 'PASS');
+  assert.equal(r.checks.length, 7);
+  assert.equal(r.checks.find((c) => c.name === 'p1_freshness_errors').value.fundingClockPct, 100);
+  assert.equal(r.checks.find((c) => c.name === 'exec_lim30_parity').value.repegMakerFills, 14);
+  assert.equal(r.checks.find((c) => c.name === 'exec_lim30_parity').value.sorRepegMakerFills, 12);
+  assert.equal(r.checks.find((c) => c.name === 'exec_lim30_parity').value.passive5MakerFills, 10);
+  assert.match(r.checks.find((c) => c.name === 'exec_lim30_parity').detail, /SOR-Rpg 12\/13/);
+  assert.match(r.checks.find((c) => c.name === 'exec_lim30_parity').detail, /P5\+5bp 10\/11/);
+  assert.equal(r.summary.u1Comparison.U1_SUPER_X2.equity, 10025.5);
+  assert.equal(r.summary.sorSaved10kBps, 6.1);
+  assert.equal(r.summary.sorExMexcSaved10kBps, 2.1);
+  assert.match(r.checks.find((c) => c.name === 'sor_multi_venue').detail, /exMEXC/);
+  assert.match(r.digest, /SUPER_X2:\$10025\.5/);
+});

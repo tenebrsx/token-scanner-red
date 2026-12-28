@@ -33,7 +33,8 @@ let latestPaperCardU1Raw = null;
 let latestAuditReport = null;
 let latestMlSnap = null;
 let activeP1Sleeve = 'P1_HYB_GATESPOT';
-let activeU1Book = 'U1_SUPER_X';
+let activeU1Book = 'U1_SUPER_X2';
+let u1LbSortMode = 'equity';
 let manualWatchlistData = { items: [], dismissed: [] };
 let latestAutoWatchlistCard = null;
 let tvScriptPromise = null;
@@ -1014,7 +1015,7 @@ function renderActiveWalletDetails() {
       const mlTxt = latestMlSnap
         ? ` · <span title="Execution ML ${latestMlSnap.execRows || 0}/${latestMlSnap.minRowsReady || 500} · Meta ML ${latestMlSnap.tradeRows || 0}/${latestMlSnap.minRowsReady || 500}">ML ${latestMlSnap.execRows || 0}/${latestMlSnap.minRowsReady || 500}</span>`
         : '';
-      $('p1SleeveSub').innerHTML = `${fmtSl('P1_SMART_S3', 'S3')} · ${fmtSl('P1_HYB_GATESPOT', 'Hyb')} · ${fmtSl('P1_LIVE_NONBIN', 'Live')} · ${fmtSl('P1_CROWD_BLEND', 'Crowd')} · ${fmtSl('P1_HYB_NOBH', 'noBH')} · ${fmtSl('P1_FAST_Q10_3T', '3T')} · ${fmtSl('P1_CLV_BLEND', 'CLV')} · ${fmtSl('P1_FAST_Q10_3T_CLV', '3T-CLV')} · ${fmtSl('P1_CLV_7T_V2', '7v2')} · ${fmtSl('P1_FAST_3T_V2', '3v2')} · Pool ${latestPaperCardP1Raw.lastPoolCount || 0} (S3:${cov.s3 || 0} G:${cov.gate || 0} O:${cov.okx || 0} Sp:${cov.spot || 0} LSR:${cov.retailLs || 0} FC:${cov.fundingClocks || 0})${execTxt}${limTxt}${rpgTxt}${mlTxt}${dlTxt} · ${refText}`;
+      $('p1SleeveSub').innerHTML = `${fmtSl('P1_SMART_S3', 'S3')} · ${fmtSl('P1_HYB_GATESPOT', 'Hyb')} · ${fmtSl('P1_LIVE_NONBIN', 'Live')} · ${fmtSl('P1_CROWD_BLEND', 'Crowd')} · ${fmtSl('P1_HYB_NOBH', 'noBH')} · ${fmtSl('P1_FAST_Q10_3T', '3T')} · ${fmtSl('P1_CLV_BLEND', 'CLV')} · ${fmtSl('P1_FAST_Q10_3T_CLV', '3T-CLV')} · ${fmtSl('P1_CLV_7T_V2', '7v2')} · ${fmtSl('P1_FAST_3T_V2', '3v2')} · ${fmtSl('P1_CLV_7T_V3', '7v3')} · ${fmtSl('P1_FAST_3T_V3', '3v3')} · ${fmtSl('P1_CLV_7T_V4', '7v4')} · ${fmtSl('P1_FAST_3T_V4', '3v4')} · ${fmtSl('P1_CLV_7T_V5', '7v5')} · ${fmtSl('P1_FAST_3T_V5', '3v5')} · Pool ${latestPaperCardP1Raw.lastPoolCount || 0} (S3:${cov.s3 || 0} G:${cov.gate || 0} O:${cov.okx || 0} Sp:${cov.spot || 0} LSR:${cov.retailLs || 0} FC:${cov.fundingClocks || 0})${execTxt}${limTxt}${rpgTxt}${mlTxt}${dlTxt} · ${refText}`;
     } else {
       p1Bar.classList.add('hidden');
     }
@@ -1037,9 +1038,11 @@ function renderActiveWalletDetails() {
       const audCls = aud?.verdict === 'PASS' ? 'pos' : (aud?.verdict === 'FAIL' ? 'neg' : '');
       const audTip = aud?.digest ? String(aud.digest).replace(/"/g, '&quot;') : '';
       const audTxt = aud?.verdict ? ` · <span class="${audCls}" title="${audTip}">Audit ${aud.verdict}</span>` : '';
-      $('u1SleeveSub').innerHTML = `${fmtBk('U1_SUPER_X', 'SUPER-X')} · ${fmtBk('U1_SUPER_X2', 'X2')} · ${fmtBk('U1_SUPER_X2G', 'X2G')} · ${fmtBk('U1_SUPER_G', 'SUPER-G')} · ${fmtBk('U1_SUPER_D', 'SUPER-D')} · ${fmtBk('U1_BAL_LEGACY', 'BAL-leg')} · Switch fee 7bp · Hard cap ≤1.0×${audTxt}`;
+      $('u1SleeveSub').innerHTML = `${fmtBk('U1_SUPER_X2', 'X2')} · ${fmtBk('U1_SUPER_X6', 'X6')} · ${fmtBk('U1_SUPER_X6_15', 'X6-15')} · ${fmtBk('U1_SUPER_X6_25', 'X6-25')} · ${fmtBk('U1_SUPER_X5', 'X5')} · ${fmtBk('U1_SUPER_X5_15', 'X5-15')} · ${fmtBk('U1_SUPER_X4', 'X4')} · ${fmtBk('U1_SUPER_X4_15', 'X4-15')} · ${fmtBk('U1_SUPER_X3_15', 'X3-15')} · ${fmtBk('U1_SUPER_X3', 'X3-25')} · ${fmtBk('U1_SUPER_X', 'SUPER-X')} · ${fmtBk('U1_SUPER_X2G', 'X2G')} · ${fmtBk('U1_SUPER_G', 'SUPER-G')} · ${fmtBk('U1_SUPER_D', 'SUPER-D')} · ${fmtBk('U1_BAL_LEGACY', 'BAL-leg')} · Switch fee 7bp · Hard cap ≤1.0×${audTxt}`;
+      renderU1Leaderboard();
     } else {
       u1Bar.classList.add('hidden');
+      $('u1LeaderboardCard')?.classList.add('hidden');
     }
   }
   const started = card.startedAt ? new Date(card.startedAt).toLocaleString() : '—';
@@ -1056,9 +1059,9 @@ function renderActiveWalletDetails() {
     notionalUsd: 300
   };
   const label = isU1
-    ? `Wallet U1 · ${card.bookLabel || 'SUPER-D 20/20'} (Paper-Only · <=1.0x · ${card.bookId === 'U1_SUPER_X2G' ? '7Y ~$1.6M · DD ~18% · Cal ~6.2 · 12% Brake' : card.bookId === 'U1_SUPER_X2' ? '7Y $1.60M · DD 21.1% · SR 3.15 · P30 0.7%' : card.bookId === 'U1_SUPER_X' ? '7Y $1.28M · DD 29.1% · SR 3.04 · LIVE C1 DROP50' : card.bookId === 'U1_SUPER_G' ? '7Y $1.14M · DD 24.9% · SR 2.91 · LIVE C3 LIQ20' : card.bookId === 'U1_BAL_LEGACY' ? '7Y $422,237 · SR 2.37 · DSR 99.6%' : '7Y $867,289 · SR 2.70 · DSR 100.0%'}): ${card.cascadeBook || 'C3'} cascade (≤${Math.round((card.c3ReserveMax ?? 0.2) * 100)}%) + T1 Liquid-10 SMA50 (≤${Math.round((card.t1CapMax ?? 0.2) * 100)}%) + ${card.p1Label || 'P1 ENS 50/50'} · 7bp switch fee${card.health ? ` · Health ${card.health.status}${card.health.realizedSr != null ? ` (SR ${card.health.realizedSr})` : ` (${card.health.days}/${card.health.minDays}d)`}` : ''}`
+    ? `Wallet U1 · ${card.bookLabel || 'SUPER-X2 V2G'} (Paper-Only · <=1.0x · ${card.bookId === 'U1_SUPER_X6_25' ? '7Y $1.96M p2% · DD 11.9% · SR 3.55 · P30 0.0% · V5+25%Cry' : card.bookId === 'U1_SUPER_X6_15' ? '7Y $2.44M p2% · DD 12.1% · SR 3.47 · P30 0.0% · V5+15%Cry' : card.bookId === 'U1_SUPER_X6' ? '7Y $3.33M p2% · DD 13.8% · SR 3.30 · P30 0.1% · dimless V5' : card.bookId === 'U1_SUPER_X5_15' ? '7Y $2.42M p2% · DD 14.1% · SR 3.41 · P30 0.0% · V4+Cry2/60' : card.bookId === 'U1_SUPER_X5' ? '7Y $3.39M p2% · DD 14.3% · SR 3.25 · P30 0.1% · S7+TP35' : card.bookId === 'U1_SUPER_X4_15' ? '7Y $2.26M · DD 16.8% · SR 3.38 · V3+Carry 85/15' : card.bookId === 'U1_SUPER_X4' ? '7Y $3.41M · DD 18.5% · SR 3.26 · P30 0.5% · S7<-35%->cash' : card.bookId === 'U1_SUPER_X3_15' ? '7Y $1.58M · DD 22.1% · SR 3.21 · 85/15 Carry' : card.bookId === 'U1_SUPER_X3' ? '7Y $1.24M · DD 20.5% · SR 3.27 · P30 1.3%' : card.bookId === 'U1_SUPER_X2G' ? '7Y ~$1.6M · DD ~18% · Cal ~6.2 · 12% Brake' : card.bookId === 'U1_SUPER_X2' ? '7Y $2.23M · DD 24.6% · SR 3.07 · P30 3.0%' : card.bookId === 'U1_SUPER_X' ? '7Y $1.28M · DD 29.1% · SR 3.04 · LIVE C1 DROP50' : card.bookId === 'U1_SUPER_G' ? '7Y $1.14M · DD 24.9% · SR 2.91 · LIVE C3 LIQ20' : card.bookId === 'U1_BAL_LEGACY' ? '7Y $422,237 · SR 2.37 · DSR 99.6%' : '7Y $867,289 · SR 2.70 · DSR 100.0%'}): ${card.cascadeBook || 'C3'} cascade (≤${Math.round((card.c3ReserveMax ?? 0.2) * 100)}%) + T1 Liquid-10 SMA50 (≤${Math.round((card.t1CapMax ?? 0.2) * 100)}%) + ${card.p1Label || 'P1 ENS 50/50'} · 7bp switch fee${card.health ? ` · Health ${card.health.status}${card.health.realizedSr != null ? ` (SR ${card.health.realizedSr})` : ` (${card.health.days}/${card.health.minDays}d)`}` : ''}`
     : isP1
-    ? `Wallet P1 (${card.sleeveLabel || activeP1Sleeve} · Paper-Only · <=1.0x · ${card.sleeveId === 'P1_FAST_Q10_3T' || card.sleeveId === 'P1_FAST_Q10_3T_CLV' || card.sleeveId === 'P1_FAST_3T_V2' ? '3T q10% no-BH' : card.sleeveId === 'P1_HYB_NOBH' || card.sleeveId === 'P1_CLV_BLEND' || card.sleeveId === 'P1_CLV_7T_V2' ? '7T q15% no-BH' : '7T q15% + BTC Hedge'}): Top-75 active perps · Multi-EWM(3/7/21d) MAD RobZ(±4.0)${card.sleeveId === 'P1_CLV_BLEND' || card.sleeveId === 'P1_FAST_Q10_3T_CLV' || card.sleeveId === 'P1_CLV_7T_V2' || card.sleeveId === 'P1_FAST_3T_V2' ? ' + CLV 85/15' : ''} + √|z| + adv^0.25 + InvVol(${card.sleeveId === 'P1_CLV_7T_V2' || card.sleeveId === 'P1_FAST_3T_V2' ? 'rv3%' : 'rv1.5%'}) + PeakDef(-5%) + ChopExit + BTC VolCap(${Math.round((card.lastBtcVolScale ?? 1) * 100)}%) · net β ${Number(card.lastNetBeta ?? 0).toFixed(2)} · ${card.sleeveId === 'P1_CLV_7T_V2' || card.sleeveId === 'P1_FAST_3T_V2' ? 'SL+100w/-50c · minD 0.5%' : 'SL+60%'} · 14bps RT`
+    ? `Wallet P1 (${card.sleeveLabel || activeP1Sleeve} · Paper-Only · <=1.0x · ${card.sleeveId === 'P1_FAST_Q10_3T' || card.sleeveId === 'P1_FAST_Q10_3T_CLV' || card.sleeveId === 'P1_FAST_3T_V2' || card.sleeveId === 'P1_FAST_3T_V3' || card.sleeveId === 'P1_FAST_3T_V4' || card.sleeveId === 'P1_FAST_3T_V5' ? '3T q10% no-BH' : card.sleeveId === 'P1_HYB_NOBH' || card.sleeveId === 'P1_CLV_BLEND' || card.sleeveId === 'P1_CLV_7T_V2' || card.sleeveId === 'P1_CLV_7T_V3' || card.sleeveId === 'P1_CLV_7T_V4' || card.sleeveId === 'P1_CLV_7T_V5' ? '7T q15% no-BH' : '7T q15% + BTC Hedge'}): Top-75 active perps · Multi-EWM(3/7/21d) MAD RobZ(±4.0)${card.sleeveId === 'P1_CLV_BLEND' || card.sleeveId === 'P1_FAST_Q10_3T_CLV' || card.sleeveId === 'P1_CLV_7T_V2' || card.sleeveId === 'P1_FAST_3T_V2' || card.sleeveId === 'P1_CLV_7T_V3' || card.sleeveId === 'P1_FAST_3T_V3' || card.sleeveId === 'P1_CLV_7T_V4' || card.sleeveId === 'P1_FAST_3T_V4' || card.sleeveId === 'P1_CLV_7T_V5' || card.sleeveId === 'P1_FAST_3T_V5' ? ' + CLV 85/15' : ''} + √|z| + adv^0.25 + InvVol(${card.sleeveId === 'P1_CLV_7T_V2' || card.sleeveId === 'P1_FAST_3T_V2' || card.sleeveId === 'P1_CLV_7T_V3' || card.sleeveId === 'P1_FAST_3T_V3' || card.sleeveId === 'P1_CLV_7T_V4' || card.sleeveId === 'P1_FAST_3T_V4' || card.sleeveId === 'P1_CLV_7T_V5' || card.sleeveId === 'P1_FAST_3T_V5' ? 'rv3%' : 'rv1.5%'}) + PeakDef(-5%)${card.sleeveId === 'P1_CLV_7T_V5' || card.sleeveId === 'P1_FAST_3T_V5' ? ' + z<-1.5σ(cash) + TP 6×rv20' : card.sleeveId === 'P1_CLV_7T_V4' || card.sleeveId === 'P1_FAST_3T_V4' ? ' + S7<-35%(cash) + TP-35%' : card.sleeveId === 'P1_CLV_7T_V3' || card.sleeveId === 'P1_FAST_3T_V3' ? ' + S7<-35%(cash)' : ''} + ChopExit + BTC VolCap(${Math.round((card.lastBtcVolScale ?? 1) * 100)}%) · net β ${Number(card.lastNetBeta ?? 0).toFixed(2)} · ${card.sleeveId === 'P1_CLV_7T_V2' || card.sleeveId === 'P1_FAST_3T_V2' || card.sleeveId === 'P1_CLV_7T_V3' || card.sleeveId === 'P1_FAST_3T_V3' || card.sleeveId === 'P1_CLV_7T_V4' || card.sleeveId === 'P1_FAST_3T_V4' || card.sleeveId === 'P1_CLV_7T_V5' || card.sleeveId === 'P1_FAST_3T_V5' ? 'SL+100w/-50c · minD 0.5%' : 'SL+60%'} · 14bps RT`
     : isR1
     ? `Wallet R1 (RM50_7T Residual Momentum · Paper-Only · 4/4 Blind WF): Top-50 liquid perps · 30d β-adj [t-21..t-2] vs BTC · 7 daily tranches · 10L/10S · short SL+60% · 14bps RT`
     : isT1
@@ -1719,7 +1722,13 @@ const P1_SLEEVE_LABELS = {
   P1_CLV_BLEND: ['CLV 85/15 7T', 'CLV-7T'],
   P1_FAST_Q10_3T_CLV: ['Fast 3T CLV', '3T-CLV'],
   P1_CLV_7T_V2: ['CLV 7T V2G', 'CLV-7v2'],
-  P1_FAST_3T_V2: ['Fast 3T V2G', '3T-v2']
+  P1_FAST_3T_V2: ['Fast 3T V2G', '3T-v2'],
+  P1_CLV_7T_V3: ['CLV 7T V3 (S7)', 'CLV-7v3'],
+  P1_FAST_3T_V3: ['Fast 3T V3 (S7)', '3T-v3'],
+  P1_CLV_7T_V4: ['CLV 7T V4 (S7+TP35)', 'CLV-7v4'],
+  P1_FAST_3T_V4: ['Fast 3T V4 (S7+TP35)', '3T-v4'],
+  P1_CLV_7T_V5: ['CLV 7T V5 (dimless)', 'CLV-7v5'],
+  P1_FAST_3T_V5: ['Fast 3T V5 (dimless)', '3T-v5']
 };
 
 function normalizeWalletP1(raw, sleeveId = activeP1Sleeve) {
@@ -1809,7 +1818,7 @@ function normalizeWalletP1(raw, sleeveId = activeP1Sleeve) {
 
 function normalizeWalletU1(raw, bookId = activeU1Book) {
   if (!raw) return null;
-  const chosenId = raw.books?.[bookId] ? bookId : (raw.primaryBook || 'U1_SUPER_X');
+  const chosenId = raw.books?.[bookId] ? bookId : (raw.primaryBook || 'U1_SUPER_X2');
   const bk = raw.books?.[chosenId] || raw;
   const eq = Number(bk.equity ?? 10000);
   const startBal = Number(bk.startBalance ?? 10000);
@@ -3588,6 +3597,96 @@ $('u1SleeveSwitcher')?.querySelectorAll('[data-u1-book]').forEach((btn) => {
     renderActiveWalletDetails();
   });
 });
+$('u1LbSort')?.addEventListener('change', (e) => {
+  u1LbSortMode = e.target.value || 'equity';
+  renderU1Leaderboard();
+});
+
+function renderU1Leaderboard() {
+  const card = $('u1LeaderboardCard');
+  const tbody = $('u1LeaderboardBody');
+  const foot = $('u1LbParityFoot');
+  if (!card || !tbody || !latestPaperCardU1Raw?.books) return;
+  card.classList.remove('hidden');
+
+  const bks = latestPaperCardU1Raw.books;
+  const x2Eq = Number(bks.U1_SUPER_X2?.equity ?? 10000);
+  const p1Sleeves = latestPaperCardP1Raw?.sleeves || {};
+  const healthRank = (s) => (s === 'OK' || s === 'GREEN' || s === 'PASS') ? 3 : (s === 'WARN' ? 2 : (s === 'FAIL' || s === 'DEGRADED' ? 1 : 0));
+
+  const rows = Object.values(bks).map((b) => {
+    const eq = Number(b.equity ?? 10000);
+    const deltaX2 = eq - x2Eq;
+    const dd = Number(b.maxDrawdownPct ?? 0);
+    const w = b.weights || { p1: 0, t1: 0, c3: 0 };
+    let tp = 0;
+    let sl = 0;
+    for (const sid of (b.p1Sleeves || [])) {
+      const slObj = p1Sleeves[sid];
+      if (!slObj) continue;
+      tp += Number(slObj.shortTpCount || 0);
+      sl += Number(slObj.shortSlCount || 0);
+    }
+    const hStatus = b.health?.status || 'WARMUP';
+    return { id: b.id, label: b.shortLabel || b.label || b.id, eq, deltaX2, dd, w, tp, sl, hStatus, health: b.health, cas: b.cascadeBook || 'C3' };
+  });
+
+  rows.sort((a, b) => {
+    if (u1LbSortMode === 'delta') return b.deltaX2 - a.deltaX2 || b.eq - a.eq;
+    if (u1LbSortMode === 'dd') return a.dd - b.dd || b.eq - a.eq;
+    if (u1LbSortMode === 'health') return healthRank(b.hStatus) - healthRank(a.hStatus) || b.eq - a.eq;
+    if (u1LbSortMode === 'name') return a.label.localeCompare(b.label);
+    return b.eq - a.eq;
+  });
+
+  tbody.innerHTML = rows.map((r) => {
+    const eqCls = r.eq > 10000 ? 'pos' : r.eq < 10000 ? 'neg' : '';
+    const dStr = r.id === 'U1_SUPER_X2'
+      ? '<span class="muted">ref</span>'
+      : `<span class="${r.deltaX2 > 0 ? 'pos' : r.deltaX2 < 0 ? 'neg' : 'muted'}">${r.deltaX2 >= 0 ? '+' : '-'}$${Math.abs(r.deltaX2).toFixed(2)}</span>`;
+    const hCls = (r.hStatus === 'OK' || r.hStatus === 'GREEN' || r.hStatus === 'PASS')
+      ? 'u1-lb-health-ok'
+      : (r.hStatus === 'WARN' ? 'u1-lb-health-warn' : (r.hStatus === 'FAIL' || r.hStatus === 'DEGRADED' ? 'u1-lb-health-bad' : 'u1-lb-health-wait'));
+    const hLbl = r.health?.realizedSr != null
+      ? `${r.hStatus} (SR ${r.health.realizedSr})`
+      : `${r.hStatus} (${r.health?.days || 0}/${r.health?.minDays || 14}d)`;
+    const wTxt = `${Math.round((r.w.p1 || 0) * 100)} / ${Math.round((r.w.t1 || 0) * 100)} / ${Math.round((r.w.c3 || 0) * 100)}`;
+    const activeCls = r.id === activeU1Book ? ' class="u1-lb-active"' : '';
+    return `<tr data-u1-lb-book="${r.id}"${activeCls}>`
+      + `<td><strong>${r.label}</strong></td>`
+      + `<td class="num ${eqCls}">$${r.eq.toFixed(2)}</td>`
+      + `<td class="num">${dStr}</td>`
+      + `<td class="num">${r.dd.toFixed(2)}%</td>`
+      + `<td class="num">${wTxt}</td>`
+      + `<td class="num">${r.tp} / ${r.sl}</td>`
+      + `<td><span class="${hCls}">${hLbl}</span></td>`
+      + `</tr>`;
+  }).join('');
+
+  tbody.querySelectorAll('tr[data-u1-lb-book]').forEach((tr) => {
+    tr.addEventListener('click', () => {
+      activeU1Book = tr.dataset.u1LbBook;
+      if (latestPaperCardU1Raw) latestPaperCardU1 = normalizeWalletU1(latestPaperCardU1Raw, activeU1Book);
+      renderAbCompareBar();
+      renderActiveWalletDetails();
+    });
+  });
+
+  if (foot) {
+    const fmtExec = (name, obj) => {
+      if (!obj) return `${name} —`;
+      if (obj.totalClosed > 0) {
+        const saved = obj.avgSavedBps != null ? `${obj.avgSavedBps >= 0 ? '+' : ''}${obj.avgSavedBps}bp` : '—';
+        const drift = obj.avgAdverseDriftBps != null ? `, drift ${obj.avgAdverseDriftBps}bp` : '';
+        return `${name} ${obj.makerFills}/${obj.totalClosed} (${obj.makerFillRatePct}%, ${saved}${drift}${obj.pendingCount ? `, ${obj.pendingCount}p` : ''})`;
+      }
+      return `${name} ${obj.pendingCount || 0} pending`;
+    };
+    const q10 = latestPaperCardP1Raw?.limitQueue10kShadow;
+    const l30 = latestPaperCardP1Raw?.limitShadow;
+    foot.textContent = `Execution parity: ${fmtExec('Q-10K', q10)} · ${fmtExec('Lim30', l30)} · Reset timing: avoid 00:00Z–00:02Z (1.86× 1m range); stage post-only limits at 23:55Z or 00:15Z–00:45Z`;
+  }
+}
 $('autoTradeToggleChk')?.addEventListener('change', (e) => {
   toggleWalletEAutoTrade(e.target.checked);
 });

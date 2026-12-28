@@ -9,8 +9,11 @@ import {
   computeRv20Pct,
   computeBetaVsBtc,
   computeP1Rankings,
+  aggregateFundingDailySums,
+  computeCarryAccelRanking,
   stepP1Daily,
   markP1Live,
+  applyP1WickCandles,
   loadP1Store,
   saveP1Store,
   getWalletP1Scorecard
@@ -226,7 +229,7 @@ test('markP1Live dedupes funding rollovers, triggers SL+60% short stop, and getW
   assert.equal(sc.primarySleeve, 'P1_HYB_GATESPOT');
   assert.equal(sc.shortSlCount, 1);
   assert.ok(sc.longFundingUsd > 0);
-  assert.equal(Object.keys(sc.sleeves).length, 10);
+  assert.equal(Object.keys(sc.sleeves).length, 19);
   assert.equal(sc.sleeves.P1_HYB_GATESPOT.closedLog[0].exitReason, 'SL+60%');
   assert.equal(sc.sleeves.P1_FAST_Q10_3T.tranchesTotal, 3);
   assert.equal(sc.sleeves.P1_CLV_BLEND.tranchesTotal, 7);
@@ -373,4 +376,295 @@ test('V2G rules apply rvFloorPct=3.0, shortSlPct=100, longCloseSlPct=50, and min
   stepP1Daily(sl, rank, { dayMs: d1, closePricesBySym: { [longLeg.symbol]: longLeg.entryPrice * 0.45 }, nowMs: d1 });
   assert.equal(sl.longSlCount, 1);
   assert.ok(sl.closedLog.some((c) => c.symbol === longLeg.symbol && c.exitReason === 'SL-50%C'));
+});
+
+test('aggregateFundingDailySums sums completed UTC days and ignores future/invalid rows', () => {
+  const d0 = Date.UTC(2026, 11, 20);
+  const d1 = d0 + 86_400_000;
+  const sums = aggregateFundingDailySums([
+    { tsMs: d0, rate: 0.0001 },
+    { tsMs: d0 + 8 * 3600_000, rate: 0.0002 },
+    { tsMs: d0 + 16 * 3600_000, rate: 0.0003 },
+    { tsMs: d0 + 1000, rate: NaN },
+    { tsMs: d1, rate: 0.99 } // strictly excluded when maxDayMs = d0
+  ], { maxDayMs: d0 });
+  assert.deepEqual(Object.keys(sums), ['2026-12-20']);
+  assert.ok(Math.abs(sums['2026-12-20'] - 0.0006) < 1e-9);
+});
+
+test('computeCarryAccelRanking ranks -(f_1d - f_45d), enforces <=1.0x gross, and disables CHOP_EXIT on P1_CARRY_1_45', () => {
+  const dayList = Array.from({ length: 45 }, (_, i) => new Date(Date.UTC(2026, 10, 1 + i)).toISOString().slice(0, 10));
+  const lastDk = dayList.at(-1);
+  const btc = Array.from({ length: 25 }, (_, i) => 50_000 * (1 + (i % 2 === 0 ? 0.005 : -0.005)));
+  const rows = Array.from({ length: 20 }, (_, i) => {
+    const dailyFundByDay = {};
+    for (const dk of dayList) dailyFundByDay[dk] = 0.0003; // baseline 3bp/d
+    // Coin 1: funding plunged (-20bp delta -> LONG), Coin 20: funding spiked (+20bp delta -> SHORT)
+    dailyFundByDay[lastDk] = 0.0003 + (i - 9.5) * 0.0002;
+    return {
+      symbol: `CRY${i + 1}USDT`,
+      price: 10,
+      closes: Array.from({ length: 25 }, () => 10),
+      highs: Array.from({ length: 25 }, () => 11),
+      qv7Avg: i === 0 ? 100_000_000 : 15_000_000,
+      dailyFundByDay,
+      source: 'gate'
+    };
+  });
+  rows.push({
+    symbol: 'USDCUSDT', price: 1, closes: Array(25).fill(1), highs: Array(25).fill(1), qv7Avg: 500_000_000,
+    dailyFundByDay: Object.fromEntries(dayList.map((d) => [d, -0.01])), source: 'gate'
+  });
+
+  const rk = computeCarryAccelRanking(rows, dayList, { btcCloses: btc });
+  assert.equal(rk.ready, true);
+  assert.equal(rk.poolSize, 20);
+  assert.equal(rk.btcHedge, null);
+  assert.deepEqual(rk.rankBySym, {});
+  assert.equal(rk.longs[0].symbol, 'CRY1USDT', 'Funding drop must rank #1 LONG');
+  assert.equal(rk.shorts[0].symbol, 'CRY20USDT', 'Funding spike must rank #1 SHORT');
+  const gross = [...rk.longs, ...rk.shorts].reduce((s, x) => s + Math.abs(x.sideWeight), 0);
+  assert.ok(Math.abs(gross - 1.0) < 1e-6, `Expected gross 1.0, got ${gross}`);
+
+  // Confirm disableChopExit skips CHOP_EXIT even when rankBySym says decayed, while SL-50%C still fires
+  const sl = {
+    id: 'P1_CARRY_1_45', equity: 10_000, startBalance: 10_000, realizedPriceUsd: 0, realizedFundingUsd: 0,
+    longFundingUsd: 0, shortFundingUsd: 0, totalFeesUsd: 0, rebalanceCount: 0, shortSlCount: 0, longSlCount: 0,
+    chopExitCount: 0, lastCloseDayMs: 0, lastBtcVolScale: 1, closedLog: [], dailyLog: [],
+    tranches: Array.from({ length: 7 }, (_, id) => ({ id, active: false, openedDayMs: 0, legs: [] }))
+  };
+  const d0 = Date.UTC(2026, 11, 20);
+  stepP1Daily(sl, rk, { dayMs: d0, closePricesBySym: {}, nowMs: d0 });
+  const tr0 = sl.tranches[Math.floor(d0 / 86_400_000) % 7];
+  const lLeg = tr0.legs.find((l) => l.side === 'LONG');
+  const fakeDecayed = { ...rk, rankBySym: { [lLeg.symbol]: 0.05 } };
+  const s1 = stepP1Daily(sl, fakeDecayed, { dayMs: d0 + 86_400_000, closePricesBySym: { [lLeg.symbol]: lLeg.entryPrice * 0.90 }, nowMs: d0 + 86_400_000 });
+  assert.equal(s1.chopExits, 0, 'P1_CARRY_1_45 must skip CHOP_EXIT');
+  assert.equal(lLeg.stopped, false);
+  stepP1Daily(sl, fakeDecayed, { dayMs: d0 + 2 * 86_400_000, closePricesBySym: { [lLeg.symbol]: lLeg.entryPrice * 0.45 }, nowMs: d0 + 2 * 86_400_000 });
+  assert.ok(sl.longSlCount >= 1 && lLeg.stopped, 'P1_CARRY_1_45 must still trigger SL-50%C');
+  assert.ok(sl.closedLog.some((c) => c.symbol === lLeg.symbol && c.exitReason === 'SL-50%C'));
+});
+
+test('aggregateFundingDailySums deduplicates overlapping pagination timestamps cleanly', () => {
+  const t1 = Date.UTC(2026, 11, 20, 0, 0, 0);
+  const t2 = Date.UTC(2026, 11, 20, 8, 0, 0);
+  const sums = aggregateFundingDailySums([
+    { tsMs: t1, rate: 0.001 },
+    { tsMs: t1 + 1000, rate: 0.001 }, // duplicate pagination overlap (same 1m bucket!)
+    { tsMs: t2, rate: 0.002 }
+  ], { maxDayMs: Date.UTC(2026, 11, 20) });
+  assert.equal(Number(sums['2026-12-20'].toFixed(6)), 0.003);
+});
+
+test('computeP1Rankings shortRet7Cap enforces waterfall deferral in cash and replace modes', () => {
+  const dayList = Array.from({ length: 28 }, (_, i) =>
+    new Date(Date.UTC(2026, 11, 1 + i)).toISOString().slice(0, 10)
+  );
+  const rows = makeSyntheticRows(dayList).map((r) => {
+    if (r.symbol === 'ALT2USDT') {
+      // ALT2USDT is the #1 eligible short (ALT1 is peak-hugging). Give it a -45% 7d waterfall crash!
+      const closes = Array(25).fill(10);
+      closes[closes.length - 1] = 5.5;
+      return { ...r, price: 5.5, closes, highs: Array(25).fill(15) };
+    }
+    return r;
+  });
+  const calmBtc = Array.from({ length: 25 }, (_, i) => 100 * (1 + (i % 2 === 0 ? 0.005 : -0.005)));
+
+  // Default (null): V2G keeps ALT2USDT short with full 0.5 short gross
+  const rBase = computeP1Rankings(rows, dayList, { btcCloses: calmBtc, betaHedge: false });
+  assert.equal(rBase.shorts.some((x) => x.symbol === 'ALT2USDT'), true);
+  assert.deepEqual(rBase.deferredWaterfallShorts, []);
+
+  // CASH mode (V3): drops ALT2USDT without replacing, parking its weight in cash (short gross < 0.5)
+  const rCash = computeP1Rankings(rows, dayList, { btcCloses: calmBtc, betaHedge: false, shortRet7Cap: -0.35, shortDeferMode: 'cash' });
+  assert.equal(rCash.shorts.some((x) => x.symbol === 'ALT2USDT'), false);
+  assert.deepEqual(rCash.deferredWaterfallShorts, ['ALT2USDT']);
+  const shortGrossCash = rCash.shorts.reduce((s, x) => s + Math.abs(x.sideWeight), 0);
+  assert.ok(shortGrossCash < 0.49 && shortGrossCash > 0.1, `Expected cash-parked short gross < 0.5, got ${shortGrossCash}`);
+  assert.equal(rCash.shorts.length, rBase.shorts.length - 1);
+
+  // REPLACE mode: skips ALT2USDT and pulls next eligible short to preserve full 0.5 short gross
+  const rRep = computeP1Rankings(rows, dayList, { btcCloses: calmBtc, betaHedge: false, shortRet7Cap: -0.35, shortDeferMode: 'replace' });
+  assert.equal(rRep.shorts.some((x) => x.symbol === 'ALT2USDT'), false);
+  assert.deepEqual(rRep.deferredWaterfallShorts, ['ALT2USDT']);
+  const shortGrossRep = rRep.shorts.reduce((s, x) => s + Math.abs(x.sideWeight), 0);
+  assert.ok(Math.abs(shortGrossRep - 0.5) < 1e-6, `Expected replaced short gross 0.5, got ${shortGrossRep}`);
+  assert.equal(rRep.shorts.length, rBase.shorts.length);
+});
+
+test('V4 markP1Live triggers resting shortTpPct=-35% limit once and CARRY_2_60_V2 honors buf+S7+60d', () => {
+  const dayList = Array.from({ length: 60 }, (_, i) =>
+    new Date(Date.UTC(2026, 9, 1 + i)).toISOString().slice(0, 10)
+  );
+  // 1) V4 resting SHORT_TP (-35% from entry, fills at exact tpPrice, marks stopped, logs TP-35%)
+  const rows = makeSyntheticRows(dayList.slice(-28));
+  const rk = computeP1Rankings(rows, dayList.slice(-28), { betaHedge: false, shortRet7Cap: -0.35, shortDeferMode: 'cash' });
+  const sl = {
+    id: 'P1_CLV_7T_V4', equity: 10_000, startBalance: 10_000, realizedPriceUsd: 0, realizedFundingUsd: 0,
+    longFundingUsd: 0, shortFundingUsd: 0, totalFeesUsd: 0, rebalanceCount: 0, shortSlCount: 0, shortTpCount: 0,
+    longSlCount: 0, chopExitCount: 0, lastCloseDayMs: 0, lastBtcVolScale: 1, closedLog: [], dailyLog: [],
+    tranches: Array.from({ length: 7 }, (_, id) => ({ id, active: false, openedDayMs: 0, legs: [] }))
+  };
+  const d0 = Date.UTC(2026, 11, 20);
+  stepP1Daily(sl, rk, { dayMs: d0, closePricesBySym: {}, nowMs: d0 });
+  const tr = sl.tranches[Math.floor(d0 / 86_400_000) % 7];
+  const sLeg = tr.legs.find((l) => l.side === 'SHORT');
+  assert.ok(sLeg && sLeg.tpPrice > 0 && Math.abs(sLeg.tpPrice / sLeg.entryPrice - 0.65) < 0.005);
+  const eqBefore = sl.equity;
+  // Price plunges -42% (through -35% limit) -> fills at exact tpPrice (65% of entry, +35% profit minus 7bp fee)
+  markP1Live(sl, { [sLeg.symbol]: { price: sLeg.entryPrice * 0.58 } }, { nowMs: d0 + 60_000 });
+  assert.equal(sLeg.stopped, true);
+  assert.equal(sl.shortTpCount, 1);
+  assert.ok(sl.closedLog.some((c) => c.symbol === sLeg.symbol && c.exitReason === 'TP-35%'));
+  const expectedNet = sLeg.notionalUsd * ((1 - sLeg.tpPrice / sLeg.entryPrice) - P1_CONFIG.oneWayBps / 10_000);
+  assert.ok(Math.abs((sl.equity - eqBefore) - expectedNet) < 0.1, `Expected +${expectedNet.toFixed(2)}, got ${(sl.equity - eqBefore).toFixed(2)}`);
+
+  // 2) CARRY_2_60_V2 honors shortWindow=2, longWindow=60, bufferQuantileFrac=0.25, and S7<-35% cash-park
+  const cryRows = Array.from({ length: 20 }, (_, i) => {
+    const sym = `CRY${i + 1}USDT`;
+    const fm = {};
+    for (let d = 0; d < 60; d++) fm[dayList[d]] = d >= 58 ? (i - 10) * 0.0005 : 0;
+    const isWfShort = i === 19; // highest funding spike (#1 short) crashing -45%
+    const closes = Array(25).fill(10);
+    if (isWfShort) closes[closes.length - 1] = 5.5;
+    return { symbol: sym, price: closes.at(-1), closes, highs: closes.map((c) => c * 1.2), qv7Avg: 20_000_000, dailyFundByDay: fm, source: 'gate' };
+  });
+  const rkC = computeCarryAccelRanking(cryRows, dayList, {
+    shortWindow: 2, longWindow: 60, bufferQuantileFrac: 0.25, shortRet7Cap: -0.35, shortDeferMode: 'cash'
+  });
+  assert.equal(rkC.ready, true);
+  assert.equal(rkC.shorts.some((x) => x.symbol === 'CRY20USDT'), false);
+  assert.deepEqual(rkC.deferredWaterfallShorts, ['CRY20USDT']);
+  const cShortGross = rkC.shorts.reduce((s, x) => s + Math.abs(x.sideWeight), 0);
+  assert.ok(cShortGross < 0.49, `Expected cash-parked carry short gross < 0.5, got ${cShortGross}`);
+});
+
+test('V5 dimensionless shortRet7ZCap=-1.5σ and shortTpRvMult=6 clamp [15%, 55%] cleanly', () => {
+  const dayList = Array.from({ length: 28 }, (_, i) =>
+    new Date(Date.UTC(2026, 11, 1 + i)).toISOString().slice(0, 10)
+  );
+  // ALT2USDT: calm coin (rv ~3% floor -> 7d sigma ~7.9%). A -18% 7d drop is -2.27σ -> MUST defer under z<-1.5σ!
+  // ALT3USDT: flat calm coin (rv ~3% floor -> 6×3% = 18% TP!)
+  const rows = makeSyntheticRows(dayList).map((r) => {
+    if (r.symbol === 'ALT2USDT') {
+      const closes = Array(25).fill(10);
+      closes[closes.length - 1] = 8.2; // -18% in 7d (~-1.9σ)
+      return { ...r, price: 8.2, closes, highs: Array(25).fill(15) };
+    }
+    if (r.symbol === 'ALT3USDT') {
+      return { ...r, price: 10, closes: Array(25).fill(10), highs: Array(25).fill(15) };
+    }
+    return r;
+  });
+  const rk = computeP1Rankings(rows, dayList, { betaHedge: false, rvFloorPct: 3.0, shortRet7ZCap: -1.5, shortDeferMode: 'cash' });
+  assert.equal(rk.shorts.some((x) => x.symbol === 'ALT2USDT'), false, 'Low-vol -18% drop must defer under -1.5σ');
+  assert.deepEqual(rk.deferredWaterfallShorts, ['ALT2USDT']);
+  const sl = {
+    id: 'P1_CLV_7T_V5', equity: 10_000, startBalance: 10_000, realizedPriceUsd: 0, realizedFundingUsd: 0,
+    longFundingUsd: 0, shortFundingUsd: 0, totalFeesUsd: 0, rebalanceCount: 0, shortSlCount: 0, shortTpCount: 0,
+    longSlCount: 0, chopExitCount: 0, lastCloseDayMs: 0, lastBtcVolScale: 1, closedLog: [], dailyLog: [],
+    tranches: Array.from({ length: 7 }, (_, id) => ({ id, active: false, openedDayMs: 0, legs: [] }))
+  };
+  const d0 = Date.UTC(2026, 11, 20);
+  stepP1Daily(sl, rk, { dayMs: d0, closePricesBySym: {}, nowMs: d0 });
+  const tr = sl.tranches[Math.floor(d0 / 86_400_000) % 7];
+  const leg3 = tr.legs.find((l) => l.symbol === 'ALT3USDT' && l.side === 'SHORT');
+  assert.ok(leg3 && leg3.tpPct === 18, `Expected rv3%*6=18% TP for calm ALT3USDT, got ${leg3?.tpPct}`);
+  // Lower clamp check (rvFloorPct=1.5% -> 6*1.5=9% clamped to 15%)
+  const rkLow = computeP1Rankings(rows, dayList, { betaHedge: false, rvFloorPct: 1.5, shortRet7ZCap: -1.5, shortDeferMode: 'cash' });
+  const slLow = { ...sl, equity: 10_000, lastCloseDayMs: 0, tranches: Array.from({ length: 7 }, (_, id) => ({ id, active: false, openedDayMs: 0, legs: [] })), closedLog: [] };
+  stepP1Daily(slLow, rkLow, { dayMs: d0, closePricesBySym: {}, nowMs: d0 });
+  const legLow = slLow.tranches[Math.floor(d0 / 86_400_000) % 7].legs.find((l) => l.symbol === 'ALT3USDT' && l.side === 'SHORT');
+  assert.equal(legLow?.tpPct, 15, 'TP must clamp at 15% floor');
+  markP1Live(sl, { ALT3USDT: { price: leg3.entryPrice * 0.80 } }, { nowMs: d0 + 60_000 });
+  assert.equal(leg3.stopped, true);
+  assert.equal(sl.shortTpCount, 1);
+  assert.ok(sl.closedLog.some((c) => c.symbol === 'ALT3USDT' && c.exitReason === 'TP-18%'));
+
+  // Cross-venue dislocation guard: missing gate quote falling back to mismatched mexc quote (-45%) must NOT fire TP/SL
+  const leg2 = sl.tranches[Math.floor(d0 / 86_400_000) % 7].legs.find((l) => l.symbol !== 'ALT3USDT' && l.side === 'SHORT');
+  if (leg2) {
+    const prevPx = leg2.livePrice;
+    const prevTp = sl.shortTpCount;
+    markP1Live(sl, { [leg2.symbol]: { price: prevPx * 0.50, source: 'mexc' } }, { nowMs: d0 + 120_000, liveByVenue: {} });
+    assert.equal(leg2.stopped, false, 'Mismatched cross-venue fallback must never fire TP');
+    assert.equal(leg2.livePrice, prevPx, 'Mismatched cross-venue fallback must not poison livePrice');
+    assert.equal(sl.shortTpCount, prevTp);
+  }
+});
+
+test('applyP1WickCandles enforces SL-first, catches missed TP wicks, skips cross-venue/pre-entry bars, and deduplicates via lastWickCheckMs', () => {
+  const t0 = Date.UTC(2026, 11, 28, 0, 0, 0);
+  const makeSleeve = (legs) => ({
+    id: 'P1_CLV_7T_V5',
+    equity: 10_000,
+    startBalance: 10_000,
+    realizedPriceUsd: 0,
+    realizedFundingUsd: 0,
+    totalFeesUsd: 0,
+    shortSlCount: 0,
+    shortTpCount: 0,
+    closedLog: [],
+    tranches: [{ id: 0, active: true, openedDayMs: t0, legs }]
+  });
+
+  // 1) Same-bar BOTH SL and TP hit -> SL-first, gap-aware at max(stopPrice, open)
+  const bothLeg = {
+    symbol: 'BOTHUDST'.replace('UDST', 'USDT'), side: 'SHORT', source: 'gate',
+    entryPrice: 100, livePrice: 100, stopPrice: 200, tpPrice: 70, tpPct: 30,
+    notionalUsd: 1000, openedAt: new Date(t0).toISOString(), stopped: false, fundEarnedUsd: 0
+  };
+  const sBoth = makeSleeve([bothLeg]);
+  const resBoth = applyP1WickCandles(sBoth, {
+    'gate:BOTHUSDT': [
+      { ts: t0 - 60_000, o: 100, h: 250, l: 50, c: 100 }, // pre-entry -> MUST ignore
+      { ts: t0 + 60_000, o: 210, h: 220, l: 60, c: 95 },  // gap open above SL + hits TP -> SL at 210!
+      { ts: t0 + 180_000, o: 100, h: 105, l: 60, c: 90 }
+    ]
+  }, { nowMs: t0 + 240_000 });
+  assert.equal(resBoth.slHits, 1);
+  assert.equal(resBoth.tpHits, 0);
+  assert.equal(bothLeg.stopped, true);
+  assert.equal(sBoth.closedLog[0].fillMode, '1m_wick');
+  assert.equal(sBoth.closedLog[0].exitPrice, 210);
+  assert.ok(sBoth.closedLog[0].pricePnlUsd <= -1000); // capped at -notionalUsd minus fee
+
+  // 2) Missed-wick TP catch (closes back above tpPrice, only wick low touches tpPrice)
+  const tpLeg = {
+    symbol: 'WICKUSDT', side: 'SHORT', source: 'gate',
+    entryPrice: 100, livePrice: 98, stopPrice: 200, tpPrice: 75, tpPct: 25,
+    notionalUsd: 1000, openedAt: new Date(t0).toISOString(), stopped: false, fundEarnedUsd: 0
+  };
+  const sTp = makeSleeve([tpLeg]);
+  // Cross-venue candle under okx must be skipped completely
+  const rCross = applyP1WickCandles(sTp, {
+    'okx:WICKUSDT': [{ ts: t0 + 60_000, o: 90, h: 95, l: 50, c: 90 }]
+  }, { nowMs: t0 + 180_000 });
+  assert.equal(rCross.tpHits, 0);
+  assert.equal(tpLeg.stopped, false);
+  // Open (still forming) bar at nowMs - 30s must be ignored when includeOpenBar=false
+  const rOpen = applyP1WickCandles(sTp, {
+    'gate:WICKUSDT': [{ ts: t0 + 150_000, o: 90, h: 92, l: 70, c: 90 }]
+  }, { nowMs: t0 + 180_000 });
+  assert.equal(rOpen.tpHits, 0);
+  assert.equal(tpLeg.stopped, false);
+  // Closed same-venue wick fills at exact limit tpPrice=75 with 7bp exit fee ($0.70)
+  const rTp = applyP1WickCandles(sTp, {
+    'gate:WICKUSDT': [{ ts: t0 + 60_000, o: 90, h: 92, l: 74.5, c: 91 }]
+  }, { nowMs: t0 + 180_000 });
+  assert.equal(rTp.tpHits, 1);
+  assert.equal(tpLeg.stopped, true);
+  assert.equal(sTp.shortTpCount, 1);
+  assert.equal(sTp.closedLog[0].exitPrice, 75);
+  assert.equal(sTp.closedLog[0].exitReason, 'TP-25%');
+  assert.equal(sTp.closedLog[0].fillMode, '1m_wick');
+  assert.equal(sTp.closedLog[0].pricePnlUsd, 249.3); // $250 - $0.70 (7bp)
+  // Re-running with same candle deduplicates cleanly
+  const rDup = applyP1WickCandles(sTp, {
+    'gate:WICKUSDT': [{ ts: t0 + 60_000, o: 90, h: 92, l: 74.5, c: 91 }]
+  }, { nowMs: t0 + 240_000 });
+  assert.equal(rDup.tpHits, 0);
+  assert.equal(sTp.shortTpCount, 1);
 });

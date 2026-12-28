@@ -77,19 +77,30 @@ function checkFreshnessAndErrors(p1, u1, nowMs) {
   const fundingClocks = Number(cov.fundingClocks ?? 0);
   const perpDislocSkipped = Number(cov.perpDislocSkipped ?? 0);
   const dislocations = Array.isArray(p1?.dislocations) ? p1.dislocations.length : 0;
+  const uniqueOpen = new Set();
+  for (const sl of Object.values(p1?.sleeves || {})) {
+    for (const l of sl?.openLegs || []) if (l?.symbol) uniqueOpen.add(l.symbol);
+  }
+  const fundingClockPct = uniqueOpen.size > 0 ? Number(((Math.min(fundingClocks, uniqueOpen.size) / uniqueOpen.size) * 100).toFixed(1)) : null;
 
   return {
     name: 'p1_freshness_errors',
     status,
     detail: issues.length
-      ? `${issues.join('; ')} · FC:${fundingClocks} · disloc:${dislocations} (skip:${perpDislocSkipped})`
-      : `P1 ${p1AgeMin}m · U1 ${u1AgeMin}m · FC:${fundingClocks} · disloc:${dislocations} (skip:${perpDislocSkipped})`,
-    value: { p1AgeMin, u1AgeMin, lastError: p1?.lastError || null, fundingClocks, perpDislocSkipped, dislocations }
+      ? `${issues.join('; ')} · FC:${fundingClocks}/${uniqueOpen.size}${fundingClockPct != null ? ` (${fundingClockPct}%)` : ''} · disloc:${dislocations} (skip:${perpDislocSkipped})`
+      : `P1 ${p1AgeMin}m · U1 ${u1AgeMin}m · FC:${fundingClocks}/${uniqueOpen.size}${fundingClockPct != null ? ` (${fundingClockPct}%)` : ''} · disloc:${dislocations} (skip:${perpDislocSkipped})`,
+    value: { p1AgeMin, u1AgeMin, lastError: p1?.lastError || null, fundingClocks, uniqueOpenCount: uniqueOpen.size, fundingClockPct, perpDislocSkipped, dislocations }
   };
 }
 
-function checkExecutionParity(p1) {
+function checkExecutionParity(p1, execUniqueStats = null) {
   const ls = p1?.limitShadow || null;
+  const lr = p1?.limitRepegShadow || null;
+  const lsr = p1?.limitSorRepegShadow || null;
+  const lp5 = p1?.limitPassive5Shadow || null;
+  const lq = p1?.limitQueueShadow || null;
+  const lqx = p1?.limitQueueExMexcShadow || null;
+  const lq10 = p1?.limitQueue10kShadow || null;
   const ex = p1?.execTelemetry || null;
   const totalClosed = Number(ls?.totalClosed ?? 0);
   const makerRate = ls?.makerFillRatePct ?? null;
@@ -109,6 +120,21 @@ function checkExecutionParity(p1) {
   } else {
     note += ' (no settled orders yet)';
   }
+  if (execUniqueStats && execUniqueStats.uniqueCount > 0) {
+    note += ` [uniq ${execUniqueStats.uniqueMakerFills}/${execUniqueStats.uniqueCount}=${execUniqueStats.uniqueMakerPct}%, med ${execUniqueStats.medianSavedBps >= 0 ? '+' : ''}${execUniqueStats.medianSavedBps}bp]`;
+  }
+  const appendArena = (label, l) => {
+    if (!l || !(l.totalClosed > 0 || l.pendingCount > 0)) return;
+    note += l.totalClosed > 0
+      ? ` · ${label} ${l.makerFills}/${l.totalClosed} (${l.makerFillRatePct}%, ${l.avgSavedBps >= 0 ? '+' : ''}${l.avgSavedBps}bp${l.pendingCount ? `, ${l.pendingCount}p` : ''})`
+      : ` · ${label} ${l.pendingCount}p`;
+  };
+  appendArena('REPEG', lr);
+  appendArena('SOR-Rpg', lsr);
+  appendArena('P5+5bp', lp5);
+  appendArena('Q-SOR', lq);
+  appendArena('Q-EXM', lqx);
+  appendArena('Q-10K', lq10);
   if (spreadBps != null) note += ` · spread ${spreadBps}bp`;
   if (safe20Usd != null) note += ` · safe20 $${Math.round(safe20Usd / 1000)}k`;
   if (illiquidWarn > 0) note += ` · ILLIQUID_WARN ${illiquidWarn}`;
@@ -125,6 +151,28 @@ function checkExecutionParity(p1) {
       benchmarkPct: LIM30_BENCHMARK_PCT,
       avgSavedBps,
       avgAdverseDriftBps: avgDriftBps,
+      execUniqueStats: execUniqueStats || null,
+      repegClosed: lr?.totalClosed ?? 0,
+      repegMakerFills: lr?.makerFills ?? 0,
+      repegPending: lr?.pendingCount ?? 0,
+      repegFillRatePct: lr?.makerFillRatePct ?? null,
+      repegAvgSavedBps: lr?.avgSavedBps ?? null,
+      sorRepegClosed: lsr?.totalClosed ?? 0,
+      sorRepegMakerFills: lsr?.makerFills ?? 0,
+      sorRepegPending: lsr?.pendingCount ?? 0,
+      sorRepegFillRatePct: lsr?.makerFillRatePct ?? null,
+      sorRepegAvgSavedBps: lsr?.avgSavedBps ?? null,
+      passive5Closed: lp5?.totalClosed ?? 0,
+      passive5MakerFills: lp5?.makerFills ?? 0,
+      passive5Pending: lp5?.pendingCount ?? 0,
+      passive5FillRatePct: lp5?.makerFillRatePct ?? null,
+      passive5AvgSavedBps: lp5?.avgSavedBps ?? null,
+      queueClosed: lq?.totalClosed ?? 0,
+      queueMakerFills: lq?.makerFills ?? 0,
+      queuePartialFallbacks: lq?.partialFallbacks ?? 0,
+      queuePending: lq?.pendingCount ?? 0,
+      queueVolMakerPct: lq?.volumeWeightedMakerPct ?? null,
+      queueAvgSavedBps: lq?.avgSavedBps ?? null,
       medianSpreadBps: spreadBps,
       medianMaxSafe20bpUsd: safe20Usd,
       illiquidWarnCount: illiquidWarn
@@ -134,7 +182,7 @@ function checkExecutionParity(p1) {
 
 function checkBootstrapDrift(u1) {
   if (!u1) return { name: 'u1_bootstrap_drift', status: 'WARN', detail: 'U1 unavailable', value: null };
-  const primaryId = u1.primaryBook || 'U1_SUPER_X';
+  const primaryId = u1.primaryBook || 'U1_SUPER_X2';
   const bk = u1.books?.[primaryId] || u1;
   const days = Number(bk.daysTracked ?? 0);
   const dd = Number(bk.maxDrawdownPct ?? 0);
@@ -160,14 +208,32 @@ function checkBootstrapDrift(u1) {
 
 function checkMlAndTape(mlSnap, tapeFiles, nowMs) {
   const execRows = Number(mlSnap?.execRows ?? 0);
+  const repegRows = Number(mlSnap?.repegExecRows ?? 0);
+  const sorRepegRows = Number(mlSnap?.sorRepegExecRows ?? 0);
+  const passive5Rows = Number(mlSnap?.passive5ExecRows ?? 0);
+  const queueRows = Number(mlSnap?.queueExecRows ?? 0);
+  const queueExmRows = Number(mlSnap?.queueExMexcExecRows ?? 0);
+  const queue10kRows = Number(mlSnap?.queue10kExecRows ?? 0);
   const tradeRows = Number(mlSnap?.tradeRows ?? 0);
+  const candRows = Number(mlSnap?.candidateRows ?? 0);
+  const pendCand = Number(mlSnap?.pendingCandidates ?? 0);
   const files = Array.isArray(tapeFiles) ? tapeFiles : [];
   const totalTapeMb = Number(files.reduce((s, f) => s + Number(f.sizeMb || 0), 0).toFixed(2));
   const newest = files.at(-1) || null;
   const newestAgeMin = newest?.updatedAt ? Number(((nowMs - Date.parse(newest.updatedAt)) / MINUTE_MS).toFixed(1)) : null;
 
   let status = 'PASS';
-  const notes = [`ML exec ${execRows}/${ML_MIN_ROWS_READY}`, `trades ${tradeRows}/${ML_MIN_ROWS_READY}`];
+  const notes = [
+    `ML exec ${execRows}/${ML_MIN_ROWS_READY}`,
+    repegRows ? `repeg ${repegRows}` : null,
+    sorRepegRows ? `sorRpg ${sorRepegRows}` : null,
+    passive5Rows ? `p5 ${passive5Rows}` : null,
+    queueRows ? `qSor ${queueRows}` : null,
+    queueExmRows ? `qExM ${queueExmRows}` : null,
+    queue10kRows ? `q10k ${queue10kRows}` : null,
+    `trades ${tradeRows}/${ML_MIN_ROWS_READY}`,
+    `cands ${candRows} (${pendCand}p)`
+  ].filter(Boolean);
   if (!files.length) {
     status = 'WARN';
     notes.push('liveTape missing');
@@ -180,7 +246,7 @@ function checkMlAndTape(mlSnap, tapeFiles, nowMs) {
     name: 'ml_dataset_tape',
     status,
     detail: notes.join(' · '),
-    value: { execRows, tradeRows, minRowsReady: ML_MIN_ROWS_READY, readyForExecMl: execRows >= ML_MIN_ROWS_READY, readyForMetaMl: tradeRows >= ML_MIN_ROWS_READY, tapeFiles: files.length, totalTapeMb, tapeNewestAgeMin: newestAgeMin }
+    value: { execRows, repegExecRows: repegRows, sorRepegExecRows: sorRepegRows, passive5ExecRows: passive5Rows, queueExecRows: queueRows, queueExMexcExecRows: queueExmRows, queue10kExecRows: queue10kRows, tradeRows, candidateRows: candRows, pendingCandidates: pendCand, minRowsReady: ML_MIN_ROWS_READY, readyForExecMl: execRows >= ML_MIN_ROWS_READY, readyForMetaMl: tradeRows >= ML_MIN_ROWS_READY, tapeFiles: files.length, totalTapeMb, tapeNewestAgeMin: newestAgeMin }
   };
 }
 
@@ -221,6 +287,31 @@ function checkOpenLegIntegrity(p1, nowMs) {
   };
 }
 
+function checkSorParity(sor) {
+  const n = Number(sor?.symbolsSampled ?? 0);
+  const m = sor?.medians || {};
+  const em = sor?.exMexc?.medians || null;
+  const disloc = Number(sor?.dislocatedVenuesExcluded ?? 0);
+  const mult = m.pinnedSafe20Usd > 0 && m.totalSafe20Usd > 0 ? (m.totalSafe20Usd / m.pinnedSafe20Usd).toFixed(1) : null;
+  const emMult = em?.pinnedSafe20Usd > 0 && em?.totalSafe20Usd > 0 ? (em.totalSafe20Usd / em.pinnedSafe20Usd).toFixed(1) : null;
+  const detail = n > 0
+    ? `4v ${sor.switchedVenueCount}/${n} sw | $10k ${m.pinnedImp10kBps}→${m.bestImp10kBps}bp · $100k ${m.pinnedImp100kBps}→${m.splitImp100kBps}bp · safe20 ${mult ?? '—'}x${em ? ` | exMEXC $10k ${em.pinnedImp10kBps}→${em.bestImp10kBps}bp safe20 ${emMult ?? '—'}x` : ''} · dislocExcl:${disloc}`
+    : 'No SOR L2 symbols sampled';
+  return {
+    name: 'sor_multi_venue',
+    status: n > 0 ? 'PASS' : 'WARN',
+    detail,
+    value: {
+      symbolsSampled: n,
+      switchedVenueCount: sor?.switchedVenueCount ?? 0,
+      dislocatedVenuesExcluded: disloc,
+      bestVenueWins: sor?.bestVenueWins || {},
+      medians: m,
+      exMexcMedians: em
+    }
+  };
+}
+
 /**
  * Runs all live parity & invariant checks and writes daily + latest audit JSON snapshots.
  */
@@ -231,6 +322,8 @@ export async function runDailyAudit({
   t1 = null,
   mlSnap = null,
   tapeFiles = [],
+  sor = null,
+  execUniqueStats = null,
   outDir = DEFAULT_DAILY_AUDIT_DIR,
   nowMs = Date.now(),
   persist = true
@@ -241,10 +334,11 @@ export async function runDailyAudit({
   const checks = [
     checkU1Invariants(u1),
     checkFreshnessAndErrors(p1, u1, nowMs),
-    checkExecutionParity(p1),
+    checkExecutionParity(p1, execUniqueStats),
     checkBootstrapDrift(u1),
     checkMlAndTape(mlSnap, tapeFiles, nowMs),
-    checkOpenLegIntegrity(p1, nowMs)
+    checkOpenLegIntegrity(p1, nowMs),
+    ...(sor ? [checkSorParity(sor)] : [])
   ];
 
   const verdict = worstStatus(checks.map((c) => c.status));
@@ -252,17 +346,35 @@ export async function runDailyAudit({
   const warnCount = checks.filter((c) => c.status === 'WARN').length;
   const failCount = checks.filter((c) => c.status === 'FAIL').length;
 
-  const primaryBk = u1?.books?.[u1.primaryBook || 'U1_SUPER_X'] || u1 || null;
+  const primaryBk = u1?.books?.[u1.primaryBook || 'U1_SUPER_X2'] || u1 || null;
+  const u1Comparison = Object.fromEntries(
+    Object.entries(u1?.books || {}).map(([id, bk]) => [id, {
+      equity: bk.equity ?? null,
+      roiPct: bk.roiPct ?? null,
+      maxDrawdownPct: bk.maxDrawdownPct ?? null,
+      p1W: bk.weights?.p1 ?? null,
+      t1W: bk.weights?.t1 ?? null,
+      cW: bk.weights?.c3 ?? null
+    }])
+  );
+  const u1Line = Object.entries(u1Comparison)
+    .map(([id, b]) => `${id.replace(/^U1_/, '')}:$${b.equity}(${b.roiPct >= 0 ? '+' : ''}${b.roiPct}%)`)
+    .join(' | ');
   const summary = {
-    primaryBook: primaryBk?.id || 'U1_SUPER_X',
+    primaryBook: primaryBk?.id || 'U1_SUPER_X2',
     u1Equity: primaryBk?.equity ?? null,
     u1RoiPct: primaryBk?.roiPct ?? null,
+    u1Comparison,
     p1PrimaryEquity: p1?.equity ?? null,
     c1Active: Boolean(c1?.books?.C1?.activeEpisode),
     c3Active: Boolean(c1?.books?.C3?.activeEpisode),
     t1ExposurePct: t1?.exposurePct ?? null,
     execRows: Number(mlSnap?.execRows ?? 0),
+    repegExecRows: Number(mlSnap?.repegExecRows ?? 0),
     tradeRows: Number(mlSnap?.tradeRows ?? 0),
+    candidateRows: Number(mlSnap?.candidateRows ?? 0),
+    sorSaved10kBps: sor?.medians?.savedImp10kBps ?? null,
+    sorExMexcSaved10kBps: sor?.exMexc?.medians?.savedImp10kBps ?? null,
     passCount,
     warnCount,
     failCount
@@ -270,7 +382,7 @@ export async function runDailyAudit({
 
   const digestLines = [
     `[Audit ${verdict}] ${day} (${passCount} PASS · ${warnCount} WARN · ${failCount} FAIL)`,
-    `U1 ${summary.primaryBook}: $${summary.u1Equity ?? '—'} (${summary.u1RoiPct ?? '—'}%) | P1: $${summary.p1PrimaryEquity ?? '—'} | T1 exp: ${summary.t1ExposurePct ?? '—'}%`,
+    `U1: ${u1Line || `${summary.primaryBook}: $${summary.u1Equity ?? '—'} (${summary.u1RoiPct ?? '—'}%)`} | P1: $${summary.p1PrimaryEquity ?? '—'} | T1 exp: ${summary.t1ExposurePct ?? '—'}%`,
     ...checks.map((c) => `- ${c.status} ${c.name}: ${c.detail}`)
   ];
 

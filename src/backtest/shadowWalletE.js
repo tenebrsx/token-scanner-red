@@ -7,6 +7,9 @@ import { readJsonStoreSafe, writeJsonStoreAtomic } from './safeJsonStore.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '../..');
 const DEFAULT_STORE_PATH = path.join(ROOT_DIR, 'data', 'paper_trades_wallet_e.json');
+const CORE_STORE_PATH = path.join(ROOT_DIR, 'data', 'paper_trades_wallet_e_core.json');
+const CORE_EXCLUDE_STATES = ['FLIP_SHORT', 'POS_FUND_PRE'];
+const CORE_SHORT_CHG24H_FLOOR_PCT = -15; // Phase 53 (329c 30d 1m): r24<-15% shorts hit -1.29% avg8h, 40.6% WR, 3.65x SL16.5% rate
 
 // Core-5 main states (drops STRONG_LONG and WATCHLIST_SHORT)
 const ENTRY_STATES = new Set([
@@ -59,6 +62,7 @@ function emptyStore() {
     floorGuardSkipsCount: 0,
     btcVetoSkipsCount: 0,
     lossCooldownSkipsCount: 0,
+    waterfallSkipsCount: 0,
     catCapCount: 0,
     liqCount: 0,
     lastBreadthGreenPct: 50,
@@ -145,9 +149,12 @@ export function processScanIntoWalletE(store, tokens = [], {
   allowAutoOpen = true,
   snapMetaBySymbol = null,
   btc1hPct = 0,
+  excludeStates = [],
+  shortChange24hFloorPct = null,
   startingBalance = Number(process.env.PAPER_START_BALANCE || 1000),
   leverage = DEFAULT_LEVERAGE
 } = {}) {
+  const excludedSet = new Set(Array.isArray(excludeStates) ? excludeStates : []);
   if (!store.fundArmed || typeof store.fundArmed !== 'object') store.fundArmed = {};
   if (!store.fundCooldowns || typeof store.fundCooldowns !== 'object') store.fundCooldowns = {};
   if (!store.posPreCooldowns || typeof store.posPreCooldowns !== 'object') store.posPreCooldowns = {};
@@ -530,59 +537,14 @@ export function processScanIntoWalletE(store, tokens = [], {
     }
   }
 
-  // 2b. POS_FUND_PRE (Core-5)
-  for (const token of tokens) {
-    const sym = token.symbol;
-    if (!sym || openSymbols.has(sym) || (store.posPreCooldowns[sym] || 0) > nowMs) continue;
-    const minsRem = token.metrics?.fundingClock?.minsRemaining ?? 999;
-    const fundPct = token.metrics?.fundingRatePct ?? 0;
-    const spotCvd = token.metrics?.spotCvdSlope ?? 0;
-    const code = token.state?.code || 'UNKNOWN';
-    const notVetoed = code !== 'SQUEEZE_TRAP' && (!token.vetoes || token.vetoes.length === 0);
-
-    if (minsRem >= 2 && minsRem <= 20 && fundPct >= 0.05 && spotCvd <= -12 && notVetoed) {
-      const price = token.price;
-      const atr = token.metrics?.volRegime?.atr || price * 0.015;
-      if (getDistToLowAtr(token, atr) < 1.0) continue;
-
-      const sl = Number((price + atr * 1.2).toPrecision(6));
-      const slDistPct = ((sl - price) / price) * 100;
-      if (slDistPct >= 1.2 && slDistPct <= 6.0) {
-        const ok = tryOpenTrade({
-          id: `E-PF-${sym}-${nowMs}`,
-          symbol: sym,
-          exchange: token.exchange || 'BINANCE',
-          state: 'POS_FUND_PRE',
-          currentScannerState: code,
-          direction: 'SHORT',
-          convictionScore: token.convictionScore || 70,
-          entryTime: new Date(nowMs).toISOString(),
-          entryPrice: price,
-          lastPrice: price,
-          stopLoss: sl,
-          initialStopLoss: sl,
-          tp1: Number((price - atr * 1.5).toPrecision(6)),
-          tp2: Number((price - atr * 3.2).toPrecision(6)),
-          atr,
-          tp1Filled: false,
-          trailed: false,
-          invalidStreak: 0,
-          exhaustStreak: 0
-        });
-        if (ok) {
-          store.posPreCooldowns[sym] = nowMs + FUND_COOLDOWN_MS;
-          store.posPreFiresCount = (store.posPreFiresCount || 0) + 1;
-          fundChanged++;
-        }
-      }
-    }
-  }
+  // 2b. POS_FUND_PRE removed (existing closed history preserved).
 
   // 2c. Main Core-5 Entry States (CAPITULATION_FLIP, STRONG_SHORT, FLIP_SHORT) + 16.5% Catastrophe SL Cap
   for (const token of tokens) {
     const code = token.state?.code;
     if (
       !ENTRY_STATES.has(code) ||
+      excludedSet.has(code) ||
       openSymbols.has(token.symbol) ||
       !token.tradePlan?.stopLoss ||
       !token.tradePlan?.tp1 ||
@@ -604,6 +566,10 @@ export function processScanIntoWalletE(store, tokens = [], {
     }
 
     const dir = token.tradePlan.direction;
+    if (dir === 'SHORT' && shortChange24hFloorPct != null && Number.isFinite(Number(token.change24hPct)) && Number(token.change24hPct) < shortChange24hFloorPct) {
+      store.waterfallSkipsCount = (store.waterfallSkipsCount || 0) + 1;
+      continue;
+    }
     let finalSl = token.tradePlan.stopLoss;
     if (dir === 'LONG') {
       finalSl = Number(Math.max(finalSl, token.price - atr * LONG_SL_ATR_CAP).toPrecision(6));
@@ -765,6 +731,7 @@ export function buildWalletEScorecard(store, {
     floorGuardSkipsCount: store.floorGuardSkipsCount || 0,
     btcVetoSkipsCount: store.btcVetoSkipsCount || 0,
     lossCooldownSkipsCount: store.lossCooldownSkipsCount || 0,
+    waterfallSkipsCount: store.waterfallSkipsCount || 0,
     catCapCount: store.catCapCount || 0,
     liqCount: store.liqCount || 0,
     lastBreadthGreenPct: store.lastBreadthGreenPct ?? 50,
@@ -816,4 +783,36 @@ export async function getWalletEScorecard(storePath = DEFAULT_STORE_PATH) {
   const store = await loadWalletEStore(storePath);
   await syncWalletEOpenPrices(store, storePath);
   return buildWalletEScorecard(store);
+}
+
+/**
+ * Isolated `Wallet E-Core` challenger (Phase 53):
+ * Freezes Wallet E untouched while vetoing `FLIP_SHORT` + `POS_FUND_PRE` and
+ * intraday waterfall shorts (`change24hPct < -15%`, 329c 30d 1m: avg8h -1.29%, 3.65x SL16.5% rate).
+ */
+export async function recordShadowWalletECoreScan(source, tokens, { snapMetaBySymbol = null, storePath = CORE_STORE_PATH } = {}) {
+  if (source === 'sim' || !Array.isArray(tokens) || !tokens.length) return { skipped: true };
+  const [store, btc1hPct] = await Promise.all([loadWalletEStore(storePath), fetchBtc1hChangePct()]);
+  const delta = processScanIntoWalletE(store, tokens, {
+    isPriceOnlySync: false,
+    snapMetaBySymbol,
+    btc1hPct,
+    excludeStates: CORE_EXCLUDE_STATES,
+    shortChange24hFloorPct: CORE_SHORT_CHG24H_FLOOR_PCT
+  });
+  await saveWalletEStore(store, storePath);
+  return { skipped: false, ...delta };
+}
+
+export async function getWalletECoreScorecard(storePath = CORE_STORE_PATH) {
+  const store = await loadWalletEStore(storePath);
+  await syncWalletEOpenPrices(store, storePath);
+  const card = buildWalletEScorecard(store);
+  return {
+    ...card,
+    name: 'Wallet E-Core (Challenger · ex-FLIP_SHORT / ex-POS_FUND_PRE / no waterfall<-15%)',
+    rulesSummary: `${card.rulesSummary} · FLIP_SHORT & POS_FUND_PRE vetoed · skips SHORT when 24h < -15%`,
+    excludeStates: CORE_EXCLUDE_STATES,
+    shortChange24hFloorPct: CORE_SHORT_CHG24H_FLOOR_PCT
+  };
 }

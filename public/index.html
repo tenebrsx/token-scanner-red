@@ -258,6 +258,12 @@
           <button data-p1-sleeve="P1_FAST_Q10_3T_CLV" class="seg-btn">Fast 3T CLV</button>
           <button data-p1-sleeve="P1_CLV_7T_V2" class="seg-btn">CLV 7T V2G</button>
           <button data-p1-sleeve="P1_FAST_3T_V2" class="seg-btn">Fast 3T V2G</button>
+          <button data-p1-sleeve="P1_CLV_7T_V3" class="seg-btn">CLV 7T V3</button>
+          <button data-p1-sleeve="P1_FAST_3T_V3" class="seg-btn">Fast 3T V3</button>
+          <button data-p1-sleeve="P1_CLV_7T_V4" class="seg-btn">CLV 7T V4</button>
+          <button data-p1-sleeve="P1_FAST_3T_V4" class="seg-btn">Fast 3T V4</button>
+          <button data-p1-sleeve="P1_CLV_7T_V5" class="seg-btn">CLV 7T V5</button>
+          <button data-p1-sleeve="P1_FAST_3T_V5" class="seg-btn">Fast 3T V5</button>
         </div>
       </div>
       <div id="p1SleeveSub" class="sub-val"></div>
@@ -266,8 +272,17 @@
       <div class="exec-mode-left">
         <span class="exec-mode-title">Wallet U1 book</span>
         <div class="segmented" id="u1SleeveSwitcher" style="flex-wrap:wrap">
-          <button data-u1-book="U1_SUPER_X" class="seg-btn active">SUPER-X C1·48h</button>
-          <button data-u1-book="U1_SUPER_X2" class="seg-btn">SUPER-X2 V2G</button>
+          <button data-u1-book="U1_SUPER_X2" class="seg-btn active">SUPER-X2 V2G</button>
+          <button data-u1-book="U1_SUPER_X4" class="seg-btn">SUPER-X4 V3</button>
+          <button data-u1-book="U1_SUPER_X4_15" class="seg-btn">X4-15 Carry</button>
+          <button data-u1-book="U1_SUPER_X5" class="seg-btn">SUPER-X5 V4</button>
+          <button data-u1-book="U1_SUPER_X5_15" class="seg-btn">X5-15 Carry</button>
+          <button data-u1-book="U1_SUPER_X6" class="seg-btn">SUPER-X6 V5</button>
+          <button data-u1-book="U1_SUPER_X6_15" class="seg-btn">X6-15 Carry</button>
+          <button data-u1-book="U1_SUPER_X6_25" class="seg-btn">X6-25 Carry</button>
+          <button data-u1-book="U1_SUPER_X3_15" class="seg-btn">X3-15 Carry</button>
+          <button data-u1-book="U1_SUPER_X3" class="seg-btn">SUPER-X3 25%</button>
+          <button data-u1-book="U1_SUPER_X" class="seg-btn">SUPER-X C1·48h</button>
           <button data-u1-book="U1_SUPER_X2G" class="seg-btn">X2-Guard brk</button>
           <button data-u1-book="U1_SUPER_G" class="seg-btn">SUPER-G +CLV15</button>
           <button data-u1-book="U1_SUPER_D" class="seg-btn">SUPER-D 20/20</button>
@@ -275,6 +290,39 @@
         </div>
       </div>
       <div id="u1SleeveSub" class="sub-val"></div>
+    </div>
+    <div id="u1LeaderboardCard" class="paper-card u1-lb-card hidden">
+      <div class="u1-lb-head">
+        <div class="u1-lb-title">Live U1 book comparison <span class="u1-lb-meta">15 books, gross cap ≤1.0× · click any row to inspect</span></div>
+        <label class="u1-lb-sort">Sort
+          <select id="u1LbSort">
+            <option value="equity">Equity</option>
+            <option value="delta">vs X2</option>
+            <option value="dd">Lowest DD</option>
+            <option value="health">Health</option>
+            <option value="name">Book name</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table class="u1-lb-table">
+          <thead>
+            <tr>
+              <th>Book</th>
+              <th class="num">Equity</th>
+              <th class="num">vs X2</th>
+              <th class="num">MaxDD</th>
+              <th class="num">Weights (P1 / T1 / Cas)</th>
+              <th class="num">TP / SL</th>
+              <th>Health</th>
+            </tr>
+          </thead>
+          <tbody id="u1LeaderboardBody">
+            <tr><td colspan="7" class="empty-cell">Waiting for Wallet U1 books…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="u1LbParityFoot" class="u1-lb-foot"></div>
     </div>
     <div id="paperKpis" class="kpi-grid"></div>
 
