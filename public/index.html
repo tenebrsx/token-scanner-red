@@ -229,6 +229,85 @@
     </div>
 
     <div id="abCompareBar" class="ab-grid"></div>
+    <div id="riskEngineCard" class="paper-card risk-card hidden">
+      <div class="risk-head">
+        <div class="risk-head-left">
+          <span class="risk-title">Risk engine</span>
+          <span id="riskStatePill" class="risk-pill risk-normal">NORMAL</span>
+          <span id="riskSummaryLine" class="risk-summary">Loading risk snapshot…</span>
+        </div>
+        <button id="riskToggleBtn" class="seg-btn" type="button" aria-expanded="false">Show radar</button>
+      </div>
+      <div id="riskBody" class="risk-body hidden">
+        <div id="riskChecksGrid" class="risk-checks"></div>
+        <div class="risk-cols">
+          <div>
+            <div class="risk-subhead">Venue &amp; coin concentration</div>
+            <div id="riskConcWrap" class="risk-conc"></div>
+          </div>
+          <div>
+            <div class="risk-subhead">Active triggers</div>
+            <div id="riskTriggersWrap" class="risk-triggers"></div>
+          </div>
+        </div>
+        <div class="risk-subhead" style="margin-top:10px">Stress scenarios (first-order deterministic impact)</div>
+        <div id="riskStressGrid" class="risk-stress-grid"></div>
+        <div class="risk-subhead" style="margin-top:10px">Open-position risk radar (U1 / P1 / C1 / T1 and A–E, sorted by urgency)</div>
+        <div class="table-wrap">
+          <table class="u1-lb-table risk-table">
+            <thead>
+              <tr>
+                <th>Wallet</th>
+                <th>Symbol</th>
+                <th>Side / Venue</th>
+                <th class="num">Notional</th>
+                <th class="num">Dist to SL</th>
+                <th class="num">uPnL</th>
+                <th class="num">Est. 24h fund</th>
+                <th>Flags</th>
+              </tr>
+            </thead>
+            <tbody id="riskRadarBody">
+              <tr><td colspan="8" class="empty-cell">No open positions flagged.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div id="aLabCard" class="paper-card risk-card hidden">
+      <div class="risk-head">
+        <div class="risk-head-left">
+          <span class="risk-title">Wallet A-Lab (isolated shadow)</span>
+          <span id="aLabSummaryLine" class="risk-summary">Loading 26 challenger books…</span>
+        </div>
+        <button id="aLabToggleBtn" class="seg-btn" type="button" aria-expanded="false">Show 26 books</button>
+      </div>
+      <div id="aLabBody" class="risk-body hidden">
+        <div class="table-wrap">
+          <table class="u1-lb-table alab-table">
+            <thead>
+              <tr>
+                <th>Book</th>
+                <th>Config</th>
+                <th class="num">Equity</th>
+                <th class="num">ROI</th>
+                <th class="num">Max DD</th>
+                <th class="num">Open / Pend</th>
+                <th class="num">Closed</th>
+                <th class="num">Win %</th>
+                <th class="num">PF</th>
+                <th class="num">SPRT</th>
+                <th class="num">Liqs</th>
+              </tr>
+            </thead>
+            <tbody id="aLabTableBody">
+              <tr><td colspan="11" class="empty-cell">Awaiting live scan telemetry.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="aLabFoot" class="alab-foot"></div>
+      </div>
+    </div>
     <div id="execModeBar" class="exec-mode-bar hidden">
       <div class="exec-mode-left">
         <span id="execModeTitle" class="exec-mode-title">Execution Mode</span>

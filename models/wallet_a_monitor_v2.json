@@ -1,0 +1,42 @@
+{
+  "schema": "wallet_a_monitor_v2",
+  "trainedOn": "archive_2021_2024_1h (all 3 states, 12h-deduped, 100% blind to 18M 1m & UNSEEN 223)",
+  "createdAt": "2026-12-28T21:11:13.906Z",
+  "nRows": 57524,
+  "slRatePct": 9.11,
+  "threshold": 0.55,
+  "minAgeHours": 1,
+  "features": [
+    "fracTime",
+    "slLeftFrac",
+    "curR_atr",
+    "mfe_atr",
+    "flNow",
+    "brNow"
+  ],
+  "mu": [
+    0.466614,
+    1.102487,
+    0.158332,
+    0.446021,
+    33.264389,
+    36.491165
+  ],
+  "sd": [
+    0.279117,
+    0.301785,
+    0.416466,
+    0.401364,
+    37.477223,
+    37.899826
+  ],
+  "b0": -3.072575,
+  "w": [
+    -1.348366,
+    -0.596231,
+    -0.597461,
+    0.525192,
+    -0.65359,
+    -0.407392
+  ]
+}

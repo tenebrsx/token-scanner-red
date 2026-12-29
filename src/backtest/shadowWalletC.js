@@ -2,6 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONFIG } from '../config.js';
 import { readJsonStoreSafe, writeJsonStoreAtomic } from './safeJsonStore.js';
+import { isExcludedResMomSymbol } from './shadowWalletResMom.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '../..');
@@ -888,7 +889,12 @@ export async function getWalletCScorecard(storePath = DEFAULT_STORE_PATH) {
 export async function recordShadowWalletCCoreScan(source, tokens, { snapMetaBySymbol = null, storePath = CORE_STORE_PATH } = {}) {
   if (source === 'sim' || !Array.isArray(tokens) || !tokens.length) return { skipped: true };
   const store = await loadWalletCStore(storePath);
-  const delta = processScanIntoWalletC(store, tokens, { isPriceOnlySync: false, snapMetaBySymbol, excludeStates: CORE_EXCLUDE_STATES });
+  const openSyms = new Set((store.openTrades || []).map((t) => String(t.symbol || '').toUpperCase()));
+  const filteredTokens = tokens.filter((t) => {
+    const s = String(t?.symbol || '').toUpperCase();
+    return openSyms.has(s) || s === 'BTCUSDT' || !isExcludedResMomSymbol(s);
+  });
+  const delta = processScanIntoWalletC(store, filteredTokens, { isPriceOnlySync: false, snapMetaBySymbol, excludeStates: CORE_EXCLUDE_STATES });
   await saveWalletCStore(store, storePath);
   return { skipped: false, ...delta };
 }

@@ -32,6 +32,10 @@ let latestPaperCardU1 = null;
 let latestPaperCardU1Raw = null;
 let latestAuditReport = null;
 let latestMlSnap = null;
+let latestRiskSnap = null;
+let riskExpanded = false;
+let latestALabSnap = null;
+let aLabExpanded = false;
 let activeP1Sleeve = 'P1_HYB_GATESPOT';
 let activeU1Book = 'U1_SUPER_X2';
 let u1LbSortMode = 'equity';
@@ -1958,8 +1962,9 @@ async function fetchPaperScorecard() {
   if (paperInFlight) return;
   paperInFlight = true;
   try {
-    const [resA, resB, resC, resC1m, resD, resD1m, resE, resE1m, resEMan, resM, resS, resS2, resK, resC1, resT1, resR1, resP1, resU1, resAudit, resMl] = await Promise.all([
+    const [resA, resALab, resB, resC, resC1m, resD, resD1m, resE, resE1m, resEMan, resM, resS, resS2, resK, resC1, resT1, resR1, resP1, resU1, resAudit, resMl, resRisk] = await Promise.all([
       fetch('/api/paper', { cache: 'no-store' }),
+      fetch('/api/paper/a_lab', { cache: 'no-store' }).catch(() => null),
       fetch('/api/paper/b', { cache: 'no-store' }),
       fetch('/api/paper/c', { cache: 'no-store' }),
       fetch('/api/paper/c1m', { cache: 'no-store' }),
@@ -1978,7 +1983,8 @@ async function fetchPaperScorecard() {
       fetch('/api/paper/perpcvd', { cache: 'no-store' }),
       fetch('/api/paper/u1', { cache: 'no-store' }),
       fetch('/api/paper/audit', { cache: 'no-store' }).catch(() => null),
-      fetch('/api/ml/dataset', { cache: 'no-store' }).catch(() => null)
+      fetch('/api/ml/dataset', { cache: 'no-store' }).catch(() => null),
+      fetch(`/api/risk?book=${encodeURIComponent(activeU1Book)}`, { cache: 'no-store' }).catch(() => null)
     ]);
     latestPaperCardA = await resA.json();
     latestPaperCardB = await resB.json();
@@ -2002,6 +2008,10 @@ async function fetchPaperScorecard() {
     latestPaperCardU1 = latestPaperCardU1Raw ? normalizeWalletU1(latestPaperCardU1Raw, activeU1Book) : null;
     latestAuditReport = resAudit?.ok ? await resAudit.json() : latestAuditReport;
     latestMlSnap = resMl?.ok ? await resMl.json() : latestMlSnap;
+    latestRiskSnap = resRisk?.ok ? await resRisk.json() : latestRiskSnap;
+    latestALabSnap = resALab?.ok ? await resALab.json() : latestALabSnap;
+    renderRiskEngineCard();
+    renderALabCard();
 
     $('paperBadge').textContent = String((latestPaperCardA.openCount || 0) + (latestPaperCardA.closedCount || 0));
     $('walletBBadge').textContent = String((latestPaperCardB.openCount || 0) + (latestPaperCardB.closedCount || 0));
@@ -3595,12 +3605,266 @@ $('u1SleeveSwitcher')?.querySelectorAll('[data-u1-book]').forEach((btn) => {
     }
     renderAbCompareBar();
     renderActiveWalletDetails();
+    refreshRiskForBook(activeU1Book);
   });
 });
 $('u1LbSort')?.addEventListener('change', (e) => {
   u1LbSortMode = e.target.value || 'equity';
   renderU1Leaderboard();
 });
+$('riskToggleBtn')?.addEventListener('click', () => {
+  riskExpanded = !riskExpanded;
+  const body = $('riskBody');
+  const btn = $('riskToggleBtn');
+  if (body) body.classList.toggle('hidden', !riskExpanded);
+  if (btn) {
+    btn.textContent = riskExpanded ? 'Hide radar' : 'Show radar';
+    btn.setAttribute('aria-expanded', String(riskExpanded));
+  }
+});
+
+$('aLabToggleBtn')?.addEventListener('click', () => {
+  aLabExpanded = !aLabExpanded;
+  const body = $('aLabBody');
+  const btn = $('aLabToggleBtn');
+  if (body) body.classList.toggle('hidden', !aLabExpanded);
+  if (btn) {
+    btn.textContent = aLabExpanded ? 'Hide books' : 'Show 26 books';
+    btn.setAttribute('aria-expanded', String(aLabExpanded));
+  }
+});
+
+function renderALabCard() {
+  const card = $('aLabCard');
+  if (!card || !latestALabSnap?.books) return;
+  card.classList.remove('hidden');
+  const rows = Object.values(latestALabSnap.books);
+  const sumEl = $('aLabSummaryLine');
+  if (sumEl) {
+    const pro = latestALabSnap.books.A_REBORN_PRO || rows[0];
+    const openTot = rows.reduce((s, b) => s + Number(b.openCount || 0), 0);
+    const closedTot = rows.reduce((s, b) => s + Number(b.closedCount || 0), 0);
+    const proEq = Number(pro?.equity ?? 1000).toFixed(2);
+    const proRoi = Number(pro?.roiPct ?? 0);
+    const brUni = Number(latestALabSnap.lastBreadthUniverse || 0);
+    const brTxt = latestALabSnap.lastBreadthPct != null ? ` · br ${latestALabSnap.lastBreadthPct}%${brUni > 0 ? ` (${brUni})` : ''}` : '';
+    sumEl.textContent = `PRO $${proEq} (${proRoi >= 0 ? '+' : ''}${proRoi.toFixed(2)}%) · ${openTot} open · ${closedTot} closed${brTxt} · ${Number(latestALabSnap.lastSkippedTradFi || 0)} TradFi blocked`;
+  }
+  const tb = $('aLabTableBody');
+  if (tb) {
+    const existingRows = rows.map((b) => {
+      const eq = Number(b.equity ?? 1000);
+      const roi = Number(b.roiPct ?? 0);
+      const roiCls = roi > 0 ? 'pos' : roi < 0 ? 'neg' : '';
+      const cfgParts = [
+        `${b.maxOpen || 10}s`,
+        b.compPct > 0 ? `${b.compPct}% comp` : '$100 fix',
+        `${Number(b.leverage || 1).toFixed(1)}×`
+      ];
+      if (b.cdHrs > 0) cfgParts.push(`Cd${b.cdHrs}h`);
+      if (b.tpLongCapPct > 0) cfgParts.push(`TP+${b.tpLongCapPct}%`);
+      if (b.slAtr > 6) cfgParts.push(`SL${b.slAtr}/${b.slCapPct}%`);
+      if (b.physSized) cfgParts.push('Phys');
+      if (b.skipBrPct > 0) cfgParts.push(`br<${b.skipBrPct}`);
+      if (b.minFlushPct > 0) cfgParts.push(`fl≥${b.minFlushPct}`);
+      if (b.maxCapChg24Pct != null) cfgParts.push(`≤${b.maxCapChg24Pct}%`);
+      if (b.rankMode === 'chg_asc') cfgParts.push('chg↑');
+      if (b.maxCapPerDay > 0) cfgParts.push(`${b.maxCapPerDay}C/d`);
+      if (b.capWeight != null && b.capWeight < 1) cfgParts.push(`CAP.${Math.round(b.capWeight * 10)}`);
+      else if (b.minFlushPct > 0 && b.maxCapChg24Pct != null) cfgParts.push('CAP=FS');
+      if (b.fundBleedCutPct > 0) cfgParts.push(`fCut${b.fundBleedCutPct}`);
+      if (b.useProxyCvd) cfgParts.push('Proxy');
+      if (b.skipFsFlushPct > 0) cfgParts.push(`noFS≥${b.skipFsFlushPct}`);
+      if (b.ssInvLong48) cfgParts.push(`SSi≥${b.ssInvMinFundBps}bp`);
+      if (b.pass25Atr) cfgParts.push('P25');
+      if (b.armorSizing) cfgParts.push('Armor');
+      else if (b.convictionTilt) cfgParts.push('Tilt');
+      if (b.hybridMonV2 && b.softSlFrac > 0) cfgParts.push(`Hyb${Math.round(b.softSlFrac * 100)}`);
+      else if (b.useMonV2) cfgParts.push('MonV2');
+      if (b.trailArmPct > 0) cfgParts.push(`Tr${b.trailArmPct}/${b.trailLockPct}`);
+      if (b.red72Extend) cfgParts.push('R72');
+      if (b.mlExitCapLogit) cfgParts.push('LogSL35');
+      if (b.ddBrakeHigh > 0) cfgParts.push(b.braking ? 'Brk ON' : 'Brk');
+      const sp = b.sprt || {};
+      const ep = b.eProcess || {};
+      const sprtCls = sp.status === 'PROMOTE' ? 'pos' : (sp.status === 'KILL' ? 'neg' : 'sub-val');
+      const sprtTxt = sp.status === 'WARMING_UP' || !sp.status
+        ? `warm (${Number(sp.nDays || 0)}d)`
+        : `${sp.llr >= 0 ? '+' : ''}${Number(sp.llr || 0).toFixed(2)}`;
+      const sprtTitle = sp.status
+        ? `Lagged-σ ±4σ SPRT: ${sp.status} (${sp.nDays || 0}d, bounds [${sp.lowerBound}, +${sp.upperBound}]${sp.annualizedSr != null ? `, SR ${sp.annualizedSr}` : ''}) · WSR E-Process: ${ep.value ?? 1}× / ${ep.thresh ?? 20}× (${ep.status || 'WARMING_UP'})`
+        : 'Sequential test warming up';
+      const liqCls = Number(b.liquidations || 0) > 0 ? 'neg' : '';
+      return `<tr>`
+        + `<td title="${String(b.rules || '').replace(/"/g, '&quot;')}"><strong>${b.label}</strong></td>`
+        + `<td class="sub-val">${cfgParts.join(' · ')}</td>`
+        + `<td class="num">$${eq.toFixed(2)}</td>`
+        + `<td class="num ${roiCls}">${roi >= 0 ? '+' : ''}${roi.toFixed(2)}%</td>`
+        + `<td class="num">${Number(b.maxDrawdownPct || 0).toFixed(2)}%</td>`
+        + `<td class="num">${Number(b.openCount || 0)} / ${Number(b.pendingLimitCount || 0)}</td>`
+        + `<td class="num">${Number(b.closedCount || 0)}</td>`
+        + `<td class="num">${Number(b.winRatePct || 0).toFixed(1)}%</td>`
+        + `<td class="num">${Number(b.profitFactor || 0).toFixed(2)}</td>`
+        + `<td class="num ${sprtCls}" title="${sprtTitle}">${sprtTxt}</td>`
+        + `<td class="num ${liqCls}">${Number(b.liquidations || 0)}</td>`
+        + `</tr>`;
+    }).join('');
+    const carryBooks = latestALabSnap.carryApex?.books ? Object.values(latestALabSnap.carryApex.books) : [];
+    const carryRows = carryBooks.map((cb) => {
+      const eq = Number(cb.equity ?? 10000);
+      const roi = Number(cb.roiPct ?? 0);
+      const roiCls = roi > 0 ? 'pos' : roi < 0 ? 'neg' : '';
+      const cfgParts = [
+        `8h×6s`,
+        `$${Math.round((cb.startBalance || 10000) / 1000)}k base`,
+        `${Math.round(Number(cb.carryWeight ?? 1) * 100)}% carry`,
+        `exp ${Number(cb.grossExposure || 0).toFixed(2)}×`,
+      ];
+      if (cb.stablesScale != null && cb.stablesScale < 1) cfgParts.push(`STBL ${cb.stablesScale}×`);
+      if (cb.rebalances > 0) cfgParts.push(`reb ${cb.rebalances}`);
+      const nextIso = latestALabSnap.carryApex?.nextRebalanceAt
+        ? latestALabSnap.carryApex.nextRebalanceAt.slice(11, 16) + 'Z'
+        : '—';
+      const sprtTxt = cb.leakCount > 0 ? `LEAK ${cb.leakCount}` : `next ${nextIso}`;
+      const sprtCls = cb.leakCount > 0 ? 'neg' : 'sub-val';
+      const openTxt = `${Number(cb.openCarryLegs || 0)}L / ${Number(cb.openWaTrades || 0)}W`;
+      return `<tr>`
+        + `<td title="${String(cb.rules || '').replace(/"/g, '&quot;')}"><strong>${cb.label}</strong></td>`
+        + `<td class="sub-val">${cfgParts.join(' · ')}</td>`
+        + `<td class="num">$${eq.toFixed(2)}</td>`
+        + `<td class="num ${roiCls}">${roi >= 0 ? '+' : ''}${roi.toFixed(2)}%</td>`
+        + `<td class="num">${Number(cb.maxDrawdownPct || 0).toFixed(2)}%</td>`
+        + `<td class="num">${openTxt}</td>`
+        + `<td class="num">${Number(cb.closedWaTrades || 0)} (${Number(cb.tpHits || 0)}T/${Number(cb.slHits || 0)}S)</td>`
+        + `<td class="num">${Number(cb.fundingEvents || 0)} fd</td>`
+        + `<td class="num">$${Number(cb.fundingPnlUsd || 0).toFixed(2)}</td>`
+        + `<td class="num ${sprtCls}" title="Max gross exposure ${Number(cb.maxGrossExposure || 0).toFixed(4)}x · Next 8h UTC rebalance ${latestALabSnap.carryApex?.nextRebalanceAt || ''}">${sprtTxt}</td>`
+        + `<td class="num">${Number(cb.longKills || 0)}</td>`
+        + `</tr>`;
+    }).join('');
+    tb.innerHTML = existingRows + carryRows;
+  }
+  const foot = $('aLabFoot');
+  if (foot) {
+    const model = latestALabSnap.lastModelSchema || 'none';
+    const exitMod = latestALabSnap.lastExitModelSchema ? ` + ${latestALabSnap.lastExitModelSchema}` : '';
+    const monMod = latestALabSnap.lastMonV2Schema ? ` + ${latestALabSnap.lastMonV2Schema}` : '';
+    const upd = latestALabSnap.lastUpdatedAt ? latestALabSnap.lastUpdatedAt.replace('T', ' ').slice(0, 19) + 'Z' : 'pending scan';
+    const pro = latestALabSnap.books.A_REBORN_PRO || {};
+    const oiReady = `${Number(latestALabSnap.oi4hReadyCount || 0)}/${Number(latestALabSnap.oiTrackedSymbols || 0)} oi4h`;
+    const fbMeta = pro.capFallbackAvgDriftBps != null ? `, fb ${pro.capFallbackAvgDriftBps}bp/${pro.capFallbackCount}` : '';
+    const capMeta = pro.capMakerFillRatePct != null ? ` · CAP maker ${pro.capMakerFillRatePct}% (${pro.capAvgDriftBps ?? 0}bp avg${fbMeta})` : '';
+    const flTxt = latestALabSnap.lastFlushRatePct != null ? ` fl ${latestALabSnap.lastFlushRatePct}%` : '';
+    const brSrc = latestALabSnap.lastBreadthSource && latestALabSnap.lastBreadthSource !== 'none'
+      ? ` · br:${latestALabSnap.lastBreadthSource}(${Number(latestALabSnap.lastBreadthUniverse || 0)})${flTxt}`
+      : '';
+    const flags = [];
+    if (Number(pro.staleExits || 0) > 0) flags.push(`${pro.staleExits} stale exits`);
+    if (Number(pro.pendingCancelledMissing || 0) > 0) flags.push(`${pro.pendingCancelledMissing} cxl missing`);
+    if (Number(latestALabSnap.lastCapWaitingOi4h || 0) > 0) flags.push(`${latestALabSnap.lastCapWaitingOi4h} wait oi4h`);
+    if (Number(latestALabSnap.lastSkippedIlliquid || 0) > 0) flags.push(`${latestALabSnap.lastSkippedIlliquid} <$5M skipped`);
+    foot.textContent = `Isolated from frozen Wallet A, P1, U1, ml_dataset, and Risk engine · Model ${model}${exitMod}${monMod} · ${oiReady}${brSrc}${capMeta}${flags.length ? ` · ${flags.join(', ')}` : ''} · Updated ${upd}`;
+  }
+}
+
+async function refreshRiskForBook(bookId) {
+  try {
+    const r = await fetch(`/api/risk?book=${encodeURIComponent(bookId)}`, { cache: 'no-store' });
+    if (r.ok) {
+      latestRiskSnap = await r.json();
+      renderRiskEngineCard();
+    }
+  } catch {}
+}
+
+function renderRiskEngineCard() {
+  const card = $('riskEngineCard');
+  if (!card || !latestRiskSnap) return;
+  card.classList.remove('hidden');
+  const s = latestRiskSnap;
+  const pill = $('riskStatePill');
+  if (pill) {
+    pill.textContent = s.state || 'NORMAL';
+    pill.className = `risk-pill risk-${String(s.state || 'NORMAL').toLowerCase()}`;
+  }
+  const sum = $('riskSummaryLine');
+  if (sum) {
+    const rs = s.radarSummary || {};
+    const exp = s.exposure || {};
+    const sm = s.stressMatrix || {};
+    const parts = [
+      `${s.bookId}`,
+      `Scale ${s.recommendedRiskScale}×`,
+      `Gross ${Number(exp.grossFrac || 0).toFixed(2)}×`,
+      `β ${Number(exp.netBeta || 0).toFixed(2)}`,
+      `Venues ${s.venues?.healthyCount ?? 0}/${s.venues?.totalCore ?? 4}`,
+      `Fund cov ${rs.fundingCoveragePct ?? 100}%`,
+      `Worst stress ${Number(sm.worstStressLossPct || 0).toFixed(1)}%`,
+      `Near-SL ${rs.nearSlCount || 0}`,
+      `Leaks ${rs.stockPerpCount || 0}`
+    ];
+    sum.textContent = parts.join(' · ');
+  }
+  const checksEl = $('riskChecksGrid');
+  if (checksEl) {
+    checksEl.innerHTML = (s.checks || []).map((c) => {
+      const cls = c.status === 'PASS' ? 'pos' : (c.status === 'CAUTION' ? 'u1-lb-health-warn' : 'neg');
+      return `<div class="risk-check-item"><span class="risk-check-name">${c.name.replace(/_/g, ' ')}</span><strong class="${cls}">${c.status}</strong> · ${c.detail}</div>`;
+    }).join('');
+  }
+  const concEl = $('riskConcWrap');
+  if (concEl) {
+    const vs = (s.concentration?.venueShares || []).map((v) => `${v.venue} ${(v.frac * 100).toFixed(1)}%`).join(', ') || 'Flat';
+    const tc = (s.concentration?.topCoins || []).slice(0, 5).map((c) => `${c.symbol} ${(c.frac * 100).toFixed(1)}%`).join(', ') || 'Flat';
+    const vol = s.volatility || {};
+    const vtNote = vol.rv20AnnPct != null ? `RV20 ${vol.rv20AnnPct}% (VT ${vol.volTargetAnnPct}% advisory)` : `VT ${vol.vtStatus || 'advisory'}`;
+    concEl.innerHTML = `<div>Venues: ${vs}</div><div>Top coins: ${tc}</div><div>Live equity est.: $${Number(s.liveEquityEstUsd ?? s.accountEquityUsd ?? 0).toFixed(2)} · ${vtNote}</div>`;
+  }
+  const trEl = $('riskTriggersWrap');
+  if (trEl) {
+    trEl.innerHTML = (s.triggers || []).length
+      ? s.triggers.map((t) => `<div><strong class="${t.severity === 'HALT' ? 'neg' : 'u1-lb-health-warn'}">${t.severity}</strong> ${t.message}</div>`).join('')
+      : '<span class="pos">All circuit breakers clear</span>';
+  }
+  const stressEl = $('riskStressGrid');
+  if (stressEl) {
+    const scenarios = s.stressMatrix?.scenarios || [];
+    stressEl.innerHTML = scenarios.map((sc) => {
+      const severe = sc.impactPct <= -10;
+      const vCls = sc.impactPct < 0 ? 'neg' : sc.impactPct > 0 ? 'pos' : '';
+      const sign = sc.pnlUsd >= 0 ? '+' : '-';
+      return `<div class="risk-stress-cell${severe ? ' risk-stress-severe' : ''}">`
+        + `<div class="risk-stress-label">${sc.label}</div>`
+        + `<div class="risk-stress-val ${vCls}">${sign}$${Math.abs(sc.pnlUsd).toFixed(0)} (${sc.impactPct >= 0 ? '+' : ''}${sc.impactPct.toFixed(1)}%)</div>`
+        + `<div class="risk-stress-note">${sc.note || ''}</div>`
+        + `</div>`;
+    }).join('');
+  }
+  const rb = $('riskRadarBody');
+  if (rb) {
+    const rows = s.openPositions || [];
+    rb.innerHTML = rows.length ? rows.slice(0, 25).map((r) => {
+      const dCls = r.distToSlPct != null && r.distToSlPct <= 10 ? 'neg' : '';
+      const uCls = r.unrealizedPct > 0 ? 'pos' : r.unrealizedPct < 0 ? 'neg' : '';
+      const fCls = r.dailyFundingUsd > 0 ? 'pos' : r.dailyFundingUsd < 0 ? 'neg' : '';
+      const fl = (r.flags || []).map((f) => {
+        const cls = (f === 'PERP_DISLOC' || f === 'STOCK_PERP') ? ' risk-flag-bad' : (f === 'ILLIQUID' ? ' risk-flag-muted' : '');
+        return `<span class="risk-flag${cls}">${f}</span>`;
+      }).join('');
+      const slTxt = r.distToSlPct != null ? `${r.distToSlPct.toFixed(1)}%${r.stopIsVirtual ? ' (v)' : ''}` : '—';
+      return `<tr>`
+        + `<td>${r.wallet}</td>`
+        + `<td><strong>${r.symbol}</strong></td>`
+        + `<td>${r.direction} · ${r.venue}</td>`
+        + `<td class="num">$${Number(r.notionalUsd || 0).toFixed(0)}</td>`
+        + `<td class="num ${dCls}" title="${r.stopIsVirtual ? 'Virtual -50% long close stop' : (r.stopPrice ? `Stop ${r.stopPrice}` : 'No stop set')}">${slTxt}</td>`
+        + `<td class="num ${uCls}">${r.unrealizedPct >= 0 ? '+' : ''}${Number(r.unrealizedPct || 0).toFixed(2)}%</td>`
+        + `<td class="num ${fCls}">${r.dailyFundingUsd ? `${r.dailyFundingUsd >= 0 ? '+' : '-'}$${Math.abs(r.dailyFundingUsd).toFixed(2)}` : '—'}</td>`
+        + `<td>${fl || '<span class="muted">clean</span>'}</td>`
+        + `</tr>`;
+    }).join('') : '<tr><td colspan="8" class="empty-cell">No open positions loaded.</td></tr>';
+  }
+}
 
 function renderU1Leaderboard() {
   const card = $('u1LeaderboardCard');
@@ -3669,6 +3933,7 @@ function renderU1Leaderboard() {
       if (latestPaperCardU1Raw) latestPaperCardU1 = normalizeWalletU1(latestPaperCardU1Raw, activeU1Book);
       renderAbCompareBar();
       renderActiveWalletDetails();
+      refreshRiskForBook(activeU1Book);
     });
   });
 

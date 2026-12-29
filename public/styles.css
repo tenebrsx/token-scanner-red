@@ -1098,6 +1098,136 @@ tbody tr.selected { background: rgba(56, 189, 248, 0.11); }
 .u1-lb-health-warn { color: var(--amber); font-weight: 600; }
 .u1-lb-health-bad { color: var(--rose); font-weight: 600; }
 .u1-lb-health-wait { color: var(--muted); }
+
+/* Read-only Risk Engine & Open-Position Risk Radar */
+.risk-card {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+}
+.risk-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.risk-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.risk-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.risk-summary {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.risk-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.risk-normal { color: var(--emerald); background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.35); }
+.risk-caution { color: var(--amber); background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.35); }
+.risk-brake { color: var(--orange); background: rgba(249, 115, 22, 0.14); border-color: rgba(249, 115, 22, 0.4); }
+.risk-halt { color: var(--rose); background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.45); }
+.risk-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.risk-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.risk-check-item {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.risk-check-name { color: var(--muted); display: block; margin-bottom: 2px; }
+.risk-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.risk-subhead {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.risk-conc, .risk-triggers {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.risk-flag {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-right: 4px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--amber);
+}
+.risk-flag-bad {
+  background: rgba(244, 63, 94, 0.16);
+  color: var(--rose);
+}
+.risk-flag-muted {
+  background: rgba(100, 116, 139, 0.16);
+  color: var(--muted);
+}
+.risk-stress-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 8px;
+}
+.risk-stress-cell {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-variant-numeric: tabular-nums;
+}
+.risk-stress-severe {
+  border-color: rgba(244, 63, 94, 0.45);
+  background: rgba(244, 63, 94, 0.06);
+}
+.risk-stress-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.risk-stress-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.risk-stress-note {
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.risk-table tbody tr { cursor: default; }
 .exec-mode-title {
   font-size: 11.5px;
   font-weight: 700;
@@ -1521,4 +1651,15 @@ tr.trade-clickable:hover td {
 @media (max-width: 640px) {
   .provider-bar { padding: 6px 12px; }
   .ds-grid { grid-template-columns: 1fr; }
+}
+
+.alab-table td,
+.alab-table th {
+  font-variant-numeric: tabular-nums;
+}
+.alab-foot {
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.4;
 }

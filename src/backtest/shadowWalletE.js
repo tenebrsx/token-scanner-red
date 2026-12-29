@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { CONFIG } from '../config.js';
 import { fetchBtc1hChangePct } from './shadowWalletD.js';
 import { readJsonStoreSafe, writeJsonStoreAtomic } from './safeJsonStore.js';
+import { isExcludedResMomSymbol } from './shadowWalletResMom.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '../..');
@@ -793,7 +794,12 @@ export async function getWalletEScorecard(storePath = DEFAULT_STORE_PATH) {
 export async function recordShadowWalletECoreScan(source, tokens, { snapMetaBySymbol = null, storePath = CORE_STORE_PATH } = {}) {
   if (source === 'sim' || !Array.isArray(tokens) || !tokens.length) return { skipped: true };
   const [store, btc1hPct] = await Promise.all([loadWalletEStore(storePath), fetchBtc1hChangePct()]);
-  const delta = processScanIntoWalletE(store, tokens, {
+  const openSyms = new Set((store.openTrades || []).map((t) => String(t.symbol || '').toUpperCase()));
+  const filteredTokens = tokens.filter((t) => {
+    const s = String(t?.symbol || '').toUpperCase();
+    return openSyms.has(s) || s === 'BTCUSDT' || !isExcludedResMomSymbol(s);
+  });
+  const delta = processScanIntoWalletE(store, filteredTokens, {
     isPriceOnlySync: false,
     snapMetaBySymbol,
     btc1hPct,

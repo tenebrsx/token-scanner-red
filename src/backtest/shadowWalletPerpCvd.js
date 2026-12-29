@@ -1204,6 +1204,65 @@ async function runP1WickParityCheck(store, { nowMs = Date.now(), force = false, 
   return { skipped: false, tpHits, slHits, fetched: Object.keys(candlesByVenue).length };
 }
 
+export function parseOkxDailyCandles(rawData = [], maxDayMs = Infinity) {
+  const rows = Array.isArray(rawData) ? rawData : [];
+  const valid = rows
+    .filter((r) => {
+      if (!Array.isArray(r) || r.length < 5) return false;
+      const ts = Number(r[0]);
+      const c = Number(r[4]);
+      if (!(ts > 0) || !(c > 0)) return false;
+      if (r.length >= 9 && String(r[8]) === '0') return false;
+      if (Number.isFinite(maxDayMs) && ts + DAY_MS - 1 > maxDayMs + 60_000) return false;
+      return true;
+    })
+    .sort((a, b) => Number(a[0]) - Number(b[0]));
+  const closes = [];
+  const highs = [];
+  const clvByDay = {};
+  for (const r of valid) {
+    const dk = dayKey(Number(r[0]));
+    const h = Number(r[2]), l = Number(r[3]), cl = Number(r[4]);
+    closes.push(cl);
+    highs.push(h);
+    if (h > l && Number.isFinite(cl)) clvByDay[dk] = (2 * cl - h - l) / (h - l);
+  }
+  return { closes, highs, clvByDay };
+}
+
+/**
+ * Resilient BTC 30d daily close fetcher with failover: Gate -> OKX (1Dutc) -> Binance Spot Vision.
+ * Prevents single-venue outages from blinding `computeBetaVsBtc` (all betas=1) and `BTC_VOL_CAP`.
+ */
+export async function fetchBtcDailyClosesWithFailover({
+  fetchJson = fetchJsonSafe,
+  endpoints = CONFIG.endpoints,
+  maxDayMs = Infinity
+} = {}) {
+  const gateK = await fetchJson(`${endpoints.gateFuturesBase}/candlesticks?contract=BTC_USDT&interval=1d&limit=33`);
+  if (Array.isArray(gateK) && gateK.length) {
+    const closes = gateK
+      .filter((k) => !Number.isFinite(maxDayMs) || Number(k.t) * 1000 <= maxDayMs)
+      .map((k) => Number(k.c))
+      .filter((x) => x > 0);
+    if (closes.length >= 16) return { source: 'gate', closes };
+  }
+  const okxRes = await fetchJson(`${endpoints.okxBase}/market/candles?instId=BTC-USDT-SWAP&bar=1Dutc&limit=33`);
+  if (Array.isArray(okxRes?.data) && okxRes.data.length) {
+    const { closes } = parseOkxDailyCandles(okxRes.data, maxDayMs);
+    if (closes.length >= 16) return { source: 'okx', closes };
+  }
+  const spotK = await fetchJson(`${endpoints.binanceSpotVisionBase}/klines?symbol=BTCUSDT&interval=1d&limit=33`);
+  if (Array.isArray(spotK) && spotK.length) {
+    const closes = spotK
+      .filter((k) => !Number.isFinite(maxDayMs) || Number(k[6]) <= maxDayMs + 60_000)
+      .map((k) => Number(k[4]))
+      .filter((x) => x > 0);
+    if (closes.length >= 16) return { source: 'binance_spot', closes };
+  }
+  return { source: 'none', closes: [] };
+}
+
 async function fetchJsonSafe(url, timeoutMs = 6000) {
   try {
     const r = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
@@ -1603,14 +1662,12 @@ export async function refreshShadowWalletP1({
         for (let k = 60; k >= 1; k--) carryDayList.push(dayKey(todayUtcMs - k * DAY_MS));
         const carryCutoffMs = todayUtcMs - 63 * DAY_MS;
 
-        let s3Hits = 0, gateHits = 0, okxHits = 0, spotHits = 0, retailHits = 0, carryFundHits = 0;
+        let s3Hits = 0, gateHits = 0, okxHits = 0, okxCandleHits = 0, spotHits = 0, retailHits = 0, carryFundHits = 0;
         const rowsS3 = [], rowsHyb = [], rowsLive = [], rowsCrowd = [], rowsCarry = [];
         const closePrices = {};
-        let btcCloses = [];
 
-        // Fetch BTC 30d daily closes from Gate/Spot for BTC_VOL_CAP
-        const btcK = await fetchJsonSafe(`${CONFIG.endpoints.gateFuturesBase}/candlesticks?contract=BTC_USDT&interval=1d&limit=32`);
-        if (Array.isArray(btcK)) btcCloses = btcK.map((k) => Number(k.c)).filter((x) => x > 0);
+        // Fetch BTC 30d daily closes with Gate -> OKX (1Dutc) -> Binance Spot failover for betas & BTC_VOL_CAP
+        const { source: btcSource, closes: btcCloses } = await fetchBtcDailyClosesWithFailover({ maxDayMs: lastClosedDayMs });
 
         await mapConc(pool, 6, async (item) => {
           const sym = item.symbol;
@@ -1627,6 +1684,7 @@ export async function refreshShadowWalletP1({
           if (Object.keys(dailyFundByDay || {}).length >= 20) carryFundHits++;
 
           const s3Cvd = {}, s3Clv = {}, gateCvd = {}, gateClv = {}, okxCvd = {}, spotCvd = {}, spotClv = {};
+          let okxClv = {};
           let lsrAccount = null;
           let closes = [], highs = [];
 
@@ -1641,6 +1699,21 @@ export async function refreshShadowWalletP1({
               const dk = dayKey(Number(k.t) * 1000);
               const h = Number(k.h), l = Number(k.l), cl = Number(k.c);
               if (h > l && Number.isFinite(cl)) gateClv[dk] = (2 * cl - h - l) / (h - l);
+            }
+          } else if (okxMap.has(sym)) {
+            // Fallback to OKX 1Dutc candles when Gate is unavailable (preserves rv20Pct, ret7Z, beta & CLV)
+            const okxK = await fetchJsonSafe(`${CONFIG.endpoints.okxBase}/market/candles?instId=${base}-USDT-SWAP&bar=1Dutc&limit=33`);
+            const parsed = parseOkxDailyCandles(okxK?.data, lastClosedDayMs);
+            const okxLast = parsed.closes.at(-1) || 0;
+            const okxMatches = okxLast > 0 && item.price > 0 && okxLast >= item.price * 0.65 && okxLast <= item.price * 1.35;
+            if (okxMatches && parsed.closes.length >= 10) {
+              closes = parsed.closes;
+              highs = parsed.highs;
+              okxClv = parsed.clvByDay;
+              okxCandleHits++;
+            } else if (spotPriceMatches) {
+              closes = spotK.map((k) => Number(k[4]));
+              highs = spotK.map((k) => Number(k[2]));
             }
           } else if (spotPriceMatches) {
             closes = spotK.map((k) => Number(k[4]));
@@ -1697,7 +1770,9 @@ export async function refreshShadowWalletP1({
           }
           const hybClv = {};
           for (const dk of dayList) {
-            const v = Number.isFinite(s3Clv[dk]) ? s3Clv[dk] : (Number.isFinite(gateClv[dk]) ? gateClv[dk] : spotClv[dk]);
+            const v = Number.isFinite(s3Clv[dk])
+              ? s3Clv[dk]
+              : (Number.isFinite(gateClv[dk]) ? gateClv[dk] : (Number.isFinite(okxClv[dk]) ? okxClv[dk] : spotClv[dk]));
             if (Number.isFinite(v)) hybClv[dk] = v;
           }
           const liveCvd = {};
@@ -1715,7 +1790,7 @@ export async function refreshShadowWalletP1({
         });
 
         store.lastPoolCount = pool.length;
-        store.lastCoverage = { s3: s3Hits, gate: gateHits, okx: okxHits, spot: spotHits, retailLs: retailHits, carryFund: carryFundHits, fundingClocks: fundingClockHits, perpDislocSkipped };
+        store.lastCoverage = { s3: s3Hits, gate: gateHits, okx: okxHits, okxCandles: okxCandleHits, btcSource, btcBars: btcCloses.length, spot: spotHits, retailLs: retailHits, carryFund: carryFundHits, fundingClocks: fundingClockHits, perpDislocSkipped };
 
         const prevSymsOf = (sl) => {
           const slot = Math.floor(lastClosedDayMs / DAY_MS) % sl.tranches.length;

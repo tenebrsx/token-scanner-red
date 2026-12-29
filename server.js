@@ -8,6 +8,8 @@ import { evaluateToken } from './src/engine/stateMachine.js';
 import { computeMeanReversionScore } from './src/engine/meanReversion.js';
 import { fetchAndBacktest } from './src/backtest/runner.js';
 import { getPaperScorecard } from './src/backtest/paperLogger.js';
+import { getWalletALabScorecard } from './src/backtest/shadowWalletALab.js';
+import { getCarryApexScorecard } from './src/backtest/shadowCarryApex.js';
 import { getWalletBScorecard } from './src/backtest/shadowWalletB.js';
 import { getWalletCScorecard, getWalletCCoreScorecard } from './src/backtest/shadowWalletC.js';
 import { getWalletC1mScorecard } from './src/backtest/shadowWalletC1m.js';
@@ -30,6 +32,7 @@ import { getIndicatorMonitorSnapshot } from './src/engine/indicatorMonitor.js';
 import { harvestMlDataset, getMlDatasetSnapshot } from './src/engine/mlDatasetLogger.js';
 import { runDailyAudit, getLatestDailyAudit } from './src/engine/dailyAudit.js';
 import { buildPreTradeReconciliation, buildExecutionTickets } from './src/engine/preTradeReconcile.js';
+import { buildRiskSnapshot } from './src/engine/riskEngine.js';
 import { runSmartOrderRouterBenchmark, fetchVerifiedContractScales } from './src/engine/smartOrderRouter.js';
 import {
   loadManualShortWatchlist,
@@ -141,6 +144,19 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/paper') {
       const scorecard = await getPaperScorecard();
       return sendJson(res, 200, scorecard);
+    }
+
+    if (pathname === '/api/paper/a_lab') {
+      const [scorecardALab, carryApex] = await Promise.all([
+        getWalletALabScorecard(),
+        getCarryApexScorecard().catch(() => null),
+      ]);
+      return sendJson(res, 200, { ...scorecardALab, carryApex });
+    }
+
+    if (pathname === '/api/paper/carry_apex') {
+      const carryApex = await getCarryApexScorecard();
+      return sendJson(res, 200, carryApex);
     }
 
     if (pathname === '/api/paper/b') {
@@ -331,6 +347,30 @@ const server = http.createServer(async (req, res) => {
       });
       const tickets = buildExecutionTickets({ recon, p1, scales });
       return sendJson(res, 200, tickets);
+    }
+
+    if (pathname === '/api/risk') {
+      const [p1, u1, c1, t1, wA, wB, wC, wCCore, wD, wE, wECore] = await Promise.all([
+        getWalletP1Scorecard().catch(() => null),
+        getWalletU1Scorecard().catch(() => null),
+        getWalletCascadeScorecard().catch(() => null),
+        getWalletTrendScorecard().catch(() => null),
+        getPaperScorecard().catch(() => null),
+        getWalletBScorecard().catch(() => null),
+        getWalletCScorecard().catch(() => null),
+        getWalletCCoreScorecard().catch(() => null),
+        getWalletDScorecard().catch(() => null),
+        getWalletEScorecard().catch(() => null),
+        getWalletECoreScorecard().catch(() => null)
+      ]);
+      const bookId = url.searchParams.get('book') || 'U1_SUPER_X6_15';
+      const snap = buildRiskSnapshot({
+        u1, p1, c1, t1,
+        walletsAE: { A: wA, B: wB, C: wC, 'C-Core': wCCore, D: wD, E: wE, 'E-Core': wECore },
+        providerHealth: getProviderHealth(),
+        bookId
+      });
+      return sendJson(res, 200, snap);
     }
 
     if (pathname === '/api/paper/sor') {

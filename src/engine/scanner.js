@@ -16,6 +16,8 @@ import { recordShadowWalletCascadeScan } from '../backtest/shadowWalletCascade.j
 import { recordShadowWalletResMomScan } from '../backtest/shadowWalletResMom.js';
 import { dispatchTransitionAlerts } from '../alerts/telegram.js';
 import { recordLiveScan } from '../backtest/paperLogger.js';
+import { recordShadowWalletALabScan } from '../backtest/shadowWalletALab.js';
+import { recordShadowCarryApexScan } from '../backtest/shadowCarryApex.js';
 import { recordShadowWalletBScan } from '../backtest/shadowWalletB.js';
 import { recordShadowWalletCScan, recordShadowWalletCCoreScan } from '../backtest/shadowWalletC.js';
 import { recordShadowWalletC1mScan } from '../backtest/shadowWalletC1m.js';
@@ -154,6 +156,11 @@ export async function runScan({ source = CONFIG.defaultSource, limit = CONFIG.sc
       snapMetaBySymbol.set(snap.symbol, { low48, nextFundingTimeMs: snap.nextFundingTimeMs || 0 });
     }
     recordLiveScan(feed.source, results).catch(() => {});
+    recordShadowWalletALabScan(feed.source, results, { snapshots: feed.snapshots, snapMetaBySymbol }).catch(() => {});
+    recordShadowCarryApexScan(feed.source, results, {
+      flushRatePct: systemicBreadth?.flushBreadthPct ?? null,
+      breadthPct: systemicBreadth?.breadthPct ?? null,
+    }).catch(() => {});
     recordShadowWalletBScan(feed.source, results).catch(() => {});
     recordShadowWalletCScan(feed.source, results, { snapMetaBySymbol }).catch(() => {});
     recordShadowWalletCCoreScan(feed.source, results, { snapMetaBySymbol }).catch(() => {});

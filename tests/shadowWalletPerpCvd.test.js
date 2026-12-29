@@ -14,6 +14,8 @@ import {
   stepP1Daily,
   markP1Live,
   applyP1WickCandles,
+  parseOkxDailyCandles,
+  fetchBtcDailyClosesWithFailover,
   loadP1Store,
   saveP1Store,
   getWalletP1Scorecard
@@ -667,4 +669,62 @@ test('applyP1WickCandles enforces SL-first, catches missed TP wicks, skips cross
   }, { nowMs: t0 + 240_000 });
   assert.equal(rDup.tpHits, 0);
   assert.equal(sTp.shortTpCount, 1);
+});
+
+test('parseOkxDailyCandles filters unconfirmed bars, sorts chronologically, and computes CLV', () => {
+  const d0 = Date.UTC(2026, 11, 25);
+  const d1 = d0 + 86_400_000;
+  const d2 = d1 + 86_400_000;
+  // OKX returns newest-first; d2 has confirm='0' (still forming) and must be excluded
+  const raw = [
+    [String(d2), '105', '110', '104', '109', '100', '10', '1000', '0'],
+    [String(d1), '100', '110', '90', '110', '100', '10', '1000', '1'],
+    [String(d0), '100', '102', '98', '98', '100', '10', '1000', '1']
+  ];
+  const out = parseOkxDailyCandles(raw, d1 + 86_400_000 - 1);
+  assert.deepEqual(out.closes, [98, 110]);
+  assert.deepEqual(out.highs, [102, 110]);
+  assert.equal(out.clvByDay['2026-12-25'], -1);
+  assert.equal(out.clvByDay['2026-12-26'], 1);
+  assert.equal(out.clvByDay['2026-12-27'], undefined);
+});
+
+test('fetchBtcDailyClosesWithFailover falls over Gate -> OKX (1Dutc) -> Binance Spot Vision', async () => {
+  const dBase = Date.UTC(2026, 11, 1);
+  const okxRows = Array.from({ length: 20 }, (_, i) => {
+    const ts = dBase + (19 - i) * 86_400_000;
+    return [String(ts), '50000', '51000', '49000', String(50000 + (19 - i) * 100), '1', '1', '1', '1'];
+  });
+  const spotRows = Array.from({ length: 20 }, (_, i) => {
+    const ts = dBase + i * 86_400_000;
+    return [ts, '50000', '51000', '49000', String(50000 + i * 50), '1', ts + 86_399_999];
+  });
+  const maxDayMs = dBase + 20 * 86_400_000;
+
+  // Gate down -> OKX succeeds
+  const rOkx = await fetchBtcDailyClosesWithFailover({
+    maxDayMs,
+    fetchJson: async (url) => (url.includes('okx') ? { data: okxRows } : null)
+  });
+  assert.equal(rOkx.source, 'okx');
+  assert.equal(rOkx.closes.length, 20);
+  assert.equal(rOkx.closes[0], 50000);
+  assert.equal(rOkx.closes[19], 51900);
+
+  // Gate + OKX down -> Binance Spot Vision succeeds
+  const rSpot = await fetchBtcDailyClosesWithFailover({
+    maxDayMs,
+    fetchJson: async (url) => (url.includes('binance.vision') ? spotRows : null)
+  });
+  assert.equal(rSpot.source, 'binance_spot');
+  assert.equal(rSpot.closes.length, 20);
+  assert.equal(rSpot.closes[19], 50950);
+
+  // All down -> graceful empty fallback
+  const rNone = await fetchBtcDailyClosesWithFailover({
+    maxDayMs,
+    fetchJson: async () => null
+  });
+  assert.equal(rNone.source, 'none');
+  assert.equal(rNone.closes.length, 0);
 });
