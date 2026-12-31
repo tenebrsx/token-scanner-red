@@ -1,19 +1,21 @@
 /**
- * Isolated #61 V10B_UNIFIED_SHADOW Live 15m + 1m Shadow Loop (PAPER_SANDBOX, LIVE_TRADING: false)
+ * Isolated #61 V10C_UNIFIED_SHADOW Live 15m + 1m Shadow Loop (PAPER_SANDBOX, LIVE_TRADING: false)
  *
- * Wraps the frozen `red/v10UnifiedEngine.js` (`v10-B-UNIFIED` / C5: V10-Q5-N100-MTP) with:
- *   - All 4 orthogonal legs on closed 15m bars (>= 200 warmup bars):
+ * Wraps the frozen `red/v10UnifiedEngine.js` (`v10-C-UNIFIED` / 6-Leg N100 + 1M-Q5 + TP-Q5) with:
+ *   - All 6 orthogonal legs on closed 15m / closed 1h bars (>= 200 warmup 15m bars):
  *       1. FLUSH_L        (BTC Flush + ML Top25% + Poker-8 [0.80x..1.20x] + EX1-STRICT-5B + TP-Q5)
  *       2. SQ_BLEED       (SQUEEZE_TRAP + 45m green bounce + Poker-8 [0.80x..1.20x] + EX1-STRICT-5B + TP-Q5)
  *       3. INV8H_REVERSAL (STRONG_SHORT -> LONG + -0.50*ATR Buy-Limit 4h TTL + 1.50x)
  *       4. EUPHORIA_S4    (frBps >= +15 + ret24h >= +15% + 45m stall + S4-1M-Q5 +0.25*ATR Sell-Limit + TP-Q5)
+ *       5. SL48_LIM       (Closed 1h STRONG_LONG -> LONG + -0.50*ATR Buy-Limit 240m 1M-Q5 + 48h full hold + TP-Q5)
+ *       6. FLIPS_INV8H    (Closed 1h FLIP_SHORT -> LONG + -0.50*ATR Buy-Limit 240m 1M-Q5 + 8h full hold + TP-Q5)
  *   - Strict 1m closed-bar monitor replaying unseen closed 1m bars in chronological order for:
  *       * `EX1-STRICT-5B` (3m >= 5 bps Maker clearance -> minute 4 Market Taker fallback)
- *       * `S4-1M-Q5` (240m >= 5 bps Maker clearance + minute-by-minute SL ordering)
+ *       * `1M-Q5` (`EUPHORIA_S4`, `SL48_LIM`, `FLIPS_INV8H`: 240m >= 5 bps Maker clearance + minute-by-minute SL ordering)
  *       * `TP-Q5` (1m Post-Only Maker Take-Profit >= 5 bps clearance + missed-TP bounceback logging)
  *   - Portfolio guardrails: 150% two-sided gross cap, N100 100% single-direction net cap,
  *     85 bps rolling 25-trade friction breaker, 25.0% peak-to-trough DD kill-switch.
- *   - Isolated persistence: `data/v10b_unified_state.json` & `v10b_execution_audit.jsonl`.
+ *   - Isolated persistence: `data/v10c_unified_state.json` & `v10c_execution_audit.jsonl`.
  */
 
 import fs from 'node:fs';
@@ -40,6 +42,10 @@ import {
 } from './v6bLiveLoop.js';
 import { getV6bFeatureMeans } from './v6bExecutionEngine.js';
 import { buildInv8hClosedBarCandidate } from './inv8hShadowLoop.js';
+import { evaluateToken } from './stateMachine.js';
+import { computeCandleCVDProxy } from './microstructure.js';
+
+const HOUR_MS = 3_600_000;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '../..');
@@ -168,7 +174,149 @@ export function buildV10bEuphoriaS4Candidate({
 }
 
 /**
- * Pure closed-bar builder combining all 4 orthogonal `v10-B` legs for a single symbol.
+ * Aggregate strictly closed 15m bars into strictly closed 1h bars (requiring all 4 constituent 15m bars).
+ * Any incomplete current hour is excluded to enforce zero lookahead.
+ */
+export function aggregateClosed1hBars(closedBars15m) {
+  if (!Array.isArray(closedBars15m) || closedBars15m.length < 4) return [];
+  const buckets = new Map();
+  for (const b of closedBars15m) {
+    const ts = Number(b?.openTime ?? b?.time);
+    const o = Number(b?.open);
+    const h = Number(b?.high);
+    const lo = Number(b?.low);
+    const c = Number(b?.close);
+    const v = Number(b?.volume || 0);
+    const qv = Number(b?.quoteVolume || (v * c));
+    if (!(ts > 0 && c > 0)) continue;
+    const hk = Math.floor(ts / HOUR_MS) * HOUR_MS;
+    const slot = Math.floor((ts - hk) / M15_MS);
+    if (slot < 0 || slot > 3) continue;
+    let ex = buckets.get(hk);
+    if (!ex) {
+      ex = { openTime: hk, time: hk, closeTime: hk + HOUR_MS - 1, open: o, high: h, low: lo, close: c, volume: v, quoteVolume: qv, slots: new Set([slot]), firstTs: ts, lastTs: ts };
+      buckets.set(hk, ex);
+    } else {
+      if (ts < ex.firstTs) { ex.open = o; ex.firstTs = ts; }
+      if (ts >= ex.lastTs) { ex.close = c; ex.lastTs = ts; }
+      if (h > ex.high) ex.high = h;
+      if (lo < ex.low) ex.low = lo;
+      ex.volume += v;
+      ex.quoteVolume += qv;
+      ex.slots.add(slot);
+    }
+  }
+  return [...buckets.values()]
+    .filter((b) => b.slots.size === 4)
+    .sort((a, b) => a.openTime - b.openTime)
+    .map(({ slots, firstTs, lastTs, ...bar }) => bar);
+}
+
+/**
+ * Pure causal closed-1h candidate builder for `v10-C` Legs 5 & 6 (`SL48_LIM` and `FLIPS_INV8H`).
+ * Matches `red/export_flips_sl_oos_cands.mjs`:
+ *   - Only fires on an exact closed 1h boundary (latest 15m bar is the :45 bar closing the hour)
+ *   - Non-BTCUSDT, >= 49 closed 1h bars, qv24 >= $5M, |chg24| >= 8%
+ *   - `STRONG_LONG` -> `SL48_LIM` (-0.50*ATR Buy-Limit, 48h full hold)
+ *   - `FLIP_SHORT`  -> `FLIPS_INV8H` (-0.50*ATR Buy-Limit, 8h full hold)
+ */
+export function buildV10cFlipsAndSl48Candidate({
+  symbol,
+  closedBars15m,
+  btcCtx,
+  meta = {},
+  requireHourBoundary = true
+}) {
+  if (!symbol || String(symbol).toUpperCase() === 'BTCUSDT') return null;
+  if (!Array.isArray(closedBars15m) || closedBars15m.length < 200 || !btcCtx) return null;
+
+  const last15 = closedBars15m[closedBars15m.length - 1];
+  const last15Open = Number(last15?.openTime ?? last15?.time);
+  if (requireHourBoundary && (last15Open % HOUR_MS) !== (3 * M15_MS)) return null;
+
+  const kl1h = aggregateClosed1hBars(closedBars15m);
+  if (kl1h.length < 49) return null;
+
+  const k = kl1h.length - 1;
+  const last1h = kl1h[k];
+  if (requireHourBoundary && last1h.openTime !== Math.floor(last15Open / HOUR_MS) * HOUR_MS) return null;
+
+  const cl = last1h.close;
+  const p24Bar = k >= 24 ? kl1h[k - 24] : null;
+  if (!(cl > 0 && p24Bar?.close > 0)) return null;
+
+  let qv24Usd = 0;
+  for (let i = Math.max(0, k - 23); i <= k; i++) qv24Usd += Number(kl1h[i].quoteVolume || 0);
+  const chg24 = ((cl - p24Bar.close) / p24Bar.close) * 100;
+  if (qv24Usd < 5_000_000 || Math.abs(chg24) < 8) return null;
+
+  const slc = kl1h.slice(k - 48, k + 1).map((x) => ({
+    time: x.openTime,
+    open: x.open,
+    high: x.high,
+    low: x.low,
+    close: x.close,
+    volume: x.volume || 0
+  }));
+  const cvd = computeCandleCVDProxy(slc, 12).normalizedSlope;
+
+  const fr = Number.isFinite(Number(meta.fundingRate)) ? Number(meta.fundingRate) : 0;
+  const prevFr = Number.isFinite(Number(meta.prevFundingRate)) ? Number(meta.prevFundingRate) : fr;
+  const oiUsd = Number.isFinite(Number(meta.oiUsd)) ? Number(meta.oiUsd) : 0;
+  const oiChgPct = Number.isFinite(Number(meta.oiChg1h)) ? Number(meta.oiChg1h) : 0;
+  const topRatio = Number.isFinite(Number(meta.whaleLS)) && Number(meta.whaleLS) > 0 ? Number(meta.whaleLS) : 1.0;
+  const retailPct = Number.isFinite(Number(meta.retailLong)) && Number(meta.retailLong) > 0 && Number(meta.retailLong) < 100
+    ? Number(meta.retailLong)
+    : (fr > 0.0003 ? 67 : fr < -0.001 ? 34 : 50);
+  const btc24Pct = Number.isFinite(Number(btcCtx.btc24Pct)) ? Number(btcCtx.btc24Pct) : 0;
+
+  const ev = evaluateToken({
+    symbol,
+    exchange: 'BINANCE',
+    price: cl,
+    change24hPct: chg24,
+    quoteVolume24h: qv24Usd,
+    candles: slc,
+    fundingRate: fr,
+    fundingVelocity: fr - prevFr,
+    oiUsd,
+    oiChangePct: oiChgPct,
+    oiDivergenceBearish: Boolean(meta.oiDivergenceBearish),
+    topTraderLongShortRatio: topRatio,
+    retailLongRatioPct: retailPct,
+    spotCvdSlope: cvd,
+    perpCvdSlope: cvd,
+    hasOnChainData: false,
+    liqFlushDetected: chg24 <= -14 && oiChgPct <= -8,
+    btcRelativeStrengthPct: chg24 - btc24Pct,
+    evaluatedAtMs: last1h.openTime + HOUR_MS
+  });
+
+  const code = ev.state?.code;
+  if (code !== 'STRONG_LONG' && code !== 'FLIP_SHORT') return null;
+
+  let sumTr = 0;
+  let cntTr = 0;
+  for (let i = Math.max(1, k - 13); i <= k; i++) {
+    const cur = kl1h[i];
+    const pc = kl1h[i - 1].close;
+    sumTr += Math.max(cur.high - cur.low, Math.abs(cur.high - pc), Math.abs(cur.low - pc));
+    cntTr += 1;
+  }
+  const atrFrac = cntTr > 0 && cl > 0 ? (sumTr / cntTr) / cl : 0.02;
+
+  return {
+    symbol,
+    leg: code === 'STRONG_LONG' ? 'SL48_LIM' : 'FLIPS_INV8H',
+    code,
+    signalClose: cl,
+    qv24Usd,
+    atrFrac
+  };
+}
+
+/**
+ * Pure closed-bar builder combining all 6 orthogonal `v10-C` legs for a single symbol.
  */
 export function buildV10bClosedBarCandidates({
   symbol,
@@ -274,22 +422,35 @@ export function buildV10bClosedBarCandidates({
     out.push(s4Cand);
   }
 
+  // Legs 5 & 6: SL48_LIM (STRONG_LONG) & FLIPS_INV8H (FLIP_SHORT) on closed 1h boundary
+  const c56Cand = buildV10cFlipsAndSl48Candidate({
+    symbol,
+    closedBars15m,
+    btcCtx,
+    meta
+  });
+  if (c56Cand) {
+    out.push(c56Cand);
+  }
+
   return out;
 }
 
+export const buildV10cClosedBarCandidates = buildV10bClosedBarCandidates;
+
 /**
- * Live 15m + 1m Shadow Loop Controller for #61 V10B_UNIFIED_SHADOW (`v10-B-UNIFIED`).
+ * Live 15m + 1m Shadow Loop Controller for #61 V10C_UNIFIED_SHADOW (`v10-C-UNIFIED`, 6 legs).
  */
 export class V10bShadowLoopController {
   constructor(options = {}) {
     this.rootDir = options.rootDir || ROOT_DIR;
-    this.engineTag = options.engineTag || 'v10-B';
-    this.alabBookId = options.alabBookId || 'V10B_UNIFIED_SHADOW';
-    this.alabBookLabel = options.alabBookLabel || '#61 V10B_UNIFIED_SHADOW (v10-B · C5)';
+    this.engineTag = options.engineTag || 'v10-C';
+    this.alabBookId = options.alabBookId || 'V10C_UNIFIED_SHADOW';
+    this.alabBookLabel = options.alabBookLabel || '#61 V10C_UNIFIED_SHADOW (v10-C · 6-Leg)';
     this.alabBookRules = options.alabBookRules
-      || '4-Leg Unified (FLUSH_L + SQ_BLEED + INV8H + EUPHORIA_S4) · EX1-5B + S4-1M-Q5 + TP-Q5 · N100/G150 · Poker-8 · PAPER_SANDBOX';
-    this.stateFilePath = options.stateFilePath || path.join(this.rootDir, 'data', 'v10b_unified_state.json');
-    this.auditLogPath = options.auditLogPath || path.join(this.rootDir, 'v10b_execution_audit.jsonl');
+      || '6-Leg Unified (FLUSH_L + SQ_BLEED + INV8H + EUPHORIA_S4 + SL48_LIM + FLIPS_INV8H) · EX1-5B + 1M-Q5 + TP-Q5 · N100/G150 · Poker-8 · PAPER_SANDBOX';
+    this.stateFilePath = options.stateFilePath || path.join(this.rootDir, 'data', 'v10c_unified_state.json');
+    this.auditLogPath = options.auditLogPath || path.join(this.rootDir, 'v10c_execution_audit.jsonl');
     this.modelArtifactPath = options.modelArtifactPath || path.join(this.rootDir, 'src', 'engine', 'v6bModelArtifact.json');
     this.pokerArtifactPath = options.pokerArtifactPath || DEFAULT_POKER8_ARTIFACT_PATH;
     this.modelKey = options.modelKey || 'latest_live';
@@ -938,7 +1099,7 @@ export class V10bShadowLoopController {
     return {
       engineTag: this.engineTag,
       engineLabel: this.engine.cfg.engineLabel,
-      schemaVersion: 'v10-b-unified-1',
+      schemaVersion: 'v10-c-unified-1',
       mode: this.engine.mode,
       LIVE_TRADING: this.engine.LIVE_TRADING,
       stateFile: path.basename(this.stateFilePath),
@@ -1019,15 +1180,21 @@ export class V10bShadowLoopController {
         remainingTtlBars: Math.max(0, this.engine.cfg.ex1WaitMins - (e.minsElapsed || 0)),
         createdAt: e.placedTs ? new Date(e.placedTs).toISOString() : null
       })),
-      ...(sc.pendingLimits || []).map((o) => ({
-        symbol: o.symbol,
-        side: o.side,
-        bucket: o.bucket,
-        limitPrice: o.limitPrice,
-        notionalUsd: o.notionalUsd,
-        remainingTtlBars: Math.max(0, (o.ttlBars || 16) - (o.barsElapsed || 0)),
-        createdAt: o.placedTs ? new Date(o.placedTs).toISOString() : null
-      }))
+      ...(sc.pendingLimits || []).map((o) => {
+        const is1mLimit = o.bucket === 'EUPHORIA_S4' || o.bucket === 'SL48_LIM' || o.bucket === 'FLIPS_INV8H';
+        return {
+          symbol: o.symbol,
+          side: o.side,
+          bucket: o.bucket,
+          limitPrice: o.limitPrice,
+          notionalUsd: o.notionalUsd,
+          remainingTtlBars: is1mLimit
+            ? Math.max(0, (o.ttlMins || 240) - (o.minsElapsed || 0))
+            : Math.max(0, (o.ttlBars || 16) - (o.barsElapsed || 0)),
+          ttlUnit: is1mLimit ? 'm' : '15m',
+          createdAt: o.placedTs ? new Date(o.placedTs).toISOString() : null
+        };
+      })
     ];
 
     return {
@@ -1088,3 +1255,10 @@ export function getV10bScorecard() {
 export function getV10bALabPayload() {
   return getV10bController().getALabPayload();
 }
+
+// Explicit v10-C aliases (Slot #61)
+export const V10cShadowLoopController = V10bShadowLoopController;
+export const getV10cController = getV10bController;
+export const startV10cShadowLoop = startV10bShadowLoop;
+export const getV10cScorecard = getV10bScorecard;
+export const getV10cALabPayload = getV10bALabPayload;

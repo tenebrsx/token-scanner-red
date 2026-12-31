@@ -210,9 +210,9 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, inv8h);
     }
 
-    if (pathname === '/api/paper/v10b') {
-      const v10b = getV10bScorecard();
-      return sendJson(res, 200, v10b);
+    if (pathname === '/api/paper/v10b' || pathname === '/api/paper/v10c') {
+      const v10c = getV10bScorecard();
+      return sendJson(res, 200, v10c);
     }
 
     if (pathname === '/api/paper/digest') {
@@ -656,7 +656,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     // --- Static Frontend Assets ---
-    const relPath = pathname === '/' ? 'index.html' : (pathname === '/v10b' ? 'v10b.html' : pathname.replace(/^\/+/, ''));
+    const relPath = pathname === '/' ? 'index.html' : ((pathname === '/v10b' || pathname === '/v10c') ? 'v10b.html' : pathname.replace(/^\/+/, ''));
     const safePath = path.normalize(relPath).replace(/^(\.\.[/\\])+/, '');
     const fullPath = path.join(PUBLIC_DIR, safePath);
 
@@ -724,7 +724,7 @@ server.listen(CONFIG.port, '127.0.0.1', () => {
     const m15SyncTick = () => syncM15LabOpenPrices().catch(() => {});
     setTimeout(m15SyncTick, 38_000);
     setInterval(m15SyncTick, 60_000);
-    // Trade Reviewer v6-B (#57), v7-A2 (#58), INV_8H (#59), and v10-B (#61) parallel live shadow engines (strictly PAPER_SANDBOX, LIVE_TRADING=false)
+    // Trade Reviewer v6-B (#57), v7-A2 (#58), INV_8H (#59), and v10-C (#61) parallel live shadow engines (strictly PAPER_SANDBOX, LIVE_TRADING=false)
     startV6bLiveLoop().catch((err) => console.warn('[v6-B STARTUP ERROR]', err?.message || err));
     setTimeout(() => {
       startV7SniperLiveLoop().catch((err) => console.warn('[v7-A2 STARTUP ERROR]', err?.message || err));
@@ -733,7 +733,7 @@ server.listen(CONFIG.port, '127.0.0.1', () => {
       startInv8hLiveLoop().catch((err) => console.warn('[INV_8H STARTUP ERROR]', err?.message || err));
     }, 6_000);
     setTimeout(() => {
-      startV10bShadowLoop().catch((err) => console.warn('[v10-B STARTUP ERROR]', err?.message || err));
+      startV10bShadowLoop().catch((err) => console.warn('[v10-C STARTUP ERROR]', err?.message || err));
     }, 9_000);
   } else {
     console.log('');
