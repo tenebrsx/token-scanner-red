@@ -1,0 +1,1632 @@
+{
+  "standalone_1m": {
+    "flips_touch": {
+      "diag": {
+        "n_total": 110,
+        "n_has_1m": 110,
+        "n_filled": 82,
+        "fill_rate_pct": 74.5,
+        "n_touch_only_missed_q5": 0,
+        "n_same_min_sl": 0,
+        "n_same_hr_sl": 9,
+        "n_tp_q5": 15,
+        "n_tp_touch_bounceback": 0
+      },
+      "stress": {
+        "n": 82,
+        "coins": 52,
+        "wr": 48.8,
+        "pf": 1.29,
+        "avg_pct": 1.18,
+        "mean_fund_bps": 11.69,
+        "ex3c_avg": -0.18,
+        "eras": {
+          "Q4_25": "-2.02% (16)",
+          "H1_26": "+0.13% (29)",
+          "H2_26": "+3.39% (37)"
+        }
+      }
+    },
+    "flips_q5": {
+      "diag": {
+        "n_total": 110,
+        "n_has_1m": 110,
+        "n_filled": 81,
+        "fill_rate_pct": 73.6,
+        "n_touch_only_missed_q5": 1,
+        "n_same_min_sl": 0,
+        "n_same_hr_sl": 9,
+        "n_tp_q5": 15,
+        "n_tp_touch_bounceback": 0
+      },
+      "real": {
+        "n": 81,
+        "coins": 51,
+        "wr": 48.1,
+        "pf": 1.34,
+        "avg_pct": 1.38,
+        "mean_fund_bps": 11.85,
+        "ex3c_avg": -0.0,
+        "eras": {
+          "Q4_25": "-2.15% (15)",
+          "H1_26": "+0.37% (29)",
+          "H2_26": "+3.61% (37)"
+        }
+      },
+      "stress": {
+        "n": 81,
+        "coins": 51,
+        "wr": 48.1,
+        "pf": 1.28,
+        "avg_pct": 1.15,
+        "mean_fund_bps": 11.85,
+        "ex3c_avg": -0.24,
+        "eras": {
+          "Q4_25": "-2.39% (15)",
+          "H1_26": "+0.13% (29)",
+          "H2_26": "+3.39% (37)"
+        }
+      },
+      "brutal": {
+        "n": 81,
+        "coins": 51,
+        "wr": 46.9,
+        "pf": 1.1,
+        "avg_pct": 0.47,
+        "mean_fund_bps": 11.85,
+        "ex3c_avg": -0.92,
+        "eras": {
+          "Q4_25": "-3.08% (15)",
+          "H1_26": "-0.56% (29)",
+          "H2_26": "+2.72% (37)"
+        }
+      }
+    },
+    "sl48_touch": {
+      "diag": {
+        "n_total": 48,
+        "n_has_1m": 47,
+        "n_filled": 40,
+        "fill_rate_pct": 85.1,
+        "n_touch_only_missed_q5": 0,
+        "n_same_min_sl": 0,
+        "n_same_hr_sl": 1,
+        "n_tp_q5": 12,
+        "n_tp_touch_bounceback": 0
+      },
+      "stress": {
+        "n": 40,
+        "coins": 33,
+        "wr": 52.5,
+        "pf": 1.81,
+        "avg_pct": 3.87,
+        "mean_fund_bps": 60.13,
+        "ex3c_avg": 0.89,
+        "eras": {
+          "Q4_25": "-4.14% (7)",
+          "H1_26": "+6.59% (12)",
+          "H2_26": "+4.98% (21)"
+        }
+      }
+    },
+    "sl48_q5": {
+      "diag": {
+        "n_total": 48,
+        "n_has_1m": 47,
+        "n_filled": 40,
+        "fill_rate_pct": 85.1,
+        "n_touch_only_missed_q5": 0,
+        "n_same_min_sl": 0,
+        "n_same_hr_sl": 2,
+        "n_tp_q5": 12,
+        "n_tp_touch_bounceback": 0
+      },
+      "real": {
+        "n": 40,
+        "coins": 33,
+        "wr": 52.5,
+        "pf": 1.85,
+        "avg_pct": 4.03,
+        "mean_fund_bps": 60.13,
+        "ex3c_avg": 1.05,
+        "eras": {
+          "Q4_25": "-3.90% (7)",
+          "H1_26": "+6.81% (12)",
+          "H2_26": "+5.08% (21)"
+        }
+      },
+      "stress": {
+        "n": 40,
+        "coins": 33,
+        "wr": 52.5,
+        "pf": 1.79,
+        "avg_pct": 3.81,
+        "mean_fund_bps": 60.13,
+        "ex3c_avg": 0.82,
+        "eras": {
+          "Q4_25": "-4.14% (7)",
+          "H1_26": "+6.60% (12)",
+          "H2_26": "+4.86% (21)"
+        }
+      },
+      "brutal": {
+        "n": 40,
+        "coins": 33,
+        "wr": 50.0,
+        "pf": 1.61,
+        "avg_pct": 3.14,
+        "mean_fund_bps": 60.13,
+        "ex3c_avg": 0.14,
+        "eras": {
+          "Q4_25": "-4.83% (7)",
+          "H1_26": "+5.93% (12)",
+          "H2_26": "+4.20% (21)"
+        }
+      }
+    }
+  },
+  "overlaps": {
+    "FLIPS_vs_INV8H": {
+      "n_src": 81,
+      "exact": 0,
+      "within_4h": 8,
+      "within_8h": 8,
+      "within_24h": 8,
+      "pct_within_8h": 9.9
+    },
+    "FLIPS_vs_FLUSH_L": {
+      "n_src": 81,
+      "exact": 0,
+      "within_4h": 3,
+      "within_8h": 3,
+      "within_24h": 7,
+      "pct_within_8h": 3.7
+    },
+    "SL48_vs_INV8H": {
+      "n_src": 40,
+      "exact": 0,
+      "within_4h": 0,
+      "within_8h": 0,
+      "within_24h": 0,
+      "pct_within_8h": 0.0
+    },
+    "SL48_vs_FLUSH_L": {
+      "n_src": 40,
+      "exact": 0,
+      "within_4h": 3,
+      "within_8h": 3,
+      "within_24h": 3,
+      "pct_within_8h": 7.5
+    },
+    "FLIPS_vs_SL48": {
+      "n_src": 81,
+      "exact": 0,
+      "within_4h": 0,
+      "within_8h": 0,
+      "within_24h": 0,
+      "pct_within_8h": 0.0
+    }
+  },
+  "results": [
+    {
+      "name": "V10B-0: Sealed v10-B Control",
+      "gate_pass": false,
+      "REAL": {
+        "n": 455,
+        "wr": 50.1,
+        "pf": 1.57,
+        "net_pct": 255.48,
+        "max_dd": 9.26,
+        "calmar": 20.2,
+        "sharpe": 3.81,
+        "top_months": [
+          [
+            "2026-12",
+            973.7
+          ],
+          [
+            "2026-11",
+            626.4
+          ],
+          [
+            "2026-10",
+            214.3
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            324.4
+          ],
+          [
+            "BTWUSDT",
+            225.5
+          ],
+          [
+            "SKYAIUSDT",
+            221.9
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 45,
+          "FLUSH_L": 144,
+          "SQ_BLEED": 202
+        }
+      },
+      "STRESS": {
+        "n": 455,
+        "wr": 49.0,
+        "pf": 1.51,
+        "net_pct": 216.98,
+        "max_dd": 9.83,
+        "calmar": 16.37,
+        "sharpe": 3.5,
+        "top_months": [
+          [
+            "2026-12",
+            829.5
+          ],
+          [
+            "2026-11",
+            548.6
+          ],
+          [
+            "2026-10",
+            186.3
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            286.6
+          ],
+          [
+            "SKYAIUSDT",
+            201.8
+          ],
+          [
+            "BTWUSDT",
+            192.7
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 45,
+          "FLUSH_L": 144,
+          "SQ_BLEED": 202
+        }
+      },
+      "BRUTAL": {
+        "n": 455,
+        "wr": 47.0,
+        "pf": 1.36,
+        "net_pct": 143.4,
+        "max_dd": 12.17,
+        "calmar": 9.0,
+        "sharpe": 2.77,
+        "top_months": [
+          [
+            "2026-12",
+            566.7
+          ],
+          [
+            "2026-11",
+            402.2
+          ],
+          [
+            "2026-10",
+            132.1
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            214.9
+          ],
+          [
+            "SKYAIUSDT",
+            160.0
+          ],
+          [
+            "IDOLUSDT",
+            139.3
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 45,
+          "FLUSH_L": 144,
+          "SQ_BLEED": 202
+        }
+      },
+      "D1_120b": {
+        "n": 461,
+        "wr": 46.4,
+        "pf": 1.25,
+        "net_pct": 88.44,
+        "max_dd": 12.08,
+        "calmar": 5.74,
+        "sharpe": 2.12,
+        "top_months": [
+          [
+            "2026-12",
+            353.4
+          ],
+          [
+            "2026-11",
+            304.6
+          ],
+          [
+            "2026-08",
+            86.6
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            206.0
+          ],
+          [
+            "SKYAIUSDT",
+            142.6
+          ],
+          [
+            "IDOLUSDT",
+            96.8
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 51,
+          "FLUSH_L": 144,
+          "SQ_BLEED": 202
+        }
+      },
+      "No1M": {
+        "n": 385,
+        "wr": 48.6,
+        "pf": 1.45,
+        "net_pct": 131.92,
+        "max_dd": 9.83,
+        "calmar": 10.3,
+        "sharpe": 2.93,
+        "top_months": [
+          [
+            "2026-11",
+            543.7
+          ],
+          [
+            "2026-10",
+            184.6
+          ],
+          [
+            "2026-02",
+            153.6
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            170.5
+          ],
+          [
+            "SKYAIUSDT",
+            131.1
+          ],
+          [
+            "BIRBUSDT",
+            99.9
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 57,
+          "INV8H": 40,
+          "FLUSH_L": 109,
+          "SQ_BLEED": 179
+        }
+      },
+      "No3C": {
+        "n": 419,
+        "wr": 47.5,
+        "pf": 1.4,
+        "net_pct": 118.76,
+        "max_dd": 13.26,
+        "calmar": 6.91,
+        "sharpe": 2.54,
+        "top_months": [
+          [
+            "2026-11",
+            468.4
+          ],
+          [
+            "2026-02",
+            174.9
+          ],
+          [
+            "2026-10",
+            149.5
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            109.0
+          ],
+          [
+            "BIRBUSDT",
+            91.8
+          ],
+          [
+            "MMTUSDT",
+            80.6
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 55,
+          "INV8H": 38,
+          "FLUSH_L": 141,
+          "SQ_BLEED": 185
+        }
+      },
+      "MC20": {
+        "str_min_med_max": [
+          172.1,
+          200.2,
+          223.4
+        ],
+        "dd_med_max": [
+          10.11,
+          10.82
+        ],
+        "calm_med": 14.83,
+        "bru_med": 131.8,
+        "wins_str": null,
+        "wins_calm": null,
+        "wins_bru": null
+      }
+    },
+    {
+      "name": "V10B+FLIPS (1.0x)",
+      "gate_pass": true,
+      "REAL": {
+        "n": 526,
+        "wr": 50.0,
+        "pf": 1.56,
+        "net_pct": 302.24,
+        "max_dd": 9.26,
+        "calmar": 23.55,
+        "sharpe": 3.84,
+        "top_months": [
+          [
+            "2026-12",
+            1206.2
+          ],
+          [
+            "2026-11",
+            822.0
+          ],
+          [
+            "2026-02",
+            221.2
+          ]
+        ],
+        "top_coins": [
+          [
+            "BTWUSDT",
+            385.7
+          ],
+          [
+            "OUSDT",
+            366.6
+          ],
+          [
+            "FIGHTUSDT",
+            283.0
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 41,
+          "FLUSH_L": 143,
+          "FLIPS_INV8H": 78,
+          "SQ_BLEED": 200
+        }
+      },
+      "STRESS": {
+        "n": 526,
+        "wr": 49.0,
+        "pf": 1.49,
+        "net_pct": 253.19,
+        "max_dd": 9.91,
+        "calmar": 18.72,
+        "sharpe": 3.51,
+        "top_months": [
+          [
+            "2026-12",
+            1015.3
+          ],
+          [
+            "2026-11",
+            712.3
+          ],
+          [
+            "2026-02",
+            193.7
+          ]
+        ],
+        "top_coins": [
+          [
+            "BTWUSDT",
+            332.1
+          ],
+          [
+            "OUSDT",
+            319.1
+          ],
+          [
+            "FIGHTUSDT",
+            246.3
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 41,
+          "FLUSH_L": 143,
+          "FLIPS_INV8H": 78,
+          "SQ_BLEED": 200
+        }
+      },
+      "BRUTAL": {
+        "n": 526,
+        "wr": 47.5,
+        "pf": 1.34,
+        "net_pct": 158.8,
+        "max_dd": 12.28,
+        "calmar": 9.81,
+        "sharpe": 2.73,
+        "top_months": [
+          [
+            "2026-12",
+            665.7
+          ],
+          [
+            "2026-11",
+            501.8
+          ],
+          [
+            "2026-02",
+            141.3
+          ]
+        ],
+        "top_coins": [
+          [
+            "BTWUSDT",
+            229.9
+          ],
+          [
+            "OUSDT",
+            228.6
+          ],
+          [
+            "FIGHTUSDT",
+            173.5
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 41,
+          "FLUSH_L": 143,
+          "FLIPS_INV8H": 78,
+          "SQ_BLEED": 200
+        }
+      },
+      "D1_120b": {
+        "n": 522,
+        "wr": 46.2,
+        "pf": 1.21,
+        "net_pct": 85.65,
+        "max_dd": 15.8,
+        "calmar": 4.26,
+        "sharpe": 2.0,
+        "top_months": [
+          [
+            "2026-12",
+            386.7
+          ],
+          [
+            "2026-11",
+            290.6
+          ],
+          [
+            "2026-08",
+            82.9
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            203.9
+          ],
+          [
+            "SKYAIUSDT",
+            123.4
+          ],
+          [
+            "IDOLUSDT",
+            95.5
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 46,
+          "FLUSH_L": 144,
+          "SQ_BLEED": 199,
+          "FLIPS_INV8H": 69
+        }
+      },
+      "No1M": {
+        "n": 451,
+        "wr": 48.3,
+        "pf": 1.43,
+        "net_pct": 149.4,
+        "max_dd": 9.91,
+        "calmar": 11.48,
+        "sharpe": 3.0,
+        "top_months": [
+          [
+            "2026-11",
+            705.9
+          ],
+          [
+            "2026-02",
+            192.0
+          ],
+          [
+            "2026-08",
+            176.6
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            172.3
+          ],
+          [
+            "ESPORTSUSDT",
+            118.9
+          ],
+          [
+            "BTWUSDT",
+            106.9
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 57,
+          "INV8H": 36,
+          "FLUSH_L": 108,
+          "FLIPS_INV8H": 72,
+          "SQ_BLEED": 178
+        }
+      },
+      "No3C": {
+        "n": 490,
+        "wr": 48.4,
+        "pf": 1.39,
+        "net_pct": 159.29,
+        "max_dd": 12.12,
+        "calmar": 9.97,
+        "sharpe": 2.89,
+        "top_months": [
+          [
+            "2026-11",
+            654.9
+          ],
+          [
+            "2026-02",
+            268.2
+          ],
+          [
+            "2026-10",
+            156.4
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            171.4
+          ],
+          [
+            "SKYAIUSDT",
+            163.1
+          ],
+          [
+            "STRKUSDT",
+            144.7
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 55,
+          "INV8H": 39,
+          "FLUSH_L": 140,
+          "FLIPS_INV8H": 74,
+          "SQ_BLEED": 182
+        }
+      },
+      "MC20": {
+        "str_min_med_max": [
+          203.4,
+          234.2,
+          255.2
+        ],
+        "dd_med_max": [
+          10.09,
+          10.89
+        ],
+        "calm_med": 17.12,
+        "bru_med": 144.9,
+        "wins_str": 20,
+        "wins_calm": 20,
+        "wins_bru": 20
+      }
+    },
+    {
+      "name": "V10B+FLIPS (1.5x)",
+      "gate_pass": true,
+      "REAL": {
+        "n": 526,
+        "wr": 50.0,
+        "pf": 1.56,
+        "net_pct": 323.9,
+        "max_dd": 9.26,
+        "calmar": 25.08,
+        "sharpe": 3.73,
+        "top_months": [
+          [
+            "2026-12",
+            1303.2
+          ],
+          [
+            "2026-11",
+            914.4
+          ],
+          [
+            "2026-02",
+            241.6
+          ]
+        ],
+        "top_coins": [
+          [
+            "BTWUSDT",
+            472.8
+          ],
+          [
+            "OUSDT",
+            387.1
+          ],
+          [
+            "FIGHTUSDT",
+            326.9
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 41,
+          "FLUSH_L": 143,
+          "FLIPS_INV8H": 78,
+          "SQ_BLEED": 200
+        }
+      },
+      "STRESS": {
+        "n": 526,
+        "wr": 49.0,
+        "pf": 1.49,
+        "net_pct": 268.89,
+        "max_dd": 9.96,
+        "calmar": 19.69,
+        "sharpe": 3.41,
+        "top_months": [
+          [
+            "2026-12",
+            1087.1
+          ],
+          [
+            "2026-11",
+            786.1
+          ],
+          [
+            "2026-02",
+            212.4
+          ]
+        ],
+        "top_coins": [
+          [
+            "BTWUSDT",
+            406.1
+          ],
+          [
+            "OUSDT",
+            334.0
+          ],
+          [
+            "FIGHTUSDT",
+            282.7
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 41,
+          "FLUSH_L": 143,
+          "FLIPS_INV8H": 78,
+          "SQ_BLEED": 200
+        }
+      },
+      "BRUTAL": {
+        "n": 526,
+        "wr": 47.5,
+        "pf": 1.34,
+        "net_pct": 163.27,
+        "max_dd": 12.92,
+        "calmar": 9.57,
+        "sharpe": 2.61,
+        "top_months": [
+          [
+            "2026-12",
+            693.2
+          ],
+          [
+            "2026-11",
+            540.0
+          ],
+          [
+            "2026-02",
+            156.3
+          ]
+        ],
+        "top_coins": [
+          [
+            "BTWUSDT",
+            278.7
+          ],
+          [
+            "OUSDT",
+            233.2
+          ],
+          [
+            "FIGHTUSDT",
+            195.3
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 41,
+          "FLUSH_L": 143,
+          "FLIPS_INV8H": 78,
+          "SQ_BLEED": 200
+        }
+      },
+      "D1_120b": {
+        "n": 522,
+        "wr": 46.2,
+        "pf": 1.21,
+        "net_pct": 78.74,
+        "max_dd": 18.55,
+        "calmar": 3.35,
+        "sharpe": 1.82,
+        "top_months": [
+          [
+            "2026-12",
+            375.1
+          ],
+          [
+            "2026-11",
+            271.9
+          ],
+          [
+            "2026-08",
+            80.8
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            197.4
+          ],
+          [
+            "SKYAIUSDT",
+            110.3
+          ],
+          [
+            "ESPORTSUSDT",
+            101.1
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 46,
+          "FLUSH_L": 144,
+          "SQ_BLEED": 199,
+          "FLIPS_INV8H": 69
+        }
+      },
+      "No1M": {
+        "n": 451,
+        "wr": 48.3,
+        "pf": 1.43,
+        "net_pct": 157.84,
+        "max_dd": 9.96,
+        "calmar": 12.03,
+        "sharpe": 2.92,
+        "top_months": [
+          [
+            "2026-11",
+            779.1
+          ],
+          [
+            "2026-02",
+            210.5
+          ],
+          [
+            "2026-08",
+            203.1
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            173.0
+          ],
+          [
+            "BTWUSDT",
+            137.1
+          ],
+          [
+            "ESPORTSUSDT",
+            135.3
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 57,
+          "INV8H": 36,
+          "FLUSH_L": 108,
+          "FLIPS_INV8H": 72,
+          "SQ_BLEED": 178
+        }
+      },
+      "No3C": {
+        "n": 490,
+        "wr": 48.4,
+        "pf": 1.39,
+        "net_pct": 160.34,
+        "max_dd": 12.12,
+        "calmar": 10.03,
+        "sharpe": 2.76,
+        "top_months": [
+          [
+            "2026-11",
+            713.0
+          ],
+          [
+            "2026-02",
+            286.7
+          ],
+          [
+            "2026-10",
+            136.7
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            169.6
+          ],
+          [
+            "EVAAUSDT",
+            148.2
+          ],
+          [
+            "STRKUSDT",
+            146.8
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 55,
+          "INV8H": 39,
+          "FLUSH_L": 140,
+          "FLIPS_INV8H": 74,
+          "SQ_BLEED": 182
+        }
+      },
+      "MC20": {
+        "str_min_med_max": [
+          216.8,
+          249.0,
+          271.0
+        ],
+        "dd_med_max": [
+          10.24,
+          11.28
+        ],
+        "calm_med": 17.95,
+        "bru_med": 149.1,
+        "wins_str": 20,
+        "wins_calm": 20,
+        "wins_bru": 20
+      }
+    },
+    {
+      "name": "V10B+SL48  (1.0x)",
+      "gate_pass": true,
+      "REAL": {
+        "n": 491,
+        "wr": 50.3,
+        "pf": 1.59,
+        "net_pct": 303.25,
+        "max_dd": 9.26,
+        "calmar": 23.62,
+        "sharpe": 3.96,
+        "top_months": [
+          [
+            "2026-12",
+            1210.7
+          ],
+          [
+            "2026-11",
+            599.4
+          ],
+          [
+            "2026-10",
+            291.7
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            438.1
+          ],
+          [
+            "FIGHTUSDT",
+            225.5
+          ],
+          [
+            "BTWUSDT",
+            214.8
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 45,
+          "SL48_LIM": 36,
+          "FLUSH_L": 144,
+          "SQ_BLEED": 202
+        }
+      },
+      "STRESS": {
+        "n": 491,
+        "wr": 49.3,
+        "pf": 1.52,
+        "net_pct": 256.78,
+        "max_dd": 9.63,
+        "calmar": 19.51,
+        "sharpe": 3.64,
+        "top_months": [
+          [
+            "2026-12",
+            1027.2
+          ],
+          [
+            "2026-11",
+            516.3
+          ],
+          [
+            "2026-10",
+            253.5
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            385.1
+          ],
+          [
+            "FIGHTUSDT",
+            196.7
+          ],
+          [
+            "IDOLUSDT",
+            180.4
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 45,
+          "SL48_LIM": 36,
+          "FLUSH_L": 144,
+          "SQ_BLEED": 202
+        }
+      },
+      "BRUTAL": {
+        "n": 491,
+        "wr": 47.3,
+        "pf": 1.38,
+        "net_pct": 167.5,
+        "max_dd": 12.27,
+        "calmar": 10.32,
+        "sharpe": 2.9,
+        "top_months": [
+          [
+            "2026-12",
+            690.7
+          ],
+          [
+            "2026-11",
+            360.5
+          ],
+          [
+            "2026-10",
+            178.7
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            283.4
+          ],
+          [
+            "IDOLUSDT",
+            145.5
+          ],
+          [
+            "FIGHTUSDT",
+            139.8
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 45,
+          "SL48_LIM": 36,
+          "FLUSH_L": 144,
+          "SQ_BLEED": 202
+        }
+      },
+      "D1_120b": {
+        "n": 494,
+        "wr": 46.0,
+        "pf": 1.22,
+        "net_pct": 87.99,
+        "max_dd": 13.86,
+        "calmar": 4.98,
+        "sharpe": 1.97,
+        "top_months": [
+          [
+            "2026-12",
+            373.5
+          ],
+          [
+            "2026-11",
+            248.2
+          ],
+          [
+            "2026-10",
+            107.0
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            241.2
+          ],
+          [
+            "SKYAIUSDT",
+            113.9
+          ],
+          [
+            "IDOLUSDT",
+            94.9
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 51,
+          "SL48_LIM": 33,
+          "FLUSH_L": 144,
+          "SQ_BLEED": 202
+        }
+      },
+      "No1M": {
+        "n": 417,
+        "wr": 48.7,
+        "pf": 1.46,
+        "net_pct": 151.77,
+        "max_dd": 9.63,
+        "calmar": 11.99,
+        "sharpe": 3.0,
+        "top_months": [
+          [
+            "2026-11",
+            511.6
+          ],
+          [
+            "2026-10",
+            251.2
+          ],
+          [
+            "2026-02",
+            141.2
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            183.4
+          ],
+          [
+            "SKYAIUSDT",
+            134.2
+          ],
+          [
+            "PLAYUSDT",
+            122.3
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 57,
+          "INV8H": 40,
+          "SL48_LIM": 32,
+          "FLUSH_L": 109,
+          "SQ_BLEED": 179
+        }
+      },
+      "No3C": {
+        "n": 476,
+        "wr": 48.9,
+        "pf": 1.44,
+        "net_pct": 181.46,
+        "max_dd": 9.7,
+        "calmar": 14.07,
+        "sharpe": 3.23,
+        "top_months": [
+          [
+            "2026-12",
+            447.8
+          ],
+          [
+            "2026-11",
+            378.1
+          ],
+          [
+            "2026-10",
+            249.0
+          ]
+        ],
+        "top_coins": [
+          [
+            "BTWUSDT",
+            166.0
+          ],
+          [
+            "BIRBUSDT",
+            158.6
+          ],
+          [
+            "STRKUSDT",
+            149.8
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 59,
+          "INV8H": 45,
+          "SL48_LIM": 36,
+          "FLUSH_L": 141,
+          "SQ_BLEED": 195
+        }
+      },
+      "MC20": {
+        "str_min_med_max": [
+          206.3,
+          239.6,
+          272.8
+        ],
+        "dd_med_max": [
+          9.98,
+          10.62
+        ],
+        "calm_med": 17.64,
+        "bru_med": 154.4,
+        "wins_str": 20,
+        "wins_calm": 20,
+        "wins_bru": 20
+      }
+    },
+    {
+      "name": "V10B+BOTH  (1.0x / 1.0x)",
+      "gate_pass": true,
+      "REAL": {
+        "n": 562,
+        "wr": 50.2,
+        "pf": 1.57,
+        "net_pct": 356.52,
+        "max_dd": 9.26,
+        "calmar": 27.36,
+        "sharpe": 4.0,
+        "top_months": [
+          [
+            "2026-12",
+            1485.8
+          ],
+          [
+            "2026-11",
+            812.2
+          ],
+          [
+            "2026-10",
+            258.0
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            494.1
+          ],
+          [
+            "BTWUSDT",
+            387.8
+          ],
+          [
+            "FIGHTUSDT",
+            315.5
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 41,
+          "SL48_LIM": 36,
+          "FLUSH_L": 143,
+          "FLIPS_INV8H": 78,
+          "SQ_BLEED": 200
+        }
+      },
+      "STRESS": {
+        "n": 562,
+        "wr": 49.3,
+        "pf": 1.51,
+        "net_pct": 297.73,
+        "max_dd": 9.71,
+        "calmar": 22.15,
+        "sharpe": 3.67,
+        "top_months": [
+          [
+            "2026-12",
+            1244.8
+          ],
+          [
+            "2026-11",
+            694.0
+          ],
+          [
+            "2026-10",
+            216.8
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            427.8
+          ],
+          [
+            "BTWUSDT",
+            329.4
+          ],
+          [
+            "FIGHTUSDT",
+            272.8
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 41,
+          "SL48_LIM": 36,
+          "FLUSH_L": 143,
+          "FLIPS_INV8H": 78,
+          "SQ_BLEED": 200
+        }
+      },
+      "BRUTAL": {
+        "n": 562,
+        "wr": 47.7,
+        "pf": 1.36,
+        "net_pct": 184.58,
+        "max_dd": 12.02,
+        "calmar": 11.53,
+        "sharpe": 2.87,
+        "top_months": [
+          [
+            "2026-12",
+            802.5
+          ],
+          [
+            "2026-11",
+            468.8
+          ],
+          [
+            "2026-10",
+            137.0
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            300.9
+          ],
+          [
+            "BTWUSDT",
+            219.2
+          ],
+          [
+            "FIGHTUSDT",
+            188.4
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 41,
+          "SL48_LIM": 36,
+          "FLUSH_L": 143,
+          "FLIPS_INV8H": 78,
+          "SQ_BLEED": 200
+        }
+      },
+      "D1_120b": {
+        "n": 555,
+        "wr": 45.8,
+        "pf": 1.19,
+        "net_pct": 85.29,
+        "max_dd": 19.52,
+        "calmar": 3.43,
+        "sharpe": 1.87,
+        "top_months": [
+          [
+            "2026-12",
+            406.5
+          ],
+          [
+            "2026-11",
+            236.7
+          ],
+          [
+            "2026-08",
+            102.0
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            238.4
+          ],
+          [
+            "SKYAIUSDT",
+            94.9
+          ],
+          [
+            "ESPORTSUSDT",
+            94.1
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 64,
+          "INV8H": 46,
+          "SL48_LIM": 33,
+          "FLUSH_L": 144,
+          "SQ_BLEED": 199,
+          "FLIPS_INV8H": 69
+        }
+      },
+      "No1M": {
+        "n": 483,
+        "wr": 48.4,
+        "pf": 1.44,
+        "net_pct": 170.8,
+        "max_dd": 9.71,
+        "calmar": 13.27,
+        "sharpe": 3.08,
+        "top_months": [
+          [
+            "2026-11",
+            687.8
+          ],
+          [
+            "2026-10",
+            214.8
+          ],
+          [
+            "2026-08",
+            182.8
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            185.4
+          ],
+          [
+            "ESPORTSUSDT",
+            127.8
+          ],
+          [
+            "PLAYUSDT",
+            121.5
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 57,
+          "INV8H": 36,
+          "SL48_LIM": 32,
+          "FLUSH_L": 108,
+          "FLIPS_INV8H": 72,
+          "SQ_BLEED": 178
+        }
+      },
+      "No3C": {
+        "n": 524,
+        "wr": 48.7,
+        "pf": 1.42,
+        "net_pct": 189.27,
+        "max_dd": 12.12,
+        "calmar": 11.7,
+        "sharpe": 3.06,
+        "top_months": [
+          [
+            "2026-11",
+            669.7
+          ],
+          [
+            "2026-02",
+            254.1
+          ],
+          [
+            "2026-10",
+            220.7
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            185.8
+          ],
+          [
+            "STRKUSDT",
+            159.4
+          ],
+          [
+            "EVAAUSDT",
+            143.0
+          ]
+        ],
+        "leg_counts": {
+          "EUPHORIA_S4": 55,
+          "INV8H": 39,
+          "SL48_LIM": 34,
+          "FLUSH_L": 140,
+          "FLIPS_INV8H": 74,
+          "SQ_BLEED": 182
+        }
+      },
+      "MC20": {
+        "str_min_med_max": [
+          241.6,
+          277.5,
+          309.7
+        ],
+        "dd_med_max": [
+          10.0,
+          10.77
+        ],
+        "calm_med": 20.19,
+        "bru_med": 169.9,
+        "wins_str": 20,
+        "wins_calm": 20,
+        "wins_bru": 20
+      }
+    }
+  ]
+}

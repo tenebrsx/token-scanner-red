@@ -18,6 +18,7 @@ out/
 logs/
 *.log
 data/
+token_scanner_cache_red/
 *.sqlite
 *.sqlite3
 *.db

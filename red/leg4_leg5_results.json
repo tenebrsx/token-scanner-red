@@ -1,0 +1,343 @@
+{
+  "baseline": {
+    "REAL": {
+      "n": 390,
+      "extra_n": 0,
+      "pf": 1.53,
+      "net_pct": 174.83,
+      "max_dd": 11.67,
+      "calmar": 11.29,
+      "sharpe": 3.35
+    },
+    "STRESS": {
+      "n": 390,
+      "extra_n": 0,
+      "pf": 1.43,
+      "net_pct": 135.66,
+      "max_dd": 11.95,
+      "calmar": 8.7,
+      "sharpe": 2.9
+    },
+    "BRUTAL": {
+      "n": 390,
+      "extra_n": 0,
+      "pf": 1.27,
+      "net_pct": 78.85,
+      "max_dd": 16.06,
+      "calmar": 3.87,
+      "sharpe": 2.05
+    }
+  },
+  "standalone": [
+    {
+      "name": "L4A: Bull Squeeze Pullback Long (fr<=-10, Poker8)",
+      "raw_n": 151,
+      "pass": false,
+      "corr_v9": -0.025,
+      "REAL": {
+        "n": 123,
+        "wr": 26.0,
+        "pf": 0.61,
+        "be_bps": -209.6,
+        "net_pct": -27.07,
+        "max_dd": 28.92,
+        "calmar": -0.8,
+        "sharpe": -1.91
+      },
+      "STRESS": {
+        "n": 123,
+        "wr": 23.6,
+        "pf": 0.58,
+        "be_bps": -209.6,
+        "net_pct": -29.73,
+        "max_dd": 31.47,
+        "calmar": -0.81,
+        "sharpe": -2.13
+      },
+      "BRUTAL": {
+        "n": 123,
+        "wr": 21.1,
+        "pf": 0.53,
+        "be_bps": -209.6,
+        "net_pct": -33.94,
+        "max_dd": 35.51,
+        "calmar": -0.82,
+        "sharpe": -2.47
+      }
+    },
+    {
+      "name": "L4B: Bull SFP/Wick Pullback Long (fr<=0)",
+      "raw_n": 446,
+      "pass": false,
+      "corr_v9": -0.022,
+      "REAL": {
+        "n": 403,
+        "wr": 34.5,
+        "pf": 0.97,
+        "be_bps": 28.1,
+        "net_pct": -7.67,
+        "max_dd": 38.24,
+        "calmar": -0.17,
+        "sharpe": -0.51
+      },
+      "STRESS": {
+        "n": 403,
+        "wr": 33.0,
+        "pf": 0.9,
+        "be_bps": 28.1,
+        "net_pct": -18.19,
+        "max_dd": 42.69,
+        "calmar": -0.36,
+        "sharpe": -0.94
+      },
+      "BRUTAL": {
+        "n": 403,
+        "wr": 30.0,
+        "pf": 0.8,
+        "be_bps": 28.1,
+        "net_pct": -33.15,
+        "max_dd": 49.81,
+        "calmar": -0.57,
+        "sharpe": -1.64
+      }
+    },
+    {
+      "name": "L5A: 15m 24h-Low Sweep Reclaim Long (0.35*ATR)",
+      "raw_n": 3272,
+      "pass": false,
+      "corr_v9": -0.027,
+      "REAL": {
+        "n": 2534,
+        "wr": 42.6,
+        "pf": 0.72,
+        "be_bps": -20.0,
+        "net_pct": -70.15,
+        "max_dd": 74.39,
+        "calmar": -0.85,
+        "sharpe": -3.0
+      },
+      "STRESS": {
+        "n": 2534,
+        "wr": 38.4,
+        "pf": 0.61,
+        "be_bps": -20.0,
+        "net_pct": -84.23,
+        "max_dd": 86.18,
+        "calmar": -0.91,
+        "sharpe": -4.53
+      },
+      "BRUTAL": {
+        "n": 1586,
+        "wr": 29.7,
+        "pf": 0.37,
+        "be_bps": -21.2,
+        "net_pct": -90.02,
+        "max_dd": 90.68,
+        "calmar": -0.94,
+        "sharpe": -6.15
+      }
+    },
+    {
+      "name": "L5B: 15m Blowoff 24h-High Sweep Short (0.35*ATR)",
+      "raw_n": 32,
+      "pass": false,
+      "corr_v9": -0.049,
+      "REAL": {
+        "n": 32,
+        "wr": 40.6,
+        "pf": 1.13,
+        "be_bps": 91.6,
+        "net_pct": 1.94,
+        "max_dd": 5.06,
+        "calmar": 0.32,
+        "sharpe": 0.42
+      },
+      "STRESS": {
+        "n": 32,
+        "wr": 40.6,
+        "pf": 1.08,
+        "be_bps": 91.6,
+        "net_pct": 1.12,
+        "max_dd": 5.2,
+        "calmar": 0.18,
+        "sharpe": 0.31
+      },
+      "BRUTAL": {
+        "n": 32,
+        "wr": 40.6,
+        "pf": 0.95,
+        "be_bps": 91.6,
+        "net_pct": -1.12,
+        "max_dd": 5.6,
+        "calmar": -0.17,
+        "sharpe": 0.01
+      }
+    }
+  ],
+  "unified": [
+    {
+      "name": "v9 + L4A",
+      "full_name": "L4A: Bull Squeeze Pullback Long (fr<=-10, Poker8)",
+      "pass": false,
+      "REAL": {
+        "n": 507,
+        "extra_n": 122,
+        "pf": 1.18,
+        "net_pct": 87.79,
+        "max_dd": 14.85,
+        "calmar": 4.64,
+        "sharpe": 1.94
+      },
+      "STRESS": {
+        "n": 507,
+        "extra_n": 122,
+        "pf": 1.1,
+        "net_pct": 55.54,
+        "max_dd": 18.46,
+        "calmar": 2.4,
+        "sharpe": 1.42
+      },
+      "BRUTAL": {
+        "n": 507,
+        "extra_n": 122,
+        "pf": 0.99,
+        "net_pct": 11.41,
+        "max_dd": 30.52,
+        "calmar": 0.31,
+        "sharpe": 0.47
+      },
+      "MC20": {
+        "str_med": 50.4,
+        "dd_med": 18.46,
+        "calm_med": 2.16,
+        "b120_med": 7.8,
+        "wins_str": 0,
+        "wins_calm": 0,
+        "wins_120b": 0
+      }
+    },
+    {
+      "name": "v9 + L4B",
+      "full_name": "L4B: Bull SFP/Wick Pullback Long (fr<=0)",
+      "pass": false,
+      "REAL": {
+        "n": 757,
+        "extra_n": 371,
+        "pf": 1.24,
+        "net_pct": 157.85,
+        "max_dd": 24.23,
+        "calmar": 4.94,
+        "sharpe": 2.36
+      },
+      "STRESS": {
+        "n": 757,
+        "extra_n": 371,
+        "pf": 1.16,
+        "net_pct": 98.16,
+        "max_dd": 27.07,
+        "calmar": 2.83,
+        "sharpe": 1.7
+      },
+      "BRUTAL": {
+        "n": 757,
+        "extra_n": 371,
+        "pf": 1.03,
+        "net_pct": 25.29,
+        "max_dd": 39.88,
+        "calmar": 0.52,
+        "sharpe": 0.55
+      },
+      "MC20": {
+        "str_med": 90.3,
+        "dd_med": 27.27,
+        "calm_med": 2.61,
+        "b120_med": 20.2,
+        "wins_str": 0,
+        "wins_calm": 0,
+        "wins_120b": 0
+      }
+    },
+    {
+      "name": "v9 + L5A",
+      "full_name": "L5A: 15m 24h-Low Sweep Reclaim Long (0.35*ATR)",
+      "pass": false,
+      "REAL": {
+        "n": 1858,
+        "extra_n": 1478,
+        "pf": 1.03,
+        "net_pct": 50.7,
+        "max_dd": 30.86,
+        "calmar": 1.32,
+        "sharpe": 1.24
+      },
+      "STRESS": {
+        "n": 1858,
+        "extra_n": 1478,
+        "pf": 0.91,
+        "net_pct": -10.39,
+        "max_dd": 47.54,
+        "calmar": -0.18,
+        "sharpe": -0.12
+      },
+      "BRUTAL": {
+        "n": 1858,
+        "extra_n": 1478,
+        "pf": 0.68,
+        "net_pct": -75.78,
+        "max_dd": 78.23,
+        "calmar": -0.88,
+        "sharpe": -3.46
+      },
+      "MC20": {
+        "str_med": -8.5,
+        "dd_med": 47.0,
+        "calm_med": -0.15,
+        "b120_med": -75.2,
+        "wins_str": 0,
+        "wins_calm": 0,
+        "wins_120b": 0
+      }
+    },
+    {
+      "name": "v9 + L5B",
+      "full_name": "L5B: 15m Blowoff 24h-High Sweep Short (0.35*ATR)",
+      "pass": false,
+      "REAL": {
+        "n": 422,
+        "extra_n": 32,
+        "pf": 1.49,
+        "net_pct": 180.52,
+        "max_dd": 11.67,
+        "calmar": 11.63,
+        "sharpe": 3.4
+      },
+      "STRESS": {
+        "n": 422,
+        "extra_n": 32,
+        "pf": 1.39,
+        "net_pct": 138.63,
+        "max_dd": 11.95,
+        "calmar": 8.88,
+        "sharpe": 2.92
+      },
+      "BRUTAL": {
+        "n": 422,
+        "extra_n": 32,
+        "pf": 1.23,
+        "net_pct": 77.1,
+        "max_dd": 15.77,
+        "calmar": 3.86,
+        "sharpe": 2.02
+      },
+      "MC20": {
+        "str_med": 131.4,
+        "dd_med": 11.7,
+        "calm_med": 8.72,
+        "b120_med": 71.8,
+        "wins_str": 20,
+        "wins_calm": 18,
+        "wins_120b": 0
+      }
+    }
+  ]
+}

@@ -39,9 +39,29 @@
         <span>Auto (20s)</span>
       </label>
       <a href="/replay.html" class="btn-secondary" style="text-decoration:none;padding:6px 11px">1m Replay</a>
+      <button id="diagToggleBtn" class="btn-secondary diag-pill diag-pill-ok" title="Toggle System Diagnostics & Drift Drawer">Health: …</button>
       <button id="refreshBtn" class="btn-primary">Scan Now</button>
     </div>
   </header>
+
+  <div id="diagAlertBanner" class="diag-alert-banner hidden" role="alert">
+    <span id="diagAlertText">System alert</span>
+    <button type="button" id="diagAlertOpenBtn" class="btn-ghost diag-alert-btn">Open Diagnostics</button>
+  </div>
+
+  <section id="diagDrawer" class="diag-drawer hidden" aria-label="System Diagnostics and Drift Drawer">
+    <div class="diag-drawer-head">
+      <div>
+        <strong>System Diagnostics &amp; Live-vs-Backtest Drift</strong>
+        <span id="diagUpdatedMeta" class="sub-val" style="margin-left:10px">Loading…</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button type="button" id="diagRefreshBtn" class="btn-ghost">Refresh</button>
+        <button type="button" id="diagCloseBtn" class="btn-ghost">✕ Close</button>
+      </div>
+    </div>
+    <div id="diagDrawerBody" class="diag-drawer-body">Loading diagnostics…</div>
+  </section>
 
   <div id="warningBanner" class="banner hidden"></div>
 
@@ -223,6 +243,7 @@
           <button data-wallet="R1" class="seg-btn">Wallet R1 (ResMom) <span id="walletR1Badge" class="mini-badge">0</span></button>
           <button data-wallet="P1" class="seg-btn">Wallet P1 (PerpCVD) <span id="walletP1Badge" class="mini-badge">0</span></button>
           <button data-wallet="U1" class="seg-btn">Wallet U1 (Unified) <span id="walletU1Badge" class="mini-badge">≤1×</span></button>
+          <button data-wallet="A_LAB" class="seg-btn">Wallet A · Research</button>
         </div>
         <button id="refreshPaperBtn" class="btn-primary">Refresh Scorecard</button>
       </div>
@@ -274,15 +295,28 @@
         </div>
       </div>
     </div>
+    <div id="beastWeatherCard" class="paper-card beast-weather-card hidden">
+      <div class="risk-head">
+        <div class="risk-head-left">
+          <span class="risk-title">Market weather</span>
+          <span id="beastWeatherPill" class="badge badge-slate">Checking…</span>
+          <span id="beastWeatherSummary" class="risk-summary">Loading 50-day Bitcoin trend, altcoin breadth, stablecoin flow, and crypto volatility…</span>
+        </div>
+        <button id="beastLogToggleBtn" class="seg-btn" type="button" aria-expanded="false">Show diary</button>
+      </div>
+      <div id="beastWeatherMetrics" class="beast-metrics"></div>
+      <div id="beastDiaryBody" class="beast-diary hidden"></div>
+    </div>
     <div id="aLabCard" class="paper-card risk-card hidden">
       <div class="risk-head">
         <div class="risk-head-left">
           <span class="risk-title">Wallet A-Lab (isolated shadow)</span>
-          <span id="aLabSummaryLine" class="risk-summary">Loading 26 challenger books…</span>
+          <span id="aLabSummaryLine" class="risk-summary">Loading shadow books…</span>
         </div>
-        <button id="aLabToggleBtn" class="seg-btn" type="button" aria-expanded="false">Show 26 books</button>
+        <button id="aLabToggleBtn" class="seg-btn" type="button" aria-expanded="false">Show books</button>
       </div>
       <div id="aLabBody" class="risk-body hidden">
+        <div class="alab-hint">Click any row below to inspect its open positions, closed trades, and plain-English summary.</div>
         <div class="table-wrap">
           <table class="u1-lb-table alab-table">
             <thead>
@@ -308,6 +342,8 @@
         <div id="aLabFoot" class="alab-foot"></div>
       </div>
     </div>
+    <section id="researchWalletView" class="hidden" aria-label="Wallet A Research sub-wallets"></section>
+    <div id="primaryWalletDetails">
     <div id="execModeBar" class="exec-mode-bar hidden">
       <div class="exec-mode-left">
         <span id="execModeTitle" class="exec-mode-title">Execution Mode</span>
@@ -409,7 +445,7 @@
       <div class="watchlist-head">
         <div>
           <h3>Mean Reversion Watchlist Sniper <span id="watchlistCountBadge" class="mini-badge">0 Armed</span></h3>
-          <p class="muted" style="margin:2px 0 0;font-size:12px">Arms on <strong>SQUEEZE TRAP</strong>, <strong>NEAR EXHAUSTION</strong>, or <strong>PARABOLIC Z</strong> (24h ≥ +20% &amp; Z ≥ 2.0σ). Fires <code>WATCHLIST_SHORT</code> only when all 5 gates turn green.</p>
+          <p id="watchlistCardDesc" class="muted" style="margin:2px 0 0;font-size:12px">Arms on <strong>SQUEEZE TRAP</strong>, <strong>NEAR EXHAUSTION</strong>, or <strong>PARABOLIC Z</strong> (24h ≥ +20% &amp; Z ≥ 2.0σ). Fires <code>WATCHLIST_SHORT</code> only when all 5 gates turn green.</p>
         </div>
         <span id="watchlistFiresBadge" class="badge badge-slate">0 Fired</span>
       </div>
@@ -457,6 +493,17 @@
           </tbody>
         </table>
       </div>
+    </div>
+
+    <div id="mlActivityCard" class="paper-card ml-activity-card hidden">
+      <div class="ml-activity-head">
+        <div>
+          <h3>ML brain activity</h3>
+          <p id="mlActivitySummary" class="muted" style="margin:2px 0 0;font-size:12px">Checking online brain status…</p>
+        </div>
+        <span id="mlActivityBadge" class="badge badge-slate">Watching</span>
+      </div>
+      <div id="mlActivityLog" class="ml-activity-log"></div>
     </div>
 
     <div class="paper-grid">
@@ -542,6 +589,7 @@
         </div>
       </div>
     </div>
+    </div><!-- primaryWalletDetails -->
   </section>
 
   <!-- READ-ONLY TRADE CHART & REPLAY MODAL -->
@@ -582,6 +630,20 @@
         <div id="tcStatusOverlay" class="tc-status hidden"></div>
       </div>
       <div id="tcStatsBar" class="tc-stats-bar"></div>
+    </div>
+  </div>
+
+  <!-- WALLET A-LAB DETAIL MODAL -->
+  <div id="aLabDetailModal" class="tc-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="aLabDetailTitle">
+    <div class="tc-modal alab-modal">
+      <div class="tc-modal-head">
+        <div>
+          <h3 id="aLabDetailTitle">Wallet details</h3>
+          <div id="aLabDetailSub" class="sub-val"></div>
+        </div>
+        <button id="aLabDetailCloseBtn" class="btn-ghost" type="button" title="Close (Esc)">✕</button>
+      </div>
+      <div id="aLabDetailBody" class="alab-detail-body"></div>
     </div>
   </div>
 

@@ -3,12 +3,19 @@ import { fileURLToPath } from 'node:url';
 import { CONFIG } from '../config.js';
 import { readJsonStoreSafe, writeJsonStoreAtomic } from './safeJsonStore.js';
 import { isExcludedResMomSymbol } from './shadowWalletResMom.js';
+import {
+  fitOnlineWalletABrain,
+  evaluateWalletAMlMonitor,
+  loadWalletAMonV2,
+  loadMarketBreadthFromCore25
+} from '../engine/walletAMlMonitor.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '../..');
 const DEFAULT_STORE_PATH = path.join(ROOT_DIR, 'data', 'paper_trades_wallet_c.json');
 const CORE_STORE_PATH = path.join(ROOT_DIR, 'data', 'paper_trades_wallet_c_core.json');
 const CORE_EXCLUDE_STATES = ['WATCHLIST_SHORT', 'POS_FUND_PRE'];
+const LIVE_EXCLUDE_STATES = ['WATCHLIST_SHORT'];
 
 const ENTRY_STATES = new Set([
   'FLIP_SHORT',
@@ -22,6 +29,7 @@ const TP1_SCALE_OUT_PCT = 0.5;
 const MAX_HOLD_MS = 8 * 60 * 60 * 1000;
 
 const LONG_SL_ATR_CAP = 1.8;
+const WALLET_A_SL_CAP_FRAC = 0.15;
 const SHORT_SL_MAX_PCT = 0.08; // Cap Short SL <= 8%
 const PROFIT_LOCK_TRIGGER_ATR = 2.2;
 const PROFIT_LOCK_LEVEL_ATR = 1.0;
@@ -53,7 +61,10 @@ function emptyStore() {
     breadthSkipsCount: 0,
     floorGuardSkipsCount: 0,
     shortSlCapsCount: 0,
-    lastBreadthGreenPct: 50
+    lastBreadthGreenPct: 50,
+    mlBrain: null,
+    mlDecisions: [],
+    mlExitsCount: 0
   };
 }
 
@@ -78,7 +89,10 @@ export async function loadWalletCStore(storePath = DEFAULT_STORE_PATH) {
     breadthSkipsCount: Number(parsed.breadthSkipsCount || 0),
     floorGuardSkipsCount: Number(parsed.floorGuardSkipsCount || 0),
     shortSlCapsCount: Number(parsed.shortSlCapsCount || 0),
-    lastBreadthGreenPct: Number.isFinite(parsed.lastBreadthGreenPct) ? parsed.lastBreadthGreenPct : 50
+    lastBreadthGreenPct: Number.isFinite(parsed.lastBreadthGreenPct) ? parsed.lastBreadthGreenPct : 50,
+    mlBrain: parsed.mlBrain || null,
+    mlDecisions: Array.isArray(parsed.mlDecisions) ? parsed.mlDecisions : [],
+    mlExitsCount: Number(parsed.mlExitsCount || 0)
   };
 }
 
@@ -142,6 +156,12 @@ export function processScanIntoWalletC(store, tokens = [], {
   isPriceOnlySync = false,
   snapMetaBySymbol = null,
   excludeStates = null,
+  walletAStrongLongMode = false,
+  enableMl = false,
+  monModel = null,
+  liveTelemetryBySym = new Map(),
+  flPct = NaN,
+  brPct = NaN,
   startingBalance = Number(process.env.PAPER_START_BALANCE || 1000),
   leverage = Number(process.env.PAPER_LEVERAGE || 3)
 } = {}) {
@@ -153,6 +173,10 @@ export function processScanIntoWalletC(store, tokens = [], {
   if (!store.fundCooldowns || typeof store.fundCooldowns !== 'object') store.fundCooldowns = {};
   if (!store.posPreCooldowns || typeof store.posPreCooldowns !== 'object') store.posPreCooldowns = {};
   if (!store.lastFundingMeta || typeof store.lastFundingMeta !== 'object') store.lastFundingMeta = {};
+  if (!Array.isArray(store.mlDecisions)) store.mlDecisions = [];
+  if (enableMl && !store.mlBrain?.ready && (store.closedTrades?.length || 0) >= 25) {
+    store.mlBrain = fitOnlineWalletABrain(store.closedTrades, { nowMs });
+  }
 
   const tokenBySymbol = new Map();
   for (const t of tokens) {
@@ -168,6 +192,7 @@ export function processScanIntoWalletC(store, tokens = [], {
   let profitLocks = 0;
   let watchlistChanged = 0;
   let fundChanged = 0;
+  let mlExits = 0;
 
   // 1. Grade & manage open Wallet C trades
   const stillOpen = [];
@@ -195,6 +220,7 @@ export function processScanIntoWalletC(store, tokens = [], {
     const tp1Hit = !trade.tp1Filled && (isShort ? livePrice <= trade.tp1 : livePrice >= trade.tp1);
     const tp2Hit = isShort ? livePrice <= trade.tp2 : livePrice >= trade.tp2;
     const ageMs = nowMs - new Date(trade.entryTime).getTime();
+    const isWalletAStrongLong = trade.state === 'STRONG_LONG' && trade.strongLongMode === 'WALLET_A';
 
     let exitPrice = null;
     let exitReason = null;
@@ -207,7 +233,7 @@ export function processScanIntoWalletC(store, tokens = [], {
           ? 'BE_STOP'
           : trade.trailed
             ? 'TRAIL_STOP'
-            : 'HARD_SL';
+            : (isWalletAStrongLong && trade.slCapped ? 'SL_CAP_15' : 'HARD_SL');
     } else if (tp2Hit) {
       exitPrice = trade.tp2;
       exitReason = 'TP2_HIT';
@@ -220,7 +246,8 @@ export function processScanIntoWalletC(store, tokens = [], {
       }
 
       // Post-TP1 Profit Lock: >= 2.2x ATR MFE -> ratchet SL to +1.0x ATR favorable
-      if (trade.tp1Filled && !trade.lockActive && tradeAtr > 0 && (trade.mfeAtr || 0) >= PROFIT_LOCK_TRIGGER_ATR) {
+      // (skipped for Wallet-A-style STRONG_LONG trades which use pure TP1->BE / TP2 / TIME_EXIT)
+      if (!isWalletAStrongLong && trade.tp1Filled && !trade.lockActive && tradeAtr > 0 && (trade.mfeAtr || 0) >= PROFIT_LOCK_TRIGGER_ATR) {
         const lockLevel = Number((isShort
           ? trade.entryPrice - tradeAtr * PROFIT_LOCK_LEVEL_ATR
           : trade.entryPrice + tradeAtr * PROFIT_LOCK_LEVEL_ATR
@@ -237,8 +264,8 @@ export function processScanIntoWalletC(store, tokens = [], {
         }
       }
 
-      // Selective live position-aware thesis exits (only on full scans)
-      if (!isPriceOnlySync && tok.state?.code) {
+      // Selective live position-aware thesis exits (only on full scans; skipped on Wallet-A STRONG_LONG)
+      if (!isPriceOnlySync && !isWalletAStrongLong && tok.state?.code) {
         const liveState = tok.state.code;
         if (trade.currentScannerState !== liveState) {
           trade.currentScannerState = liveState;
@@ -299,6 +326,64 @@ export function processScanIntoWalletC(store, tokens = [], {
         }
       }
 
+      if (exitPrice === null && enableMl) {
+        const liveCtx = liveTelemetryBySym?.get?.(trade.symbol) || {};
+        const curRNow = trade.entryPrice > 0
+          ? ((isShort ? (trade.entryPrice - livePrice) : (livePrice - trade.entryPrice)) / trade.entryPrice) * 100
+          : 0;
+        if (curRNow > Number(trade.mfePct ?? -999)) trade.mfePct = Number(curRNow.toFixed(3));
+        if (curRNow < Number(trade.maePct ?? 999)) trade.maePct = Number(curRNow.toFixed(3));
+        const bars1m = Array.isArray(liveCtx.bars1m)
+          ? liveCtx.bars1m.filter((b) => Array.isArray(b) && Number(b[0]) + 60_000 > (Date.parse(trade.entryTime || '') || 0))
+          : [];
+        for (const b of bars1m) {
+          const h = Number(b[2]), l = Number(b[3]);
+          if (!(h > 0 && l > 0 && trade.entryPrice > 0)) continue;
+          const hiR = ((isShort ? (trade.entryPrice - l) : (h - trade.entryPrice)) / trade.entryPrice) * 100;
+          const loR = ((isShort ? (trade.entryPrice - h) : (l - trade.entryPrice)) / trade.entryPrice) * 100;
+          if (hiR > Number(trade.mfePct ?? -999)) trade.mfePct = Number(hiR.toFixed(3));
+          if (loR < Number(trade.maePct ?? 999)) trade.maePct = Number(loR.toFixed(3));
+        }
+        const mlRes = evaluateWalletAMlMonitor(
+          trade,
+          {
+            price: livePrice,
+            frBps: liveCtx.frBps,
+            dOi4Pct: liveCtx.dOi4Pct,
+            priceSource: liveCtx.priceSource || 'binance_live',
+            flPct,
+            brPct
+          },
+          { monModel, mlBrain: store.mlBrain, nowMs, maxHoldMs }
+        );
+        if (JSON.stringify(trade.ml?.status) !== JSON.stringify(mlRes.status) || Math.abs((trade.ml?.pSL ?? -1) - (mlRes.telemetry.pSL ?? -1)) >= 0.005) {
+          priceUpdated++;
+        }
+        trade.ml = mlRes.telemetry;
+        if (mlRes.shouldClose) {
+          exitPrice = livePrice;
+          exitReason = mlRes.exitReason;
+          mlExits++;
+          store.mlDecisions.push({
+            tradeId: trade.id,
+            symbol: trade.symbol,
+            state: trade.state,
+            direction: trade.direction,
+            exitReason,
+            exitPrice,
+            curRPct: mlRes.telemetry.curRPct,
+            pSL: mlRes.telemetry.pSL,
+            predR: mlRes.telemetry.predR,
+            predP: mlRes.telemetry.predP,
+            frBps: mlRes.telemetry.frBps,
+            dOi4Pct: mlRes.telemetry.dOi4Pct,
+            reason: mlRes.telemetry.reason,
+            at: new Date(nowMs).toISOString()
+          });
+          if (store.mlDecisions.length > 200) store.mlDecisions = store.mlDecisions.slice(-200);
+        }
+      }
+
       if (exitPrice === null && ageMs >= maxHoldMs) {
         exitPrice = livePrice;
         exitReason = 'TIME_EXIT';
@@ -329,6 +414,9 @@ export function processScanIntoWalletC(store, tokens = [], {
         pnlUsd
       });
       closed++;
+      if (enableMl) {
+        store.mlBrain = fitOnlineWalletABrain(store.closedTrades, { nowMs });
+      }
     } else {
       if (trade.lastPrice !== livePrice) priceUpdated++;
       trade.lastPrice = livePrice;
@@ -339,9 +427,10 @@ export function processScanIntoWalletC(store, tokens = [], {
   store.openTrades = stillOpen;
   store.profitLocksCount = (store.profitLocksCount || 0) + profitLocks;
   store.thesisExitsCount = (store.thesisExitsCount || 0) + thesisExits;
+  store.mlExitsCount = (store.mlExitsCount || 0) + mlExits;
 
   if (isPriceOnlySync) {
-    return { opened, closed, priceUpdated, thesisExits, profitLocks, watchlistChanged, fundChanged };
+    return { opened, closed, priceUpdated, thesisExits, profitLocks, watchlistChanged, fundChanged, mlExits };
   }
 
   const openSymbols = new Set(store.openTrades.map((t) => t.symbol));
@@ -649,7 +738,9 @@ export function processScanIntoWalletC(store, tokens = [], {
 
     const atr = token.metrics?.volRegime?.atr || token.price * 0.015;
 
-    if (code === 'STRONG_LONG') {
+    const useWalletASl = code === 'STRONG_LONG' && walletAStrongLongMode;
+
+    if (code === 'STRONG_LONG' && !useWalletASl) {
       const spotCvd = token.metrics?.spotCvdSlope ?? 0;
       const zScore = token.metrics?.zScore ?? 0;
       const oiChg = token.metrics?.oiChangePct ?? 0;
@@ -675,8 +766,17 @@ export function processScanIntoWalletC(store, tokens = [], {
     }
 
     const dir = token.tradePlan.direction;
-    let cappedSl = token.tradePlan.stopLoss;
-    if (dir === 'LONG') {
+    const rawSl = Number(token.tradePlan.stopLoss);
+    let cappedSl = rawSl;
+    let slCapped = false;
+    if (useWalletASl) {
+      // Exact Wallet A STRONG_LONG stop loss: no 1.8x ATR cap, only 15% max distance guard
+      const rawSlDistFrac = token.price > 0 ? Math.abs((token.price - rawSl) / token.price) : 0;
+      if (rawSlDistFrac > WALLET_A_SL_CAP_FRAC) {
+        cappedSl = Number((token.price * (1 - WALLET_A_SL_CAP_FRAC)).toPrecision(6));
+        slCapped = true;
+      }
+    } else if (dir === 'LONG') {
       cappedSl = Number(Math.max(cappedSl, token.price - atr * LONG_SL_ATR_CAP).toPrecision(6));
     } else if (dir === 'SHORT') {
       const maxShortSl = token.price * (1 + SHORT_SL_MAX_PCT);
@@ -699,6 +799,21 @@ export function processScanIntoWalletC(store, tokens = [], {
       lastPrice: token.price,
       stopLoss: cappedSl,
       initialStopLoss: cappedSl,
+      ...(useWalletASl ? { strongLongMode: 'WALLET_A', rawStopLoss: rawSl, slCapped } : {}),
+      ...(enableMl || walletAStrongLongMode ? {
+        mfePct: 0,
+        maePct: 0,
+        snapshotMetrics: {
+          fundingRatePct: token.metrics?.fundingRatePct,
+          fundingVelocityPct: token.metrics?.fundingVelocityPct,
+          oiChangePct: token.metrics?.oiChangePct,
+          spotCvdSlope: token.metrics?.spotCvdSlope,
+          perpCvdSlope: token.metrics?.perpCvdSlope,
+          zScore: token.metrics?.zScore,
+          obiPct: token.metrics?.orderBook?.obiPct,
+          quadrant: token.quadrant?.code
+        }
+      } : {}),
       tp1: token.tradePlan.tp1,
       tp2: token.tradePlan.tp2,
       atr,
@@ -709,7 +824,7 @@ export function processScanIntoWalletC(store, tokens = [], {
     });
   }
 
-  return { opened, closed, priceUpdated, thesisExits, profitLocks, watchlistChanged, fundChanged };
+  return { opened, closed, priceUpdated, thesisExits, profitLocks, watchlistChanged, fundChanged, mlExits };
 }
 
 export function buildWalletCScorecard(store, {
@@ -846,32 +961,133 @@ export function buildWalletCScorecard(store, {
   };
 }
 
-export async function recordShadowWalletCScan(source, tokens, { snapMetaBySymbol = null, storePath = DEFAULT_STORE_PATH } = {}) {
+async function fetchLiveTelemetryForOpen(openTrades = []) {
+  const map = new Map();
+  const base = CONFIG.endpoints.binanceFuturesBase;
+  const origin = new URL(base).origin;
+  await Promise.all(openTrades.slice(0, 20).map(async (t) => {
+    const sym = t.symbol;
+    const entry = {};
+    try {
+      const [kRes, pRes, oRes] = await Promise.all([
+        fetch(`${base}/klines?symbol=${sym}&interval=1m&limit=3`, { signal: AbortSignal.timeout(4000) }).catch(() => null),
+        fetch(`${base}/premiumIndex?symbol=${sym}`, { signal: AbortSignal.timeout(4000) }).catch(() => null),
+        fetch(`${origin}/futures/data/openInterestHist?symbol=${sym}&period=1h&limit=8`, { signal: AbortSignal.timeout(4000) }).catch(() => null)
+      ]);
+      if (kRes?.ok) {
+        const k = await kRes.json();
+        if (Array.isArray(k) && k.length && Array.isArray(k[0])) { entry.bars1m = k; entry.priceSource = 'binance_1m'; }
+      }
+      if (pRes?.ok) {
+        const pm = await pRes.json();
+        if (pm && !Array.isArray(pm) && pm.lastFundingRate !== undefined) entry.frBps = Number(pm.lastFundingRate || 0) * 10000;
+      }
+      if (oRes?.ok) {
+        const oi = await oRes.json();
+        if (Array.isArray(oi) && oi.length >= 6 && oi.at(-2)?.sumOpenInterest !== undefined) {
+          const oi0 = Number(oi.at(-2)?.sumOpenInterest || 0);
+          const oi4 = Number(oi.at(-6)?.sumOpenInterest || 0);
+          if (oi0 > 0 && oi4 > 0) entry.dOi4Pct = ((oi0 - oi4) / oi4) * 100;
+        }
+      }
+    } catch {}
+    if (Object.keys(entry).length) map.set(sym, entry);
+  }));
+  return map;
+}
+
+export function buildLiveWalletCScorecard(store, options = {}) {
+  const card = buildWalletCScorecard(store, options);
+  const inactiveWatchlistEntries = card.watchlistEntries;
+  return {
+    ...card,
+    name: 'Wallet C (Champion · 10% Comp Cap $250 · Watchlist Short Disabled · Wallet A STRONG_LONG + ML)',
+    rulesSummary: '10% Equity Comp ($60–$250 × 3x) · STRONG_LONG = Wallet A (unfiltered, SL≤15%, TP1→BE/TP2/8h) · Wallet A Raw ML Monitor/Writer (MonV2 + Ridge/Logit + M5) · Short SL ≤ 8% · Breadth>70% SS Veto · Floor Guard · Profit Lock (+1×ATR, other states) · Watchlist Short Disabled · 8h Funding (FUNDING_UNWIND; POS_FUND_PRE history kept)',
+    watchlistShortEnabled: false,
+    walletAStrongLongMode: true,
+    mlEnabled: true,
+    mlExitsCount: store.mlExitsCount || 0,
+    mlBrain: store.mlBrain ? {
+      model: store.mlBrain.model,
+      ready: Boolean(store.mlBrain.ready),
+      trainedOn: store.mlBrain.trainedOn || 0,
+      lastFitAt: store.mlBrain.lastFitAt || null,
+      sampleWinRatePct: store.mlBrain.sampleWinRatePct ?? null,
+      sampleAvgPct: store.mlBrain.sampleAvgPct ?? null
+    } : null,
+    mlDecisions: (store.mlDecisions || []).slice(-20).reverse(),
+    excludeStates: [...LIVE_EXCLUDE_STATES],
+    watchlistCount: 0,
+    watchlistEntries: [],
+    inactiveWatchlistCount: inactiveWatchlistEntries.length,
+    inactiveWatchlistEntries
+  };
+}
+
+export async function recordShadowWalletCScan(source, tokens, {
+  snapMetaBySymbol = null,
+  storePath = DEFAULT_STORE_PATH,
+  monModelLoader = null,
+  breadthLoader = null,
+  telemetryFetcher = null
+} = {}) {
   if (source === 'sim' || !Array.isArray(tokens) || !tokens.length) {
     return { skipped: true };
   }
   const store = await loadWalletCStore(storePath);
-  const delta = processScanIntoWalletC(store, tokens, { isPriceOnlySync: false, snapMetaBySymbol });
+  const [monModel, breadth, liveTelemetryBySym] = await Promise.all([
+    monModelLoader ? monModelLoader() : loadWalletAMonV2(),
+    breadthLoader ? breadthLoader() : loadMarketBreadthFromCore25(),
+    store.openTrades?.length ? (telemetryFetcher ? telemetryFetcher(store.openTrades) : fetchLiveTelemetryForOpen(store.openTrades)) : Promise.resolve(new Map())
+  ]);
+  const delta = processScanIntoWalletC(store, tokens, {
+    isPriceOnlySync: false,
+    snapMetaBySymbol,
+    excludeStates: LIVE_EXCLUDE_STATES,
+    walletAStrongLongMode: true,
+    enableMl: true,
+    monModel,
+    liveTelemetryBySym,
+    flPct: breadth.flPct,
+    brPct: breadth.brPct
+  });
   await saveWalletCStore(store, storePath);
   return { skipped: false, ...delta };
 }
 
-async function syncWalletCOpenPrices(store, storePath) {
+async function syncWalletCOpenPrices(store, storePath, opts = {}) {
   if (!store.openTrades?.length) return;
   try {
-    const res = await fetch(`${CONFIG.endpoints.binanceFuturesBase}/ticker/price`);
+    const [res, monModel, breadth, liveTelemetryBySym] = await Promise.all([
+      fetch(`${CONFIG.endpoints.binanceFuturesBase}/ticker/price`, { signal: AbortSignal.timeout(4500) }),
+      opts.monModelLoader ? opts.monModelLoader() : loadWalletAMonV2(),
+      opts.breadthLoader ? opts.breadthLoader() : loadMarketBreadthFromCore25(),
+      opts.telemetryFetcher ? opts.telemetryFetcher(store.openTrades) : fetchLiveTelemetryForOpen(store.openTrades)
+    ]);
     if (!res.ok) return;
     const all = await res.json();
     if (!Array.isArray(all)) return;
 
     const priceMap = new Map(all.map((x) => [x.symbol, Number(x.price)]));
     const pseudoTokens = store.openTrades
-      .filter((t) => priceMap.get(t.symbol) > 0)
-      .map((t) => ({ symbol: t.symbol, price: priceMap.get(t.symbol) }));
+      .map((t) => {
+        const bars = liveTelemetryBySym.get(t.symbol)?.bars1m;
+        const barPx = Array.isArray(bars) && bars.length ? Number(bars.at(-1)?.[4] || 0) : 0;
+        const px = barPx > 0 ? barPx : (priceMap.get(t.symbol) || t.lastPrice || 0);
+        return px > 0 ? { symbol: t.symbol, price: px } : null;
+      })
+      .filter(Boolean);
 
     if (!pseudoTokens.length) return;
-    const delta = processScanIntoWalletC(store, pseudoTokens, { isPriceOnlySync: true });
-    if (delta.closed > 0 || delta.priceUpdated > 0 || delta.profitLocks > 0) {
+    const delta = processScanIntoWalletC(store, pseudoTokens, {
+      isPriceOnlySync: true,
+      enableMl: true,
+      monModel,
+      liveTelemetryBySym,
+      flPct: breadth.flPct,
+      brPct: breadth.brPct
+    });
+    if (delta.closed > 0 || delta.priceUpdated > 0 || delta.profitLocks > 0 || delta.mlExits > 0) {
       await saveWalletCStore(store, storePath);
     }
   } catch {}
@@ -880,7 +1096,7 @@ async function syncWalletCOpenPrices(store, storePath) {
 export async function getWalletCScorecard(storePath = DEFAULT_STORE_PATH) {
   const store = await loadWalletCStore(storePath);
   await syncWalletCOpenPrices(store, storePath);
-  return buildWalletCScorecard(store);
+  return buildLiveWalletCScorecard(store);
 }
 
 /**

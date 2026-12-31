@@ -1,5 +1,7 @@
+import { renderResearchWalletPanel, getResearchWallets } from './research-wallets.js';
 let currentSource = 'auto';
 let activeView = 'scanner';
+let activeResearchWallet = null;
 let activeWallet = 'A'; // Top-level tab: 'A' | 'B' | 'C' (v1) | 'D' (v2) | 'E' (5x) | 'M' (Manual)
 const execModeByWallet = { C: 'LIVE', D: 'LIVE', E: 'LIVE' }; // 'LIVE' | '1M'
 let activeFilter = 'ALL';
@@ -453,7 +455,8 @@ function renderAbCompareBar() {
     const wp = prim.wallet || { startingBalance: 1000, equity: 1000, returnPct: 0, positionMarginUsd: 100, leverage: 3 };
     const wAlt = alt?.wallet;
     const clsP = wp.equity > wp.startingBalance ? 'pos' : wp.equity < wp.startingBalance ? 'neg' : '';
-    const modeTag = isMan ? `Manual (Auto ${prim.autoTradeEnabled ? 'ON' : 'OFF'})` : is1m ? '1m' : 'Live';
+    const wlOffTag = prim.watchlistShortEnabled === false ? ' · WL off' : '';
+    const modeTag = isMan ? `Manual (Auto ${prim.autoTradeEnabled ? 'ON' : 'OFF'})` : is1m ? '1m' : `Live${wlOffTag}`;
     const altStr = !isMan && wAlt ? ` · ${is1m ? 'Live' : '1m'}: <strong id="ab-alt-${altKey}">$${wAlt.equity.toFixed(2)}</strong>` : '';
     return `
       <div class="ab-card ${activeWallet === tabKey ? 'active' : ''}" data-pick="${tabKey}">
@@ -644,11 +647,18 @@ function renderAbCompareBar() {
     ${cardR1Html}
     ${cardP1Html}
     ${cardU1Html}
+    <div class="ab-card ${activeWallet === 'A_LAB' ? 'active' : ''}" data-pick="A_LAB" role="button" tabindex="0" aria-label="Wallet A research">
+      <div class="ab-top"><span class="ab-title">Wallet A · Research</span><span class="ab-eq">${getResearchWallets(latestALabSnap).reduce((n,g)=>n+g.books.length,0)} books</span></div>
+      <div class="sub-val">3043 native signal lab · M15 breadth control &amp; challenger</div>
+    </div>
   `;
 
   $('abCompareBar').querySelectorAll('.ab-card').forEach((el) => {
     el.addEventListener('click', () => {
       setActiveWallet(el.dataset.pick);
+    });
+    if (el.dataset.pick === 'A_LAB') el.addEventListener('keydown',(e)=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();setActiveWallet('A_LAB');}
     });
   });
 }
@@ -897,6 +907,18 @@ function renderManualSignalsTable() {
 }
 
 function renderActiveWalletDetails() {
+  const researchActive = activeWallet === 'A_LAB';
+  $('primaryWalletDetails')?.classList.toggle('hidden', researchActive);
+  $('researchWalletView')?.classList.toggle('hidden', !researchActive);
+  if (researchActive) {
+    $('paperMeta').textContent = 'Wallet A Research · isolated paper books · existing engine snapshot updates';
+    const panel = $('researchWalletView');
+    activeResearchWallet = renderResearchWalletPanel(panel, latestALabSnap, activeResearchWallet, {
+      onSelect: key => { activeResearchWallet = key; renderActiveWalletDetails(); },
+      onTrade: (tr, isOpen) => openTradeChartModal(tr, isOpen)
+    });
+    return;
+  }
   const effKey = getEffectiveWalletKey();
   const cardMap = {
     A: latestPaperCardA,
@@ -957,7 +979,8 @@ function renderActiveWalletDetails() {
       const manStr = activeWallet === 'E' && latestPaperCardEManual?.wallet
         ? ` · Manual: <strong>$${latestPaperCardEManual.wallet.equity.toFixed(2)} (${latestPaperCardEManual.autoTradeEnabled ? 'Auto ON' : 'Auto OFF'})</strong>`
         : '';
-      $('execModeSub').innerHTML = `Live Tick: <strong>${liveEq}</strong> · Closed 1m: <strong>${m1Eq}</strong>${manStr}`;
+      const liveLbl = activeWallet === 'C' && liveC?.watchlistShortEnabled === false ? 'Live Tick (WL off)' : 'Live Tick';
+      $('execModeSub').innerHTML = `${liveLbl}: <strong>${liveEq}</strong> · Closed 1m: <strong>${m1Eq}</strong>${manStr}`;
     } else {
       execBar.classList.add('hidden');
     }
@@ -966,6 +989,7 @@ function renderActiveWalletDetails() {
   const isB = effKey === 'B';
   const isC1m = effKey === 'C1M';
   const isC = effKey === 'C' || isC1m;
+  const cWlDisabled = isC && !isC1m && card.watchlistShortEnabled === false;
   const isD1m = effKey === 'D1M';
   const isD = effKey === 'D' || isD1m;
   const isE1m = effKey === 'E1M';
@@ -1093,7 +1117,9 @@ function renderActiveWalletDetails() {
             : isC1m
               ? `Wallet C-1m (v1 · Strict Closed 1m Candle): 1m OHLC Exits + 1m Taker-Vol CVD · 10% Comp ($${w.positionMarginUsd}×${w.leverage}x = $${w.notionalUsd} next · cap $250) · Short SL ≤ 8% · Profit Lock (+1×ATR)`
               : isC
-                ? `Wallet C (v1 · Live Tick Champion): 10% Equity Comp ($${w.positionMarginUsd}×${w.leverage}x = $${w.notionalUsd} next · cap $250) · Short SL ≤ 8% · Profit Lock (+1×ATR) · Breadth ${card.lastBreadthGreenPct ?? 50}% · 8h Funding Engines`
+                ? (cWlDisabled
+                  ? `Wallet C (v1 · Live Tick · Watchlist Short disabled): 10% Equity Comp ($${w.positionMarginUsd}×${w.leverage}x = $${w.notionalUsd} next · cap $250) · Short SL ≤ 8% · Profit Lock (+1×ATR) · Breadth ${card.lastBreadthGreenPct ?? 50}% · 8h Funding (FUNDING_UNWIND)`
+                  : `Wallet C (v1 · Live Tick Champion): 10% Equity Comp ($${w.positionMarginUsd}×${w.leverage}x = $${w.notionalUsd} next · cap $250) · Short SL ≤ 8% · Profit Lock (+1×ATR) · Breadth ${card.lastBreadthGreenPct ?? 50}% · 8h Funding Engines`)
                 : isB
                   ? `Wallet B (Full Stack): Fixed STRONG_LONG (Spot<90 · Z≥1 · OI≥10% · Fund≤0.01%) · 1.8×ATR Long SL · Watchlist Sniper · thesis exits`
                   : `Wallet A (Control): $${w.startingBalance} start · $${w.positionMarginUsd} margin × ${w.leverage}x ($${w.notionalUsd}/trade)`;
@@ -1136,7 +1162,7 @@ function renderActiveWalletDetails() {
       : isD
         ? `<div class="kpi"><div class="label">v2 Guards & Locks</div><div class="value warn">${card.profitLocksCount || 0} PL1 · ${card.step2LocksCount || 0} PL2</div><div class="sub-val">BTC Veto ${card.btcVetoSkipsCount || 0} · LossCD ${card.lossCooldownSkipsCount || 0} · 20% Cap ${card.catCapCount || 0} · WL ${card.watchlistFiresCount || 0}</div></div>`
         : isC
-          ? `<div class="kpi"><div class="label">Champion Engines</div><div class="value warn">${card.profitLocksCount || 0} PL · ${card.shortSlCapsCount || 0} Cap</div><div class="sub-val">WL ${card.watchlistFiresCount || 0} · FU ${card.fundUnwindFiresCount || 0} · PF ${card.posPreFiresCount || 0} · Skips ${(card.breadthSkipsCount || 0) + (card.floorGuardSkipsCount || 0)}</div></div>`
+          ? `<div class="kpi"><div class="label">Champion Engines</div><div class="value warn">${card.profitLocksCount || 0} PL · ${card.shortSlCapsCount || 0} Cap</div><div class="sub-val">${cWlDisabled ? `WL off (${card.watchlistFiresCount || 0} hist)` : `WL ${card.watchlistFiresCount || 0}`} · FU ${card.fundUnwindFiresCount || 0} · PF ${card.posPreFiresCount || 0} · Skips ${(card.breadthSkipsCount || 0) + (card.floorGuardSkipsCount || 0)}</div></div>`
           : isB
             ? `<div class="kpi"><div class="label">Watchlist / Thesis</div><div class="value warn">${card.watchlistCount || 0} / ${card.thesisExitsCount || 0}</div><div class="sub-val">${card.watchlistFiresCount || 0} sniper fires · 1.8×ATR Long SL</div></div>`
             : `<div class="kpi"><div class="label">Dodged Squeezes</div><div class="value warn">${card.vetoesLoggedCount || 0}</div><div class="sub-val">Hard Vetoes logged</div></div>`;
@@ -1155,52 +1181,78 @@ function renderActiveWalletDetails() {
   if (wlCard) {
     if (isB || isC || isD) {
       wlCard.classList.remove('hidden');
-      const wlEntries = card.watchlistEntries || [];
+      const wlDesc = $('watchlistCardDesc');
+      const defaultWlDesc = 'Arms on <strong>SQUEEZE TRAP</strong>, <strong>NEAR EXHAUSTION</strong>, or <strong>PARABOLIC Z</strong> (24h ≥ +20% &amp; Z ≥ 2.0σ). Fires <code>WATCHLIST_SHORT</code> only when all 5 gates turn green.';
       const fundArmed = isComp ? (card.fundArmedEntries || []) : [];
-      $('watchlistCountBadge').textContent = isComp
-        ? `${wlEntries.length} WL · ${fundArmed.length} Funding Armed`
-        : `${wlEntries.length} Armed`;
-      $('watchlistFiresBadge').textContent = isComp
-        ? `WL ${card.watchlistFiresCount || 0} · FU ${card.fundUnwindFiresCount || 0} · PF ${card.posPreFiresCount || 0} Fired`
-        : `${card.watchlistFiresCount || 0} Fired`;
-      if (!wlEntries.length) {
-        $('paperWatchlistBody').innerHTML = `<tr><td colspan="6" class="empty-cell">No coins currently armed — watching for SQUEEZE TRAP, NEAR EXHAUSTION, or +20% / Z≥2.0σ pumps.</td></tr>`;
+      if (cWlDisabled) {
+        const inactiveCount = Number(card.inactiveWatchlistCount ?? (card.inactiveWatchlistEntries || []).length);
+        const openWlCount = (card.openTrades || []).filter((t) => t.state === 'WATCHLIST_SHORT').length;
+        $('watchlistCountBadge').textContent = `WL Off · ${fundArmed.length} Funding Armed`;
+        $('watchlistFiresBadge').textContent = `WL Off (${card.watchlistFiresCount || 0} Hist) · FU ${card.fundUnwindFiresCount || 0} · PF ${card.posPreFiresCount || 0} Fired`;
+        if (wlDesc) {
+          const pendingNote = inactiveCount > 0
+            ? ` ${inactiveCount} pre-existing pending candidate${inactiveCount === 1 ? '' : 's'} remain${inactiveCount === 1 ? 's' : ''} inert (not armed).`
+            : '';
+          const openNote = openWlCount > 0
+            ? ` ${openWlCount} existing open <code>WATCHLIST_SHORT</code> trade${openWlCount === 1 ? '' : 's'} continue${openWlCount === 1 ? 's' : ''} normal exit management.`
+            : '';
+          wlDesc.innerHTML = `<strong>Watchlist Short disabled</strong> for live Wallet C — no new <code>WATCHLIST_SHORT</code> candidates arm or fire.${pendingNote}${openNote} Trade history and 8h funding indicators (<code>FUNDING_UNWIND</code> armed: ${fundArmed.length}) remain intact.`;
+        }
+        const fundMsg = fundArmed.length
+          ? ` Funding armed: ${fundArmed.map((f) => escHtml(f.symbol)).join(', ')}.`
+          : ' No funding unwinds currently armed.';
+        const pendingRowNote = inactiveCount > 0
+          ? ` ${inactiveCount} pre-existing pending candidate${inactiveCount === 1 ? '' : 's'} ${inactiveCount === 1 ? 'is' : 'are'} inert and will not fire.`
+          : '';
+        $('paperWatchlistBody').innerHTML = `<tr><td colspan="6" class="empty-cell">WATCHLIST_SHORT is disabled for live Wallet C — no pending candidates are armed.${pendingRowNote}${fundMsg} Existing trade history and open exits remain active.</td></tr>`;
       } else {
-        $('paperWatchlistBody').innerHTML = wlEntries.map((wl) => {
-          const g = wl.gates || {};
-          const trigCls = wl.trigger === 'SQUEEZE_TRAP' ? 'badge-red' : wl.trigger === 'PARABOLIC_Z' ? 'badge-purple' : 'badge-amber';
-          const chip = (ok, txt) => `<span class="gate-chip ${ok ? 'met' : ''}">${ok ? '✓' : '○'} ${txt}</span>`;
-          return `
-            <tr>
-              <td>
-                <div class="sym">${wl.symbol}</div>
-                <span class="badge ${trigCls}">${wl.trigger.replace(/_/g, ' ')}</span>
-              </td>
-              <td>
-                <div>${fmtPrice(wl.peakPrice)} → <strong>${fmtPrice(wl.lastPrice)}</strong></div>
-                <div class="sub-val ${wl.pullbackPct >= 1.5 && wl.pullbackPct <= 6.0 ? 'pos' : ''}">-${Number(wl.pullbackPct || 0).toFixed(2)}% from peak · Z ${wl.lastZScore > 0 ? '+' : ''}${wl.lastZScore}σ</div>
-              </td>
-              <td>
-                <strong class="${wl.minsSincePeak >= 15 ? 'pos' : 'warn'}">${Number(wl.minsSincePeak || 0).toFixed(0)}m</strong><span class="sub-val"> / 15m</span>
-                <div class="sub-val">Now: ${(wl.lastState || '').replace(/_/g, ' ')}</div>
-              </td>
-              <td>
-                <div class="gate-chips">
-                  ${chip(g.vetoClear, 'Veto Clear')}
-                  ${chip(g.hold15m, '15m Hold')}
-                  ${chip(g.pullback, 'Pullback')}
-                  ${chip(g.cvd, `CVD ${wl.lastSpotCvd}`)}
-                  ${chip(g.oiFade, `OI ${wl.lastOiChangePct > 0 ? '+' : ''}${wl.lastOiChangePct}%`)}
-                </div>
-              </td>
-              <td>
-                <div class="neg">SL ${fmtPrice(wl.estSl)}</div>
-                <div class="pos sub-val">TP1 ${fmtPrice(wl.lastVwap)}</div>
-              </td>
-              <td class="sub-val">${new Date(wl.armedAtMs).toLocaleTimeString()}</td>
-            </tr>
-          `;
-        }).join('');
+        if (wlDesc) wlDesc.innerHTML = defaultWlDesc;
+        const wlEntries = card.watchlistEntries || [];
+        $('watchlistCountBadge').textContent = isComp
+          ? `${wlEntries.length} WL · ${fundArmed.length} Funding Armed`
+          : `${wlEntries.length} Armed`;
+        $('watchlistFiresBadge').textContent = isComp
+          ? `WL ${card.watchlistFiresCount || 0} · FU ${card.fundUnwindFiresCount || 0} · PF ${card.posPreFiresCount || 0} Fired`
+          : `${card.watchlistFiresCount || 0} Fired`;
+        if (!wlEntries.length) {
+          $('paperWatchlistBody').innerHTML = `<tr><td colspan="6" class="empty-cell">No coins currently armed — watching for SQUEEZE TRAP, NEAR EXHAUSTION, or +20% / Z≥2.0σ pumps.</td></tr>`;
+        } else {
+          $('paperWatchlistBody').innerHTML = wlEntries.map((wl) => {
+            const g = wl.gates || {};
+            const trigCls = wl.trigger === 'SQUEEZE_TRAP' ? 'badge-red' : wl.trigger === 'PARABOLIC_Z' ? 'badge-purple' : 'badge-amber';
+            const chip = (ok, txt) => `<span class="gate-chip ${ok ? 'met' : ''}">${ok ? '✓' : '○'} ${txt}</span>`;
+            return `
+              <tr>
+                <td>
+                  <div class="sym">${wl.symbol}</div>
+                  <span class="badge ${trigCls}">${wl.trigger.replace(/_/g, ' ')}</span>
+                </td>
+                <td>
+                  <div>${fmtPrice(wl.peakPrice)} → <strong>${fmtPrice(wl.lastPrice)}</strong></div>
+                  <div class="sub-val ${wl.pullbackPct >= 1.5 && wl.pullbackPct <= 6.0 ? 'pos' : ''}">-${Number(wl.pullbackPct || 0).toFixed(2)}% from peak · Z ${wl.lastZScore > 0 ? '+' : ''}${wl.lastZScore}σ</div>
+                </td>
+                <td>
+                  <strong class="${wl.minsSincePeak >= 15 ? 'pos' : 'warn'}">${Number(wl.minsSincePeak || 0).toFixed(0)}m</strong><span class="sub-val"> / 15m</span>
+                  <div class="sub-val">Now: ${(wl.lastState || '').replace(/_/g, ' ')}</div>
+                </td>
+                <td>
+                  <div class="gate-chips">
+                    ${chip(g.vetoClear, 'Veto Clear')}
+                    ${chip(g.hold15m, '15m Hold')}
+                    ${chip(g.pullback, 'Pullback')}
+                    ${chip(g.cvd, `CVD ${wl.lastSpotCvd}`)}
+                    ${chip(g.oiFade, `OI ${wl.lastOiChangePct > 0 ? '+' : ''}${wl.lastOiChangePct}%`)}
+                  </div>
+                </td>
+                <td>
+                  <div class="neg">SL ${fmtPrice(wl.estSl)}</div>
+                  <div class="pos sub-val">TP1 ${fmtPrice(wl.lastVwap)}</div>
+                </td>
+                <td class="sub-val">${new Date(wl.armedAtMs).toLocaleTimeString()}</td>
+              </tr>
+            `;
+          }).join('');
+        }
       }
     } else {
       wlCard.classList.add('hidden');
@@ -1215,6 +1267,55 @@ function renderActiveWalletDetails() {
       renderManualSignalsTable();
     } else {
       manualCard.classList.add('hidden');
+    }
+  }
+
+  // ML Brain Activity card (Wallet A Control & live Wallet C when ML is enabled)
+  const mlCard = $('mlActivityCard');
+  if (mlCard) {
+    const showMlPanel = (activeWallet === 'A' || (activeWallet === 'C' && card.mlEnabled)) && (card.mlBrain || Array.isArray(card.mlDecisions));
+    if (showMlPanel) {
+      mlCard.classList.remove('hidden');
+      const br = card.mlBrain;
+      const decs = Array.isArray(card.mlDecisions) ? card.mlDecisions : [];
+      const sumEl = $('mlActivitySummary');
+      const badgeEl = $('mlActivityBadge');
+      const logEl = $('mlActivityLog');
+      if (sumEl) {
+        sumEl.textContent = br?.ready
+          ? `Learned from ${br.trainedOn} closed Wallet ${activeWallet} trades (${br.sampleWinRatePct}% won, avg ${br.sampleAvgPct >= 0 ? '+' : ''}${br.sampleAvgPct}%). Re-trains every time a trade closes. It does not pick entries yet — it watches open trades and can close them early if risk hits its limit.`
+          : `Warming up (${br?.trainedOn || 0}/25 closed trades needed before the personal brain turns on). The stop-risk model is still watching every open trade.`;
+      }
+      if (badgeEl) {
+        badgeEl.textContent = decs.length ? `${decs.length} cut${decs.length === 1 ? '' : 's'} logged` : '0 cuts so far';
+        badgeEl.className = `badge ${decs.length ? 'badge-emerald' : 'badge-slate'}`;
+      }
+      if (logEl) {
+        if (!decs.length) {
+          logEl.innerHTML = `<div class="ml-activity-empty">No ML-triggered closes yet. Open trades are checked continuously — warnings show amber in the table below, and every trade the ML actually closes will be logged right here with the time, coin, price, and reason.</div>`;
+        } else {
+          const reasonHuman = (r) => ({
+            ML_MON_V2_CUT: 'High stop-loss risk',
+            ML_M5_FLIP_CUT: 'Funding or open-interest flipped against trade',
+            ML_BRAIN_ABORT: 'Learned brain predicted loss',
+            ML_STAGNANT_CUT: 'Stuck in the red with no bounce'
+          }[r] || String(r || 'ML exit').replace(/_/g, ' '));
+          logEl.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Time</th><th>Coin</th><th>Why it closed</th><th class="num">Price</th><th class="num">Result</th></tr></thead><tbody>${
+            decs.map((d) => {
+              const tIso = d.at || d.time || d.exitTime || '';
+              const tTxt = tIso ? new Date(tIso).toLocaleString() : '—';
+              const pnl = Number(d.netPnlPct ?? d.pnlPct ?? d.curRPct);
+              const pnlTxt = Number.isFinite(pnl) ? `${pnl >= 0 ? '+' : ''}${pnl.toFixed(2)}%` : '—';
+              const pnlCls = Number.isFinite(pnl) ? (pnl >= 0 ? 'pos' : 'neg') : '';
+              const px = Number(d.exitPrice ?? d.price);
+              const detailNote = d.note || (d.exitReason ? d.reason : '') || '';
+              return `<tr><td class="sub-val">${tTxt}</td><td><strong>${escHtml(d.symbol || '—')}</strong> <span class="sub-val">${escHtml(d.direction || '')}</span></td><td>${escHtml(reasonHuman(d.exitReason || d.reason))}<div class="sub-val">${escHtml(detailNote)}</div></td><td class="num">${px > 0 ? fmtPrice(px) : '—'}</td><td class="num ${pnlCls}">${pnlTxt}</td></tr>`;
+            }).join('')
+          }</tbody></table></div>`;
+        }
+      }
+    } else {
+      mlCard.classList.add('hidden');
     }
   }
 
@@ -1256,6 +1357,13 @@ function renderActiveWalletDetails() {
               : 'No open paper trades yet — waiting for high-conviction live signals.';
     $('paperOpenBody').innerHTML = `<tr><td colspan="6" class="empty-cell">${emptyMsg}</td></tr>`;
   } else {
+    const vanillaMonBook = activeWallet === 'A' ? latestALabSnap?.vanillaMl?.books?.VANILLA_ML_MONITOR : null;
+    const vanillaMonOpenByVid = new Map();
+    const vanillaMonClosedByVid = new Map();
+    if (vanillaMonBook) {
+      for (const mt of vanillaMonBook.openTrades || []) vanillaMonOpenByVid.set(mt.vanillaId, mt);
+      for (const mc of vanillaMonBook.recentClosed || []) vanillaMonClosedByVid.set(mc.vanillaId, mc);
+    }
     $('paperOpenBody').innerHTML = card.openTrades
       .map((tr) => {
         const margin = tr.marginUsd ?? w.positionMarginUsd;
@@ -1267,6 +1375,49 @@ function renderActiveWalletDetails() {
         const liveStateSub = (isB || isComp || isP1 || isR1) && tr.currentScannerState
           ? `<div class="sub-val">${isP1 || isR1 ? '' : 'Now: '}${tr.currentScannerState.replace(/_/g, ' ')}</div>`
           : '';
+        let machineTelemetrySub = '';
+        if (activeWallet === 'A' || (activeWallet === 'C' && card.mlEnabled)) {
+          if (tr.ml) {
+            const m = tr.ml;
+            const st = m.status || 'HOLD';
+            const stCls = (st === 'EXIT_CUT' || st === 'EXIT_ALERT' || st === 'RISK_HIGH') ? 'neg' : (st === 'WARN' ? '' : 'pos');
+            const stStyle = st === 'WARN' ? ' style="color:#f59e0b"' : '';
+            const stHuman = (st === 'EXIT_CUT' || st === 'EXIT_ALERT')
+              ? 'Cutting trade'
+              : st === 'WARN'
+                ? 'Watching closely'
+                : 'Holding';
+            const parts = [stHuman];
+            if (m.pSL != null) parts.push(`${Math.round(Number(m.pSL) * 100)}% stop risk`);
+            if (m.predP != null) parts.push(`${Math.round(Number(m.predP) * 100)}% win odds`);
+            const brainMeta = card.mlBrain?.ready
+              ? `Brain learned from ${card.mlBrain.trainedOn} closed Wallet ${activeWallet} trades (${card.mlBrain.sampleWinRatePct}% won).`
+              : `Brain warming up: ${card.mlBrain?.trainedOn || 0}/25 closed trades.`;
+            const detailExtras = [
+              m.predR != null ? `Expected move ${m.predR >= 0 ? '+' : ''}${Number(m.predR).toFixed(1)}%` : '',
+              m.dOi4Pct != null && Number.isFinite(Number(m.dOi4Pct)) ? `4h open interest ${Number(m.dOi4Pct) >= 0 ? '+' : ''}${Number(m.dOi4Pct).toFixed(1)}%` : '',
+              m.frBps != null && Number.isFinite(Number(m.frBps)) ? `Funding ${Number(m.frBps) >= 0 ? '+' : ''}${Number(m.frBps).toFixed(1)}bp` : ''
+            ].filter(Boolean).join(', ');
+            const tip = [
+              `Active ML watcher (can close Wallet ${activeWallet} trades early if risk spikes).`,
+              m.reason || '',
+              detailExtras,
+              brainMeta,
+              `Best/worst so far: ${Number(m.mfePct || 0).toFixed(2)}% / ${Number(m.maePct || 0).toFixed(2)}%`,
+              m.slCapped ? 'Stop loss capped at 15%' : `Stop distance ${Number(m.slDistPct || 0).toFixed(2)}%`,
+              `Price feed: ${m.priceSource || 'live'}`
+            ].filter(Boolean).join(' ');
+            machineTelemetrySub = `<div class="sub-val ${stCls}"${stStyle} title="${tip.replace(/"/g, '&quot;')}">ML: ${parts.join(' · ')}</div>`;
+          } else if (vanillaMonBook) {
+            const mt = vanillaMonOpenByVid.get(tr.id);
+            const mc = vanillaMonClosedByVid.get(tr.id);
+            if (mt) {
+              machineTelemetrySub = `<div class="sub-val pos">ML: ${String(mt.healthStatus || 'HOLD').replace(/_/g, ' ')}${mt.lastMonProb != null ? ` · ${Math.round(Number(mt.lastMonProb) * 100)}% stop risk` : ''}</div>`;
+            } else if (mc) {
+              machineTelemetrySub = `<div class="sub-val neg">ML #36 closed: ${mc.exitReason} @ ${fmtPrice(mc.exitPrice)}</div>`;
+            }
+          }
+        }
         const slTag = tr.lock2Active ? ' (PL2)' : tr.lockActive ? ' (PL)' : tr.tp1Filled ? ' (BE)' : tr.trailed ? ' (TR)' : '';
         const originTag = isEManual ? ` · <strong>${tr.openedManually ? 'MANUAL' : 'AUTO'}</strong>` : '';
         const closeCell = (isM || isEManual)
@@ -1275,7 +1426,7 @@ function renderActiveWalletDetails() {
         return `
         <tr class="trade-clickable" data-open-idx="${card.openTrades.indexOf(tr)}">
           <td><div class="sym">${tr.symbol}</div><div class="sub-val">${tr.exchange} · $${margin}×${lev}x${originTag}</div></td>
-          <td><span class="badge ${tr.direction === 'SHORT' ? 'badge-rose' : 'badge-emerald'}">${tr.state.replace(/_/g, ' ')}</span>${liveStateSub}</td>
+          <td><span class="badge ${tr.direction === 'SHORT' ? 'badge-rose' : 'badge-emerald'}">${tr.state.replace(/_/g, ' ')}</span>${liveStateSub}${machineTelemetrySub}</td>
           <td>${fmtPrice(tr.entryPrice)} → <strong id="live-price-${tr.symbol}">${fmtPrice(curP)}</strong><div id="live-pnl-${tr.symbol}" class="sub-val ${uUsd >= 0 ? 'pos' : 'neg'}">${fmtUsdSigned(uUsd)} (${uPct > 0 ? '+' : ''}${Number(uPct).toFixed(2)}%)</div></td>
           <td class="${tr.lockActive || tr.lock2Active ? 'pos' : 'neg'}">${tr.stopLoss > 0 ? `${fmtPrice(tr.stopLoss)}${slTag}` : '<span class="sub-val">—</span>'}</td>
           <td>${tr.tp1 > 0 || tr.tp2 > 0 ? `<span class="pos">${fmtPrice(tr.tp1)} / ${fmtPrice(tr.tp2)}</span>` : `<span class="sub-val">${isP1 || isR1 ? '7d rot' : '—'}</span>`}</td>
@@ -3623,13 +3774,371 @@ $('riskToggleBtn')?.addEventListener('click', () => {
   }
 });
 
+let aLabTotalBooks = 0;
+let aLabDetailState = { open: false, kind: null, id: null };
+
+function escHtml(v) {
+  return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function explainALabBook(kind, b) {
+  const id = String(b?.id || '');
+  const exact = {
+    VANILLA_MIRROR_BLIND: 'Copies every Wallet A entry exactly and lets it run blind with zero ML cuts. This is the control group used to measure whether the ML actually helps or hurts.',
+    VANILLA_ML_MONITOR: 'Copies every Wallet A entry, then lets the ML watcher cut losers early if stop-loss risk hits 55%+ or funding/open interest flips against the trade. Compares directly against #35.',
+    VANILLA_ML_24H_SURG: 'Same ML watcher as #36, but gives trades up to 24 hours with no break-even stop after the first target, so winning trades have more room to breathe.',
+    CORE25_8_2X: 'Best isolated Wallet A rebuild: only enters high-conviction squeeze setups, crash bounces, and market-wide flush reversals at 8% per trade (2x leverage).',
+    CORE25_PD_8_2X: 'Our flagship short-and-long combo (#30 plus shorting weak pump-and-dumps when crowd sentiment is fearful and green breadth stays above 25%).',
+    CORE25_PD_10_2X: 'Same strategy as #31, sized slightly bigger at 10% per trade (2x leverage).',
+    UNI_DR0_LIM1: 'Same entry setup as CORE25, but waits up to 4 hours for a 1% pullback limit order to get cheaper fees and a better entry price.',
+    ML4_OBSERVER: 'Read-only student brain: watches a broad pool of signals, logs results, and trains itself over time without risking any simulated money.',
+    FHI96_BEAR_WEATHER: 'Runs our proven 4-day failed-rally short ONLY when full bear weather is confirmed (Bitcoin under 50-day avg, 60%+ alts down, no stablecoin flood, calm volatility). Stays in cash during bull markets. 6Y test: $1,000 → $1,696 (67.6% win rate, 12.1% worst dip).',
+    FHI96_MACRO_LIQ: 'Runs the same 4-day failed-rally short gated solely by macro liquidity (stablecoins <= +2%/30d and crypto vol not spiking). Compares head-to-head against #38. 6Y test: $1,000 → $1,995 (19.3% worst dip).',
+    BEAST_UNIFIED: 'Non-competing 80/20 blend: $800 mirrors #31 CORE25 live gains/losses and $200 runs the #38 Bear Weather short sleeve on separate slots so neither steals trades from the other.',
+    B_SIMPLE_3_96H: 'Simpler 3-rule upgrade (C-37/C-38/C-39 fixes): runs the 4-day failed-rally short for up to 96h (SL 25% / TP 20%) whenever 60%+ alts are down (30d), stablecoins <= +2% (30d), and DVOL 5d change <= +3. Drops BTC < 50d and Panic block. 6Y test (n=633): $1,000 → $2,307 (68.2% WR, PF 2.11, 11.4% DDw, SRm 1.20; 18M 1m exact 148/148; UNSEEN_224 flat $1,013).',
+    L42_CTRL_VANILLA_ML: 'Full native 3040 copy of Vanilla A Control ($100×3x, 8h TP1→BE, 4-layer ML monitor + 15% SL cap) used as the head-to-head baseline for the port-3043 and R17/R18 theories (#43–#48).',
+    L43_3043_C1_EARLY72_ML: 'Port-3043 C1_SL_SCORE72_EARLY on the COMPLETE 3040 engine (multi-venue live Spot/Perp CVD, OI, L2 book, 4-layer ML close-writer). Dual-tracks 0.12% parity & 0.40% honest cost + 2% SL overshoot.',
+    L44_3043_C2_PREBOS68_ML: 'Port-3043 C2_HOLD_PRE_BOS_68 on the COMPLETE 3040 engine (above VWAP, UPTREND, OI>=1%, spotCVD>=10, perpCVD>=5, score>=68, full 4-layer ML). Dual-tracks 0.12% parity & 0.40% honest cost.',
+    L45_3043_S1_EARLY72_ML: 'Port-3043 S1_SS_SCORE72_EARLY on the COMPLETE 3040 engine (below VWAP, air pocket or BOS down, spotCVD<=-6, shortScore>=72, full 4-layer ML). Dual-tracks 0.12% parity & 0.40% honest cost.',
+    L46_3043_COMBO_R17_CLIFF: 'Combines port-3043 C1+C2+S1 with the OOS-verified R17 ex-funding settlement-cliff guard (defers Longs inside [ft-1m, ft+1m) when prior funding <= -5bp) on the full 3040 ML engine.',
+    L47_R18_SUITE_R17_ML: 'Full 3040 Vanilla A + R18 15m proxy suite (H1 Vol-Compress RS Break, H2 Pullback Reclaim, H3 Neg-Fund Quiet Ignition, H4 SFP-Low Sweep) + R17 cliff guard + 4-layer ML.',
+    L48_R18_FNG40_R17_ML: 'Same as #47, but R18 H1–H4 Long triggers only open when lagged Fear & Greed >= 40 (the R15/R18 rough-diamond regime check).',
+    DN_N50_B1_CAP50_96: 'Delta-neutral Binance shadow (2.5x Classic two-wallet): LONG perp + SHORT margin spot when funding <= -50bp/8h and basis0 <= -1.0%. Exits on funding > -10bp/8h, 96h, spot +50% cap, or basis -15% stop. Live L2 fills + B100/B200/B365 APR ladder.',
+    DN_N100_B1_CAP50_168: 'Higher-conviction twin of #49 (funding <= -100bp/8h, basis0 <= -1.0%, up to 168h). 2025–26 backtest: CAGR 23.3% / SRm 4.56 at B200+1.0% RT (0 single-bar gaps). Live L2 fills + B100/B200/B365 APR ladder.',
+    DN_N50_B1_SP20_CAP50: 'Spread-guarded challenger for C-48: exact #49 rules plus live Binance spot bid-ask spread <= 20bp entry gate.',
+    SLSS_CTRL_BLIND: 'Direct STRONG_LONG + STRONG_SHORT baseline control ($100×3x, market entry, 8h TP1→BE, raw SL, 0.40% RT). Compare directly against #53–#56.',
+    SL_LIM15_SL12TP25_48H: 'Upgraded STRONG_LONG execution: waits up to 4h for a -1.5% pullback limit fill (0.25% RT), holds 48h with NO breakeven choke, wider SL 12% / TP 25%. 18M 1m: PF 0.94 → 2.00; 21–24 blind (n=21,975): PF 0.65 → 0.96.',
+    SL_LIM15_FR_48H: 'Same as #53 plus skips STRONG_LONG when funding <= -2bp (18M 1m: PF 3.06, +6.25%, DD 2.93%; mixed in 21–24 blind, so live A/B decides).',
+    SS_INV_LONG_8H_LIM10: 'Fixes STRONG_SHORT by flipping it to BUY LONG at a -1.0% pullback limit (4h wait, 8h NO-BE). 100% of STRONG_SHORT signals fire with zScore < 0; flipped LONG beat SHORT in all 6 years (21–24 PF 2.09 ex-22; 18M 1m PF 1.57).',
+    SLSS_COMBO_EX_MEXC: 'Combines #53 (STRONG_LONG limit upgrade) + #55 (STRONG_SHORT flipped LONG) strictly excluding MEXC venues (live Wallet A ex-MEXC vastly beat MEXC on both sides).',
+    V6B_CHAMPION_SHADOW: 'Trade Reviewer v6-B shadow paper engine (PAPER_SANDBOX, LIVE_TRADING=false): Walk-Forward Ridge+StumpGBDT ML Top25% LONG (1.0x Market in BTC Flush, 0.5x +0.75% 4-bar Buy-Stop in Calm) + SQ_BLEED SHORT (1.5x Market when BTC < EMA30d), 10 max slots, Pace2 (2/4h), flush-priority + seeded RND-Tie, 48h hold, live L2 book friction monitor.',
+    V7_SNIPER_SHADOW: 'Trade Reviewer v7-A2-0 sniper shadow engine (PAPER_SANDBOX, LIVE_TRADING=false): CALM_L disabled — fires only FLUSH_L (1.0x Market) + SQ_BLEED (1.5x Market), 10 uncapped slots, Pace2 (2/4h), 15M OOS +80.9% REAL / +53.0% STRESS (MaxDD 22.1%, PF 1.21), 242 bps FLUSH_L / 132 bps SQ_BLEED friction ceilings.',
+    INV8H_REVERSAL_SHADOW: 'Phase 218 INV_8H_LIM_0.5ATR reversal shadow engine (PAPER_SANDBOX, LIVE_TRADING=false): inverts STRONG_SHORT signals to BUY LONG via resting -0.5x ATR pullback limit (4h TTL), raw swing SL / TP2 (no breakeven choke), 8h max hold, 10% slot (10 max). 18M exact 1m: PF 3.22, WR 54.2%, Avg +4.02%, MaxDD 2.65% (427 bps breakeven ceiling).',
+    M15_WA_CTRL: 'Fresh $1,000 native Wallet A mirror control starting simultaneously with the M15 veto challenger on the first automatic auto scan. Uses identical signals, 0.12% RT fees, 8h TP1→BE, 15% SL cap, and 4-layer ML monitor with zero extra veto. Native paper limits apply: no cash/margin cap, no max-open cap, no liquidation engine, and no funding accrual.',
+    M15_WA_VETO30: 'Identical native Wallet A challenger that only vetoes new STRONG_SHORT and FLIP_SHORT entries when verified complete, fresh, non-fallback native -15% breadth is at least 30%. Invalid, stale, partial-source, or fallback breadth never vetoes and is logged. Note: flatBars uses the native 24h range proxy (Hyperliquid 0). SL_A and SL_B remain blocked until exact closed 1m spot/perp taker and BTC feeds exist.',
+    M10_APEX_STBL_QV65: 'Pure funding-rate carry strategy (earns fees paid by crowded traders) scaled by stablecoin supply growth.',
+    A20_FIX40_PLUS_M10_STBL_QV65: 'Unified flagship blend combining carry fees (90%) with the best Wallet A reversal strategy.',
+    A20_FIX40_PLUS_UNION_A_Q08: 'Same unified blend as #28, paired with the Union-A sleeve.',
+    A_REBORN_SS_INV_WATCH: 'Inverted-signal experiment: buys the opposite side whenever Wallet A fires a STRONG SHORT, testing whether the original short signal was backwards.'
+  };
+  if (exact[id]) return exact[id];
+  if (kind === 'carry') return 'Multi-day funding carry and momentum blend running on 8-hour UTC rebalances with a $10,000 starting paper balance.';
+  if (kind === 'core25') return 'Isolated paper test of the rebuilt CORE25 strategy rules using exact 1-minute Binance candles.';
+  if (kind === 'vanilla') return 'Live side-by-side copy of Wallet A entries comparing blind exits against ML-assisted exits.';
+  if (kind === 'beast') return 'Isolated paper test of the connected Beast Indicator System (Market Weather, multi-day context, overcrowding, and data quality).';
+  if (kind === 'long3043') return 'Full native port-3040 Vanilla A-Control copy running port-3043 (C1/C2/S1) and R17/R18 theories with live multi-venue data and the 4-layer ML close-writer.';
+  if (String(b?.label || '').includes('ML Exit')) return 'Tests letting a machine-learning exit model close weak A-Reborn trades early when stop risk spikes.';
+  if (String(b?.label || '').includes('ARMOR')) return 'Later A-Reborn upgrade combining crash filters, tighter risk caps, trailing stops, and adaptive position sizing.';
+  if (String(b?.label || '').includes('HYB V4')) return 'Combines a soft loss-cutting threshold with the stop-risk ML watcher for lower drawdowns.';
+  if (String(b?.label || '').includes('MonV2')) return 'Tests the scale-free stop-risk ML watcher alongside A-Reborn sizing rules.';
+  return 'Isolated paper challenger testing a specific Wallet A rule change with zero effect on your live or locked wallets.';
+}
+
+function exitReasonPlain(r) {
+  const s = String(r || '');
+  const map = {
+    SL: 'Hit stop loss',
+    SL_CAP_15: 'Hit 15% safety stop cap',
+    TP: 'Hit profit target',
+    TP1: 'Hit first profit target',
+    TP2: 'Hit full profit target',
+    TIME: 'Max hold time reached',
+    M5_FLIP: 'Funding or open interest flipped',
+    MON_V2_CUT: 'ML cut due to high stop risk',
+    ML_MON_V2_CUT: 'ML cut due to high stop risk',
+    DEAD_CUT_12H: 'Cut stagnant loser at 12 hours',
+    FUND_BLEED: 'Cut due to heavy funding fees'
+  };
+  return map[s] || (s ? s.replace(/_/g, ' ') : 'Closed');
+}
+
+function closeALabDetailModal() {
+  aLabDetailState = { open: false, kind: null, id: null };
+  $('aLabDetailModal')?.classList.add('hidden');
+}
+
+function openALabDetailModal(kind, id) {
+  aLabDetailState = { open: true, kind, id };
+  renderALabDetailModal();
+  $('aLabDetailModal')?.classList.remove('hidden');
+}
+
+function renderALabDetailModal() {
+  if (!aLabDetailState.open || !latestALabSnap) return;
+  const { kind, id } = aLabDetailState;
+  const bucket = kind === 'carry'
+    ? latestALabSnap.carryApex?.books
+    : kind === 'core25'
+      ? latestALabSnap.core25?.books
+      : kind === 'vanilla'
+        ? latestALabSnap.vanillaMl?.books
+        : kind === 'beast'
+          ? latestALabSnap.beast?.books
+          : kind === 'long3043'
+            ? latestALabSnap.longLab3043?.books
+            : kind === 'dn'
+              ? latestALabSnap.dnBasisCarry?.books
+              : kind === 'slss'
+                ? latestALabSnap.slSsExecLab?.books
+                : kind === 'v6b'
+                  ? latestALabSnap.v6bLab?.books
+                  : kind === 'm15veto'
+                  ? latestALabSnap.m15VetoLab?.books
+                  : latestALabSnap.books;
+  const b = bucket?.[id];
+  if (!b) return;
+  $('aLabDetailTitle').textContent = b.label || id;
+  const started = kind === 'carry'
+    ? latestALabSnap.carryApex?.startedAt
+    : kind === 'core25'
+      ? latestALabSnap.core25?.startedAt
+      : kind === 'vanilla'
+        ? latestALabSnap.vanillaMl?.startedAt
+        : kind === 'beast'
+          ? latestALabSnap.beast?.startedAt
+          : kind === 'long3043'
+            ? latestALabSnap.longLab3043?.startedAt
+            : kind === 'dn'
+              ? latestALabSnap.dnBasisCarry?.startedAt
+              : kind === 'slss'
+                ? latestALabSnap.slSsExecLab?.startedAt
+                : kind === 'v6b'
+                  ? latestALabSnap.v6bLab?.startedAt
+                  : kind === 'm15veto'
+                  ? latestALabSnap.m15VetoLab?.startedAt
+                  : latestALabSnap.startedAt;
+  const upd = kind === 'carry'
+    ? latestALabSnap.carryApex?.lastUpdatedAt
+    : kind === 'core25'
+      ? latestALabSnap.core25?.lastRefreshAt
+      : kind === 'vanilla'
+        ? latestALabSnap.vanillaMl?.lastRefreshAt
+        : kind === 'beast'
+          ? latestALabSnap.beast?.lastRefreshAt
+          : kind === 'long3043'
+            ? latestALabSnap.longLab3043?.lastRefreshAt
+            : kind === 'dn'
+              ? latestALabSnap.dnBasisCarry?.lastRefreshAt
+              : kind === 'slss'
+                ? latestALabSnap.slSsExecLab?.lastRefreshAt
+                : kind === 'v6b'
+                  ? latestALabSnap.v6bLab?.lastRefreshAt
+                  : kind === 'm15veto'
+                  ? latestALabSnap.m15VetoLab?.lastRefreshAt
+                  : latestALabSnap.lastUpdatedAt;
+  $('aLabDetailSub').textContent = `${started ? `Started ${started.slice(0, 10)}` : 'Isolated paper wallet'}${upd ? ` · Updated ${new Date(upd).toLocaleTimeString()}` : ''}`;
+
+  const eq = Number(b.equity ?? ((kind === 'carry' || kind === 'dn') ? 10000 : 1000));
+  const roi = Number(b.roiPct ?? 0);
+  const roiCls = roi > 0 ? 'pos' : roi < 0 ? 'neg' : '';
+  const stats = [
+    { lbl: 'Balance', val: `$${eq.toFixed(2)}`, cls: '' },
+    { lbl: 'Profit / loss', val: `${roi >= 0 ? '+' : ''}${roi.toFixed(2)}%`, cls: roiCls },
+    { lbl: 'Worst dip', val: `${Number(b.maxDrawdownPct || 0).toFixed(2)}%`, cls: '' },
+    { lbl: 'Open now', val: kind === 'carry' ? `${Number(b.openCarryLegs || 0)} legs / ${Number(b.openWaTrades || 0)} trades` : String(Number(b.openCount || 0)), cls: '' },
+    { lbl: 'Closed trades', val: String(Number(kind === 'carry' ? (b.closedWaTrades || 0) : (b.closedCount || 0))), cls: '' }
+  ];
+  if (kind !== 'carry') {
+    stats.push({ lbl: 'Win rate', val: b.winRatePct != null ? `${Number(b.winRatePct).toFixed(1)}%` : '—', cls: '' });
+    stats.push({ lbl: 'Profit factor', val: b.profitFactor != null ? Number(b.profitFactor).toFixed(2) : '—', cls: '' });
+  } else {
+    stats.push({ lbl: 'Funding earned', val: `$${Number(b.fundingPnlUsd || 0).toFixed(2)}`, cls: Number(b.fundingPnlUsd || 0) >= 0 ? 'pos' : 'neg' });
+    stats.push({ lbl: 'Rebalances', val: String(Number(b.rebalances || 0)), cls: '' });
+  }
+  if (kind === 'vanilla' && id !== 'VANILLA_MIRROR_BLIND') {
+    const sv = Number(b.netSavedPct || 0);
+    stats.push({ lbl: 'Saved vs blind', val: `${sv >= 0 ? '+' : ''}${sv.toFixed(2)}%`, cls: sv > 0 ? 'pos' : sv < 0 ? 'neg' : '' });
+    stats.push({ lbl: 'ML cuts', val: `${Number(b.machineExits || 0)} (${b.savedCount || 0} saved / ${b.cutWinnerCount || 0} early)`, cls: '' });
+  }
+  if (kind === 'core25' && b.m5Exits != null) {
+    stats.push({ lbl: 'Early flip exits', val: String(Number(b.m5Exits || 0)), cls: '' });
+  }
+  if (kind === 'beast' && b.skippedByWeather != null) {
+    stats.push({ lbl: 'Paused by weather', val: String(Number(b.skippedByWeather || 0)), cls: '' });
+  }
+  if (kind === 'long3043') {
+    const hEq = Number(b.honestEquity040 ?? eq);
+    const hRoi = Number(b.honestRoi040Pct ?? 0);
+    stats.push({ lbl: 'Honest 0.40% bal', val: `$${hEq.toFixed(2)} (${hRoi >= 0 ? '+' : ''}${hRoi.toFixed(2)}%)`, cls: hRoi > 0 ? 'pos' : hRoi < 0 ? 'neg' : '' });
+    stats.push({ lbl: 'Cliff deferred', val: `${Number(b.cliffDeferrals || 0)} (${Number(b.cliffFilled || 0)} filled)`, cls: '' });
+    stats.push({ lbl: 'ML cuts / brain', val: `${Number(b.mlExits || 0)} · ${b.brainSource || 'warming'}`, cls: '' });
+    if (b.skippedByFng) stats.push({ lbl: 'FNG<40 skipped', val: String(Number(b.skippedByFng || 0)), cls: '' });
+  }
+  if (kind === 'slss') {
+    const hEq = Number(b.honestEquity040 ?? eq);
+    stats.push({ lbl: 'Honest 0.40% bal', val: `$${hEq.toFixed(2)}`, cls: hEq > 1000 ? 'pos' : hEq < 1000 ? 'neg' : '' });
+    stats.push({ lbl: 'Limits filled/exp', val: `${Number(b.filledLimits || 0)} / ${Number(b.expiredLimits || 0)}`, cls: '' });
+  }
+  if (kind === 'v6b') {
+    stats.push({ lbl: 'Mode', val: `${b.mode || 'PAPER_SANDBOX'} (${b.LIVE_TRADING ? 'LIVE' : 'SAFE'})`, cls: b.LIVE_TRADING ? 'neg' : 'pos' });
+    stats.push({ lbl: 'BTC Regime', val: b.regime || 'CALM', cls: b.regime === 'FLUSH' ? 'pos' : '' });
+    stats.push({ lbl: 'Rolling RT Friction', val: `${Number(b.rollingRtFrictionBps ?? 0).toFixed(1)} bp`, cls: Number(b.rollingRtFrictionBps ?? 0) > 65 ? 'neg' : '' });
+    stats.push({ lbl: 'Warmup', val: `${b.warmedUp ? 'READY' : 'WARMING'} (${Number(b.warmedSymbolsCount || 0)} syms)`, cls: b.warmedUp ? 'pos' : '' });
+    stats.push({ lbl: 'Model', val: String(b.modelMeta?.month || b.modelMeta?.key || 'latest_live'), cls: '' });
+    stats.push({ lbl: 'Circuit Breaker', val: b.circuitBreakerTripped ? `TRIPPED (${b.circuitBreakerReason || 'friction'})` : 'OK', cls: b.circuitBreakerTripped ? 'neg' : 'pos' });
+  }
+  if (kind === 'm15veto') {
+    const cmp = latestALabSnap.m15VetoLab?.comparison || {};
+    const lg = cmp.lastGate;
+    stats.push({ lbl: 'Gross exposure', val: `$${Number(b.openNotionalUsd || 0).toFixed(0)} (${Number(b.grossExposurePct || 0).toFixed(1)}%)`, cls: '' });
+    stats.push({ lbl: 'Last breadth', val: lg ? (lg.valid ? `${Number(lg.flushBreadthPct).toFixed(2)}% (${lg.activeCount})` : `No veto: ${lg.reason}`) : 'Waiting scan', cls: lg?.vetoActive ? 'neg' : '' });
+    if (id === 'M15_WA_VETO30') {
+      const dUsd = Number(cmp.deltaEquityUsd || 0);
+      stats.push({ lbl: 'Delta vs ctrl', val: `${fmtUsdSigned(dUsd)} (${Number(cmp.exposureDiffPct || 0) >= 0 ? '+' : ''}${Number(cmp.exposureDiffPct || 0).toFixed(1)}% exp)`, cls: dUsd > 0 ? 'pos' : dUsd < 0 ? 'neg' : '' });
+      stats.push({ lbl: 'Vetoed entries', val: `${Number(b.vetoedEntries || 0)} (${Number(b.vetoedCtrlMatched || 0)} matched ctrl)`, cls: '' });
+      stats.push({ lbl: 'Invalid no-veto', val: `${Number(b.noVetoInvalidBreadthScans || 0)} scans / ${Number(b.noVetoInvalidShortCandidates || 0)} shorts`, cls: '' });
+    }
+  }
+  if (kind === 'dn') {
+    stats.push({ lbl: 'B200 / B365 bal', val: `$${Number(b.equityB200 || 10000).toFixed(0)} / $${Number(b.equityB365 || 10000).toFixed(0)}`, cls: '' });
+    stats.push({ lbl: 'Maker B100 bal', val: `$${Number(b.equityMakerB100 || 10000).toFixed(2)}`, cls: Number(b.equityMakerB100 || 10000) >= 10000 ? 'pos' : 'neg' });
+    stats.push({ lbl: 'Funding / borrow', val: `$${Number(b.fundingPnlUsd || 0).toFixed(2)} / -$${Number(b.borrowB100Usd || 0).toFixed(2)}`, cls: '' });
+  }
+  if (kind === 'reborn' && (b.monV2Exits || b.mlExits || b.softSlExits)) {
+    stats.push({ lbl: 'ML / safety exits', val: String(Number(b.monV2Exits || 0) + Number(b.mlExits || 0) + Number(b.softSlExits || 0)), cls: '' });
+  }
+
+  // Open positions section
+  let openHtml = '';
+  if (kind === 'carry') {
+    const legs = b.activeLegs || [];
+    openHtml = legs.length
+      ? `<div class="table-wrap"><table><thead><tr><th>Coin</th><th>Side</th><th class="num">Weight</th><th class="num">Entry</th><th class="num">Live</th></tr></thead><tbody>${
+        legs.map((l) => `<tr><td><strong>${escHtml(l.sym)}</strong> <span class="sub-val">slot ${Number(l.slot) + 1}</span></td><td><span class="badge ${l.side === 'SHORT' ? 'badge-rose' : 'badge-emerald'}">${escHtml(l.side)}</span></td><td class="num">${Number(l.weightPct || 0).toFixed(2)}%</td><td class="num">${l.entryPrice > 0 ? fmtPrice(l.entryPrice) : '—'}</td><td class="num">${l.livePrice > 0 ? fmtPrice(l.livePrice) : '—'}</td></tr>`).join('')
+      }</tbody></table></div>`
+      : `<div class="alab-detail-empty">No open carry legs yet — waiting for the next 8-hour UTC rebalance.</div>`;
+  } else if (kind === 'dn') {
+    const ops = b.openPositions || [];
+    openHtml = ops.length
+      ? `<div class="table-wrap"><table><thead><tr><th>Coin</th><th class="num">Basis0 / r8h</th><th class="num">SpSpr</th><th class="num">Fund $</th><th class="num">Live B%</th><th class="num">MaxSp+</th></tr></thead><tbody>${
+        ops.map((p) => `<tr><td><strong>${escHtml(p.sym)}</strong><div class="sub-val">${escHtml(p.fillSource || 'bookTicker')} · ${Number(p.holdHours || 0).toFixed(1)}h</div></td><td class="num">${Number(p.entryBasis0Pct || 0).toFixed(2)}% / ${Number(p.entryR8hBps || 0).toFixed(0)}bp</td><td class="num">${Number(p.entrySpotSpreadBps || 0).toFixed(1)}bp</td><td class="num pos">$${Number(p.fundingPnlUsd || 0).toFixed(2)}</td><td class="num">${Number(p.lastBasisPnlPct || 0).toFixed(2)}%</td><td class="num">+${Number(p.maxSpotUpPct || 0).toFixed(1)}%</td></tr>`).join('')
+      }</tbody></table></div>`
+      : `<div class="alab-detail-empty">No open DN legs right now. Waiting for MARGIN coin with r8h &amp; basis0 &le; -1.0%.</div>`;
+  } else {
+    const opens = b.openTrades || [];
+    openHtml = opens.length
+      ? `<div class="table-wrap"><table><thead><tr><th>Coin</th><th>Side / signal</th><th class="num">Entry</th><th class="num">Live</th><th class="num">Open PnL</th><th>Status</th></tr></thead><tbody>${
+        opens.map((t) => {
+          const ep = Number(t.entryPrice || 0);
+          const lp = Number(t.lastPrice || t.livePrice || ep);
+          const isS = String(t.direction || t.side || '').toUpperCase() === 'SHORT';
+          const rawPct = t.unrealizedPnlPct ?? t.unrealizedPct ?? (ep > 0 ? (((isS ? (ep - lp) : (lp - ep)) / ep) * 100) : 0);
+          const pct = Number(rawPct || 0);
+          const pCls = pct > 0 ? 'pos' : pct < 0 ? 'neg' : '';
+          const statusBits = [];
+          if (t.healthStatus) statusBits.push(String(t.healthStatus).replace(/_/g, ' '));
+          if (t.lastMonProb != null) statusBits.push(`${Math.round(Number(t.lastMonProb) * 100)}% stop risk`);
+          if (t.tp1Filled) statusBits.push('TP1 filled');
+          if (!statusBits.length) statusBits.push(t.entryTime ? `Opened ${new Date(t.entryTime).toLocaleTimeString()}` : 'Open');
+          return `<tr><td><strong>${escHtml(t.symbol || t.sym || '—')}</strong></td><td><span class="badge ${isS ? 'badge-rose' : 'badge-emerald'}">${escHtml(t.direction || t.side || '—')}</span><div class="sub-val">${escHtml(String(t.state || t.signal || '').replace(/_/g, ' '))}</div></td><td class="num">${ep > 0 ? fmtPrice(ep) : '—'}</td><td class="num">${lp > 0 ? fmtPrice(lp) : '—'}</td><td class="num ${pCls}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</td><td class="sub-val">${escHtml(statusBits.join(' · '))}</td></tr>`;
+        }).join('')
+      }</tbody></table></div>`
+      : `<div class="alab-detail-empty">No open positions right now. This wallet is waiting for a trade setup that matches its rules.</div>`;
+  }
+
+  // Pending limits section (if any)
+  const pends = b.pendingLimits || [];
+  const pendHtml = pends.length
+    ? `<div class="alab-detail-section"><h4>Waiting limit orders (${pends.length})</h4><div class="table-wrap"><table><thead><tr><th>Coin</th><th>Side</th><th class="num">Target price</th><th>Expires</th></tr></thead><tbody>${
+      pends.map((p) => `<tr><td><strong>${escHtml(p.symbol || '—')}</strong></td><td>${escHtml(p.direction || '—')}</td><td class="num">${p.limitPrice > 0 ? fmtPrice(p.limitPrice) : '—'}</td><td class="sub-val">${p.expiresAtMs ? new Date(p.expiresAtMs).toLocaleTimeString() : '—'}</td></tr>`).join('')
+    }</tbody></table></div></div>`
+    : '';
+
+  // Closed trades / recent events section
+  let closedHtml = '';
+  if (kind === 'carry') {
+    const evs = b.recentEvents || [];
+    closedHtml = evs.length
+      ? `<div class="table-wrap"><table><thead><tr><th>Time</th><th>Event</th></tr></thead><tbody>${
+        evs.map((ev) => `<tr><td class="sub-val">${ev.time ? new Date(ev.time).toLocaleString() : '—'}</td><td>${escHtml(ev.msg || ev.message || JSON.stringify(ev))}</td></tr>`).join('')
+      }</tbody></table></div>`
+      : `<div class="alab-detail-empty">No rebalance events recorded yet.</div>`;
+  } else if (kind === 'dn') {
+    const cls = b.recentClosed || [];
+    closedHtml = cls.length
+      ? `<div class="table-wrap"><table><thead><tr><th>Coin</th><th>Why</th><th class="num">Fund / Bor / Fee</th><th class="num">B100 Net</th><th class="num">B200 / B365</th></tr></thead><tbody>${
+        cls.map((t) => {
+          const v = Number(t.netB100Usd || 0);
+          return `<tr><td><strong>${escHtml(t.sym)}</strong><div class="sub-val">${Number(t.holdHours || 0).toFixed(1)}h · L2:${t.l2Slip1kBps ?? '—'}bp</div></td><td>${escHtml(t.reason || '—')}</td><td class="num sub-val">$${Number(t.fundingPnlUsd || 0).toFixed(2)} / -$${Number(t.bor100Usd || 0).toFixed(2)} / -$${Number(t.feeRtUsd || 0).toFixed(2)}</td><td class="num ${v >= 0 ? 'pos' : 'neg'}">${fmtUsdSigned(v)}</td><td class="num sub-val">${fmtUsdSigned(Number(t.netB200Usd || 0))} / ${fmtUsdSigned(Number(t.netB365Usd || 0))}</td></tr>`;
+        }).join('')
+      }</tbody></table></div>`
+      : `<div class="alab-detail-empty">No closed DN trades yet.</div>`;
+    const cands = latestALabSnap.dnBasisCarry?.lastCandidates || [];
+    if (cands.length) {
+      closedHtml += `<div class="alab-detail-section" style="margin-top:12px"><h4>Live DN candidates (top negative-funding margin coins)</h4><div class="table-wrap"><table><thead><tr><th>Coin</th><th class="num">r8h</th><th class="num">Basis0</th><th class="num">SpSpr</th><th class="num">pQv24</th><th>Status</th></tr></thead><tbody>${
+        cands.map((c) => `<tr><td><strong>${escHtml(c.sym)}</strong> <span class="sub-val">${c.ivH}h</span></td><td class="num">${Number(c.r8hBps).toFixed(1)}bp</td><td class="num">${Number(c.basis0Pct).toFixed(2)}%</td><td class="num">${Number(c.spotSpreadBps).toFixed(1)}bp</td><td class="num">$${Number(c.perpQv24M).toFixed(1)}M</td><td class="sub-val">${c.eligibleSp20 ? 'PASS SP20' : c.eligibleN50 ? 'PASS N50' : 'WATCH'}</td></tr>`).join('')
+      }</tbody></table></div></div>`;
+    }
+  } else {
+    const cls = b.recentClosed || b.recentClosedTrades || [];
+    closedHtml = cls.length
+      ? `<div class="table-wrap"><table><thead><tr><th>Coin</th><th>Side</th><th>Why it closed</th><th class="num">Result</th><th class="num">Closed</th></tr></thead><tbody>${
+        cls.map((t) => {
+          const pnl = Number(t.netPnlPct ?? t.pnlPct ?? 0);
+          const usd = t.netPnlUsd ?? t.pnlUsd;
+          const pCls = pnl > 0 ? 'pos' : pnl < 0 ? 'neg' : '';
+          const vsBlind = t.savedVsBlindPct != null ? `<div class="sub-val">vs blind: ${t.savedVsBlindPct >= 0 ? '+' : ''}${Number(t.savedVsBlindPct).toFixed(2)}%</div>` : '';
+          return `<tr><td><strong>${escHtml(t.symbol || '—')}</strong></td><td>${escHtml(t.direction || '—')}</td><td>${escHtml(exitReasonPlain(t.exitReason))}${vsBlind}</td><td class="num ${pCls}">${pnl >= 0 ? '+' : ''}${pnl.toFixed(2)}%${usd != null ? `<div class="sub-val">${fmtUsdSigned(Number(usd))}</div>` : ''}</td><td class="sub-val num">${t.exitTime ? new Date(t.exitTime).toLocaleDateString() : '—'}</td></tr>`;
+        }).join('')
+      }</tbody></table></div>`
+      : `<div class="alab-detail-empty">No closed trades yet. Once a position hits a target, stop loss, ML cut, or time limit, it will appear here.</div>`;
+  }
+
+  let extraHtml = '';
+  if (kind === 'm15veto' && id === 'M15_WA_VETO30') {
+    const vEvs = b.recentVetoEvents || [];
+    const iEvs = b.recentInvalidBreadthEvents || [];
+    extraHtml = `<div class="alab-detail-section"><h4>Recent vetoed short entries (${Number(b.vetoedEntries || 0)} unique / ${Number(b.vetoedSignalTicks || 0)} ticks)</h4>${
+      vEvs.length
+        ? `<div class="table-wrap"><table><thead><tr><th>Time</th><th>Coin</th><th>Signal</th><th class="num">M15 %</th><th>Ctrl opened?</th></tr></thead><tbody>${
+          vEvs.map((v) => `<tr><td class="sub-val">${v.iso ? new Date(v.iso).toLocaleTimeString() : '—'}</td><td><strong>${escHtml(v.symbol)}</strong></td><td>${escHtml(String(v.state || '').replace(/_/g, ' '))}</td><td class="num">${Number(v.flushBreadthPct || 0).toFixed(2)}%</td><td>${v.matchedCtrlOpen ? '<span class="badge badge-rose">Yes</span>' : 'No'}</td></tr>`).join('')
+        }</tbody></table></div>`
+        : `<div class="alab-detail-empty">No short entries vetoed yet (requires complete fresh 5/5 perp venues and -15% breadth &ge; 30%).</div>`
+    }</div><div class="alab-detail-section"><h4>Invalid-breadth no-veto log (${Number(b.noVetoInvalidBreadthScans || 0)} scans)</h4>${
+      iEvs.length
+        ? `<div class="table-wrap"><table><thead><tr><th>Time</th><th>Reason</th><th class="num">Shorts passed</th><th>Missing</th></tr></thead><tbody>${
+          iEvs.map((ev) => `<tr><td class="sub-val">${ev.iso ? new Date(ev.iso).toLocaleTimeString() : '—'}</td><td>${escHtml(ev.reason || '—')}</td><td class="num">${Number(ev.shortCandidatesNotVetoed || 0)}</td><td class="sub-val">${escHtml((ev.missingVenues || []).join(', ') || '—')}</td></tr>`).join('')
+        }</tbody></table></div>`
+        : `<div class="alab-detail-empty">No invalid-breadth scans logged yet.</div>`
+    }</div>`;
+  }
+
+  $('aLabDetailBody').innerHTML = `
+    <div>
+      <p class="alab-detail-note">${escHtml(explainALabBook(kind, b))}</p>
+      <p class="alab-detail-rule">Rules: ${escHtml(b.rules || '—')}</p>
+    </div>
+    <div class="alab-detail-stats">${stats.map((s) => `<div class="alab-stat"><div class="alab-stat-lbl">${escHtml(s.lbl)}</div><div class="alab-stat-val ${s.cls}">${escHtml(s.val)}</div></div>`).join('')}</div>
+    <div class="alab-detail-section"><h4>Open positions right now</h4>${openHtml}</div>
+    ${pendHtml}
+    <div class="alab-detail-section"><h4>${kind === 'carry' ? 'Recent activity' : 'Recent closed trades'}</h4>${closedHtml}</div>
+    ${extraHtml}
+  `;
+}
+
+$('aLabDetailCloseBtn')?.addEventListener('click', closeALabDetailModal);
+$('aLabDetailModal')?.addEventListener('click', (e) => {
+  if (e.target === $('aLabDetailModal')) closeALabDetailModal();
+});
+
+let beastDiaryOpen = false;
+$('beastLogToggleBtn')?.addEventListener('click', () => {
+  beastDiaryOpen = !beastDiaryOpen;
+  $('beastDiaryBody')?.classList.toggle('hidden', !beastDiaryOpen);
+  const btn = $('beastLogToggleBtn');
+  if (btn) {
+    btn.textContent = beastDiaryOpen ? 'Hide diary' : 'Show diary';
+    btn.setAttribute('aria-expanded', String(beastDiaryOpen));
+  }
+});
+
 $('aLabToggleBtn')?.addEventListener('click', () => {
   aLabExpanded = !aLabExpanded;
   const body = $('aLabBody');
   const btn = $('aLabToggleBtn');
   if (body) body.classList.toggle('hidden', !aLabExpanded);
   if (btn) {
-    btn.textContent = aLabExpanded ? 'Hide books' : 'Show 26 books';
+    btn.textContent = aLabExpanded ? 'Hide books' : `Show ${aLabTotalBooks || 40} books`;
     btn.setAttribute('aria-expanded', String(aLabExpanded));
   }
 });
@@ -3695,8 +4204,8 @@ function renderALabCard() {
         ? `Lagged-σ ±4σ SPRT: ${sp.status} (${sp.nDays || 0}d, bounds [${sp.lowerBound}, +${sp.upperBound}]${sp.annualizedSr != null ? `, SR ${sp.annualizedSr}` : ''}) · WSR E-Process: ${ep.value ?? 1}× / ${ep.thresh ?? 20}× (${ep.status || 'WARMING_UP'})`
         : 'Sequential test warming up';
       const liqCls = Number(b.liquidations || 0) > 0 ? 'neg' : '';
-      return `<tr>`
-        + `<td title="${String(b.rules || '').replace(/"/g, '&quot;')}"><strong>${b.label}</strong></td>`
+      return `<tr data-alab-kind="reborn" data-alab-id="${escHtml(b.id)}" tabindex="0" role="button" aria-label="View details for ${escHtml(b.label)}">`
+        + `<td title="Click for details · ${String(b.rules || '').replace(/"/g, '&quot;')}"><strong>${b.label}</strong></td>`
         + `<td class="sub-val">${cfgParts.join(' · ')}</td>`
         + `<td class="num">$${eq.toFixed(2)}</td>`
         + `<td class="num ${roiCls}">${roi >= 0 ? '+' : ''}${roi.toFixed(2)}%</td>`
@@ -3728,8 +4237,8 @@ function renderALabCard() {
       const sprtTxt = cb.leakCount > 0 ? `LEAK ${cb.leakCount}` : `next ${nextIso}`;
       const sprtCls = cb.leakCount > 0 ? 'neg' : 'sub-val';
       const openTxt = `${Number(cb.openCarryLegs || 0)}L / ${Number(cb.openWaTrades || 0)}W`;
-      return `<tr>`
-        + `<td title="${String(cb.rules || '').replace(/"/g, '&quot;')}"><strong>${cb.label}</strong></td>`
+      return `<tr data-alab-kind="carry" data-alab-id="${escHtml(cb.id)}" tabindex="0" role="button" aria-label="View details for ${escHtml(cb.label)}">`
+        + `<td title="Click for details · ${String(cb.rules || '').replace(/"/g, '&quot;')}"><strong>${cb.label}</strong></td>`
         + `<td class="sub-val">${cfgParts.join(' · ')}</td>`
         + `<td class="num">$${eq.toFixed(2)}</td>`
         + `<td class="num ${roiCls}">${roi >= 0 ? '+' : ''}${roi.toFixed(2)}%</td>`
@@ -3742,7 +4251,264 @@ function renderALabCard() {
         + `<td class="num">${Number(cb.longKills || 0)}</td>`
         + `</tr>`;
     }).join('');
-    tb.innerHTML = existingRows + carryRows;
+    const core25Books = latestALabSnap.core25?.books ? Object.values(latestALabSnap.core25.books) : [];
+    const core25Rows = core25Books.map((b) => {
+      const eq = Number(b.equity ?? 1000);
+      const roi = Number(b.roiPct ?? 0);
+      const roiCls = roi > 0 ? 'pos' : roi < 0 ? 'neg' : '';
+      const openTxt = b.pendingCount > 0 ? `${b.openCount} (${b.pendingCount}L)` : String(Number(b.openCount || 0));
+      const wrTxt = b.winRatePct != null ? `${Number(b.winRatePct).toFixed(1)}%` : '—';
+      const pfTxt = b.profitFactor != null ? Number(b.profitFactor).toFixed(2) : '—';
+      const statusTxt = b.observer
+        ? `ML ${Number(latestALabSnap.core25?.mlBrain?.readyCount || 0)}/25`
+        : (b.limitFilled || b.limitExpired ? `${b.limitFilled}F/${b.limitExpired}X` : '1m parity');
+      const openSyms = (b.openTrades || []).map((t) => `${t.symbol} ${t.direction}`).join(', ');
+      return `<tr data-alab-kind="core25" data-alab-id="${escHtml(b.id)}" tabindex="0" role="button" aria-label="View details for ${escHtml(b.label)}">`
+        + `<td title="Click for details · ${String(b.rules || '').replace(/"/g, '&quot;')}${openSyms ? ` · Open: ${openSyms}` : ''}"><strong>${b.label}</strong></td>`
+        + `<td class="sub-val">${b.rules}</td>`
+        + `<td class="num">$${eq.toFixed(2)}</td>`
+        + `<td class="num ${roiCls}">${roi >= 0 ? '+' : ''}${roi.toFixed(2)}%</td>`
+        + `<td class="num">${Number(b.maxDrawdownPct || 0).toFixed(2)}%</td>`
+        + `<td class="num">${openTxt}</td>`
+        + `<td class="num">${Number(b.closedCount || 0)}</td>`
+        + `<td class="num">${wrTxt}</td>`
+        + `<td class="num">${pfTxt}</td>`
+        + `<td class="num sub-val">${statusTxt}</td>`
+        + `<td class="num">${Number(b.m5Exits || 0)}</td>`
+        + `</tr>`;
+    }).join('');
+    const vanillaMlBooks = latestALabSnap.vanillaMl?.books ? Object.values(latestALabSnap.vanillaMl.books) : [];
+    const vanillaMlRows = vanillaMlBooks.map((b) => {
+      const eq = Number(b.equity ?? 1000);
+      const roi = Number(b.roiPct ?? 0);
+      const roiCls = roi > 0 ? 'pos' : roi < 0 ? 'neg' : '';
+      const wrTxt = b.winRatePct != null ? `${Number(b.winRatePct).toFixed(1)}%` : '—';
+      const pfTxt = b.profitFactor != null ? Number(b.profitFactor).toFixed(2) : '—';
+      const savedTxt = b.id === 'VANILLA_MIRROR_BLIND'
+        ? `ML ${Number(latestALabSnap.vanillaMl?.mlBrain?.readyCount || 0)}/25`
+        : `${b.netSavedPct >= 0 ? '+' : ''}${Number(b.netSavedPct || 0).toFixed(1)}% (${b.savedCount}S/${b.cutWinnerCount}C)`;
+      const savedCls = b.id === 'VANILLA_MIRROR_BLIND' ? 'sub-val' : (b.netSavedPct > 0 ? 'pos' : b.netSavedPct < 0 ? 'neg' : 'sub-val');
+      const openDetails = (b.openTrades || []).map((t) => `${t.symbol} ${t.direction}${t.lastMonProb != null ? ` pSL=${(t.lastMonProb * 100).toFixed(0)}%` : ''}`).join(', ');
+      return `<tr data-alab-kind="vanilla" data-alab-id="${escHtml(b.id)}" tabindex="0" role="button" aria-label="View details for ${escHtml(b.label)}">`
+        + `<td title="Click for details · ${String(b.rules || '').replace(/"/g, '&quot;')}${openDetails ? ` · Open: ${openDetails}` : ''}"><strong>${b.label}</strong></td>`
+        + `<td class="sub-val">${b.rules}</td>`
+        + `<td class="num">$${eq.toFixed(2)}</td>`
+        + `<td class="num ${roiCls}">${roi >= 0 ? '+' : ''}${roi.toFixed(2)}%</td>`
+        + `<td class="num">${Number(b.maxDrawdownPct || 0).toFixed(2)}%</td>`
+        + `<td class="num">${Number(b.openCount || 0)}</td>`
+        + `<td class="num">${Number(b.closedCount || 0)}</td>`
+        + `<td class="num">${wrTxt}</td>`
+        + `<td class="num">${pfTxt}</td>`
+        + `<td class="num ${savedCls}">${savedTxt}</td>`
+        + `<td class="num">${Number(b.machineExits || 0)}</td>`
+        + `</tr>`;
+    }).join('');
+    const beastBooks = latestALabSnap.beast?.books ? Object.values(latestALabSnap.beast.books) : [];
+    const beastRows = beastBooks.map((b) => {
+      const eq = Number(b.equity ?? 1000);
+      const roi = Number(b.roiPct ?? 0);
+      const roiCls = roi > 0 ? 'pos' : roi < 0 ? 'neg' : '';
+      const wrTxt = b.winRatePct != null ? `${Number(b.winRatePct).toFixed(1)}%` : '—';
+      const pfTxt = b.profitFactor != null ? Number(b.profitFactor).toFixed(2) : '—';
+      const wObj = latestALabSnap.beast?.weather;
+      const wShort = wObj?.weather || 'WAIT';
+      const allow = !wObj ? false : (b.mode === 'MACRO_LIQ'
+        ? ((wObj.metrics?.stablesChg30dPct ?? 0) <= 2 && (wObj.metrics?.dvolChg5 ?? 0) <= 3)
+        : (b.mode === 'SIMPLE_3' ? Boolean(wObj.simpleShortAllowed) : Boolean(wObj.shortAllowed)));
+      const statusTxt = !wObj ? 'warming' : (allow ? `${wShort} ON` : `${wShort} OFF`);
+      const statusCls = allow ? 'pos' : 'sub-val';
+      return `<tr data-alab-kind="beast" data-alab-id="${escHtml(b.id)}" tabindex="0" role="button" aria-label="View details for ${escHtml(b.label)}">`
+        + `<td title="Click for details · ${String(b.rules || '').replace(/"/g, '&quot;')}"><strong>${b.label}</strong></td>`
+        + `<td class="sub-val">${b.rules}</td>`
+        + `<td class="num">$${eq.toFixed(2)}</td>`
+        + `<td class="num ${roiCls}">${roi >= 0 ? '+' : ''}${roi.toFixed(2)}%</td>`
+        + `<td class="num">${Number(b.maxDrawdownPct || 0).toFixed(2)}%</td>`
+        + `<td class="num">${Number(b.openCount || 0)}</td>`
+        + `<td class="num">${Number(b.closedCount || 0)}</td>`
+        + `<td class="num">${wrTxt}</td>`
+        + `<td class="num">${pfTxt}</td>`
+        + `<td class="num ${statusCls}">${statusTxt}</td>`
+        + `<td class="num">${Number(b.skippedByWeather || 0)}</td>`
+        + `</tr>`;
+    }).join('');
+    const long3043Books = latestALabSnap.longLab3043?.books ? Object.values(latestALabSnap.longLab3043.books) : [];
+    const long3043Rows = long3043Books.map((b) => {
+      const eq = Number(b.equity ?? 1000);
+      const roi = Number(b.roiPct ?? 0);
+      const hEq = Number(b.honestEquity040 ?? eq);
+      const roiCls = roi > 0 ? 'pos' : roi < 0 ? 'neg' : '';
+      const hCls = hEq > 1000 ? 'pos' : hEq < 1000 ? 'neg' : 'sub-val';
+      const wrTxt = b.winRatePct != null ? `${Number(b.winRatePct).toFixed(1)}%` : '—';
+      const pfTxt = b.profitFactor != null ? Number(b.profitFactor).toFixed(2) : '—';
+      const openTxt = b.pendingCliffCount > 0 ? `${Number(b.openCount || 0)} (${b.pendingCliffCount}C)` : String(Number(b.openCount || 0));
+      const fngTag = latestALabSnap.longLab3043?.lastFng != null ? ` · FNG ${latestALabSnap.longLab3043.lastFng}` : '';
+      return `<tr data-alab-kind="long3043" data-alab-id="${escHtml(b.id)}" tabindex="0" role="button" aria-label="View details for ${escHtml(b.label)}">`
+        + `<td title="Click for details · ${String(b.rules || '').replace(/"/g, '&quot;')}${fngTag}"><strong>${b.label}</strong></td>`
+        + `<td class="sub-val">${b.rules}</td>`
+        + `<td class="num">$${eq.toFixed(2)}</td>`
+        + `<td class="num ${roiCls}">${roi >= 0 ? '+' : ''}${roi.toFixed(2)}%</td>`
+        + `<td class="num">${Number(b.maxDrawdownPct || 0).toFixed(2)}%</td>`
+        + `<td class="num">${openTxt}</td>`
+        + `<td class="num">${Number(b.closedCount || 0)}</td>`
+        + `<td class="num">${wrTxt}</td>`
+        + `<td class="num">${pfTxt}</td>`
+        + `<td class="num ${hCls}" title="Honest 0.40% RT + 2.0% SL overshoot equity">0.40: $${hEq.toFixed(0)}</td>`
+        + `<td class="num">${Number(b.mlExits || 0)}</td>`
+        + `</tr>`;
+    }).join('');
+    const dnBooks = latestALabSnap.dnBasisCarry?.books ? Object.values(latestALabSnap.dnBasisCarry.books) : [];
+    const dnRows = dnBooks.map((b) => {
+      const eq = Number(b.equity ?? 10000);
+      const roi = Number(b.roiPct ?? 0);
+      const roiCls = roi > 0 ? 'pos' : roi < 0 ? 'neg' : '';
+      const wrTxt = b.winRatePct != null ? `${Number(b.winRatePct).toFixed(1)}%` : '—';
+      const pfTxt = b.profitFactor != null ? Number(b.profitFactor).toFixed(2) : '—';
+      return `<tr data-alab-kind="dn" data-alab-id="${escHtml(b.id)}" tabindex="0" role="button" aria-label="View details for ${escHtml(b.label)}">`
+        + `<td title="Click for details · ${String(b.rules || '').replace(/"/g, '&quot;')}"><strong>${b.label}</strong></td>`
+        + `<td class="sub-val">${b.rules}</td>`
+        + `<td class="num">$${eq.toFixed(2)}</td>`
+        + `<td class="num ${roiCls}">${roi >= 0 ? '+' : ''}${roi.toFixed(2)}%</td>`
+        + `<td class="num">${Number(b.maxDrawdownPct || 0).toFixed(2)}%</td>`
+        + `<td class="num">${Number(b.openCount || 0)}</td>`
+        + `<td class="num">${Number(b.closedCount || 0)}</td>`
+        + `<td class="num">${wrTxt}</td>`
+        + `<td class="num">${pfTxt}</td>`
+        + `<td class="num sub-val" title="B200 / B365 APR stress equity">B2:${Number(b.equityB200 || 10000).toFixed(0)}</td>`
+        + `<td class="num sub-val" title="Funding earned USD">F:$${Number(b.fundingPnlUsd || 0).toFixed(1)}</td>`
+        + `</tr>`;
+    }).join('');
+    const slssBooks = latestALabSnap.slSsExecLab?.books ? Object.values(latestALabSnap.slSsExecLab.books) : [];
+    const slssRows = slssBooks.map((b) => {
+      const eq = Number(b.equity ?? 1000);
+      const roi = Number(b.roiPct ?? 0);
+      const hEq = Number(b.honestEquity040 ?? eq);
+      const roiCls = roi > 0 ? 'pos' : roi < 0 ? 'neg' : '';
+      const hCls = hEq > 1000 ? 'pos' : hEq < 1000 ? 'neg' : 'sub-val';
+      const wrTxt = b.winRatePct != null ? `${Number(b.winRatePct).toFixed(1)}%` : '—';
+      const pfTxt = b.profitFactor != null ? Number(b.profitFactor).toFixed(2) : '—';
+      const openTxt = b.pendingCount > 0 ? `${Number(b.openCount || 0)} (${b.pendingCount}L)` : String(Number(b.openCount || 0));
+      return `<tr data-alab-kind="slss" data-alab-id="${escHtml(b.id)}" tabindex="0" role="button" aria-label="View details for ${escHtml(b.label)}">`
+        + `<td title="Click for details · ${String(b.rules || '').replace(/"/g, '&quot;')}"><strong>${b.label}</strong></td>`
+        + `<td class="sub-val">${b.rules}</td>`
+        + `<td class="num">$${eq.toFixed(2)}</td>`
+        + `<td class="num ${roiCls}">${roi >= 0 ? '+' : ''}${roi.toFixed(2)}%</td>`
+        + `<td class="num">${Number(b.maxDrawdownPct || 0).toFixed(2)}%</td>`
+        + `<td class="num">${openTxt}</td>`
+        + `<td class="num">${Number(b.closedCount || 0)}</td>`
+        + `<td class="num">${wrTxt}</td>`
+        + `<td class="num">${pfTxt}</td>`
+        + `<td class="num ${hCls}" title="Honest 0.40% RT + 2.0% SL overshoot equity">0.40: $${hEq.toFixed(0)}</td>`
+        + `<td class="num sub-val" title="Filled / expired pullback limits">${Number(b.filledLimits || 0)}/${Number(b.expiredLimits || 0)}</td>`
+        + `</tr>`;
+    }).join('');
+    const v6bBooks = latestALabSnap.v6bLab?.books ? Object.values(latestALabSnap.v6bLab.books) : [];
+    const v6bRows = v6bBooks.map((b) => {
+      const eq = Number(b.equity ?? 1000);
+      const roi = Number(b.roiPct ?? 0);
+      const roiCls = roi > 0 ? 'pos' : roi < 0 ? 'neg' : '';
+      const wrTxt = b.winRatePct != null ? `${Number(b.winRatePct).toFixed(1)}%` : '—';
+      const pfTxt = b.profitFactor != null ? Number(b.profitFactor).toFixed(2) : '—';
+      const openTxt = b.pendingCount > 0 ? `${Number(b.openCount || 0)} (${b.pendingCount}S)` : String(Number(b.openCount || 0));
+      const fric = Number(b.rollingRtFrictionBps ?? 0);
+      const fricCls = b.circuitBreakerTripped || fric > 65 ? 'neg' : 'sub-val';
+      const statusTxt = b.circuitBreakerTripped ? 'TRIPPED' : `${b.regime || 'CALM'} · ${b.warmedUp ? 'RDY' : 'WRM'}`;
+      return `<tr data-alab-kind="v6b" data-alab-id="${escHtml(b.id)}" tabindex="0" role="button" aria-label="View details for ${escHtml(b.label)}">`
+        + `<td title="Click for details · ${escHtml(b.rules || '')}"><strong>${escHtml(b.label)}</strong></td>`
+        + `<td class="sub-val">${escHtml(b.rules || '')}</td>`
+        + `<td class="num">$${eq.toFixed(2)}</td>`
+        + `<td class="num ${roiCls}">${roi >= 0 ? '+' : ''}${roi.toFixed(2)}%</td>`
+        + `<td class="num">${Number(b.maxDrawdownPct || 0).toFixed(2)}%</td>`
+        + `<td class="num">${openTxt}</td>`
+        + `<td class="num">${Number(b.closedCount || 0)}</td>`
+        + `<td class="num">${wrTxt}</td>`
+        + `<td class="num">${pfTxt}</td>`
+        + `<td class="num ${fricCls}" title="Rolling 25-trade RT friction bps">${fric.toFixed(1)} bp</td>`
+        + `<td class="num sub-val" title="BTC regime & warmup status">${escHtml(statusTxt)}</td>`
+        + `</tr>`;
+    }).join('');
+    const m15Lab = latestALabSnap.m15VetoLab;
+    const m15Books = m15Lab?.books ? Object.values(m15Lab.books) : [];
+    const m15Cmp = m15Lab?.comparison || {};
+    const m15Rows = m15Books.map((b) => {
+      const eq = Number(b.equity ?? 1000);
+      const roi = Number(b.roiPct ?? 0);
+      const roiCls = roi > 0 ? 'pos' : roi < 0 ? 'neg' : '';
+      const wrTxt = b.winRatePct != null ? `${Number(b.winRatePct).toFixed(1)}%` : '—';
+      const pfTxt = b.profitFactor != null ? Number(b.profitFactor).toFixed(2) : '—';
+      const isVeto = b.id === 'M15_WA_VETO30';
+      const dUsd = Number(m15Cmp.deltaEquityUsd || 0);
+      const col10 = !m15Lab?.initialized
+        ? 'Waiting'
+        : isVeto
+          ? `Δ ${fmtUsdSigned(dUsd)}`
+          : 'Control';
+      const col10Cls = isVeto && m15Lab?.initialized ? (dUsd > 0 ? 'pos' : dUsd < 0 ? 'neg' : 'sub-val') : 'sub-val';
+      const col11 = isVeto
+        ? `v:${Number(b.vetoedEntries || 0)}/${Number(b.vetoedCtrlMatched || 0)} inv:${Number(b.noVetoInvalidBreadthScans || 0)}`
+        : `exp:${Number(b.grossExposurePct || 0).toFixed(0)}%`;
+      return `<tr data-alab-kind="m15veto" data-alab-id="${escHtml(b.id)}" tabindex="0" role="button" aria-label="View details for ${escHtml(b.label)}">`
+        + `<td title="Click for details · ${escHtml(b.rules || '')}"><strong>${escHtml(b.label)}</strong></td>`
+        + `<td class="sub-val">${escHtml(b.rules || '')}</td>`
+        + `<td class="num">$${eq.toFixed(2)}</td>`
+        + `<td class="num ${roiCls}">${roi >= 0 ? '+' : ''}${roi.toFixed(2)}%</td>`
+        + `<td class="num">${Number(b.maxDrawdownPct || 0).toFixed(2)}%</td>`
+        + `<td class="num">${Number(b.openCount || 0)}</td>`
+        + `<td class="num">${Number(b.closedCount || 0)}</td>`
+        + `<td class="num">${wrTxt}</td>`
+        + `<td class="num">${pfTxt}</td>`
+        + `<td class="num ${col10Cls}" title="Control vs M15 veto equity delta">${escHtml(col10)}</td>`
+        + `<td class="num sub-val" title="Unique vetoed / matched ctrl / invalid-breadth scans (or gross exposure on ctrl)">${escHtml(col11)}</td>`
+        + `</tr>`;
+    }).join('');
+    aLabTotalBooks = rows.length + carryBooks.length + core25Books.length + vanillaMlBooks.length + beastBooks.length + long3043Books.length + dnBooks.length + slssBooks.length + v6bBooks.length + m15Books.length;
+    const togBtn = $('aLabToggleBtn');
+    if (togBtn && !aLabExpanded) togBtn.textContent = `Show ${aLabTotalBooks} books`;
+    tb.innerHTML = existingRows + carryRows + core25Rows + vanillaMlRows + beastRows + long3043Rows + dnRows + slssRows + v6bRows + m15Rows;
+    tb.querySelectorAll('tr[data-alab-id]').forEach((tr) => {
+      const openFn = () => openALabDetailModal(tr.dataset.alabKind, tr.dataset.alabId);
+      tr.addEventListener('click', openFn);
+      tr.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFn(); }
+      });
+    });
+    if (aLabDetailState.open) renderALabDetailModal();
+  }
+  // Render Beast Market Weather traffic-light card
+  const wCard = $('beastWeatherCard');
+  if (wCard && latestALabSnap.beast) {
+    wCard.classList.remove('hidden');
+    const bw = latestALabSnap.beast;
+    const w = bw.weather;
+    const pill = $('beastWeatherPill');
+    const sum = $('beastWeatherSummary');
+    const met = $('beastWeatherMetrics');
+    const diary = $('beastDiaryBody');
+    if (pill) {
+      const lbl = w ? `${w.weather}${w.shortAllowed ? ' · #38 ON' : (w.simpleShortAllowed ? ' · #41 ON (#38 paused)' : ' · Shorts paused')}` : 'Warming up';
+      pill.textContent = lbl;
+      pill.className = `badge ${(w?.shortAllowed || w?.simpleShortAllowed) ? 'badge-emerald' : (w?.weather === 'PANIC' ? 'badge-rose' : 'badge-slate')}`;
+    }
+    if (sum) sum.textContent = w?.summaryPlain || 'First weather refresh runs within ~45 seconds of server start.';
+    if (met && w?.metrics) {
+      const m = w.metrics;
+      const items = [
+        m.btcVs50dPct != null ? `Bitcoin vs 50d avg: <strong>${m.btcVs50dPct >= 0 ? '+' : ''}${m.btcVs50dPct}%</strong>` : '',
+        m.altBear30dPct != null ? `Alts down (30d): <strong>${m.altBear30dPct}%</strong>` : '',
+        m.stablesChg30dPct != null ? `Stablecoins (30d): <strong>${m.stablesChg30dPct >= 0 ? '+' : ''}${m.stablesChg30dPct}%</strong>` : '',
+        m.dvol != null ? `Crypto vol (DVOL): <strong>${m.dvol}</strong>${m.dvolChg5 != null ? ` (${m.dvolChg5 >= 0 ? '+' : ''}${m.dvolChg5} / 5d)` : ''}` : '',
+        m.y10Chg20 != null ? `10Y yield (20d): <strong>${m.y10Chg20 >= 0 ? '+' : ''}${m.y10Chg20}</strong>${bw.tenYearHalfSizeActive ? ' (half-size alert)' : ''}` : '',
+        m.fng != null ? `Fear & Greed: <strong>${m.fng}</strong>` : '',
+        bw.lastCandidatesChecked ? `Scanned: <strong>${bw.lastCandidatesChecked}/${bw.lastUniverseSize || bw.lastCandidatesChecked} coins</strong> (${bw.lastPrefilterPassed || 0} FHI96 triggers)` : '',
+        bw.lastPrefilterPassed ? `Data check: <strong>${bw.dataQualitySummary?.full || 0} full / ${bw.dataQualitySummary?.partial || 0} partial / ${bw.dataQualitySummary?.thin || 0} thin</strong>` : ''
+      ].filter(Boolean);
+      met.innerHTML = items.map((s) => `<span>${s}</span>`).join('');
+    }
+    if (diary) {
+      const logs = bw.decisionLog || [];
+      diary.innerHTML = logs.length
+        ? logs.map((l) => `<div class="beast-diary-row"><span class="beast-diary-time">${l.at ? new Date(l.at).toLocaleTimeString() : '—'}</span><span class="beast-diary-text">${escHtml(l.text || '')}</span></div>`).join('')
+        : `<div>No weather shifts or Beast trades logged yet. Every shift, entry, and exit will appear here automatically.</div>`;
+    }
   }
   const foot = $('aLabFoot');
   if (foot) {
@@ -3763,7 +4529,17 @@ function renderALabCard() {
     if (Number(pro.pendingCancelledMissing || 0) > 0) flags.push(`${pro.pendingCancelledMissing} cxl missing`);
     if (Number(latestALabSnap.lastCapWaitingOi4h || 0) > 0) flags.push(`${latestALabSnap.lastCapWaitingOi4h} wait oi4h`);
     if (Number(latestALabSnap.lastSkippedIlliquid || 0) > 0) flags.push(`${latestALabSnap.lastSkippedIlliquid} <$5M skipped`);
-    foot.textContent = `Isolated from frozen Wallet A, P1, U1, ml_dataset, and Risk engine · Model ${model}${exitMod}${monMod} · ${oiReady}${brSrc}${capMeta}${flags.length ? ` · ${flags.join(', ')}` : ''} · Updated ${upd}`;
+    const c25 = latestALabSnap.core25;
+    const c25Txt = c25?.lastUniverseSize
+      ? ` · CORE25 #30–#34: ${c25.lastUniverseSize} Binance perps (${c25.lastTradFiBlocked} TradFi blocked, fl ${c25.lastFlushRatePct}%, BTC ${c25.lastBtc24hPct >= 0 ? '+' : ''}${c25.lastBtc24hPct}%)`
+      : '';
+    const m15 = latestALabSnap.m15VetoLab;
+    const m15Txt = m15
+      ? (m15.initialized
+          ? ` · M15 pair: Δ${fmtUsdSigned(Number(m15.comparison?.deltaEquityUsd || 0))}, v=${Number(m15.comparison?.vetoedEntries || 0)}(${Number(m15.comparison?.vetoedCtrlMatched || 0)}), inv=${Number(m15.comparison?.noVetoInvalidBreadthScans || 0)} (SL_A/B blocked)`
+          : ' · M15 pair: awaiting first post-restart auto scan (SL_A/B blocked)')
+      : '';
+    foot.textContent = `Isolated from frozen Wallet A, P1, U1, ml_dataset, and Risk engine · Model ${model}${exitMod}${monMod} · ${oiReady}${brSrc}${capMeta}${flags.length ? ` · ${flags.join(', ')}` : ''}${c25Txt}${m15Txt} · Updated ${upd}`;
   }
 }
 
@@ -4354,9 +5130,185 @@ $('tvModalMarket')?.querySelectorAll('[data-market]').forEach((btn) => {
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && tvState.modalOpen) closeTvChartModal();
   if (e.key === 'Escape' && tcState.open) closeTradeChartModal();
+  if (e.key === 'Escape' && aLabDetailState.open) closeALabDetailModal();
 });
 window.addEventListener('resize', () => { if (tcState.open) drawTradeModalCanvas(); });
 
+// === System Diagnostics & Drift Drawer (Port 3045) ===
+let diagDrawerOpen = false;
+
+function diagBadge(status) {
+  const s = String(status || 'OK').toUpperCase();
+  const cls = (s === 'OK' || s === 'IDLE')
+    ? 'diag-badge-ok'
+    : (s === 'WARN' || s === 'DATA_WARN' || s === 'FRICTION_WARN' || s === 'FLEET_STALE')
+      ? 'diag-badge-warn'
+      : 'diag-badge-crit';
+  return `<span class="diag-badge ${cls}">${escHtml(s)}</span>`;
+}
+
+function renderDiagnosticsDrawer(d) {
+  if (!d) return;
+  const pill = $('diagToggleBtn');
+  const banner = $('diagAlertBanner');
+  const bannerTxt = $('diagAlertText');
+  const meta = $('diagUpdatedMeta');
+  const body = $('diagDrawerBody');
+
+  const st = String(d.overallStatus || 'OK');
+  if (pill) {
+    pill.textContent = st === 'OK' ? 'Health: OK' : `Health: ${st} (${d.alertCount || 0})`;
+    pill.className = `btn-secondary diag-pill ${st === 'CRITICAL' ? 'diag-pill-crit' : st === 'WARN' ? 'diag-pill-warn' : 'diag-pill-ok'}`;
+  }
+
+  const topBannerAlerts = (d.alerts || []).filter((a) =>
+    a.severity === 'critical'
+    || a.code === 'WARMUP_BLOCKED'
+    || a.code === 'STALE'
+    || a.code === 'CIRCUIT_BREAKER'
+    || a.code === 'BUCKET_FRICTION_WARN'
+    || a.code === 'FRICTION_CEILING_BREACH'
+  );
+  if (banner && bannerTxt) {
+    if (topBannerAlerts.length > 0) {
+      bannerTxt.textContent = topBannerAlerts.slice(0, 2).map((a) => `[${a.code}] ${a.engine}: ${a.message}`).join('  |  ');
+      banner.classList.remove('hidden');
+    } else {
+      banner.classList.add('hidden');
+    }
+  }
+
+  if (meta) {
+    meta.textContent = `Updated ${d.tsIso ? new Date(d.tsIso).toLocaleTimeString() : '—'} · Overall ${st}`;
+  }
+  if (!body) return;
+
+  const v = d.v6b || {};
+  const feedRows = Object.entries(v.feedStats || {}).map(([venue, fs]) =>
+    `<tr><td>${escHtml(venue)}</td><td>${fs.successes || 0}</td><td class="${fs.http418 ? 'neg' : ''}">${fs.http418 || 0}</td><td class="${fs.http429 ? 'neg' : ''}">${fs.http429 || 0}</td><td>${fs.otherErrors || 0}</td></tr>`
+  ).join('');
+
+  const bd = v.bucketDrift || {};
+  const bucketRows = ['FLUSH_L', 'CALM_L', 'SQ_BLEED'].map((k) => {
+    const b = bd[k] || {};
+    const fric = b.liveFrictionBps != null ? `${b.liveFrictionBps} bp` : '—';
+    const extra = k === 'CALM_L'
+      ? (b.liveStopFillRatePct != null ? `${b.liveStopFillRatePct}% vs ${b.baselineStopFillRatePct}%` : `base ${b.baselineStopFillRatePct || 72}%`)
+      : `BT PF ${b.backtestPf ?? '—'}`;
+    return `<tr><td><strong>${k}</strong></td><td>${diagBadge(b.status)}</td><td>${b.fills || 0}</td><td>${fric} / ${b.ceilingBps} bp</td><td class="sub-val">${escHtml(extra)}</td></tr>`;
+  }).join('');
+
+  const pf = v.portfolioDrift || {};
+  const mcR = pf.monteCarloBounds?.real040 || {};
+  const v7 = d.v7 || null;
+  const v7Pf = v7?.portfolioDrift || {};
+  const v7Bd = v7?.bucketDrift || {};
+  const v7BucketRows = v7 ? ['FLUSH_L', 'SQ_BLEED'].map((k) => {
+    const b = v7Bd[k] || {};
+    const fric = b.liveFrictionBps != null ? `${b.liveFrictionBps} bp` : '—';
+    return `<tr><td><strong>${k}</strong></td><td>${diagBadge(b.status)}</td><td>${b.fills || 0}</td><td>${fric} / ${b.ceilingBps} bp</td><td class="sub-val">BT PF ${b.backtestPf ?? '—'}</td></tr>`;
+  }).join('') : '';
+  const v7CardHtml = v7 ? `
+      <div class="diag-card">
+        <h4>v7-A2 (#58 Sniper) Liveness &amp; Drift ${diagBadge(v7.status)}</h4>
+        <div class="sub-val" style="margin-bottom:6px">
+          Mode: <strong>${escHtml(v7.mode || 'PAPER_SANDBOX')}</strong> (LIVE=${v7.LIVE_TRADING ? 'true' : 'false'}) ·
+          Feed: <strong>${escHtml(v7.activeFeedVenue || '—')}</strong> ·
+          Warmup: <strong>${v7.warmedUp ? 'READY' : 'BLOCKED'} (${v7.warmedSymbolsCount || 0} syms)</strong> ·
+          Bar Age: <strong>${v7.barAgeMinutes != null ? `${v7.barAgeMinutes}m` : '—'}</strong> ·
+          Eq: <strong>$${Number(v7Pf.equityUsd ?? 1000).toFixed(2)}</strong> ·
+          MaxDD: <strong>${Number(v7Pf.liveMaxDrawdownPct || 0).toFixed(2)}%</strong>
+        </div>
+        <table class="diag-table">
+          <thead><tr><th>Bucket</th><th>Status</th><th>Fills</th><th>RT Fric / Ceil</th><th>Baseline</th></tr></thead>
+          <tbody>${v7BucketRows}</tbody>
+        </table>
+      </div>` : '';
+  const inv = d.inv8h || null;
+  const invPf = inv?.portfolioDrift || {};
+  const invB = inv?.bucketDrift?.INV_8H_LIM_0_5ATR || {};
+  const invFric = invB.liveFrictionBps != null ? `${invB.liveFrictionBps} bp` : '—';
+  const invCardHtml = inv ? `
+      <div class="diag-card">
+        <h4>INV_8H (#59 Reversal) Liveness &amp; Drift ${diagBadge(inv.status)}</h4>
+        <div class="sub-val" style="margin-bottom:6px">
+          Mode: <strong>${escHtml(inv.mode || 'PAPER_SANDBOX')}</strong> (LIVE=${inv.LIVE_TRADING ? 'true' : 'false'}) ·
+          Feed: <strong>${escHtml(inv.activeFeedVenue || '—')}</strong> ·
+          Warmup: <strong>${inv.warmedUp ? 'READY' : 'BLOCKED'} (${inv.warmedSymbolsCount || 0} syms)</strong> ·
+          Bar Age: <strong>${inv.barAgeMinutes != null ? `${inv.barAgeMinutes}m` : '—'}</strong> ·
+          Eq: <strong>$${Number(invPf.equityUsd ?? 1000).toFixed(2)}</strong> ·
+          MaxDD: <strong>${Number(invPf.liveMaxDrawdownPct || 0).toFixed(2)}%</strong>
+        </div>
+        <table class="diag-table">
+          <thead><tr><th>Bucket</th><th>Status</th><th>Fills</th><th>RT Fric / Ceil</th><th>Baseline</th></tr></thead>
+          <tbody><tr><td><strong>INV_8H_0.5ATR</strong></td><td>${diagBadge(invB.status)}</td><td>${invB.fills || 0}/${invB.limitsPlaced || 0}</td><td>${invFric} / ${invB.ceilingBps || 427} bp</td><td class="sub-val">BT PF ${invB.backtestPf ?? '3.22'}</td></tr></tbody>
+        </table>
+      </div>` : '';
+  const fleetRows = (d.fleet?.runners || []).slice(0, 18).map((r) =>
+    `<tr><td>${escHtml(r.file.replace('paper_trades_', '').replace('.json', ''))}</td><td>${diagBadge(r.status)}</td><td>${r.ageMinutes != null ? `${r.ageMinutes}m` : '—'}</td><td class="${r.zeroObiCount ? 'neg' : ''}">${r.zeroObiCount || 0}${r.zeroObiMexcCount ? ` (${r.zeroObiMexcCount} MEXC)` : ''}</td></tr>`
+  ).join('');
+
+  body.innerHTML = `
+    <div class="diag-grid">
+      <div class="diag-card">
+        <h4>v6-B (#57) Liveness &amp; Feed Failover ${diagBadge(v.status)}</h4>
+        <div class="sub-val" style="margin-bottom:6px">
+          Mode: <strong>${escHtml(v.mode || 'PAPER_SANDBOX')}</strong> (LIVE=${v.LIVE_TRADING ? 'true' : 'false'}) ·
+          Active Feed: <strong>${escHtml(v.activeFeedVenue || '—')}</strong> ·
+          Warmup: <strong>${v.warmedUp ? 'READY' : 'BLOCKED'} (${v.warmedSymbolsCount || 0} syms)</strong> ·
+          Bar Age: <strong>${v.barAgeMinutes != null ? `${v.barAgeMinutes}m` : '—'}</strong> (limit ${v.staleThresholdMinutes || 16}m)
+        </div>
+        <table class="diag-table">
+          <thead><tr><th>Venue</th><th>OK</th><th>418</th><th>429</th><th>Err</th></tr></thead>
+          <tbody>${feedRows}</tbody>
+        </table>
+      </div>
+      <div class="diag-card">
+        <h4>v6-B Live-vs-Backtest Bucket Drift</h4>
+        <div class="sub-val" style="margin-bottom:6px">
+          Eq: <strong>$${Number(pf.equityUsd ?? 1000).toFixed(2)}</strong> ·
+          Live PF: <strong>${pf.liveProfitFactor ?? '—'}</strong> (MC p05–p95: ${mcR.uwPf?.[0]}–${mcR.uwPf?.[1]}) ·
+          MaxDD: <strong>${Number(pf.liveMaxDrawdownPct || 0).toFixed(2)}%</strong> (MC p95: ${mcR.maxDdPct?.[1]}%)
+        </div>
+        <table class="diag-table">
+          <thead><tr><th>Bucket</th><th>Status</th><th>Fills</th><th>RT Fric / Ceil</th><th>Baseline</th></tr></thead>
+          <tbody>${bucketRows}</tbody>
+        </table>
+      </div>${v7CardHtml}${invCardHtml}
+      <div class="diag-card">
+        <h4>Fleet Runners (${d.fleet?.okCount || 0} OK · ${d.fleet?.staleCount || 0} Stale · ${d.fleet?.dataWarnCount || 0} Data Warn)</h4>
+        <table class="diag-table">
+          <thead><tr><th>Runner</th><th>Status</th><th>Age</th><th>Zero-OBI</th></tr></thead>
+          <tbody>${fleetRows}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+async function fetchDiagnostics() {
+  try {
+    const res = await fetch('/api/diagnostics');
+    if (!res.ok) return;
+    const data = await res.json();
+    renderDiagnosticsDrawer(data);
+  } catch {}
+}
+
+function setDiagDrawerOpen(open) {
+  diagDrawerOpen = Boolean(open);
+  const el = $('diagDrawer');
+  if (el) el.classList.toggle('hidden', !diagDrawerOpen);
+  if (diagDrawerOpen) fetchDiagnostics();
+}
+
+$('diagToggleBtn')?.addEventListener('click', () => setDiagDrawerOpen(!diagDrawerOpen));
+$('diagAlertOpenBtn')?.addEventListener('click', () => setDiagDrawerOpen(true));
+$('diagCloseBtn')?.addEventListener('click', () => setDiagDrawerOpen(false));
+$('diagRefreshBtn')?.addEventListener('click', () => fetchDiagnostics());
+
 fetchScan(true);
 fetchPaperScorecard();
+fetchDiagnostics();
+setInterval(fetchDiagnostics, 30_000);
 setupAutoRefresh();

@@ -1,0 +1,1989 @@
+{
+  "fl_diag": {
+    "oos_flush_total": 1186,
+    "m0_v6_q75_n": 1169,
+    "m1_poker8_q75_n": 370,
+    "overlap_with_m0_n": 362,
+    "overlap_pct_of_m1": 97.8,
+    "m1_q75_clean_unwind_rate_pct": 13.0,
+    "m1_bot75_clean_unwind_rate_pct": 7.5,
+    "m1_q75_avg_stag_ret_40b": 0.89,
+    "m1_bot75_avg_stag_ret_40b": 1.56,
+    "m0_q75_avg_stag_ret_40b": 1.4,
+    "final_fold_ridge_weights": {
+      "btcVsEma30": -0.00256,
+      "btcVsEma7": 0.00268,
+      "btc24": -0.01136,
+      "distEma7d": 0.02989,
+      "whaleLS": -0.01583,
+      "retailLong": -0.00875,
+      "oiChg1h": 0.01569,
+      "frBps": 0.00903
+    }
+  },
+  "m2_diag": {
+    "fl_overlay_min_med_mean_max": [
+      0.805,
+      1.0,
+      1.009,
+      1.2
+    ],
+    "sq_overlay_min_med_mean_max": [
+      0.803,
+      1.019,
+      1.033,
+      1.199
+    ],
+    "fl_top_half_avg_ret": 1.58,
+    "fl_bot_half_avg_ret": 1.87,
+    "sq_top_half_avg_ret": 1.7,
+    "sq_bot_half_avg_ret": 2.35
+  },
+  "results": [
+    {
+      "name": "M0: v9-UNIFIED-C3 Control",
+      "gate_pass": false,
+      "REAL": {
+        "n": 390,
+        "wr": 50.0,
+        "pf": 1.53,
+        "net_pct": 158.48,
+        "cagr": 120.25,
+        "sharpe": 3.33,
+        "max_dd": 12.35,
+        "calmar": 9.74,
+        "max_gross_lev_pct": 138.3,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 145,
+            "wr": 49.7,
+            "pf": 1.43,
+            "avg": 1.87
+          },
+          "SQ_BLEED": {
+            "n": 200,
+            "wr": 49.5,
+            "pf": 1.44,
+            "avg": 1.45
+          },
+          "INV8H": {
+            "n": 45,
+            "wr": 53.3,
+            "pf": 2.96,
+            "avg": 3.71
+          }
+        },
+        "top_months": [
+          [
+            "2026-12",
+            494.5
+          ],
+          [
+            "2026-11",
+            428.8
+          ],
+          [
+            "2026-10",
+            183.0
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            235.6
+          ],
+          [
+            "BTWUSDT",
+            184.1
+          ],
+          [
+            "SKYAIUSDT",
+            116.8
+          ]
+        ]
+      },
+      "STRESS": {
+        "n": 390,
+        "wr": 48.7,
+        "pf": 1.43,
+        "net_pct": 122.82,
+        "cagr": 94.67,
+        "sharpe": 2.86,
+        "max_dd": 12.65,
+        "calmar": 7.49,
+        "max_gross_lev_pct": 138.4,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 145,
+            "wr": 48.3,
+            "pf": 1.35,
+            "avg": 1.57
+          },
+          "SQ_BLEED": {
+            "n": 200,
+            "wr": 48.0,
+            "pf": 1.33,
+            "avg": 1.15
+          },
+          "INV8H": {
+            "n": 45,
+            "wr": 53.3,
+            "pf": 2.73,
+            "avg": 3.46
+          }
+        },
+        "top_months": [
+          [
+            "2026-12",
+            381.2
+          ],
+          [
+            "2026-11",
+            356.2
+          ],
+          [
+            "2026-10",
+            153.2
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            200.0
+          ],
+          [
+            "BTWUSDT",
+            151.4
+          ],
+          [
+            "SKYAIUSDT",
+            102.4
+          ]
+        ]
+      },
+      "BRU_120b": {
+        "n": 390,
+        "wr": 45.9,
+        "pf": 1.27,
+        "net_pct": 70.6,
+        "cagr": 55.91,
+        "sharpe": 1.99,
+        "max_dd": 16.51,
+        "calmar": 3.39,
+        "max_gross_lev_pct": 138.6,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 145,
+            "wr": 45.5,
+            "pf": 1.22,
+            "avg": 1.07
+          },
+          "SQ_BLEED": {
+            "n": 200,
+            "wr": 45.5,
+            "pf": 1.18,
+            "avg": 0.65
+          },
+          "INV8H": {
+            "n": 45,
+            "wr": 48.9,
+            "pf": 2.17,
+            "avg": 2.76
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            252.8
+          ],
+          [
+            "2026-12",
+            229.0
+          ],
+          [
+            "2026-10",
+            107.4
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            149.3
+          ],
+          [
+            "BTWUSDT",
+            105.2
+          ],
+          [
+            "SKYAIUSDT",
+            78.7
+          ]
+        ]
+      },
+      "D1_120b": {
+        "n": 397,
+        "wr": 46.1,
+        "pf": 1.19,
+        "net_pct": 50.76,
+        "cagr": 40.68,
+        "sharpe": 1.66,
+        "max_dd": 16.48,
+        "calmar": 2.47,
+        "max_gross_lev_pct": 138.4,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 145,
+            "wr": 44.8,
+            "pf": 1.1,
+            "avg": 0.53
+          },
+          "SQ_BLEED": {
+            "n": 201,
+            "wr": 45.8,
+            "pf": 1.15,
+            "avg": 0.55
+          },
+          "INV8H": {
+            "n": 51,
+            "wr": 51.0,
+            "pf": 1.99,
+            "avg": 2.4
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            238.9
+          ],
+          [
+            "2026-12",
+            111.4
+          ],
+          [
+            "2026-10",
+            82.1
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            145.5
+          ],
+          [
+            "SKYAIUSDT",
+            78.7
+          ],
+          [
+            "BTWUSDT",
+            74.9
+          ]
+        ]
+      },
+      "No1M": {
+        "n": 327,
+        "wr": 48.0,
+        "pf": 1.4,
+        "net_pct": 83.05,
+        "cagr": 65.31,
+        "sharpe": 2.45,
+        "max_dd": 11.12,
+        "calmar": 5.87,
+        "max_gross_lev_pct": 123.6,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 109,
+            "wr": 46.8,
+            "pf": 1.29,
+            "avg": 1.29
+          },
+          "SQ_BLEED": {
+            "n": 178,
+            "wr": 47.8,
+            "pf": 1.35,
+            "avg": 1.17
+          },
+          "INV8H": {
+            "n": 40,
+            "wr": 52.5,
+            "pf": 2.33,
+            "avg": 2.82
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            353.0
+          ],
+          [
+            "2026-10",
+            151.9
+          ],
+          [
+            "2026-02",
+            115.4
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            119.9
+          ],
+          [
+            "BIRBUSDT",
+            70.4
+          ],
+          [
+            "MMTUSDT",
+            64.9
+          ]
+        ]
+      },
+      "No3C": {
+        "n": 363,
+        "wr": 47.1,
+        "pf": 1.32,
+        "net_pct": 69.75,
+        "cagr": 55.26,
+        "sharpe": 2.06,
+        "max_dd": 13.11,
+        "calmar": 4.22,
+        "max_gross_lev_pct": 124.3,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 141,
+            "wr": 46.1,
+            "pf": 1.31,
+            "avg": 1.39
+          },
+          "SQ_BLEED": {
+            "n": 184,
+            "wr": 47.3,
+            "pf": 1.27,
+            "avg": 0.95
+          },
+          "INV8H": {
+            "n": 38,
+            "wr": 50.0,
+            "pf": 1.81,
+            "avg": 1.79
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            315.2
+          ],
+          [
+            "2026-02",
+            130.8
+          ],
+          [
+            "2026-10",
+            128.4
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            71.4
+          ],
+          [
+            "BIRBUSDT",
+            66.9
+          ],
+          [
+            "ASTERUSDT",
+            66.1
+          ]
+        ]
+      },
+      "MC20": {
+        "str_min_med_max": [
+          94.1,
+          117.4,
+          136.9
+        ],
+        "dd_min_med_max": [
+          11.37,
+          11.95,
+          14.68
+        ],
+        "calm_min_med_max": [
+          5.01,
+          7.56,
+          8.91
+        ],
+        "b120_min_med_max": [
+          48.5,
+          66.3,
+          81.5
+        ],
+        "wins_str_seeds": null,
+        "wins_calm_seeds": null,
+        "wins_120b_seeds": null
+      }
+    },
+    {
+      "name": "M1: Poker-8 Clean-Unwind FLUSH_L",
+      "gate_pass": false,
+      "REAL": {
+        "n": 355,
+        "wr": 48.2,
+        "pf": 1.44,
+        "net_pct": 122.21,
+        "cagr": 94.23,
+        "sharpe": 3.12,
+        "max_dd": 8.87,
+        "calmar": 10.62,
+        "max_gross_lev_pct": 142.1,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 110,
+            "wr": 43.6,
+            "pf": 1.2,
+            "avg": 1.03
+          },
+          "SQ_BLEED": {
+            "n": 200,
+            "wr": 49.5,
+            "pf": 1.46,
+            "avg": 1.53
+          },
+          "INV8H": {
+            "n": 45,
+            "wr": 53.3,
+            "pf": 2.96,
+            "avg": 3.71
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            282.2
+          ],
+          [
+            "2026-12",
+            270.3
+          ],
+          [
+            "2026-02",
+            194.8
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            147.6
+          ],
+          [
+            "ALGOUSDT",
+            136.0
+          ],
+          [
+            "BIRBUSDT",
+            118.7
+          ]
+        ]
+      },
+      "STRESS": {
+        "n": 355,
+        "wr": 47.0,
+        "pf": 1.35,
+        "net_pct": 93.23,
+        "cagr": 72.93,
+        "sharpe": 2.67,
+        "max_dd": 11.27,
+        "calmar": 6.47,
+        "max_gross_lev_pct": 142.1,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 110,
+            "wr": 42.7,
+            "pf": 1.13,
+            "avg": 0.73
+          },
+          "SQ_BLEED": {
+            "n": 200,
+            "wr": 48.0,
+            "pf": 1.36,
+            "avg": 1.23
+          },
+          "INV8H": {
+            "n": 45,
+            "wr": 53.3,
+            "pf": 2.73,
+            "avg": 3.46
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            230.6
+          ],
+          [
+            "2026-12",
+            195.5
+          ],
+          [
+            "2026-02",
+            165.7
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            123.7
+          ],
+          [
+            "ALGOUSDT",
+            119.2
+          ],
+          [
+            "BIRBUSDT",
+            103.1
+          ]
+        ]
+      },
+      "BRU_120b": {
+        "n": 355,
+        "wr": 45.1,
+        "pf": 1.2,
+        "net_pct": 50.14,
+        "cagr": 40.2,
+        "sharpe": 1.83,
+        "max_dd": 17.77,
+        "calmar": 2.26,
+        "max_gross_lev_pct": 142.3,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 110,
+            "wr": 41.8,
+            "pf": 1.04,
+            "avg": 0.23
+          },
+          "SQ_BLEED": {
+            "n": 200,
+            "wr": 46.0,
+            "pf": 1.2,
+            "avg": 0.73
+          },
+          "INV8H": {
+            "n": 45,
+            "wr": 48.9,
+            "pf": 2.17,
+            "avg": 2.76
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            157.2
+          ],
+          [
+            "2026-02",
+            121.5
+          ],
+          [
+            "2026-10",
+            119.6
+          ]
+        ],
+        "top_coins": [
+          [
+            "ALGOUSDT",
+            94.0
+          ],
+          [
+            "OUSDT",
+            90.1
+          ],
+          [
+            "BIRBUSDT",
+            79.6
+          ]
+        ]
+      },
+      "D1_120b": {
+        "n": 365,
+        "wr": 45.5,
+        "pf": 1.18,
+        "net_pct": 43.15,
+        "cagr": 34.75,
+        "sharpe": 1.64,
+        "max_dd": 19.12,
+        "calmar": 1.82,
+        "max_gross_lev_pct": 136.0,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 112,
+            "wr": 42.0,
+            "pf": 1.06,
+            "avg": 0.34
+          },
+          "SQ_BLEED": {
+            "n": 203,
+            "wr": 46.3,
+            "pf": 1.18,
+            "avg": 0.66
+          },
+          "INV8H": {
+            "n": 50,
+            "wr": 50.0,
+            "pf": 1.78,
+            "avg": 1.93
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            138.2
+          ],
+          [
+            "2026-02",
+            113.9
+          ],
+          [
+            "2026-10",
+            102.7
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            96.0
+          ],
+          [
+            "SKYAIUSDT",
+            78.5
+          ],
+          [
+            "LABUSDT",
+            71.1
+          ]
+        ]
+      },
+      "No1M": {
+        "n": 320,
+        "wr": 45.6,
+        "pf": 1.28,
+        "net_pct": 65.71,
+        "cagr": 52.18,
+        "sharpe": 2.24,
+        "max_dd": 11.51,
+        "calmar": 4.53,
+        "max_gross_lev_pct": 142.4,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 100,
+            "wr": 41.0,
+            "pf": 1.02,
+            "avg": 0.13
+          },
+          "SQ_BLEED": {
+            "n": 177,
+            "wr": 46.3,
+            "pf": 1.31,
+            "avg": 1.08
+          },
+          "INV8H": {
+            "n": 43,
+            "wr": 53.5,
+            "pf": 2.69,
+            "avg": 3.51
+          }
+        },
+        "top_months": [
+          [
+            "2026-02",
+            165.3
+          ],
+          [
+            "2026-10",
+            164.7
+          ],
+          [
+            "2026-12",
+            154.8
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            107.5
+          ],
+          [
+            "ALGOUSDT",
+            94.4
+          ],
+          [
+            "SKYAIUSDT",
+            88.8
+          ]
+        ]
+      },
+      "No3C": {
+        "n": 342,
+        "wr": 45.0,
+        "pf": 1.17,
+        "net_pct": 38.99,
+        "cagr": 31.49,
+        "sharpe": 1.52,
+        "max_dd": 18.23,
+        "calmar": 1.73,
+        "max_gross_lev_pct": 136.4,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 107,
+            "wr": 38.3,
+            "pf": 0.9,
+            "avg": -0.59
+          },
+          "SQ_BLEED": {
+            "n": 190,
+            "wr": 46.8,
+            "pf": 1.21,
+            "avg": 0.78
+          },
+          "INV8H": {
+            "n": 45,
+            "wr": 53.3,
+            "pf": 2.73,
+            "avg": 3.46
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            179.3
+          ],
+          [
+            "2026-02",
+            155.0
+          ],
+          [
+            "2026-10",
+            81.9
+          ]
+        ],
+        "top_coins": [
+          [
+            "SKYAIUSDT",
+            82.9
+          ],
+          [
+            "BTWUSDT",
+            77.7
+          ],
+          [
+            "LABUSDT",
+            65.9
+          ]
+        ]
+      },
+      "MC20": {
+        "str_min_med_max": [
+          77.9,
+          85.9,
+          95.0
+        ],
+        "dd_min_med_max": [
+          9.76,
+          12.45,
+          15.85
+        ],
+        "calm_min_med_max": [
+          3.87,
+          5.44,
+          7.06
+        ],
+        "b120_min_med_max": [
+          38.1,
+          44.4,
+          51.4
+        ],
+        "wins_str_seeds": 0,
+        "wins_calm_seeds": 0,
+        "wins_120b_seeds": 0
+      }
+    },
+    {
+      "name": "M2: Poker Bet-Sizing Overlay",
+      "gate_pass": true,
+      "REAL": {
+        "n": 390,
+        "wr": 50.0,
+        "pf": 1.53,
+        "net_pct": 174.83,
+        "cagr": 131.77,
+        "sharpe": 3.35,
+        "max_dd": 11.67,
+        "calmar": 11.29,
+        "max_gross_lev_pct": 149.2,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 145,
+            "wr": 49.7,
+            "pf": 1.43,
+            "avg": 1.87
+          },
+          "SQ_BLEED": {
+            "n": 200,
+            "wr": 49.5,
+            "pf": 1.44,
+            "avg": 1.45
+          },
+          "INV8H": {
+            "n": 45,
+            "wr": 53.3,
+            "pf": 2.96,
+            "avg": 3.71
+          }
+        },
+        "top_months": [
+          [
+            "2026-12",
+            616.1
+          ],
+          [
+            "2026-11",
+            441.3
+          ],
+          [
+            "2026-10",
+            195.5
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            291.6
+          ],
+          [
+            "BTWUSDT",
+            196.3
+          ],
+          [
+            "STRKUSDT",
+            130.5
+          ]
+        ]
+      },
+      "STRESS": {
+        "n": 390,
+        "wr": 48.7,
+        "pf": 1.43,
+        "net_pct": 135.66,
+        "cagr": 103.96,
+        "sharpe": 2.9,
+        "max_dd": 11.95,
+        "calmar": 8.7,
+        "max_gross_lev_pct": 149.3,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 145,
+            "wr": 48.3,
+            "pf": 1.35,
+            "avg": 1.57
+          },
+          "SQ_BLEED": {
+            "n": 200,
+            "wr": 48.0,
+            "pf": 1.33,
+            "avg": 1.15
+          },
+          "INV8H": {
+            "n": 45,
+            "wr": 53.3,
+            "pf": 2.73,
+            "avg": 3.46
+          }
+        },
+        "top_months": [
+          [
+            "2026-12",
+            479.6
+          ],
+          [
+            "2026-11",
+            364.5
+          ],
+          [
+            "2026-10",
+            163.6
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            246.3
+          ],
+          [
+            "BTWUSDT",
+            159.7
+          ],
+          [
+            "STRKUSDT",
+            111.2
+          ]
+        ]
+      },
+      "BRU_120b": {
+        "n": 390,
+        "wr": 45.9,
+        "pf": 1.27,
+        "net_pct": 78.85,
+        "cagr": 62.16,
+        "sharpe": 2.05,
+        "max_dd": 16.06,
+        "calmar": 3.87,
+        "max_gross_lev_pct": 149.5,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 145,
+            "wr": 45.5,
+            "pf": 1.22,
+            "avg": 1.07
+          },
+          "SQ_BLEED": {
+            "n": 200,
+            "wr": 45.5,
+            "pf": 1.18,
+            "avg": 0.65
+          },
+          "INV8H": {
+            "n": 45,
+            "wr": 48.9,
+            "pf": 2.17,
+            "avg": 2.76
+          }
+        },
+        "top_months": [
+          [
+            "2026-12",
+            296.8
+          ],
+          [
+            "2026-11",
+            256.1
+          ],
+          [
+            "2026-10",
+            114.7
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            182.5
+          ],
+          [
+            "BTWUSDT",
+            108.6
+          ],
+          [
+            "STRKUSDT",
+            83.5
+          ]
+        ]
+      },
+      "D1_120b": {
+        "n": 397,
+        "wr": 46.1,
+        "pf": 1.19,
+        "net_pct": 55.67,
+        "cagr": 44.48,
+        "sharpe": 1.69,
+        "max_dd": 16.58,
+        "calmar": 2.68,
+        "max_gross_lev_pct": 146.2,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 145,
+            "wr": 44.8,
+            "pf": 1.1,
+            "avg": 0.53
+          },
+          "SQ_BLEED": {
+            "n": 201,
+            "wr": 45.8,
+            "pf": 1.15,
+            "avg": 0.55
+          },
+          "INV8H": {
+            "n": 51,
+            "wr": 51.0,
+            "pf": 1.99,
+            "avg": 2.4
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            242.2
+          ],
+          [
+            "2026-12",
+            147.4
+          ],
+          [
+            "2026-10",
+            91.7
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            176.6
+          ],
+          [
+            "SKYAIUSDT",
+            80.5
+          ],
+          [
+            "STRKUSDT",
+            76.9
+          ]
+        ]
+      },
+      "No1M": {
+        "n": 327,
+        "wr": 48.0,
+        "pf": 1.4,
+        "net_pct": 86.02,
+        "cagr": 67.54,
+        "sharpe": 2.42,
+        "max_dd": 10.71,
+        "calmar": 6.31,
+        "max_gross_lev_pct": 123.6,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 109,
+            "wr": 46.8,
+            "pf": 1.29,
+            "avg": 1.29
+          },
+          "SQ_BLEED": {
+            "n": 178,
+            "wr": 47.8,
+            "pf": 1.35,
+            "avg": 1.17
+          },
+          "INV8H": {
+            "n": 40,
+            "wr": 52.5,
+            "pf": 2.33,
+            "avg": 2.82
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            361.2
+          ],
+          [
+            "2026-10",
+            162.1
+          ],
+          [
+            "2026-02",
+            134.9
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            138.7
+          ],
+          [
+            "BIRBUSDT",
+            80.7
+          ],
+          [
+            "LABUSDT",
+            73.4
+          ]
+        ]
+      },
+      "No3C": {
+        "n": 367,
+        "wr": 47.4,
+        "pf": 1.35,
+        "net_pct": 85.31,
+        "cagr": 67.01,
+        "sharpe": 2.13,
+        "max_dd": 13.71,
+        "calmar": 4.89,
+        "max_gross_lev_pct": 131.6,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 142,
+            "wr": 45.8,
+            "pf": 1.3,
+            "avg": 1.39
+          },
+          "SQ_BLEED": {
+            "n": 182,
+            "wr": 47.8,
+            "pf": 1.29,
+            "avg": 1.0
+          },
+          "INV8H": {
+            "n": 43,
+            "wr": 51.2,
+            "pf": 2.2,
+            "avg": 2.52
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            343.5
+          ],
+          [
+            "2026-10",
+            170.0
+          ],
+          [
+            "2026-02",
+            140.4
+          ]
+        ],
+        "top_coins": [
+          [
+            "SKYAIUSDT",
+            98.5
+          ],
+          [
+            "IDOLUSDT",
+            96.7
+          ],
+          [
+            "LABUSDT",
+            82.4
+          ]
+        ]
+      },
+      "MC20": {
+        "str_min_med_max": [
+          103.0,
+          128.5,
+          148.8
+        ],
+        "dd_min_med_max": [
+          11.15,
+          11.6,
+          14.38
+        ],
+        "calm_min_med_max": [
+          5.58,
+          8.54,
+          10.11
+        ],
+        "b120_min_med_max": [
+          54.0,
+          73.5,
+          88.9
+        ],
+        "wins_str_seeds": 20,
+        "wins_calm_seeds": 20,
+        "wins_120b_seeds": 20
+      }
+    },
+    {
+      "name": "M2-INV: Inverted Score Placebo",
+      "gate_pass": false,
+      "REAL": {
+        "n": 390,
+        "wr": 50.0,
+        "pf": 1.53,
+        "net_pct": 142.84,
+        "cagr": 109.11,
+        "sharpe": 3.25,
+        "max_dd": 13.03,
+        "calmar": 8.37,
+        "max_gross_lev_pct": 127.5,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 145,
+            "wr": 49.7,
+            "pf": 1.43,
+            "avg": 1.87
+          },
+          "SQ_BLEED": {
+            "n": 200,
+            "wr": 49.5,
+            "pf": 1.44,
+            "avg": 1.45
+          },
+          "INV8H": {
+            "n": 45,
+            "wr": 53.3,
+            "pf": 2.96,
+            "avg": 3.71
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            416.3
+          ],
+          [
+            "2026-12",
+            380.4
+          ],
+          [
+            "2026-10",
+            170.6
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            183.9
+          ],
+          [
+            "BTWUSDT",
+            172.5
+          ],
+          [
+            "SKYAIUSDT",
+            112.8
+          ]
+        ]
+      },
+      "STRESS": {
+        "n": 390,
+        "wr": 48.7,
+        "pf": 1.43,
+        "net_pct": 110.44,
+        "cagr": 85.64,
+        "sharpe": 2.77,
+        "max_dd": 13.34,
+        "calmar": 6.42,
+        "max_gross_lev_pct": 127.6,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 145,
+            "wr": 48.3,
+            "pf": 1.35,
+            "avg": 1.57
+          },
+          "SQ_BLEED": {
+            "n": 200,
+            "wr": 48.0,
+            "pf": 1.33,
+            "avg": 1.15
+          },
+          "INV8H": {
+            "n": 45,
+            "wr": 53.3,
+            "pf": 2.73,
+            "avg": 3.46
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            347.7
+          ],
+          [
+            "2026-12",
+            288.0
+          ],
+          [
+            "2026-10",
+            143.0
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            156.9
+          ],
+          [
+            "BTWUSDT",
+            143.6
+          ],
+          [
+            "SKYAIUSDT",
+            99.2
+          ]
+        ]
+      },
+      "BRU_120b": {
+        "n": 390,
+        "wr": 45.9,
+        "pf": 1.27,
+        "net_pct": 62.56,
+        "cagr": 49.77,
+        "sharpe": 1.88,
+        "max_dd": 16.99,
+        "calmar": 2.93,
+        "max_gross_lev_pct": 127.8,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 145,
+            "wr": 45.5,
+            "pf": 1.22,
+            "avg": 1.07
+          },
+          "SQ_BLEED": {
+            "n": 200,
+            "wr": 45.5,
+            "pf": 1.18,
+            "avg": 0.65
+          },
+          "INV8H": {
+            "n": 45,
+            "wr": 48.9,
+            "pf": 2.17,
+            "avg": 2.76
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            249.3
+          ],
+          [
+            "2026-12",
+            164.0
+          ],
+          [
+            "2026-10",
+            100.0
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            118.1
+          ],
+          [
+            "BTWUSDT",
+            101.9
+          ],
+          [
+            "SKYAIUSDT",
+            76.6
+          ]
+        ]
+      },
+      "D1_120b": {
+        "n": 397,
+        "wr": 46.1,
+        "pf": 1.19,
+        "net_pct": 45.83,
+        "cagr": 36.85,
+        "sharpe": 1.58,
+        "max_dd": 16.39,
+        "calmar": 2.25,
+        "max_gross_lev_pct": 130.5,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 145,
+            "wr": 44.8,
+            "pf": 1.1,
+            "avg": 0.53
+          },
+          "SQ_BLEED": {
+            "n": 201,
+            "wr": 45.8,
+            "pf": 1.15,
+            "avg": 0.55
+          },
+          "INV8H": {
+            "n": 51,
+            "wr": 51.0,
+            "pf": 1.99,
+            "avg": 2.4
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            235.3
+          ],
+          [
+            "2026-12",
+            76.0
+          ],
+          [
+            "2026-10",
+            72.4
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            115.8
+          ],
+          [
+            "BTWUSDT",
+            78.3
+          ],
+          [
+            "SKYAIUSDT",
+            76.9
+          ]
+        ]
+      },
+      "No1M": {
+        "n": 348,
+        "wr": 46.3,
+        "pf": 1.29,
+        "net_pct": 67.47,
+        "cagr": 53.53,
+        "sharpe": 2.09,
+        "max_dd": 13.42,
+        "calmar": 3.99,
+        "max_gross_lev_pct": 128.1,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 128,
+            "wr": 43.0,
+            "pf": 1.09,
+            "avg": 0.47
+          },
+          "SQ_BLEED": {
+            "n": 177,
+            "wr": 46.9,
+            "pf": 1.3,
+            "avg": 1.05
+          },
+          "INV8H": {
+            "n": 43,
+            "wr": 53.5,
+            "pf": 2.69,
+            "avg": 3.51
+          }
+        },
+        "top_months": [
+          [
+            "2026-12",
+            189.6
+          ],
+          [
+            "2026-10",
+            144.6
+          ],
+          [
+            "2026-02",
+            98.2
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            126.0
+          ],
+          [
+            "BTWUSDT",
+            115.7
+          ],
+          [
+            "SKYAIUSDT",
+            90.5
+          ]
+        ]
+      },
+      "No3C": {
+        "n": 363,
+        "wr": 47.1,
+        "pf": 1.32,
+        "net_pct": 65.65,
+        "cagr": 52.14,
+        "sharpe": 2.02,
+        "max_dd": 13.07,
+        "calmar": 3.99,
+        "max_gross_lev_pct": 123.6,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 141,
+            "wr": 46.1,
+            "pf": 1.31,
+            "avg": 1.39
+          },
+          "SQ_BLEED": {
+            "n": 184,
+            "wr": 47.3,
+            "pf": 1.27,
+            "avg": 0.95
+          },
+          "INV8H": {
+            "n": 38,
+            "wr": 50.0,
+            "pf": 1.81,
+            "avg": 1.79
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            306.3
+          ],
+          [
+            "2026-10",
+            115.2
+          ],
+          [
+            "2026-02",
+            108.5
+          ]
+        ],
+        "top_coins": [
+          [
+            "ASTERUSDT",
+            72.9
+          ],
+          [
+            "ZECUSDT",
+            65.4
+          ],
+          [
+            "IDOLUSDT",
+            62.2
+          ]
+        ]
+      },
+      "MC20": {
+        "str_min_med_max": [
+          85.3,
+          106.2,
+          125.4
+        ],
+        "dd_min_med_max": [
+          11.66,
+          12.79,
+          15.12
+        ],
+        "calm_min_med_max": [
+          4.43,
+          6.51,
+          7.65
+        ],
+        "b120_min_med_max": [
+          43.1,
+          59.1,
+          74.1
+        ],
+        "wins_str_seeds": 0,
+        "wins_calm_seeds": 0,
+        "wins_120b_seeds": 0
+      }
+    },
+    {
+      "name": "M2-FLAT: Constant Mean Lev Check",
+      "gate_pass": false,
+      "REAL": {
+        "n": 390,
+        "wr": 50.0,
+        "pf": 1.53,
+        "net_pct": 160.87,
+        "cagr": 121.93,
+        "sharpe": 3.33,
+        "max_dd": 12.51,
+        "calmar": 9.74,
+        "max_gross_lev_pct": 140.2,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 145,
+            "wr": 49.7,
+            "pf": 1.43,
+            "avg": 1.87
+          },
+          "SQ_BLEED": {
+            "n": 200,
+            "wr": 49.5,
+            "pf": 1.44,
+            "avg": 1.45
+          },
+          "INV8H": {
+            "n": 45,
+            "wr": 53.3,
+            "pf": 2.96,
+            "avg": 3.71
+          }
+        },
+        "top_months": [
+          [
+            "2026-12",
+            503.1
+          ],
+          [
+            "2026-11",
+            436.9
+          ],
+          [
+            "2026-10",
+            185.0
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            240.9
+          ],
+          [
+            "BTWUSDT",
+            186.0
+          ],
+          [
+            "SKYAIUSDT",
+            117.5
+          ]
+        ]
+      },
+      "STRESS": {
+        "n": 390,
+        "wr": 48.7,
+        "pf": 1.43,
+        "net_pct": 124.47,
+        "cagr": 95.87,
+        "sharpe": 2.86,
+        "max_dd": 12.81,
+        "calmar": 7.48,
+        "max_gross_lev_pct": 140.3,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 145,
+            "wr": 48.3,
+            "pf": 1.35,
+            "avg": 1.57
+          },
+          "SQ_BLEED": {
+            "n": 200,
+            "wr": 48.0,
+            "pf": 1.33,
+            "avg": 1.15
+          },
+          "INV8H": {
+            "n": 45,
+            "wr": 53.3,
+            "pf": 2.73,
+            "avg": 3.46
+          }
+        },
+        "top_months": [
+          [
+            "2026-12",
+            387.0
+          ],
+          [
+            "2026-11",
+            362.4
+          ],
+          [
+            "2026-10",
+            154.7
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            204.2
+          ],
+          [
+            "BTWUSDT",
+            152.7
+          ],
+          [
+            "SKYAIUSDT",
+            102.9
+          ]
+        ]
+      },
+      "BRU_120b": {
+        "n": 390,
+        "wr": 45.9,
+        "pf": 1.27,
+        "net_pct": 71.35,
+        "cagr": 56.48,
+        "sharpe": 1.98,
+        "max_dd": 16.72,
+        "calmar": 3.38,
+        "max_gross_lev_pct": 140.5,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 145,
+            "wr": 45.5,
+            "pf": 1.22,
+            "avg": 1.07
+          },
+          "SQ_BLEED": {
+            "n": 200,
+            "wr": 45.5,
+            "pf": 1.18,
+            "avg": 0.65
+          },
+          "INV8H": {
+            "n": 45,
+            "wr": 48.9,
+            "pf": 2.17,
+            "avg": 2.76
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            256.6
+          ],
+          [
+            "2026-12",
+            231.6
+          ],
+          [
+            "2026-10",
+            108.2
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            152.0
+          ],
+          [
+            "BTWUSDT",
+            105.6
+          ],
+          [
+            "SKYAIUSDT",
+            78.9
+          ]
+        ]
+      },
+      "D1_120b": {
+        "n": 397,
+        "wr": 46.1,
+        "pf": 1.19,
+        "net_pct": 51.18,
+        "cagr": 41.0,
+        "sharpe": 1.65,
+        "max_dd": 16.7,
+        "calmar": 2.46,
+        "max_gross_lev_pct": 140.2,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 145,
+            "wr": 44.8,
+            "pf": 1.1,
+            "avg": 0.53
+          },
+          "SQ_BLEED": {
+            "n": 201,
+            "wr": 45.8,
+            "pf": 1.15,
+            "avg": 0.55
+          },
+          "INV8H": {
+            "n": 51,
+            "wr": 51.0,
+            "pf": 1.99,
+            "avg": 2.4
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            242.4
+          ],
+          [
+            "2026-12",
+            111.8
+          ],
+          [
+            "2026-10",
+            82.8
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            148.0
+          ],
+          [
+            "SKYAIUSDT",
+            78.9
+          ],
+          [
+            "BTWUSDT",
+            75.0
+          ]
+        ]
+      },
+      "No1M": {
+        "n": 327,
+        "wr": 48.0,
+        "pf": 1.4,
+        "net_pct": 84.09,
+        "cagr": 66.09,
+        "sharpe": 2.44,
+        "max_dd": 11.26,
+        "calmar": 5.87,
+        "max_gross_lev_pct": 125.3,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 109,
+            "wr": 46.8,
+            "pf": 1.29,
+            "avg": 1.29
+          },
+          "SQ_BLEED": {
+            "n": 178,
+            "wr": 47.8,
+            "pf": 1.35,
+            "avg": 1.17
+          },
+          "INV8H": {
+            "n": 40,
+            "wr": 52.5,
+            "pf": 2.33,
+            "avg": 2.82
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            359.1
+          ],
+          [
+            "2026-10",
+            153.3
+          ],
+          [
+            "2026-02",
+            116.8
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            121.9
+          ],
+          [
+            "BIRBUSDT",
+            71.6
+          ],
+          [
+            "MMTUSDT",
+            66.2
+          ]
+        ]
+      },
+      "No3C": {
+        "n": 363,
+        "wr": 47.1,
+        "pf": 1.32,
+        "net_pct": 70.67,
+        "cagr": 55.96,
+        "sharpe": 2.05,
+        "max_dd": 13.28,
+        "calmar": 4.21,
+        "max_gross_lev_pct": 126.0,
+        "gross_trims": 0,
+        "buckets": {
+          "FLUSH_L": {
+            "n": 141,
+            "wr": 46.1,
+            "pf": 1.31,
+            "avg": 1.39
+          },
+          "SQ_BLEED": {
+            "n": 184,
+            "wr": 47.3,
+            "pf": 1.27,
+            "avg": 0.95
+          },
+          "INV8H": {
+            "n": 38,
+            "wr": 50.0,
+            "pf": 1.81,
+            "avg": 1.79
+          }
+        },
+        "top_months": [
+          [
+            "2026-11",
+            320.7
+          ],
+          [
+            "2026-02",
+            132.4
+          ],
+          [
+            "2026-10",
+            129.9
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            72.4
+          ],
+          [
+            "BIRBUSDT",
+            68.0
+          ],
+          [
+            "ASTERUSDT",
+            67.3
+          ]
+        ]
+      },
+      "MC20": {
+        "str_min_med_max": [
+          95.2,
+          118.9,
+          138.9
+        ],
+        "dd_min_med_max": [
+          11.52,
+          12.11,
+          14.86
+        ],
+        "calm_min_med_max": [
+          5.0,
+          7.56,
+          8.91
+        ],
+        "b120_min_med_max": [
+          48.9,
+          67.0,
+          82.4
+        ],
+        "wins_str_seeds": 20,
+        "wins_calm_seeds": 0,
+        "wins_120b_seeds": 20
+      }
+    }
+  ]
+}

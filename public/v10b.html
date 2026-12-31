@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>v10-B Unified Shadow Monitor (PAPER_SANDBOX)</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121926;
+      --border: #223047;
+      --text: #e6edf7;
+      --muted: #8ea0b8;
+      --green: #22c55e;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --blue: #38bdf8;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 14px;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+    .sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #172133;
+    }
+    .badge.ok { border-color: rgba(34,197,94,0.45); color: var(--green); }
+    .badge.warn { border-color: rgba(245,158,11,0.5); color: var(--amber); }
+    .badge.err { border-color: rgba(239,68,68,0.55); color: var(--red); }
+    .btn {
+      background: #1c2940;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn:hover { background: #263756; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kpi-label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-size: 22px; font-weight: 700; margin-top: 6px; }
+    .kpi-sub { color: var(--muted); font-size: 11px; margin-top: 4px; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .bar-bg {
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 18px 0 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid #1c273a;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .empty { color: var(--muted); font-style: italic; padding: 12px 0; }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>#61 v10-B Unified Shadow Monitor <span style="color:var(--blue);font-size:14px;">(C5: V10-Q5-N100-MTP)</span></h1>
+        <div class="sub" id="metaLine">Loading /api/paper/v10b...</div>
+      </div>
+      <div class="badges">
+        <span class="badge ok" id="modeBadge">PAPER_SANDBOX · LIVE_TRADING=false</span>
+        <span class="badge" id="warmupBadge">Warmup: --</span>
+        <span class="badge" id="breakerBadge">Breakers: --</span>
+        <button class="btn" onclick="loadData()">Refresh</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="kpi-label">Equity / ROI</div>
+        <div class="kpi-val mono" id="equityVal">--</div>
+        <div class="kpi-sub" id="peakVal">Peak: --</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Max Drawdown (Kill 25%)</div>
+        <div class="kpi-val mono" id="ddVal">--</div>
+        <div class="kpi-sub" id="slotsVal">Slots: --</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Win Rate / Profit Factor</div>
+        <div class="kpi-val mono" id="wrVal">--</div>
+        <div class="kpi-sub" id="closedCountVal">Closed trades: --</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Rolling Friction (25-Tr Cap 85b)</div>
+        <div class="kpi-val mono" id="fricVal">--</div>
+        <div class="kpi-sub" id="venueVal">Feed: --</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Gross Exposure (Cap 150%)</div>
+        <div class="kpi-val mono" id="grossVal">--</div>
+        <div class="bar-bg"><div class="bar-fill" id="grossBar" style="width:0%;background:var(--blue);"></div></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">N100 Net-Long / Net-Short (Cap 100%)</div>
+        <div class="kpi-val mono" id="netVal">--</div>
+        <div class="kpi-sub" id="n100Stats">Trims: 0 · Blocks: 0</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <div class="kpi-label" style="margin-bottom:8px;">4-Leg Execution &amp; 1m Queue Telemetry</div>
+      <div class="grid" style="margin-bottom:0;" id="legStatsGrid"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="section-title" style="margin-top:0;">Open Positions</div>
+        <div id="openTableWrap"></div>
+      </div>
+      <div class="card">
+        <div class="section-title" style="margin-top:0;">Pending EX1 &amp; Passive Limits (INV8H / S4-1M-Q5)</div>
+        <div id="pendingTableWrap"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="section-title" style="margin-top:0;">Recent Closed Trades</div>
+      <div id="closedTableWrap"></div>
+    </div>
+  </div>
+
+  <script>
+    const fmt = (n, d = 2) => (n == null || !Number.isFinite(Number(n)) ? '--' : Number(n).toFixed(d));
+    async function loadData() {
+      try {
+        const res = await fetch('/api/paper/v10b', { cache: 'no-store' });
+        const d = await res.json();
+        document.getElementById('metaLine').textContent =
+          `Engine: ${d.engineLabel} · Last 15m: ${d.lastProcessedCloseIso || 'waiting'} · Last 1m: ${d.lastProcessed1mCloseIso || 'idle'} · State: ${d.stateFile}`;
+
+        const wb = document.getElementById('warmupBadge');
+        wb.textContent = d.warmedUp ? `Warmed (${d.warmedSymbolsCount} syms)` : 'Warming up...';
+        wb.className = 'badge ' + (d.warmedUp ? 'ok' : 'warn');
+
+        const bb = document.getElementById('breakerBadge');
+        if (d.killSwitchTripped) {
+          bb.textContent = 'KILL-SWITCH TRIPPED';
+          bb.className = 'badge err';
+        } else if (d.circuitBreakerTripped) {
+          bb.textContent = 'FRICTION BREAKER TRIPPED';
+          bb.className = 'badge err';
+        } else {
+          bb.textContent = 'Breakers: ARMED (OK)';
+          bb.className = 'badge ok';
+        }
+
+        const roiCls = d.roiPct >= 0 ? 'pos' : 'neg';
+        document.getElementById('equityVal').innerHTML = `$${fmt(d.equityUsd)} <span class="${roiCls}" style="font-size:15px;">(${d.roiPct >= 0 ? '+' : ''}${fmt(d.roiPct)}%)</span>`;
+        document.getElementById('peakVal').textContent = `Peak: $${fmt(d.peakEquityUsd)} · Start: $${fmt(d.startingEquityUsd)}`;
+        document.getElementById('ddVal').textContent = `${fmt(d.maxDrawdownPct)}%`;
+        document.getElementById('slotsVal').textContent = `Occupied Slots: ${d.activeSlots} / ${d.maxSlots}`;
+        document.getElementById('wrVal').textContent = `${d.winRatePct != null ? fmt(d.winRatePct, 1) + '%' : '--'} / PF ${d.profitFactor != null ? fmt(d.profitFactor, 2) : '--'}`;
+        document.getElementById('closedCountVal').textContent = `Closed trades: ${d.closedCount}`;
+        document.getElementById('fricVal').textContent = `${fmt(d.rollingRtFrictionBps, 1)} bps`;
+        document.getElementById('venueVal').textContent = `Feed: ${d.activeFeedVenue} · Meta: ${d.metadataSource}`;
+
+        const exp = d.exposure || {};
+        document.getElementById('grossVal').textContent = `${fmt(exp.grossPct, 1)}% ($${fmt(exp.grossUsd, 0)})`;
+        document.getElementById('grossBar').style.width = `${Math.min(100, (Number(exp.grossPct || 0) / 150) * 100)}%`;
+        document.getElementById('netVal').textContent = `L ${fmt(exp.netLongPct, 1)}% · S ${fmt(exp.netShortPct, 1)}%`;
+        const st = d.stats || {};
+        document.getElementById('n100Stats').textContent = `N100 Trims: ${st.netSideCapTrims || 0} · Blocks: ${st.netSideCapBlocks || 0} · Gross Trims: ${st.grossCapTrims || 0}`;
+
+        const f = st.fillsByBucket || {};
+        const legCards = [
+          { k: 'FLUSH_L Fills', v: f.FLUSH_L || 0, s: `EX1 Maker ${st.ex1MakerFills || 0} / Taker ${st.ex1TakerFallbacks || 0}` },
+          { k: 'SQ_BLEED Fills', v: f.SQ_BLEED || 0, s: `Bounce Rej: ${st.sqBounceRejected || 0}` },
+          { k: 'INV8H_REVERSAL', v: f.INV8H_REVERSAL || 0, s: `Limits Placed: ${st.pendingLimitsPlaced || 0}` },
+          { k: 'EUPHORIA_S4', v: f.EUPHORIA_S4 || 0, s: `1m Q5 Fills: ${st.s4Maker1mFills || 0}` },
+          { k: 'TP-Q5 Maker Exits', v: st.makerTpFills || 0, s: `Missed 0–4b Touches: ${st.makerTpMissedTouches || 0}` },
+          { k: 'Stagnation Exits', v: st.exitsByReason?.STAGNATION || 0, s: `SL: ${st.exitsByReason?.SL || 0} · MAX: ${st.exitsByReason?.MAX_HOLD || 0}` }
+        ];
+        document.getElementById('legStatsGrid').innerHTML = legCards.map((c) => `
+          <div style="background:#0f1623;border:1px solid #1e2b40;border-radius:8px;padding:10px;">
+            <div class="kpi-label">${c.k}</div>
+            <div class="mono" style="font-size:18px;font-weight:700;margin-top:4px;">${c.v}</div>
+            <div class="kpi-sub">${c.s}</div>
+          </div>
+        `).join('');
+
+        const opens = d.openPositions || [];
+        document.getElementById('openTableWrap').innerHTML = opens.length
+          ? `<table><thead><tr><th>Symbol</th><th>Leg</th><th>Side</th><th>Fill</th><th>SL / TP</th><th>Notional</th><th>Bars</th></tr></thead><tbody>${
+              opens.map((p) => `<tr><td class="mono"><b>${p.symbol}</b></td><td>${p.bucket}</td><td>${p.side}</td><td class="mono">${fmt(p.fillPrice, 5)}</td><td class="mono">${fmt(p.stopPrice, 5)} / ${fmt(p.tpPrice, 5)}</td><td class="mono">$${fmt(p.notionalUsd, 0)}</td><td class="mono">${p.barsHeld || 0}</td></tr>`).join('')
+            }</tbody></table>`
+          : '<div class="empty">No open positions.</div>';
+
+        const pend = [
+          ...(d.pendingEx1Orders || []).map((e) => ({ symbol: e.symbol, leg: e.bucket + ' (EX1)', side: e.side, px: e.limitPrice, notional: e.notionalUsd, ttl: `${e.minsElapsed || 0}/3m` })),
+          ...(d.pendingLimits || []).map((o) => ({ symbol: o.symbol, leg: o.bucket, side: o.side, px: o.limitPrice, notional: o.notionalUsd, ttl: o.bucket === 'EUPHORIA_S4' ? `${o.minsElapsed || 0}/240m` : `${o.barsElapsed || 0}/16b` }))
+        ];
+        document.getElementById('pendingTableWrap').innerHTML = pend.length
+          ? `<table><thead><tr><th>Symbol</th><th>Leg</th><th>Side</th><th>Limit</th><th>Notional</th><th>TTL</th></tr></thead><tbody>${
+              pend.map((o) => `<tr><td class="mono"><b>${o.symbol}</b></td><td>${o.leg}</td><td>${o.side}</td><td class="mono">${fmt(o.px, 5)}</td><td class="mono">$${fmt(o.notional, 0)}</td><td class="mono">${o.ttl}</td></tr>`).join('')
+            }</tbody></table>`
+          : '<div class="empty">No pending EX1 or passive limit orders.</div>';
+
+        const closed = d.recentClosed || [];
+        document.getElementById('closedTableWrap').innerHTML = closed.length
+          ? `<table><thead><tr><th>Closed</th><th>Symbol</th><th>Leg</th><th>Reason</th><th>Entry -> Exit</th><th>Net%</th><th>PnL$</th><th>Fric</th></tr></thead><tbody>${
+              closed.map((t) => `<tr class="mono"><td>${(t.closedAt || '').slice(5, 16).replace('T', ' ')}</td><td><b>${t.symbol}</b></td><td>${t.bucket}</td><td>${t.exitReason}</td><td>${fmt(t.entryPrice, 5)} -> ${fmt(t.exitPrice, 5)}</td><td class="${t.pnlPct >= 0 ? 'pos' : 'neg'}">${t.pnlPct >= 0 ? '+' : ''}${fmt(t.pnlPct, 2)}%</td><td class="${t.pnlUsd >= 0 ? 'pos' : 'neg'}">$${fmt(t.pnlUsd, 2)}</td><td>${fmt(t.rtFrictionBps, 1)}b</td></tr>`).join('')
+            }</tbody></table>`
+          : '<div class="empty">No closed trades yet.</div>';
+      } catch (err) {
+        document.getElementById('metaLine').textContent = `Error loading /api/paper/v10b: ${err.message}`;
+      }
+    }
+    loadData();
+    setInterval(loadData, 15000);
+  </script>
+</body>
+</html>

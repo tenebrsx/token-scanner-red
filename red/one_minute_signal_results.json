@@ -1,0 +1,255 @@
+{
+  "symbols_scanned": 185,
+  "v9_anchor": {
+    "name": "v9-UNIFIED-C3M2 (15m Locked Champion)",
+    "n": 390,
+    "wr_str": 48.7,
+    "pf_str": 1.44,
+    "be_bps": 235.0,
+    "REAL": {
+      "n": 390,
+      "wr": 49.5,
+      "pf": 1.54,
+      "net_pct": 174.8,
+      "max_dd": 11.4,
+      "calmar": 11.15,
+      "sharpe": 3.16
+    },
+    "STRESS": {
+      "n": 390,
+      "wr": 48.7,
+      "pf": 1.44,
+      "net_pct": 135.7,
+      "max_dd": 11.95,
+      "calmar": 8.7,
+      "sharpe": 2.9
+    },
+    "BRUTAL": {
+      "n": 390,
+      "wr": 47.4,
+      "pf": 1.29,
+      "net_pct": 78.8,
+      "max_dd": 13.8,
+      "calmar": 4.75,
+      "sharpe": 2.15
+    }
+  },
+  "results": [
+    {
+      "name": "M1-A: 1m Stretch+Vol Scalper (-2.5%/+4.5%, 60m)",
+      "raw_candidates": 16519,
+      "RAW_0b": {
+        "n": 13546,
+        "wr": 47.7,
+        "pf": 0.92,
+        "avg_ret": -0.093,
+        "be_bps": -9.3,
+        "net_pct": -73.96,
+        "cagr": -66.34,
+        "max_dd": 79.15,
+        "calmar": -0.84,
+        "sharpe": -2.54,
+        "reasons": {
+          "TIME": 6272,
+          "SL": 5285,
+          "TP": 1989
+        }
+      },
+      "REAL_40b": {
+        "n": 9346,
+        "wr": 42.8,
+        "pf": 0.66,
+        "avg_ret": -0.486,
+        "be_bps": -8.6,
+        "net_pct": -99.0,
+        "cagr": -97.6,
+        "max_dd": 99.0,
+        "calmar": -0.99,
+        "sharpe": -9.96,
+        "reasons": {
+          "TIME": 4383,
+          "SL": 3598,
+          "TP": 1365
+        }
+      },
+      "STRESS_70b": {
+        "n": 5760,
+        "wr": 38.7,
+        "pf": 0.51,
+        "avg_ret": -0.792,
+        "be_bps": -9.2,
+        "net_pct": -99.0,
+        "cagr": -97.59,
+        "max_dd": 99.0,
+        "calmar": -0.99,
+        "sharpe": -9.68,
+        "reasons": {
+          "TIME": 2759,
+          "SL": 2196,
+          "TP": 805
+        }
+      },
+      "BRUTAL_120b": {
+        "n": 3709,
+        "wr": 32.3,
+        "pf": 0.34,
+        "avg_ret": -1.24,
+        "be_bps": -4.0,
+        "net_pct": -99.03,
+        "cagr": -97.65,
+        "max_dd": 99.03,
+        "calmar": -0.99,
+        "sharpe": -8.33,
+        "reasons": {
+          "TIME": 1782,
+          "SL": 1385,
+          "TP": 542
+        }
+      }
+    },
+    {
+      "name": "M1-A-ML: Causal 1m Ridge Top-25% Scalper",
+      "raw_candidates": 4153,
+      "RAW_0b": {
+        "n": 3791,
+        "wr": 45.9,
+        "pf": 0.91,
+        "avg_ret": -0.122,
+        "be_bps": -12.2,
+        "net_pct": -38.39,
+        "cagr": -32.43,
+        "max_dd": 41.39,
+        "calmar": -0.78,
+        "sharpe": -1.84,
+        "reasons": {
+          "TIME": 1482,
+          "SL": 1644,
+          "TP": 665
+        }
+      },
+      "REAL_40b": {
+        "n": 3791,
+        "wr": 42.4,
+        "pf": 0.66,
+        "avg_ret": -0.522,
+        "be_bps": -12.2,
+        "net_pct": -86.49,
+        "cagr": -80.21,
+        "max_dd": 86.56,
+        "calmar": -0.93,
+        "sharpe": -7.58,
+        "reasons": {
+          "TIME": 1482,
+          "SL": 1644,
+          "TP": 665
+        }
+      },
+      "STRESS_70b": {
+        "n": 3791,
+        "wr": 38.6,
+        "pf": 0.53,
+        "avg_ret": -0.822,
+        "be_bps": -12.2,
+        "net_pct": -95.68,
+        "cagr": -92.13,
+        "max_dd": 95.68,
+        "calmar": -0.96,
+        "sharpe": -11.29,
+        "reasons": {
+          "TIME": 1482,
+          "SL": 1644,
+          "TP": 665
+        }
+      },
+      "BRUTAL_120b": {
+        "n": 3496,
+        "wr": 33.5,
+        "pf": 0.36,
+        "avg_ret": -1.31,
+        "be_bps": -11.0,
+        "net_pct": -99.0,
+        "cagr": -97.6,
+        "max_dd": 99.0,
+        "calmar": -0.99,
+        "sharpe": -15.38,
+        "reasons": {
+          "TIME": 1363,
+          "SL": 1513,
+          "TP": 620
+        }
+      }
+    },
+    {
+      "name": "M1-B: 1m Liq Wick Snapback (<= -4.5%, >=8x Vol)",
+      "raw_candidates": 1563,
+      "RAW_0b": {
+        "n": 1447,
+        "wr": 48.4,
+        "pf": 0.97,
+        "avg_ret": -0.065,
+        "be_bps": -6.5,
+        "net_pct": -10.78,
+        "cagr": -8.81,
+        "max_dd": 26.59,
+        "calmar": -0.33,
+        "sharpe": -0.41,
+        "reasons": {
+          "SL": 620,
+          "TP": 320,
+          "TIME": 507
+        }
+      },
+      "REAL_40b": {
+        "n": 1447,
+        "wr": 46.6,
+        "pf": 0.79,
+        "avg_ret": -0.465,
+        "be_bps": -6.5,
+        "net_pct": -49.98,
+        "cagr": -42.92,
+        "max_dd": 50.72,
+        "calmar": -0.85,
+        "sharpe": -3.06,
+        "reasons": {
+          "SL": 620,
+          "TP": 320,
+          "TIME": 507
+        }
+      },
+      "STRESS_70b": {
+        "n": 1447,
+        "wr": 45.1,
+        "pf": 0.67,
+        "avg_ret": -0.765,
+        "be_bps": -6.5,
+        "net_pct": -67.61,
+        "cagr": -59.84,
+        "max_dd": 67.69,
+        "calmar": -0.88,
+        "sharpe": -4.94,
+        "reasons": {
+          "SL": 620,
+          "TP": 320,
+          "TIME": 507
+        }
+      },
+      "BRUTAL_120b": {
+        "n": 1447,
+        "wr": 41.5,
+        "pf": 0.52,
+        "avg_ret": -1.265,
+        "be_bps": -6.5,
+        "net_pct": -84.3,
+        "cagr": -77.66,
+        "max_dd": 84.3,
+        "calmar": -0.92,
+        "sharpe": -7.72,
+        "reasons": {
+          "SL": 620,
+          "TP": 320,
+          "TIME": 507
+        }
+      }
+    }
+  ]
+}

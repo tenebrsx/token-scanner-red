@@ -10,6 +10,13 @@ import { fetchAndBacktest } from './src/backtest/runner.js';
 import { getPaperScorecard } from './src/backtest/paperLogger.js';
 import { getWalletALabScorecard } from './src/backtest/shadowWalletALab.js';
 import { getCarryApexScorecard } from './src/backtest/shadowCarryApex.js';
+import { refreshShadowCore25, tickCore25Fast1m, getCore25Scorecard } from './src/backtest/shadowCore25.js';
+import { refreshShadowVanillaMl, getVanillaMlScorecard } from './src/backtest/shadowVanillaMl.js';
+import { getLongLab3043Scorecard } from './src/backtest/shadowLongLab3043.js';
+import { getDnBasisCarryScorecard } from './src/backtest/shadowDnBasisCarry.js';
+import { getSlSsExecLabScorecard } from './src/backtest/shadowSlSsExecLab.js';
+import { getWalletAM15LabScorecard, syncM15LabOpenPrices } from './src/backtest/shadowWalletAM15Lab.js';
+import { refreshShadowBeast, getBeastScorecard } from './src/backtest/shadowBeast.js';
 import { getWalletBScorecard } from './src/backtest/shadowWalletB.js';
 import { getWalletCScorecard, getWalletCCoreScorecard } from './src/backtest/shadowWalletC.js';
 import { getWalletC1mScorecard } from './src/backtest/shadowWalletC1m.js';
@@ -44,6 +51,18 @@ import {
 import { lookupSingleToken } from './src/exchanges/singleLookup.js';
 import { fetchChartKlines } from './src/exchanges/chartKlines.js';
 import { getProviderHealth, probeAllProviders, LIVE_FALLBACK_CHAIN } from './src/exchanges/index.js';
+import {
+  startV6bLiveLoop, getV6bLiveController, getV6bScorecard, getV6bALabPayload, reloadV6bModelNow,
+  startV7SniperLiveLoop, getV7SniperController, getV7SniperScorecard, getV7SniperALabPayload, reloadV7SniperModelNow
+} from './src/engine/v6bLiveLoop.js';
+import {
+  startInv8hLiveLoop, getInv8hController, getInv8hScorecard, getInv8hALabPayload
+} from './src/engine/inv8hShadowLoop.js';
+import {
+  startV10bShadowLoop, getV10bController, getV10bScorecard, getV10bALabPayload
+} from './src/engine/v10bShadowLoop.js';
+import { buildSystemDiagnostics } from './src/engine/diagnosticsEngine.js';
+import { buildDailyShadowDigest, formatDailyShadowDigestText } from './scripts/daily_shadow_digest.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -147,16 +166,124 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/paper/a_lab') {
-      const [scorecardALab, carryApex] = await Promise.all([
+      const [scorecardALab, carryApex, core25, vanillaMl, beast, longLab3043, dnBasisCarry, slSsExecLab, m15VetoLab] = await Promise.all([
         getWalletALabScorecard(),
         getCarryApexScorecard().catch(() => null),
+        getCore25Scorecard().catch(() => null),
+        getVanillaMlScorecard().catch(() => null),
+        getBeastScorecard().catch(() => null),
+        getLongLab3043Scorecard().catch(() => null),
+        getDnBasisCarryScorecard().catch(() => null),
+        getSlSsExecLabScorecard().catch(() => null),
+        getWalletAM15LabScorecard().catch(() => null),
       ]);
-      return sendJson(res, 200, { ...scorecardALab, carryApex });
+      const v6bPayload = getV6bALabPayload();
+      const v7Payload = getV7SniperALabPayload();
+      const inv8hPayload = getInv8hALabPayload();
+      const v10bPayload = getV10bALabPayload();
+      const v6bLab = {
+        ...v6bPayload,
+        books: { ...(v6bPayload?.books || {}), ...(v7Payload?.books || {}), ...(inv8hPayload?.books || {}), ...(v10bPayload?.books || {}) }
+      };
+      return sendJson(res, 200, { ...scorecardALab, carryApex, core25, vanillaMl, beast, longLab3043, dnBasisCarry, slSsExecLab, v6bLab, m15VetoLab });
+    }
+
+    if (pathname === '/api/paper/m15_veto_lab') {
+      const m15VetoLab = await getWalletAM15LabScorecard();
+      return sendJson(res, 200, m15VetoLab);
+    }
+
+    if (pathname === '/api/paper/v6b') {
+      const reloadResult = url.searchParams.get('reload') === '1' ? reloadV6bModelNow() : null;
+      const v6b = getV6bScorecard();
+      return sendJson(res, 200, reloadResult ? { ...v6b, reloadResult } : v6b);
+    }
+
+    if (pathname === '/api/paper/v7') {
+      const reloadResult = url.searchParams.get('reload') === '1' ? reloadV7SniperModelNow() : null;
+      const v7 = getV7SniperScorecard();
+      return sendJson(res, 200, reloadResult ? { ...v7, reloadResult } : v7);
+    }
+
+    if (pathname === '/api/paper/inv8h') {
+      const inv8h = getInv8hScorecard();
+      return sendJson(res, 200, inv8h);
+    }
+
+    if (pathname === '/api/paper/v10b') {
+      const v10b = getV10bScorecard();
+      return sendJson(res, 200, v10b);
+    }
+
+    if (pathname === '/api/paper/digest') {
+      const digest = buildDailyShadowDigest({
+        v6bController: getV6bLiveController(),
+        v7Controller: getV7SniperController(),
+        inv8hController: getInv8hController(),
+        dataDir: path.join(__dirname, 'data'),
+        rootDir: __dirname
+      });
+      if (url.searchParams.get('format') === 'text') {
+        res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+        return res.end(formatDailyShadowDigestText(digest));
+      }
+      return sendJson(res, 200, digest);
+    }
+
+    if (pathname === '/api/diagnostics') {
+      const diag = buildSystemDiagnostics({
+        v6bController: getV6bLiveController(),
+        v7Controller: getV7SniperController(),
+        inv8hController: getInv8hController(),
+        dataDir: path.join(__dirname, 'data')
+      });
+      return sendJson(res, 200, diag);
+    }
+
+    if (pathname === '/api/paper/long_lab_3043') {
+      const longLab3043 = await getLongLab3043Scorecard();
+      return sendJson(res, 200, longLab3043);
+    }
+
+    if (pathname === '/api/paper/dn_basis_carry') {
+      const dnBasisCarry = await getDnBasisCarryScorecard();
+      return sendJson(res, 200, dnBasisCarry);
+    }
+
+    if (pathname === '/api/paper/sl_ss_exec_lab') {
+      const slSsExecLab = await getSlSsExecLabScorecard();
+      return sendJson(res, 200, slSsExecLab);
+    }
+
+    if (pathname === '/api/paper/beast') {
+      const beast = await getBeastScorecard();
+      return sendJson(res, 200, beast);
+    }
+
+    if (pathname === '/api/context/weather') {
+      const beast = await getBeastScorecard().catch(() => null);
+      return sendJson(res, 200, {
+        weather: beast?.weather || null,
+        tenYearHalfSizeActive: Boolean(beast?.tenYearHalfSizeActive),
+        dataQualitySummary: beast?.dataQualitySummary || null,
+        decisionLog: beast?.decisionLog || [],
+        lastRefreshAt: beast?.lastRefreshAt || null
+      });
     }
 
     if (pathname === '/api/paper/carry_apex') {
       const carryApex = await getCarryApexScorecard();
       return sendJson(res, 200, carryApex);
+    }
+
+    if (pathname === '/api/paper/core25') {
+      const core25 = await getCore25Scorecard();
+      return sendJson(res, 200, core25);
+    }
+
+    if (pathname === '/api/paper/vanilla_ml') {
+      const vanillaMl = await getVanillaMlScorecard();
+      return sendJson(res, 200, vanillaMl);
     }
 
     if (pathname === '/api/paper/b') {
@@ -529,7 +656,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     // --- Static Frontend Assets ---
-    const relPath = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+    const relPath = pathname === '/' ? 'index.html' : (pathname === '/v10b' ? 'v10b.html' : pathname.replace(/^\/+/, ''));
     const safePath = path.normalize(relPath).replace(/^(\.\.[/\\])+/, '');
     const fullPath = path.join(PUBLIC_DIR, safePath);
 
@@ -582,6 +709,32 @@ server.listen(CONFIG.port, '127.0.0.1', () => {
     const auditTick = () => runAuditAndHarvest().catch(() => {});
     setTimeout(auditTick, 50_000);
     setInterval(auditTick, 3_600_000);
+    const core25Tick = () => refreshShadowCore25().catch(() => {});
+    setTimeout(core25Tick, 60_000);
+    setInterval(core25Tick, 300_000);
+    const core25Fast1m = () => tickCore25Fast1m().catch(() => {});
+    setTimeout(core25Fast1m, 45_000);
+    setInterval(core25Fast1m, 60_000);
+    const vanillaMlTick = () => refreshShadowVanillaMl().catch(() => {});
+    setTimeout(vanillaMlTick, 30_000);
+    setInterval(vanillaMlTick, 60_000);
+    const beastTick = () => refreshShadowBeast().catch(() => {});
+    setTimeout(beastTick, 42_000);
+    setInterval(beastTick, 300_000);
+    const m15SyncTick = () => syncM15LabOpenPrices().catch(() => {});
+    setTimeout(m15SyncTick, 38_000);
+    setInterval(m15SyncTick, 60_000);
+    // Trade Reviewer v6-B (#57), v7-A2 (#58), INV_8H (#59), and v10-B (#61) parallel live shadow engines (strictly PAPER_SANDBOX, LIVE_TRADING=false)
+    startV6bLiveLoop().catch((err) => console.warn('[v6-B STARTUP ERROR]', err?.message || err));
+    setTimeout(() => {
+      startV7SniperLiveLoop().catch((err) => console.warn('[v7-A2 STARTUP ERROR]', err?.message || err));
+    }, 3_000);
+    setTimeout(() => {
+      startInv8hLiveLoop().catch((err) => console.warn('[INV_8H STARTUP ERROR]', err?.message || err));
+    }, 6_000);
+    setTimeout(() => {
+      startV10bShadowLoop().catch((err) => console.warn('[v10-B STARTUP ERROR]', err?.message || err));
+    }, 9_000);
   } else {
     console.log('');
   }

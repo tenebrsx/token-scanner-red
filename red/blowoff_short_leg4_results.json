@@ -1,0 +1,314 @@
+{
+  "standalone": [
+    {
+      "name": "S1: INV_SL_8H Mirror Short (+0.50*ATR 1m)",
+      "raw_n": 33,
+      "pass": false,
+      "corr_v9": -0.043,
+      "REAL": {
+        "n": 33,
+        "wr": 54.5,
+        "pf": 0.87,
+        "be_bps": -27.3,
+        "net_pct": -1.84,
+        "max_dd": 4.89,
+        "calmar": -0.31,
+        "sharpe": -0.31
+      },
+      "STRESS": {
+        "n": 33,
+        "wr": 54.5,
+        "pf": 0.81,
+        "be_bps": -27.3,
+        "net_pct": -2.65,
+        "max_dd": 5.19,
+        "calmar": -0.43,
+        "sharpe": -0.45
+      },
+      "BRUTAL": {
+        "n": 33,
+        "wr": 54.5,
+        "pf": 0.67,
+        "be_bps": -27.3,
+        "net_pct": -4.88,
+        "max_dd": 6.97,
+        "calmar": -0.58,
+        "sharpe": -0.85
+      }
+    },
+    {
+      "name": "S2: Blowoff Pump+PosFR Exhaustion (+0.35*ATR)",
+      "raw_n": 204,
+      "pass": false,
+      "corr_v9": 0.02,
+      "REAL": {
+        "n": 204,
+        "wr": 38.2,
+        "pf": 1.08,
+        "be_bps": 78.4,
+        "net_pct": 9.12,
+        "max_dd": 17.28,
+        "calmar": 0.44,
+        "sharpe": 0.44
+      },
+      "STRESS": {
+        "n": 204,
+        "wr": 38.2,
+        "pf": 1.04,
+        "be_bps": 78.4,
+        "net_pct": 3.7,
+        "max_dd": 18.12,
+        "calmar": 0.17,
+        "sharpe": 0.23
+      },
+      "BRUTAL": {
+        "n": 204,
+        "wr": 37.3,
+        "pf": 0.94,
+        "be_bps": 78.4,
+        "net_pct": -10.08,
+        "max_dd": 20.89,
+        "calmar": -0.4,
+        "sharpe": -0.38
+      }
+    },
+    {
+      "name": "S3: Parabolic Climax Vol+CLV Fade (+0.35*ATR)",
+      "raw_n": 353,
+      "pass": false,
+      "corr_v9": 0.077,
+      "REAL": {
+        "n": 353,
+        "wr": 37.4,
+        "pf": 0.98,
+        "be_bps": 14.7,
+        "net_pct": -6.81,
+        "max_dd": 37.35,
+        "calmar": -0.15,
+        "sharpe": -0.47
+      },
+      "STRESS": {
+        "n": 353,
+        "wr": 37.4,
+        "pf": 0.95,
+        "be_bps": 14.7,
+        "net_pct": -14.67,
+        "max_dd": 40.76,
+        "calmar": -0.3,
+        "sharpe": -0.79
+      },
+      "BRUTAL": {
+        "n": 353,
+        "wr": 37.4,
+        "pf": 0.85,
+        "be_bps": 14.7,
+        "net_pct": -33.34,
+        "max_dd": 49.88,
+        "calmar": -0.57,
+        "sharpe": -1.69
+      }
+    },
+    {
+      "name": "S4: Extreme PosFR (>=+15b) 45m Stall (+0.25*ATR)",
+      "raw_n": 64,
+      "pass": true,
+      "corr_v9": 0.02,
+      "REAL": {
+        "n": 64,
+        "wr": 46.9,
+        "pf": 1.41,
+        "be_bps": 254.2,
+        "net_pct": 14.99,
+        "max_dd": 8.72,
+        "calmar": 1.41,
+        "sharpe": 1.06
+      },
+      "STRESS": {
+        "n": 64,
+        "wr": 46.9,
+        "pf": 1.36,
+        "be_bps": 254.2,
+        "net_pct": 13.17,
+        "max_dd": 8.97,
+        "calmar": 1.21,
+        "sharpe": 0.94
+      },
+      "BRUTAL": {
+        "n": 64,
+        "wr": 45.3,
+        "pf": 1.22,
+        "be_bps": 254.2,
+        "net_pct": 8.22,
+        "max_dd": 9.68,
+        "calmar": 0.7,
+        "sharpe": 0.61
+      }
+    }
+  ],
+  "unified": [
+    {
+      "name": "v9 + S1",
+      "full_name": "S1: INV_SL_8H Mirror Short (+0.50*ATR 1m)",
+      "pass": false,
+      "REAL": {
+        "n": 420,
+        "extra_n": 30,
+        "pf": 1.48,
+        "net_pct": 172.36,
+        "max_dd": 11.67,
+        "calmar": 11.14,
+        "sharpe": 3.24
+      },
+      "STRESS": {
+        "n": 420,
+        "extra_n": 30,
+        "pf": 1.39,
+        "net_pct": 131.81,
+        "max_dd": 11.95,
+        "calmar": 8.46,
+        "sharpe": 2.77
+      },
+      "BRUTAL": {
+        "n": 420,
+        "extra_n": 30,
+        "pf": 1.22,
+        "net_pct": 72.29,
+        "max_dd": 14.95,
+        "calmar": 3.83,
+        "sharpe": 1.88
+      },
+      "MC20": {
+        "str_med": 123.8,
+        "dd_med": 11.55,
+        "calm_med": 8.23,
+        "b120_med": 66.3,
+        "wins_str": 0,
+        "wins_calm": 1,
+        "wins_120b": 0
+      }
+    },
+    {
+      "name": "v9 + S2",
+      "full_name": "S2: Blowoff Pump+PosFR Exhaustion (+0.35*ATR)",
+      "pass": false,
+      "REAL": {
+        "n": 593,
+        "extra_n": 203,
+        "pf": 1.32,
+        "net_pct": 203.83,
+        "max_dd": 15.37,
+        "calmar": 9.89,
+        "sharpe": 2.97
+      },
+      "STRESS": {
+        "n": 593,
+        "extra_n": 203,
+        "pf": 1.25,
+        "net_pct": 147.74,
+        "max_dd": 16.12,
+        "calmar": 6.98,
+        "sharpe": 2.47
+      },
+      "BRUTAL": {
+        "n": 593,
+        "extra_n": 203,
+        "pf": 1.11,
+        "net_pct": 63.25,
+        "max_dd": 18.91,
+        "calmar": 2.66,
+        "sharpe": 1.44
+      },
+      "MC20": {
+        "str_med": 140.2,
+        "dd_med": 16.12,
+        "calm_med": 6.65,
+        "b120_med": 58.4,
+        "wins_str": 20,
+        "wins_calm": 0,
+        "wins_120b": 0
+      }
+    },
+    {
+      "name": "v9 + S3",
+      "full_name": "S3: Parabolic Climax Vol+CLV Fade (+0.35*ATR)",
+      "pass": false,
+      "REAL": {
+        "n": 740,
+        "extra_n": 352,
+        "pf": 1.18,
+        "net_pct": 147.9,
+        "max_dd": 21.1,
+        "calmar": 5.34,
+        "sharpe": 2.11
+      },
+      "STRESS": {
+        "n": 740,
+        "extra_n": 352,
+        "pf": 1.12,
+        "net_pct": 94.97,
+        "max_dd": 22.81,
+        "calmar": 3.25,
+        "sharpe": 1.56
+      },
+      "BRUTAL": {
+        "n": 740,
+        "extra_n": 352,
+        "pf": 1.01,
+        "net_pct": 16.01,
+        "max_dd": 31.42,
+        "calmar": 0.42,
+        "sharpe": 0.36
+      },
+      "MC20": {
+        "str_med": 89.2,
+        "dd_med": 22.76,
+        "calm_med": 3.06,
+        "b120_med": 12.6,
+        "wins_str": 0,
+        "wins_calm": 0,
+        "wins_120b": 0
+      }
+    },
+    {
+      "name": "v9 + S4",
+      "full_name": "S4: Extreme PosFR (>=+15b) 45m Stall (+0.25*ATR)",
+      "pass": true,
+      "REAL": {
+        "n": 454,
+        "extra_n": 64,
+        "pf": 1.5,
+        "net_pct": 213.19,
+        "max_dd": 11.67,
+        "calmar": 13.57,
+        "sharpe": 3.46
+      },
+      "STRESS": {
+        "n": 454,
+        "extra_n": 64,
+        "pf": 1.41,
+        "net_pct": 164.42,
+        "max_dd": 11.95,
+        "calmar": 10.41,
+        "sharpe": 3.0
+      },
+      "BRUTAL": {
+        "n": 454,
+        "extra_n": 64,
+        "pf": 1.25,
+        "net_pct": 92.06,
+        "max_dd": 13.87,
+        "calmar": 5.2,
+        "sharpe": 2.1
+      },
+      "MC20": {
+        "str_med": 154.9,
+        "dd_med": 11.52,
+        "calm_med": 10.25,
+        "b120_med": 85.2,
+        "wins_str": 20,
+        "wins_calm": 20,
+        "wins_120b": 20
+      }
+    }
+  ]
+}

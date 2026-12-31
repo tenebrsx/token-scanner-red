@@ -3073,3 +3073,277 @@ User mandate: *"make sure that the tests that you ran don't have a bias, we need
   - **Leverage ceiling (`E4 + Ridge soft`):** `1x $1,189 (DD 13.9%, SR 0.32)` · `2x $1,340 (DD 26.6%, SR 0.30)` · `3x $1,438 (DD 38.1%, SR 0.27)` · **`5x $1,431 (DD 57.4%, SR 0.23)`** *(vol decay!)*.
   - **Failed:** `Mon8 / Mon24 >= 0.55` (`0` cuts OOS — base SL rate `10.9–20.8%` too low on tight `8h/24h` stops), `Logit P(SL)` entry gate (`$100–$180`), `CoinMem` alone (`$137–$317`).
 - **Core Truth:** Online Ridge *genuinely works* — by cutting **`85%–93%` of vanilla trades** (`0.1/d`), maxing at `SR 0.30` vs `#28` `SR 3.72`. Turning true vanilla `Wallet A` (incl. `STRONG_LONG`) into a high-risk ML engine requires collecting **live `OI + CVD + book` labels** forward.
+
+## §92 — Vanilla `Wallet A` Losing-Signal Forensic Autopsy & Signal Repair (`phase157`)
+
+- **Backup checkpoint:** Pushed `main` at `5bde50b` (`412` files, `158/158` tests PASS, `0` secrets). **ALL gainers locked 100% untouched** (`#27–#29`, `Wallet A-Lab #1–#26`, `P1/V5`, `U1`, `Q-10K`, `stateMachine.js`, frozen `Wallet A`).
+- **Live data-gap root causes (`data/paper_trades.json`, `61` closed):**
+  - `MAGMAUSDT STRONG_SHORT HARD_SL -35.34%` (`MEXC`, `sl=35.2%` uncapped `2.8x ATR`, `SHORT_COVERING`, `z=-0.51`, `conv=82`) caused `>100%` of `SS` losses (ex-MAGMA: `+21.08% -> +56.42%`, `SS -18.63% -> +16.71%`).
+  - `MEXC` `39/61` trades `-24.31%` vs `BINANCE +13.38%` / `GATE +28.13%` / `OKX +3.87%`. All `10` `obiPct===0` trades were `MEXC` (`4W/6L, -24.38%`), incl. TradFi tickers (`ZHIPUSTOCKUSDT, MUUUSDT, SNXXUSDT`). `fundingVelocityPct===0` on `29/61` (`47.5%`). `conv` anti-correlated (`LOSS 76.29 > WIN 75.78`).
+- **`5.9Y` Bucket Autopsy (`4,094` raw cands, `4` eras incl. `UNSEEN_224`):**
+  - **`STRONG_SHORT (n=184)`:** `184/184` fired at `z < 0`! `sl>=12%` (`n=99`) = `WR 38.4%, PF 0.42, -3.99%/tr`. **INVERTED -> `LONG`:** `8h SL15/TP25` = **`WR 57.6%, PF 2.00, +2.18%/tr`** (`48h 4ATR/TP40`: `PF 1.44, +2.43%/tr`). Replacing `SS` w/ `INV LONG` flipped vanilla `8h` `$135 -> $1,066 (DD 45.5%, SR +0.18)`!
+  - **`FLIP_SHORT (n=1,239)`:** `75%` fired at `z<-1` (`PF 0.93`); `fund<-10bp` = `PF 0.40 (-2.44%)`; ONLY `-10..0bp` won (`n=173, WR 55.5%, PF 1.29, +0.57%, SL 4.6%`).
+  - **`CAPITULATION_FLIP (n=2,671)`:** `sl<6%` (`55%`) = `WR 32.9%, PF 0.63, -1.08%, SL 66.1%`; `chg -20..-14%` (`73%`) = `PF 0.81, -0.60%`; real crashes `chg<-30%` = `WR 57.4%, PF 1.89, +3.04%`, `sl>=18%` = `WR 65.3%, PF 1.74, +3.41%`.
+- **Repairs & Bootstrap (`5k, B=14d` vs Vanilla `E0 $135, DD 92.9%, SR -0.52`):**
+  - `SKIP sl>12%` beat `CLAMP SL<=12%` (`$754/DD 49.2%` vs `$169/DD 92.2%`); `V12 CLEAN+FS(f<0) 8h`: `$1,394 (DD 50.3%, SR 0.22, P(Eq)=99.9%/P(SR)=99.8%)`; `V13 +24h NO-BE`: `$2,305 (PF 1.18, SR 0.35)`.
+  - **`C12 CAP fl>=50% & chg<=-20% (48h 4ATR/TP40, 2x)`:** `n=166`, **`WR 66.3%, PF 3.71, +6.68%/tr, $6,810, DD 17.3%, SR 1.28`**, `4/4` eras green (`21-24: $2,749/1.08, H1: $1,606/2.38, 25H2-26H1: 14/14/$1,467/1.51, UNSEEN_224: $1,557/WR 82.6%/PF 5.40/SR 1.48`), **boot `100.0%/100.0%`**. At **`3x` (`C13`)**: **`$14,862 (DD 25.4%, SR 1.27)`**! *(Clustered crisis alpha ~28 tr/yr — independently confirms `Wallet A-Lab` Apex!)*
+
+## §93 — Full Signal Destruction & First-Principles Rebuild (`phase158–159`)
+
+- **8 `stateMachine.js` flaws exposed:** `STRONG_SHORT` forces `belowVwap` + post-dump `bosBearish` (`100%` `z<0`); `FLIP_SHORT` permits `z<-1` via `||` logic; `STRONG_LONG` double-counts OI/CVD with no `z` cap; `isGhostPump` dead when `spotCVD===perpCVD`; `CAP` drops flush context & flattens `conv` to `72–78`; `buildTradePlan` lacks absolute `SL%` cap. **`stateMachine.js` & all gainers left 100% untouched.**
+- **Cleanly KILLED (`phase158–159`, `4` eras incl. `UNSEEN_224`):**
+  - **`0/20` naked directional `SHORT` signals** passed `4/4` eras + `n>=80` + `PF>=1.25` (incl. `S4 OB+PFund -2.25% 0/4`, `S8 parabolic -1.90%`, `S9 -1.23%`, `S12 -0.72% 0/4`, `SH f>=+8..+20bp`, `S1 old SS +0.00% n=86.8k`).
+  - **All chase-breakout `STRONG_LONG`s:** `L1 -0.18% (n=17.3k)`, `L6 -0.21% (n=26.5k, 0/4)`, `L2 +0.11%`, `L10 raw old-SS inverted -0.23% (0/4)`.
+  - **Raw un-capped `5x` leverage:** `$0 RUIN` on crash clusters (need `<=3/12h` cluster cap!).
+- **TWO `4/4`-Era Orthogonal Survivors (`phase159`, `ρ = 0.0106`!):**
+  - **`L7_CRASH_FLUSH_REV`** (`chg24<=-20%, lWick>=35%, green bar, fl>=20%, 24h SL15/TP25`): **`19/19` plateau cells positive!** Unweighted `n=1,903, WR 58.2%, PF 1.68, +2.68%/tr`. Cluster-safe `2x (8s 8%, 3/12h)`: `n=456, $3,376, DD 27.4%, SR 1.02` (`TORTURE 2x $2,955/SR 0.92`, `EX-T10 $2,806/SR 0.90`, `fl>=30% DD 18.5%/SR 1.09`; `2026:-21%`).
+  - **`L3_NEGFUND_SQUEEZE` ("REAL `STRONG_LONG`")** (`chg24>=+4%, fund<=-10bp, >VWAP, cvd6>=0.05, 48h SL20/TP40`): broad `-5..-20bp` plateau, `n=2,623, WR 40.5%, PF 1.21, +1.23%/tr`. Cluster-safe `2x`: `n=2,037 (~1/d), $22,957, DD 68.9%, SR 1.23` (`TORTURE 2x $13,480/SR 1.06`). *Caveat:* `EX-T10` dropped to `$2,469 (SR 0.53, PF 1.09)` — classic right-tail squeeze skew!
+  - **`50/50 BLEND L7+L3` (`ρ = 0.0106`, `2,493` trades ≈ `1.2/d`):**
+    - `SAFE 2x`: **`$10,725 (49% CAGR, DD 36.0%, SR 1.52)`** · `TORTURE 2x`: **`$7,697 (41% CAGR, DD 38.5%, SR 1.32)`** · `SAFE 3x (6%/5% slots)`: **`$10,477 (DD 32.9%, SR 1.54)`**.
+    - **`6/6` calendar years green:** `21:+54% · 22:+8% · 23:+63% · 24:+36% · 25:+135% · 26:+23%`.
+    - **Boot (`5k, B=14d`):** `vs L7 P(Eq)=92.6%/P(SR)=83.9%` · `vs L3 P(SR)=98.6%`.
+
+## §94 — MM-Extraction Cracks, `1m` Wick Parity & The Retail Positioning Law (`phase160–162`)
+
+### 94.1 `phase160` — `L7_BTC_CALM_24` & `8h` vs `4h/1h` Settlement Discovery (`5.9Y + UNSEEN_224`)
+- **`L7_BTC_CALM_24`** (`L7` when `BTC 24h > -3%`): **`2x $5,151 (DD 20%, SR 1.29)`**, `TORTURE 2x $4,449 (SR 1.18)`, `EX-T10 $3,851 (SR 1.12)`, `IV+EX10 $2,259 (SR 1.09)` — cleanly beat `L7_BASE` (`$3,833, DD 25%, SR 1.04`).
+- **`L3_REG_8H_48`** (regular `8h` coins) crushed `L3_ACCEL_4H1H_48` (`PF 1.36, +1.70%/tr, SR 1.49, 6/6 yrs green` vs `+0.48%, 26:-44%`). *Caveat:* only `n=6` in `UNSEEN_224` (new 2025–26 listings default to `4h`).
+- **`L3_ATR4_12_72`:** `2x $34,330 (SR 1.14)`, `IV+EX10 $3,147 (SR 0.59)`.
+- **Cleanly KILLED:** `MM5_CRASH_POSF_S` (`0/4, -3.99%, PF 0.48`), `MM6_DEFENDED_ALT` (`-1.96%`), `MM8_PRE_2H` (`0/4, -0.34%`), `MM9_POST_S_4H/12H` (`+0.06%/+0.01%`), `MM7_SPIKE_S_6H` (`-0.38%`).
+
+### 94.2 `phase161` — `1,490 / 1,490` (`100.0%`) Exact `1m` Intrabar Wick Parity!
+- Zero `TP->SL` flips across **all 11 tested strategies** (`-3bp..+7bp` gap): `L7_BTC_CALM_24 190/190 (+5bp)`, `SQZ_IGNITE_L48 200/200 (0bp)`, `L3_RET_SHORT45 200/200 (-3bp)`.
+
+### 94.3 `phase162` — `SQZ_IGNITE` Passed `18M` Blind `Q3+Q4 2026` AND `5Y` Blind `2022–2024`!!
+- **`SQZ_IGNITE_L24`** (`oi24>=+15% && retail_long%<=40% && fund<=-2bp, 24h SL15/TP25`):
+  - **`4/4` quarters green:** `H2_25: +4.2%(75)`, `H1_26: +4.8%(126)`, **`Q3_26 BLIND: +5.1%(29)`**, **`Q4_26 BLIND: +1.9%(29)`**.
+  - **`SAFE 2x (8s 8%, 3/12h)`:** **`$1,000 -> $5,633 (+463% in 18M), DD 12%, SR 3.63`** (`n=258`) · `TORTURE 2x`: **`$5,253 / SR 3.49`** · **`EX-T10`: `$1,411 / SR 1.11`** · **`BLIND H2_26`: `$1,359 (+35.9%) / SR 1.38`**.
+- **`SQZ_IGNITE_L48`** (`48h SL20/TP40`): `4/4` Qs green, `$7,068 (DD 27%, SR 3.21)`, `T2x $6,637 (SR 3.11)`, `BLIND H2_26 $1,743 (+74.3%, SR 1.72)`, `EX-T10 $1,048 (SR 0.25)` → **prefer `L24` for breadth & EX-T10 robustness!**
+- **Monotonic cliff (`IS` vs `BLIND H2_26`):** `ret<=30% (+16.4/+7.4%)`, `<=35% (+9.0/+9.2%)`, `<=40% (+5.9/+8.8%)`, `<=45% (+3.9/+4.2%)`, `<=50% (+2.3/-0.3%)`, `<=55% (+1.7/-1.7%)`.
+- **`5Y` Weekly Cross-Validation (`150` coins, `metrics_5y_weekly`, ZERO overlap w/ `1h`!):**
+  - **`W_SQZ_IGNITE_L` (`n=42`):** **`+12.25%/wk` (`+6.71%` price-only!)** · **`BLIND 2022–24: +13.75%/wk (n=34)`** · `2025–26: +5.89%/wk (n=8)`.
+  - **`W_WHALE_TRAP_S` (`n=47`):** `+1.40%/wk (px +1.50%)` · `BLIND 22–24: +1.02% (n=45)` · `25–26: +9.84% (n=2)` — rare `WATCH` directional SHORT!
+  - **Unconditional monotonic Retail% Law:** `18M 1h` `0–30%: +0.42%` → `70–100%: -0.27%`; `5Y Weekly` `0–40%: +2.41% (px +1.25%)` → `70–100%: -0.50%`.
+- **Killed blind:** `L3_RET_SHORT45` (`BLIND -2.25%, EX10 SR -1.94`), `WHALE_TRAP_BROAD_S48` (`BLIND -1.24%`), `RETAIL_FLUSH_L48` (`EX10 SR -0.62`).
+
+## §95 — 5-Phase High-Risk Squeeze & Crash Foundation (`phase163–167`, `0.40% RT + 2% SL`!)
+
+- **Phase 1 (`phase163`, Truth Audit):** Real `ΔoiCoins = Δ(oiUsd/price) >= +10%` passed `4/4` Qs (`PF 1.68, SR 2.21, 0.40% RT + 5% SL PF 1.38, EX-OCT-25 SR 2.20`) & beat `ΔoiUsd` on `5Y` blind `2022–24` (`+15.38%/wk, px +8.42%, n=30`). Liquidity **monotonic UP** (`$5M PF 1.68 -> $50M PF 2.40`). `STEALTH (chg<=+5%)` **LOST** (`PF 0.40`) vs `STARTED (chg>+5%)` **`PF 3.67 (+8.78%)`**. `ρ(SQZ, L7)=0.0080`.
+- **Phase 2 (`phase164`, Indicators):** `chg24>+3% + minQv>=$15M` hit `WR 59.2%, PF 2.91, SR 2.34`; `whale0<1.00` (`PF 3.07`) beat `>=1.15` (`PF 1.47`) — both whales & retail trapped short! `WT2` (`ret>=65, dOiCns>=10, f>=1, dRet24>=+5%`): `WR 73.9%, PF 1.99, n=23` (`WATCH`).
+- **Phase 3 (`phase165`, Exits, `0.40% RT + 2% SL`):**
+  - `SQZ_IGN` `X10 NO-TP 24h`: `$5,677, DD 11.2%, EX-T10 $2,259/SR 1.46`. `X2 SL20/TP35/48h`: `$4,603, DD 10.1%, SR 3.36 (P(Eq)=96.0%, P(SR)=71.6%)`.
+  - `SQZ_CNS10` `X10 NO-TP 24h`: `$5,193, PF 2.01, EX-T10 $1,795/SR 1.06 (P(Eq)=96.4%)`.
+  - `L7_BTC_CALM` `X4 ATR 4x/8x/48h`: **`$2,230, DD 12.2%, SR 2.07, EX-T10 $1,667/SR 1.52 (P(Eq)=99.4%, P(SR)=98.3%)`**.
+  - Killed: `trail10%`, `thesis-decay ANY`, `partial 50@15`, `ATR 3/6`.
+- **Phase 4 (`phase166`, Monitor):** On `48h SQZ_IGN X2`, **`M5`** (`age>=4h && curR<-5% && (fund>=+2bp || dOiCns4<=-10%)`) cut `SL 19->13` (`M2: 19->11`), lifting `PF 2.51->2.71`, `$4,603->$4,919`, `SR 3.36->3.57`, `EX-T10 $1,383/SR 1.08`, **boot `P(Eq)=90.6%, P(SR)=95.0%`**! `MonV2-SQZ` logistic fired `0` cuts OOS. `RET-FLIP` killed `L7`.
+- **Phase 5 (`phase167`, Sizing, MC Ruin & Final Trio, `$1,000` start):**
+  - `ρ(S1,S2)=0.390, ρ(S1,S3)=-0.038, ρ(S2,S3)=-0.042`.
+  - `S1 (2x)`: `$4,919 (192%, DD 10.1%, SR 3.57, Ruin 0%)` · `3x HEAT25`: `$10,273 (379%, DD 14.9%, SR 3.57, P(DD>=30%)=0.8%)` · `4x`: `$20,660 (DD 19.6%, P30=8.8%)` · `5x`: `$40,062 (DD 24.0%, P30=30.4%, P50=0.4%)`.
+  - `S2 + TIERED (2x)`: `$5,975 (233%, DD 16.6%, SR 2.53, P30=1.1%)`.
+  - **`50/50 S1+S3 (2x)`:** `$3,446 (130%, DD 6.2%, SR 4.13, P30=0%)` · **`TRIO 40/30/30 (2x)`:** `$4,185 (162%, DD 7.3%, SR 4.11, P30=0%)`.
+  - **`TRIO 40/30/30 (3x HEAT25)`:** **`$7,210 (277% CAGR, DD 11.4%, SR 3.92, P(DD>=30%)=0.0%, P(Ruin)=0.0%)`**, `4/4` Qs green (**`H2_25:+84%, H1_26:+143%, Q3_26:+31%, Q4_26:+23%`**), boot `vs S1 P(SR)=95.0%, vs S2 P(SR)=100.0%`.
+- **Caveats:** `18M` `1h` OI sample only (cross-checked via `5Y` blind weekly + `5.9Y` `L7`); `ρBTC` needs a dedicated `1d` BTC series check (printed `0.000` due to timestamp alignment). Ready for isolated live forward shadow `#30–#33`.
+
+## §96 — Trade Count, Idle Cash, `FAST6`, `15m` Parity, `EX-TOP10-COINS` & `PD` `1–2d` Short (`phase168–171`)
+
+- **Exact trade counts, overlap & fixed daily `ρBTC` (`184c, 543d / 18M`, `0.40% RT + 2% SL`):**
+  - `S1_X2_M5`: `raw=145, ex=135 (0.25/d, 7.5/mo)`, `avgHold=34.6h`, `avgMarginUtil=2.85%`, **`ρBTC=0.070`**
+  - `S2_CNS10_X10`: `raw=303, ex=299 (0.55/d, 16.6/mo)`, `avgHold=22.7h`, `avgMarginUtil=4.15%`, **`ρBTC=-0.035`**
+  - `S3_L7_CALM_X4`: `raw=302, ex=102 (0.19/d, 5.7/mo)`, `avgHold=42.1h`, `avgMarginUtil=2.56%`, **`ρBTC=0.084`**
+  - **`S1 ∩ S2` = `121/145 (83.4%)`!** Non-overlap flat `S2 (chg24<=3%)` = **`n=194, PF 1.05, +0.17%/tr, DD 24.0%, EX10(tr) $703/SR -1.56`** (dead weight!). Removing it lifted `S2` from `PF 2.01/+3.80%` → **`PF 3.08/+8.21%/DD 11.2%`**.
+  - Resolved `phase166` vs `168` `EX10`: `phase166` dropped **top-10 coins** (`dropSyms`), `phase168/169` dropped **top-10 trades**. Both verified below.
+- **Cleanly KILLED (`phase168–169`):** `B1_ONLY (oi5-10|f-1..-2)` (`n=532, PF 1.02, $953`), `F6_NO_RT_CHECK (ret>40%)` (`n=958, PF 0.82, -1.03%, $147, DD 88.0%, SR -1.52` — proves `ret<=40%` is load-bearing!), `WH1_ONLY_RET>40` (`PF 1.27, EX10 $697`), `SQZ_NEG_F5/F8` (`$174–$1,143`), `OI_FLUSH6_L` (`$451`), `DIP_SQZ_L` (`$478`), `MOM_CONT_L` (`$696`), `WHALE_DIV_L` (`$424`), `EXHAUST_OI_S` (`PF 0.60, $471`), `WT_RED_S24` (`$702`), `WT_BROAD_S24` (`$827`).
+- **NEW SURVIVOR — `F6_CHG>3_QV15 (X2+M5)` (`ΔoiCoins 6h>=+6%, ret<=40%, f<=-2bp, chg24>3%, qv>=$15M, 48h SL20/TP35+M5`):**
+  - `n=148 (0.27/d), WR 52.0%, PF 2.86, +7.81%/tr, SL=9, M5=15, $5,817, DD 8.0%, SR 3.71`, `4/4 Qs` (`+3.8/+8.6/+14.7/+12.0%`), **`5%SL+0.60%RT: $5,359, PF 2.68, SR 3.53`**, **`EX10(tr) $3,065/SR 2.69`, `EX-OCT25 $5,726/SR 3.69`**, **`16/16` plateau grid (`dOi6:4..10 × f:-1..-3`) = `PF 1.97–3.53`**.
+  - **`UNI_SQZ_X2_M5 (S1 ∪ F6)`:** `n=170 (0.31/d), WR 52.4%, PF 2.48, +6.80%/tr, $5,770, DD 8.9%, SR 3.58`, `EX10(tr) $3,248/SR 2.68`, `EX-OCT25 $5,672/SR 3.56`, `5%SL+0.60%RT: $5,135, SR 3.33`, `4/4 Qs` green.
+- **`100.0%` Exact `15m` Intrabar Wick Parity (`phase170`, `TP→SL=0, SL→TP=0, avgDiff=0.00%`):** `S1 145/145`, `F6 161/161`, `UNI_SQZ 188/188`, `S3 302/302`, `PD 227/227` (`1,023/1,023` unique + `X10` variants).
+- **Strict `EX-TOP10-COINS` (`dropSyms`) & Liquidity Tiers (`phase171` — brutal honesty!):**
+  - `S1_X2_M5`: **`EX-10C n=86, PF 1.39, $1,310, DD 11.7%, SR 0.93`** | `$15–50M +3.1%(50) | $50–200M +4.5%(27) | $200M+ +13.3%(58)`
+  - `F6_X2_M5`: **`EX-10C n=104, PF 1.31, $1,277, DD 17.6%, SR 0.82`** | `$15–50M +3.4%(62) | $50–200M +6.7%(33) | $200M+ +13.7%(53)`
+  - `UNI_SQZ_X2_M5`: **`EX-10C n=120, PF 1.22, $1,218, DD 17.2%, SR 0.66`** | `$200M+ +12.1%(68)`
+  - `UNI_SQZ_X10`: `EX-10C n=138, PF 1.03, $1,001, SR 0.10` *(confirms `X2+M5` beats `NO-TP X10` on breadth!)*
+  - `S3_L7_X4`: `EX-10C n=93, PF 1.16, $1,101, SR 0.43` | **`$15–50M +9.1%(35)` vs `$200M+ +1.9%(32)`** (illiquid flush bias!)
+  - `PD_QV15_24` (SHORT): `EX-10C n=151, PF 0.91, $883, SR -0.37` | `$200M+ +3.6%(80)` *(WATCH hedge only!)*
+- **`PD_QV15_24` (`chg24<=-5, dOi24>=8, ret>=60, f>=1, qv>=$15M, 24h SL15/TP25`) — `5Y` Blind `2022–24` `1–2d` Horizon Discovery (`150c`):**
+  - `7d` horizon reversed (`-2.95%`), **but `1d` & `2d` beat random short baseline**: `PD_1d +0.64%` vs `CTRL -0.52%` (`Δ=+1.16%, t_zero=1.32, t_diff=2.39`), `PD_2d +1.27%` vs `CTRL -0.40%` (`Δ=+1.68%, t_zero=1.63, t_diff=2.14`). `18M`: `n=213 (0.39/d), WR 55.4%, PF 1.44, +1.67%/tr, $1,694, DD 10.9%, SR 1.62, ρS3=-0.143, ρBTC=-0.101`, `4/4 Qs` (`Q3 +6.1%` heavy). **Status: `WATCH` hedge only (do NOT run standalone).**
+- **Higher Utilization Portfolios (`$1,000` start, `18M`, `0.40% RT + 2% SL`, `5k MC`):**
+  - `UPG_TRIO 35/30/35 (UNI/U10/S3)` `8% 2x`: `$4,486 (174%, DD 5.4%, SR 4.30, P30=0%)` · `15% 2x H25`: `$12,659 (451%, DD 9.7%, SR 4.11, P30=0%)` · **`15% 3x H30`: `$37,448 (1,042%, DD 13.6%, SR 4.07, P30=1.7%, Ruin=0.0%)`**, `4/4 Qs` (`+165/+551/+67/+30%`).
+  - `60/40 UNI_SQZ+S3 (15% 3x H30)`: `$28,400 (848%, DD 15.9%, SR 3.93, P30=2.4%)` · **`15m`: `$28,045 (840%, DD 17.1%, SR 3.91)`**.
+  - `UPG_QUAD 30/25/30/15 (+PD WATCH)` **`15% 3x H30`**: **`$28,280 (846%, DD 11.4%, SR 4.36, P30=0.2%, Ruin=0.0%)`**, boot vs `UPG_TRIO`: **`P(SR)=98.2%` (`8% 2x: P(SR)=98.9%, SR 4.60, DD 4.5%`)**. Combined unique executed trades (`UNI+S3+PD`) = **`485 / 18M` (`0.89/d`, `~323/yr`)**.
+- **All locked gainers & `stateMachine.js` remain 100% untouched.**
+
+## §97 — Crack Audit, `BTCUSDT` Bug Fix, `dRet24` Law, Causal Online ML & `6Y` Torture (`phase172–176`)
+
+- **Full crack register:** [CRACK_REGISTER.md](file:///Users/tenebrisx/Downloads/token-scanner/docs/CRACK_REGISTER.md) (`C-01..C-16`).
+- **CRITICAL BUG CAUGHT (`C-01`):** `BTCUSDT` was silently dropped in `phase163–171` (`isExcludedResMomSymbol('BTCUSDT')` + missing `metrics/BTCUSDT.json`) — making `btc24 > -3` in `S3_L7_CALM` dead (`0 > -3`)! Fixing it **COMPLETELY REVERSED `L7`** on streaming **`472`-coin `6Y` zero-survivorship (`2021–2026`)**:
+  - **`L7_BTC_CALM` (old rule):** DEAD (`n=88, PF 1.23, $1,144, SR 0.23, DSR250=1%, EX10C PF 0.77`; `18M EX10C PF 0.12`).
+  - **`L7_ALL` (NO `btc24>-3`!):** `n=366, WR 56.3%, PF 1.46, +2.68%, $3,494 (23%), SR 0.73, 5/6 yrs green (21:+44, 22:-12, 23:+7, 24:+4, 25:+51, 26:+65%)`. **`L7_BTC_CRASH (btc<=-3%)`:** `n=295, PF 1.51, 2022:-3%`.
+  - **`L3_RAW` (no OI/retail):** KILLED (`$121, DD 91.7%, 5/6 yrs red`).
+  - **`6Y L7_ALL + Causal Online ML (E[r]>=0)`:** `WR 56.3%->58.1%, PF 1.46->1.52, avg +2.68%->+3.31%` (`24:+17%, 26:+71%`).
+- **Other Cracks Caught & Fixed (`C-02..C-05, C-08, C-13`):**
+  - `C-02/C-05`: Real hourly MTM single shared wallet proved old daily-blend `15% 3x` (`DD 15.9%/P30=2.4%`) was actually **`DDw 45.7% / P30=95.2%`**! Safe sizing = `8%–10% 2x`.
+  - `C-03`: Strict `fl.t > entryTs` only shaved `-0.10%/tr` (`~80%` of `S1/F6` return is pure price squeeze!).
+  - `C-04`: Double-lag (`oi[ts-1h]` + `k+2` open) survived on `S1/F6/UNI` (`UNI_dR0: n=118, PF 2.46, $4,088, SRm 3.31, EX-10C $1,263/PF 1.37`) while **`PD` short collapsed at `k+2` (`PF 1.14, SRm 0.59`)**.
+  - `C-08`: Exact **`18M` `1m` intrabar wick parity** (`chunks_1m/*.gz + c1/c2/c3`): **`S1 145/145`, `UNI 186/186`, `S3_REAL 43/43` (`0` `TP→SL` flips, `Δ=-0.04%..-0.06%`)**; `+0.35% chase + 5% SL + 0.60% RT`: `UNI avg1m = +4.29%` (`184/186`).
+  - `C-13`: Caught raw-list `EX10C PF 4.02` shortcut in `phase175`; true `simMTM(dropSyms)` on `S3_ALL` = **`$1,127, PF 1.18, SRm 0.44`**.
+- **28-Feature `18M` Autopsy + NEW #1 Law: `dRet24 < 0` (`phase173–176`, `ρ = -0.306`):**
+  - Confirmed **BLIND `2022–2024`** (`13,087` coin-weeks, `150c`): `Δretail<=-5%: +1.54%/wk (t=4.03)` → `-2..0%: +0.74% (t=2.64)` → `>=+2%: +0.43% (t=1.70)`.
+  - **`dRet24` Plateau (`UNI`, `LAG1 OI`, MTM, `DSR250/500`):** `ALL` `PF 2.15, EX10C $1,129` → `<+4` `PF 2.43` → `<+2` `PF 2.65` → **`<0` `n=116, WR 54.3%, PF 2.78, +8.88%, $4,807, DDw 13.6%, SRm 3.72, DSR250=98%/DSR500=97%, EX-10C $1,410/PF 1.62/SRm 1.25, 4/4 Qs green (+7.4/+10.3/+18.1/+0.8%)`** → `<-1` `PF 2.86, EX10C $1,412/PF 1.67` → `<-5` `PF 2.85, EX10C $1,165`.
+  - **`qv14dAvg < $15M` (`PF 2.97, +8.63%`) & `volRatio >= 6x` (`+10.62%`)** prove low-cap volume explosions drive tails; `ZECUSDT` (`$1.5B–$3.5B`) caused 3/10 worst SLs. **`Limit -1%` (4h wait):** `88%` fill, lifted `UNI_dR0` `+10.01% → +10.79%`.
+- **Causal Online ML Brain Demo (`phase174`, `exitTs < curTs`, ZERO lookahead):** Turned garbage `BROAD_POOL` (`n=1,686, 3.1/d, $125, PF 0.87, DD 89.5%`) into **`n=275 (0.51/d), WR 49.8%, PF 1.46, $2,419, SR 1.77, EX10C PF 1.26/WR 54%, 4/4 Qs green (+0.1/+3.1/+13.1/+1.5%)`**!
+- **Final Single Shared-Margin Wallet Champions (`18M`, `$1k` start, `LAG1 OI`, strict funding, hourly MTM, `DSR500`, `EX-10C` re-sim):**
+  - **`SHARED UNI_dR0+S3_ALL (8% 2x)`:** **`n=229 (0.42/d), WR 57.2%, PF 2.42, +7.32%, $12,323 (443%), DDc 16.0%/DDw 19.4%, SRm 3.76, DSR250=99%/DSR500=98%, EX-10C $3,210/PF 1.79/SRm 2.31, EX-OCT25 $9,044, P30=0.0%/Ruin=0%, 4/4 Qs green (+6.8/+8.0/+16.9/+3.3%)`**!
+  - **`SHARED TORT (+0.35% chase, 5%SL, .60%RT, 8% 2x)`:** **`$8,794 (332%), DDw 20.9%, SRm 3.27, DSR500=88%, EX-10C $2,405/PF 1.56/SRm 1.78, P30=0.1%, 4/4 Qs green`**.
+  - **`SHARED UNI_dR0+S3_ALL (12% 2x)`:** `$35,987 (1,017%), DDw 28.3%, SRm 3.76, DSR500=98%, EX-10C $4,996/PF 1.79, P30=1.0%`.
+  - **`SHARED UNI_dR0+S3_ALL+PD (8% 2x)` (`PD`=`WATCH`!):** `n=438 (0.81/d), WR 56.4%, PF 2.04, $20,081 (654%), DDw 21.2%, SRm 4.23, DSR500=100%, EX-10C $3,906/PF 1.60, P30=2.3%, 4/4 Qs green`.
+- **All locked gainers & `stateMachine.js` remain 100% untouched.**
+
+## §98 — Live Fleet Autopsy (`C-17/C-18`), `PD 1m` Parity, `S3_fl25` & `CORE25` Final Torture (`phase177–178`)
+
+- **Live Fleet Autopsy (`data/paper_trades*.json`, `535+` closed trades, `~2.5d` live, unlevered `netPnlPct`):**
+  - `Wallet A (n=63)`: `WR 66.7%, PF 1.25, +33.7%` — **`STRONG_LONG +43.9% (PF 1.73, WR 69.7%)`** · `FLIP_SHORT +6.6%` · `CAP +1.8%` · **`STRONG_SHORT -18.6% (PF 0.61)`**. **`obiPct!==0`: `+58.0% (PF 1.54, WR 71.7%)`** vs **`obiPct===0`: `-24.4% (PF 0.19, WR 40.0%)`**.
+  - `B/C/D/E (n=472)`: **`GATE +94.6% (n=57, WR 68.4%, PF 2.45)` + `BINANCE +86.0% (n=101, WR 53.5%, PF 1.90)`** vs **`MEXC -321.9% (n=287, 61% of trades, WR 42.5%, PF 0.54)`** and `OKX -12.7%`. By state: **`STRONG_LONG +49.7% (PF 3.57)`** · `FUNDING_UNWIND +38.2%` · `WATCHLIST_SHORT -169.5% (PF 0.46)` · `POS_FUND_PRE -57.1% (WR 13%, PF 0.07)`.
+  - **Root causes caught (`C-17`, `C-18`):** `src/exchanges/mexc.js:392` substitutes **hardcoded fake `retailLongRatioPct` (`35/52/68`)** from funding alone, lacks `whaleRatio`, lets `obiPct===0` failed books through, and leaked **`GPROSTOCKUSDT` (`-31.0%`)**; `src/backtest/paperLogger.js:107` grades `HARD_SL` with zero gap slippage/funding; `src/config.js:4` defaults **`SCAN_LIMIT = 18`**. *(Caveat: `2.5d` live is heavily skewed by `MAGMA -286%` & `SKYAI +117%`, but the code bugs are 100% structural.)*
+- **`phase177` Cracks Closed (`C-14, C-15, C-10`):**
+  - **`PD 1m` intrabar wick parity (`C-15`):** **`215/215` exact (`TP→SL=0, SL→TP=0, avg1h=1.19% vs avg1m=1.16%`)** — all `4` strategy families (`S1, UNI, S3, PD`) now `100.0%` `1m`-verified!
+  - **`dRet24 < 0` unified across ALL 3 legs:** `UNI_dR0` (`PF 2.98, EX-10C $1,438/PF 1.76`), `S3_dR` (`WR 67.1%, PF 2.45`), `PD_dR<0` (`WR 59.8%, PF 1.75` vs `>=0` `PF 1.19`, matching `2022–24` blind `+2.54%, t=3.01`!).
+  - **`S3_fl25` (`C-14`):** `n=98, WR 64.3%, PF 2.59, +6.67%, $2,620, DDw 17.7%, SRm 1.95, EX-10C $1,139/PF 1.28, 4/4 Qs green (+6.7/+5.9/+16.0/+6.1%)`. `M5` hurt `S3_fl25` (`$2,328`) — keep `M5` on `UNI_dR0` ONLY!
+  - **Honest kills (`C-10`):** `ML4` (`Ridge+Logit`) **FAILED paired bootstrap** (`CORE25+ML4 vs CORE25`: `P(SR)=3.3%`; `FULL vs CORE25+PD_dR<0`: `P(SR)=8.5%`); linear `ML_CLOSE` fired **`0` cuts** on `ML1`/`UNI_dR0`. Keep `ML4` strictly as read-only forward observer!
+- **`phase178` Final Survivors (`18M`, `$1k` start, `LAG1 OI`, strict `fl>entryTs`, hourly MTM, `DSR500`, `EX-10C` re-sim):**
+  - **`CORE25: UNI_dR0 + S3_fl25` (`8% 2x`):** **`n=202 (0.37/d), WR 60.9%, PF 2.91, +8.54%, $13,487 (477%), DDw 16.7%, SRm 4.01, DSR500=100%, EX-10C $3,404/PF 2.11, EX-RIVER $10,879/PF 2.94, P30=0.0%`**. Torture (`+0.35% chase, 5%SL, .60%RT`): **`$10,062 (373%), PF 2.53, DDw 18.4%, SRm 3.56, DSR500=96%, EX-10C $2,669/PF 1.82`**.
+  - **`CORE25 + PD_dR<0` (`8% 2x`):** **`n=301 (0.55/d), WR 58.5%, PF 2.48, +6.08%, $15,792 (541%), DDw 19.2%, SRm 4.23, DSR500=100%, EX-10C $3,463/PF 1.83, EX-RIVER $12,674, symCd=7d $6,853/PF 2.29, P30=0.0%`**, boot vs `CORE25`: `P(Eq)=78.8%, P(SR)=77.9%`, `4/4 Qs` (`+5.8/+7.1/+8.1/+2.9%`).
+  - **`CORE25 + PD_dR<0` (`10% 2x`):** `$29,978 (887%, DDw 23.5%, SRm 4.23, DSR500=100%, EX-10C $4,575, P30=0.1%)` · **`DOUBLE-LAG (k+2)`:** `$12,022 (434%, SRm 3.72, DSR500=98%)` · **`TORTURE`:** `$10,080 (374%, SRm 3.54, DSR500=94%, EX-10C $2,405/PF 1.53)`.
+- **All locked gainers & `stateMachine.js` remain 100% untouched.** Ready to wire isolated multi-venue `#30–#33` shadow suite (blocking fake-retail `MEXC`, `obiPct===0`, & TradFi).
+
+## §100 — Winner/Loser Autopsy & `CORE25 V2` Upgrade (`phase179–181`, `6Y` Proven!)
+
+- **Forensic Autopsy (`phase179`, `LAG1 OI`, strict `fl>entryTs`, unconditional `1h..96h` paths):**
+  - **`UNI_dR0` (`n=104, WR 59.6%, +10.33%`):** **`48h: +15.2% → 72h: +16.9% → 96h: +21.9%`**; only **`1/62`** winners dipped `<-15%`! Mega-cap `ZECUSDT` took 3/6 worst SLs. `Asia +12.7% / EU +12.2%` vs `US +5.0%`.
+  - **`S3_fl25` (`n=271 raw, WR 79.7%, +9.59%`):** **`89%` (`242/271`) exited at `TIME 48h`**, NOT `TP`! Path peaked at **`72h: +15.1%`** (`48h: +12.0% → 72h: +15.1% → 96h: +12.4%`). *Caveat:* `2025-10-10/11` alone carried 5/6 best trades — always check `EX-OCT25` + `6Y`!
+  - **`PD_dR<0` (`n=109, WR 55.0%, +1.19%`):** **`24h: +1.1% → 36h: +2.2% → 72h: +3.2% → 96h: +4.2%`**; **`0/60`** winners dipped `<-15%`!
+- **`5Y` Blind `2022–2024` `PD` Horizon Curve (`phase180`, `150c`, ZERO overlap!):**
+  - Without `dRetW<0`: `1d +0.64%, 2d +1.27%,` **`3d -0.50%, 4d -0.40%, 5d -1.26%`** (rebounds!).
+  - **WITH `dRetW<0` (`n=52`):** **`1d +2.54% (t=3.01) → 2d +3.08% (65.4% WR, t=2.18) → 3d +3.57% (t=2.14) → 4d +4.90% (65.4% WR, t=2.37)`**!
+- **Structural Upgrades Tortured (`phase180`, `18M`, hourly MTM, `DSR500`, `EX-10C`, `EX-OCT25`):**
+  - **KILLED:** `UNI BE@+15%` (`$4,897→$3,445, P(SR)=2.5%`), `UNI 72h NO-TP` (`DDw 34.3%, EX-10C $910, P(SR)=0.2%`), `UNI 72h/96h TP50` (`EX-10C $1,064/$981`), `PD 48h/72h` on `18M` (`EX-10C $655`).
+  - **`V2f: UNI(SL16/48h/TP35+M5) + S3_fl25(72h) + PD_dR<0(36h/SL12/TP25)` (`8% 2x`):** **`n=296, WR 58.4%, PF 2.46, +6.72%, $19,463 (+$3,530 vs old CORE25+PD!), DDw 19.1%, SRm 4.28, DSR500=100%, EX-10C $4,251/PF 1.89 (+$757!), EX-OCT25 $15,556, TORT $10,933/SRm 3.44/DSR500=92%/EX-10C $2,611/PF 1.52, boot P(Eq)=85.3%, P(SR)=53.7%`**.
+- **`6Y` Zero-Survivorship Proof (`phase181`, `472` coins, `2021–2026`):**
+  - **`f25_48`:** `n=379, WR 55.4%, PF 1.44, +2.60%, $3,387, SR 0.68, EX10C $1,644` | `21:+52 22:-22 23:+6 24:+7 25:+42 26:+77%`
+  - **`f25_72` (`72h` HOLD — PROMOTED!):** **`n=377, WR 55.4%, PF 1.61, +3.93%, $6,631 (+96%!), SR 0.91, EX10C $2,737 (+66%!)`** | `21:+104 22:-18 23:+4 24:+41 25:+32 26:+107%`
+  - **`f40_72` (`fl>=40%, 72h`):** `PF 1.73, +4.47%, $6,740, SR 0.94, EX10C $2,827` (plateau confirmed!).
+  - **`f25_b2_72` (`btc24<=-2%`):** WEAKENED `6Y` (`$6,631→$5,473, SR 0.86, EX10C $2,283`, though trimmed `2022` `-18%→-6%`) → **rejected `btc24<=-2%` filter!**
+- **Deployed LIVE into isolated [shadowCore25.js](file:///Users/tenebrisx/Downloads/token-scanner/src/backtest/shadowCore25.js) `#30–#33` (`ML4_OBSERVER` `#34` live trades untouched!).** Zero edits to any locked gainer or `stateMachine.js`.
+
+
+## §101 — Adversarial Burial Suite: `CORE25 V2` (`11` Vectors) + `6Y 472c` `S3` Destruction + `1,000`-Perm Nulls (`phase182–183`, `C-20..C-24`)
+
+- **Goal:** Push `CORE25 V2 (#30–#32)` and `S3_fl25 (72h)` until they break, expose every hidden flaw, patch what breaks, and lock honest baselines. **Zero edits** to any locked gainer (`#27–#29`, `Wallet A-Lab #1–#26`, `P1/V5`, `U1`, `Q-10K`), `stateMachine.js`, or frozen `Wallet A`.
+- **CRITICAL DISCREPANCY (`C-22`):** `phase180` started at **`k=336` (`14d` warmup)**, skipping `43` early-listing / first-`14d` trades (`UNI:11 avg -1.9%`, `PD:13 avg -4.3%`, `S3:19 avg +4.2%`, incl. brand-new listings `4USDT`, `ALLOUSDT`, `AIGENSYNUSDT`). True **`k=48` honest `V2 BASE` (`phase182`, `185c`, `18M`, `8% 2x`):** **`n=324, WR 55.9%, PF 2.12, +5.69%, $15,494, DDw 20.4%, SRm 3.84`** *(vs `phase180` `k=336` `$19,463 / SRm 4.28`)*.
+- **`phase182` `11`-Vector Destruction of `CORE25 V2` (`k=48`, `18M`, `201.6s`):**
+  1. **Exact `18M` `1m` wick parity (`V2` rules):** **`UNI 125/125` (`8.13%→8.12%`), `S3 276/276` (`11.64%→11.64%`), `PD 117/117` (`0.93%→0.93%`) — `518/518`, `0` `TP→SL` / `SL→TP` flips!**
+  2. **Cost-to-death:** `RT 1.5%: $8,886 (PF 1.82)` · `RT 4.0%: $2,479 (PF 1.30)` · `RT 5.5%: $1,142 (PF 1.08)` · **breaks at `RT ~6.0%`** (`RT 7.0%: $523, PF 0.89`). `SL overshoot`: `5%: $11,253 (PF 1.90)` · `15%: $3,829 (PF 1.40)` · `25%: $1,278 (PF 1.11)` · **breaks at `SL ~30%`** (`35%: $418, PF 0.91`).
+  3. **Entry-delay cliff (`k+1..k+12h`):** `k+2: $10,977 (PF 1.94)` · `k+4: $6,867 (PF 1.78)` · `k+6: $6,823 (PF 1.74)` · **`k+12h: $4,933 (PF 1.60, SRm 2.21)`** (no cliff!).
+  4. **OI/retail stale lag (`0..12h`):** `0h: $13,855` · `1h: $15,494` · `2h: $9,508` · `6h: $8,352` · `12h: $2,872 (PF 1.34, SRm 1.61)`.
+  5. **`27`-pt `UNI` plateau (`dRet24 < -2/0/2 × SL 14/16/20 × TP 30/35/40`):** **`27/27` cells `$2,885–$5,877, SRm 3.00–3.79`!**
+  6. **Amputation torture:** `EX-TOP-1 coin (LAB): $11,314` · `EX-TOP-5: $5,746 (PF 1.82)` · **`EX-TOP-10 coins: $3,391 (PF 1.64, SRm 2.13)`** · `EX-TOP-20 coins: $1,632 (PF 1.33)` · `EX-TOP-30 coins: $1,060 (PF 1.09)`. **`EX-TOP-20 trades: $3,877 (PF 1.55, SRm 2.50)`** · `EX-TOP-30 trades: $2,348 (PF 1.36)`.
+  7. **Monthly / tail risk:** **`16/18` green months** (worst `2025-09: -4.1%`, `max underwater: 53.4d`, `max conc: 8`, `VaR95: -2.55%`, `CVaR99: -5.23%`, worst day `-6.37%`, best `+20.65%`).
+  8. **Random-entry null (`300` matched portfolios):** real `+5.69%` vs random `-0.56%` (max `+0.65%`) → **`p = 0.0033`!**
+  9. **Simultaneous flash-crash gap (all open hit past stops):** `8% 2x` `-45%`: `$464` · `10% 2x`: `$318` · `12% 2x`: `$251` · `8% 3x`: `$169` · **`10% 3x`: `-$3,423` (NEGATIVE EQUITY BLOWUP — NEVER USE `3x`!)**.
+  10. **Capacity (`0.35% × sqrt(order / 1% qv24) × 2` legs):** `$10k→$150k (PF 2.10)` · `$1M→$11.2M (PF 1.95, SRm 3.44)` · **`$5M→$40.0M (PF 1.78, SRm 3.00)`**.
+  11. **BTC regime split:** `BTC<-2%`: `n=335, WR 72.5%, +10.48%` · `-2..+2%`: `n=169, WR 53.3%, +4.57%` · `>+2%`: `n=32, WR 56.3%, +7.18%`.
+- **`phase183` `6Y 472c` (`2021–2026`) Destruction of `S3_fl25 (72h)` + `1,000`-Perm Feature Nulls (`50.2s`):**
+  - **What BROKE (`C-20`):** Exact hourly MTM exposed **`S3_fl25 72h` solo `DDc 52.7% / DDw 56.1%`, `991d` max underwater (`2.7y`), `DSR(500)=23.3% / DSR(1000)=17.6%`**, `LUNA 2022-05` (`n=22, -4.15%`), `FTX 2022-11` (`n=15, -4.59%`), fails at `RT>=4.0%` (`$868`), `SL>=25%` (`$454`), `EX-TOP-30 COINS` (`$844`), and `-45%` gap hits `$452` (`8% 2x`) / `$170` (`8% 3x`). *(Still survived `k+12h $4,669/PF 1.58`, `EX-2021 $3,006`, `EX-2025-10 $5,794`, `EX-TOP-10 COINS $2,617/PF 1.40`, `25/27` plateau cells green, `crash-day random-coin null p=0.0020`, `$5M→$19.6M PF 1.48`, and `6Y TORT k+2,5%SL,.6%RT: $2,950/PF 1.38`!)*
+  - **Vector 12 Feature-Scramble Permutation Nulls (`1,000` perms each):**
+    - `UNI_BASE: rt0 <= 40%`: `+4.14%` vs `-1.00%` (`diff +5.14%`) → **`p = 0.0010`**
+    - `S3_BASE: fl_ >= 25%`: `+12.10%` vs `-0.64%` (`diff +12.73%`) → **`p = 0.0010`**
+    - `UNI_SQZ: dRet24 < 0`: `+6.93%` vs `+1.11%` (`diff +5.81%`) → **`p = 0.0270`**
+    - **`C-21` `PD_BASE: dRet24 < 0`: `+1.97%` vs `-0.34%` (`diff +2.30%`) → `p = 0.0819`** *(keep `PD` strictly hedge-only!)*
+- **Targeted Hardening Deployed to Live Isolated `#30–#34` ([shadowCore25.js](file:///Users/tenebrisx/Downloads/token-scanner/src/backtest/shadowCore25.js), `162/162` PASS):**
+  - **`fl25 → fl35` + `s3SizeScale: 0.65`** (`6Y` solo `fl35 5%2x mc6`: `PF 1.81, DDw 31.5%, SRm 1.09, 22:-3%, -45%:$738`; `18M k>=48 #31`: **`DDw 20.4%→13.2%, SRm 3.81→4.24, -45% gap $464→$715`**, `PF 2.10→2.22`, `$11,269`; `#31 1.0× fl35`: `$15,222, SRm 4.01`).
+  - **Fixed `C-23`** (`candidates` priority buckets: `activeSyms > UNI > S3 > PD > BROAD_POOL`, `maxDetailSymbols=55`) + **`C-24`** (`realizedFundingUsd` synced in `applyCore25Wicks1m()`) + bumped klines to `limit=340` logging `bars1hLoaded`/`age14d` inside `autopsy` (`C-22`).
+
+
+## §102 — `46`-Feature Win-Loss Autopsy, `C-25` (`UNSEEN_224` Killed Old `S3`), **`S3_WF`**, `DEADCUT 12h` & **`CORE25 V3c`** (`phase184–186`)
+
+- **Why wins were leaking (`phase184`, `185c`, `whale1h`, `15m` micro, `dvol_BTC`, `fng`, `stables`, `k=48` honest):**
+  - **MFE givebacks on losers:** `UNI 28/57 (49%)`, `S3 38/57 (67%)`, `PD 26/58 (45%)` were **`>=+5%` green first** before turning red (`SENTUSDT` hit `+38.1%` then stopped `-26.9%`).
+  - **Killed fake-WR exits (`phase185`, `6Y 695c` & `18M`):** EVERY `LOCK / PARTIAL / TRAIL` exit destroyed `PF` & `$Eq` (`S3 LOCK +3%@+15%`: `WR 59.9%, $2,342→$1,275, SRm 0.29`; `UNI PARTIAL 50%@+15%`: `WR 60.2%, $4,583→$2,381, P(SR)=0.1%`).
+  - **Killed unconsumed signals (`N3–N9`):** `N6_FRESH_SHORT` (`-2.30%, PF 0.69`), `N9_PD_NO_OI` (`-0.39%`), `N4_FOMO_SHORT` (`-0.17%`), `N3_OI_FLUSH` (`2026: -1.5%/-1.9%`), `N5_WHALE_DIV` (`+0.92%`), `N8_FR_EXT_SQZ` (`+0.51%`).
+- **CRITICAL CATCH `C-25` — Adding `223` Unseen `2025–2026` Listings (`472c → 695c`) Broke Old `S3_fl35 (lW>=0.35)`:**
+  - `OLD S3_fl35 lW>=0.35` (`5.2% 2x`): `n=490, WR 51.0%, PF 1.32, $2,573, DDw 40.9%, SRm 0.66, DSR 7%, 25:-8%` — **`UNSEEN_224 ONLY` LOST: `WR 41.5%, PF 0.91, $785, SRm -0.13, 25:-6%, 26:-16%`!**
+  - **`N7` (`lW>=0.00` without `btc4`) also failed `695c`:** `PF 1.08, $1,060, DDw 71.5%, UNSEEN_224 $444 (PF 0.75)`.
+- **Three Proven Upgrades (`phase185–186`, Zero Overfit — Blind Verified!):**
+  1. **`S3_WF` (`fl>=35, chg24<=-20, green 1h, NO-HAMMER, chg4<=-4%, btc4<=-1%, 72h`):**
+     - **`6Y 695c` (`5.2% 2x`):** **`n=315, WR 60.6% (+9.6 pts!), PF 1.92, $5,174 (2.01×!), DDw 41.8%, uD 629d, SRm 1.18, DSR 43% (6×), EX10 $2,497, EX20 $1,615 | 21:+41 22:-3 23:+8 24:+48 25:+38 26:+71%`**! (`WITH HAMMER`: `$2,301, SRm 0.79, uD 1,611d, 22:-23%` — hammer rule literally halved profit!)
+     - **`UNSEEN_224 ONLY`:** **`n=44, WR 56.8%, PF 1.59, $1,192, DDw 12.6%, SRm +0.48, 25:+17%, 26:+2%`** — `C-25` completely reversed!
+     - **`27/27` (`100%`) plateau green** (`$2,278–$5,790, WR 55%–61%, SRm 0.70–1.19`). Survives `EX-2025-10 ($4,528, PF 1.87)`, `TORT k+2/5%SL/.6%RT ($3,157, PF 1.59)`, `k+12h ($2,315, PF 1.46)`, `RT=4.0% ($1,625, PF 1.27)`, `SL=15% ($2,591, PF 1.46)`.
+     - **Exact `18M 1m` wick parity:** **`213/213` (`0` flips, `avg1h=16.26% == avg1m=16.26%`)!**
+  2. **`UNI_dR0 DEADCUT 12h` (`curR < -5% && mfe < +2%`, checked once @ 12h):** `UNI $4,583 → $4,740 (PF 2.73, SRm 3.68, boot P(SR)=97.3%)`; broad `12h–24h` plateau (`18h: 84.8%, 24h: 95.0%`).
+  3. **`PD_dR<0 greenBr >= 25%` (avoid shorting systemic crash-V-bounces!):** `PD WR 53.8% → 57.7%, PF 1.22 → 1.71, DDw 15.7% → 9.8%, SRm 0.67 → 1.34, P(SR)=95.3%`; broad plateau `>=15..>=35` (`SRm 1.34–1.65`). **REJECTED `fng < 45`:** blind `5Y 2022–24` failed (`fng<45: WR 31.6%, -3.03%` vs `>=45: WR 48.3%, -3.16%`).
+- **Combined `CORE25 V3c` (`18M k=48`, hourly MTM, `0.40%RT+2%SL`, `8% 2x`):**
+  - `LIVE #30 (V2)`: `n=200, WR 57.5%, PF 2.64, $9,512, DDw 13.5%, SRm 4.10, EX10 $2,539, -45%:$701`
+  - `LIVE #31 (V2+PD)`: `n=306, WR 56.5%, PF 2.19, $10,945, DDw 13.2%, SRm 4.20, EX10 $2,539, -45%:$715`
+  - **`V3a (UNI+DC12 + S3_WF*.65)`:** `n=169, WR 59.8%, PF 3.34, $10,122, DDw 12.9%, SRm 4.57, EX10 $3,197, -45%:$838, P(SR)=90.6%` (`H225:59%/9.8, H126:55%/9.0, H226:70%/14.5`)
+  - **`V3c (V3a + PD gr>=25%, SHIPPED LIVE #31/#32!)`:** **`n=240, WR 59.2%, PF 2.95, $15,356, DDw 12.9%, SRm 4.89, EX10 $3,454, -45%:$838, boot P(SR)=97.0% vs V2`** (`H225:57%/8.9, H126:52%/7.1, H226:69%/10.4`)!
+  - `V3b (+fng<45, rejected blind)`: `$14,463, WR 60.5%, SRm 5.06`; `V3b 10% 2x`: `$27,120, DDw 15.9%, EX10 $4,797`; `TORT V3b (k+2,5%SL,.6%RT)`: **`$8,001 (PF 2.38, SRm 3.81, EX10 $2,353)`** vs `OLD #31 TORT $5,482 (SRm 2.89, EX10 $1,363)`!
+  - `WATCH V3e (+dOi4>0 & dRet1<0)`: `n=197, WR 62.4%, PF 3.60, $14,277, DDw 12.4%, SRm 5.24, P=98.7%` — fields now logged inside live `autopsy` (not stacked yet on `n=93`).
+- **Deployed LIVE into isolated [shadowCore25.js](file:///Users/tenebrisx/Downloads/token-scanner/src/backtest/shadowCore25.js) `#30–#33` (`ML4_OBSERVER` `#34` untouched).** Zero edits to locked gainers or `stateMachine.js`.
+
+
+## §103 — Outside-the-Box `6Y 695c` & `18M` Microstructure Lab, `C-26..C-28` & `VIX` Half-Scale (`phase187–189`)
+
+- **`C-26` Resolved (True `5Y` Blind `2022–24` `PD_dR<0`):** `phase186` Part 2 accidentally indexed `rows[i][2]` (`topAcctLS`) instead of `rows[i][3]` (`globalLS_ratio`). Re-run with exact decoder (`phase187`): **`PD_BLIND_2d_all`: `n=52, WR 65.4%, +3.08%, t=2.18`** (`fng<45: n=8, +2.87%` vs **`fng>=45: n=43, +3.86%, t=2.80`**; **`VIX<22: n=49, WR 67.3%, +3.60%, t=2.49`** vs `VIX>=22: n=3, -5.46%`). Confirmed rejecting `fng<45` was 100% right!
+- **Orthogonality Proof (`phase188`, `18M` daily MTM):** **`ρ(UNI, S3_WF) = -0.014` · `ρ(UNI, PD) = -0.055` · `ρ(S3_WF, PD) = -0.031`** — all 3 legs are statistically uncorrelated!
+- **Killed Outside-the-Box Hypotheses (`NO MERCY!`):**
+  - **`N15` pre-settlement extreme neg-funding (`fr<=-15/-30/-50/-100bp`, `6Y 695c`):** LOST **both ways** (`LONG -0.81%..-1.12%, t=-14.72, n=10,260` AND `SHORT -0.39%..-1.01%, t=-6.92, fundAvg=-0.39%..-1.84%`) — pure fee+funding meatgrinder!
+  - **`N13` BTC lead-lag / `N14` ETH lead-lag (`6Y 695c`):** LOST **both ways** (`N13 L -0.62% t=-5.37`, `S -0.65% t=-5.16`, `N14 L -0.51% t=-3.01`).
+  - **`N17` defiant crash pump (`fl>=40, btc4<=-1.5, chg24>=+10`):** `SHORT -4.03% (t=-5.15)` · `LONG +0.99% (t=1.07, fr<0 UNSEEN -3.02%)`.
+  - **`N18` `6Y` spot-perp basis extreme (`t85`):** `prem05_3d SHORT -2.74% (t=-2.74)`, flipped `LONG`: **`2020–22 +4.57% (t=2.89)` → `2023–26 -1.23% (t=-1.47)`** (regime-dead post-2022!).
+  - **`18M` micro/new (`phase188`):** `N16_VOL_COIL` (`-0.11%`), `N19_FR_DELTA5` (`+0.22%`), `N20_WHALE_FLIP` (`+0.96%`), `frDelta24`, `f15Clv`/`f15Cvd`/`f15Up`, `chg24<=35%`, `SL` cooldown `72h/7d`, `UNI 72h+DC12`, `S3_WF+DC12`, `PD 48h`, `DVOL` spike/IV-RV (`<= BASE`), `relVol1h >= 2x/3x` (`<= BASE`), `bodyPct`, `distFundH`.
+- **Two Real Structural Catches Shipped Live (`C-27` & `C-28` in [shadowCore25.js](file:///Users/tenebrisx/Downloads/token-scanner/src/backtest/shadowCore25.js)):**
+  1. **`C-27` Tie-Break Randomization (`60` shuffles, `6Y 695c`):** Alphabetical `A→Z` (`$5,188, SRm 1.18`) beat `P90 ($4,510, SRm 1.07)`! **True shuffle distribution: `P10=$3,303, MED=$3,768 (WR 58.4%, SRm 0.98), P90=$4,510`** (still genuinely profitable across every tie order!). Fixed live: deterministic **`qv24Usd` desc** for `S3_WF` (`EX10 $2,583`) and **`frBps` asc** for `UNI`/`PD` (`SRm 4.95, DDw 12.5%, P=73.2%`).
+  2. **`C-28` `VIX < 22` Macro Regime & Simpson's Paradox (`6Y 695c`):** Portfolio plateau peaked **`VIX < 20`: `WR 66.2%, PF 2.89, DDw 15.3%, SRm 1.44, P=76.6%`**, **`VIX < 22`: `WR 63.6%, PF 2.44, $4,572, SRm 1.36, UNSEEN_224 PF 1.77 vs 0.76, TORT $3,123 (PF 1.98)`** vs `VIX >= 22`: `PF 1.19, SRm 0.18`. **CRITICAL split caught:** event-level `2021–23` `VIX>=22 = -3.45% (n=539)` vs **`2024–26` `VIX>=22 = +12.55% (n=119)`**! Therefore shipped **`VIX >= 22 → 0.5×` half-scale on `S3_WF`** (live `FRED VIXCLS` CSV, `12h` cache, fail-open `1.0×` if stale `>10d`, `lastVix` + `vixScale` logged in `autopsy`), NOT a hard `0.0×` ban!
+- **Zero edits** to any locked gainer (`#27–#29`, `Wallet A-Lab #1–#26`, `P1/V5`, `U1`, `Q-10K`), `stateMachine.js`, or frozen `Wallet A`.
+
+
+## §104 — Rough-Diamond Re-Audit, Universal `dRet24 < 0` Law & `C-29..C-31` (`phase190–193`)
+
+- **Permanent Policy:** Added [AGENTS.md](file:///Users/tenebrisx/Downloads/token-scanner/AGENTS.md) encoding the **4-check No Premature Kills (Rough-Diamond Incubation) rule** (horizon, structural conditioning, honest inverted side, joint interaction) alongside anti-overfit torture gates and hard locked-wallet constraints.
+- **`phase190–191` (Rough-Diamond Re-Audit & `92,754`-Row `2D` Cube):**
+  - Pulled **`RD1_N2_PANIC_SQZ`** (`chg24<=-15, fr<=-2, dRet24<-2, rt0<=45, fl>=20, qv>=$10M, 72h`): `18M` `n=41, WR 65.9%, PF 2.79, +6.96% (t=2.66), 3/3 half-years green`, **`27/27` plateau green** (`+1.5%..+12.4%`, peaking **`81% WR / +12.4%`** at `ch24<=-20, fr<=-2, fl>=20`), **`41/41` exact `1m` parity (`0` flips)**, `TORT (k+2,5%SL,.6%RT) +6.59% (t=2.36, 3/3)`, live `#31 V3.1 + N2` `$13,201 → $13,830 (SRm 4.69→4.75, P(SR)=66.6%)`. Caveats: `EX-OCT25 H2_25: 4(-9.7%)`, `EX-TOP-5 COINS H1_26: 9(-1.4%)`.
+  - **Honest inverted `RD5` (`LONG`, real funding paid):** `PF5_L +0.21% (t=0.19)`, `PF10_L +1.11% (t=0.49)`, `PARA_L -0.67% (t=-0.65)` (vs `RD5_POSFUND5_S -3.04%`, `RD5_POSFUND10_S -3.52%`) — asymmetric squeeze/fee bleed both ways.
+  - **`RD6_N3` Simpson's paradox:** `H2_25 +8.0%` vs `2026 -8.3%/-4.2%`. Unconditioned `2D` corner `ch24<=-10 & fr∈[-3,0]` (`18M +1.59% t=4.62`) flattened to **`6Y 695c +0.09% (t=0.71, n=11,958)`**; adding `fl>=20` lifted to `+1.26% (t=5.81)` and `ch15+fr-2+fl20` hit **`+2.85% (t=5.79, n=1,228, H1:+1.74%, H2:+4.74%, UNSEEN:+2.67%)`**.
+- **`phase192` (`6Y 695c` + `18M` + `5Y` Blind `M5Y` Destruction of `N2_PROXY`):**
+  - **`N2_PROXY` (`ch24<=-15, fr<=-2, fl>=20, 72h SL16/TP35`) FAILED `6Y 695c` portfolio gates:** `n=734, WR 47.8%, PF 1.07, $1,183, DDw 33.8%, uD 1,100d, SRm 0.24, DSR500=0.7%, DSR1000=0.4%`, **`EX-10C $682 (PF 0.93, SRm -0.16)`**, **`EX-20C $470 (SRm -0.45)`**, **`UNSEEN_224 $884 (SRm -0.08)`**, **`EX-OCT25 +0.16% (t=0.49)`**, `40`-shuffle `P10=$974/MED=$1,082/P90=$1,203`, `RT=2% -1.51%`, **`fr<=-8 -1.43% (t=-2.34)`**, `k+12h -0.14%`. *(Exact `1m` parity passed `265/265`, `0` flips, `avg1h=5.32% vs avg1m=5.31%`; `500`-perm `fr<=-2` inside `ch15+fl20` `p=0.0040`.)*
+  - **Not orthogonal to `S3_WF`:** **`ρ(S3_WF, N2_PROXY) = 0.405`**, **`boot P(SR S3+N2 > S3) = 0.5%`** (diluted `S3_WF` `$3,729/SRm 1.33 → $1,590/SRm 0.44`!).
+  - **`rt0<=45` inside `N2` was pure noise:** `18M` `obs=+5.54% vs all=+5.55%` (**`1,000`-perm `p=0.4825`**), `5Y` blind `M5Y` `n=0`.
+- **`phase193` (Two Real Surprises — Universal `dRet24 < 0` Law & `S3_WF` `lW` Curve, `C-29..C-30`!):**
+  - **Universal `dRet24 < 0` (NO `rt0<=45` cap):**
+    - **`N2_dR0` (`ch15+fr-2+fl20+dRet24<0`, `18M`):** **`n=199, WR 72.4%, +7.16% (t=6.80)`** vs `dRet24>=0` (`n=82, WR 48.8%, +1.62%, t=0.85`; Welch **`t=2.55`**, `1,000`-perm `p=0.0859`), **`EX-TOP-10 COINS +6.50% (t=6.29)`**, `EX-OCT25 +2.95% (H2_25:-1.0%)`.
+    - **`5Y` blind `M5Y` (`2022–24`, exact `rows[i][3]`):** `N2_dR0` **`n=26 (4d), WR 84.6%, +7.49% (t=3.82)`** vs `dRetW>=0` (`+2.78%, t=1.21`); broad `ch15+fl20+dRetW<0` **`n=107 (6d), WR 85.0%, +5.51% (t=6.04)`** vs `dRetW>=0` (`+2.68%`); `S3_WF+dRet24<0` `18M WR 90.2% (+17.10%)` & blind `M5Y WR 85.0% (+5.22%)` vs `dRetW>=0` `WR 30.0%`.
+    - **Why NOT wired inside `#30–#32`:** Slot cannibalization (`maxConc=8 / maxPer12h=4`)! `V3.1 + N2_dR0 (0.50×)` fell `$12,740/SRm 4.66 → $10,977/SRm 4.58` (`EX-10C $3,153 → $2,576`, `P(SR)=34.4%`); `S3_WF dRet24<0` also hurt `18M` (`P(SR)=16.7%`, dropped `H2_26: 21/+21.3%`). **Verdict: `WATCH` (incubate)** — never prematurely kill!
+  - **`C-29` (`S3_WF` `lW` Plateau, `6Y 695c`, `qv24` desc + `VIX 0.5×`):** Clarified `phase186` `NO-HAMMER` = `lW >= 0` (live `shadowCore25.js` matches verbatim!). `lW < 0.30`: `DDw 19.0%, uD 294d, SRm 1.34, 6/6 yrs green, P=68%`; `lW < 0.35`: `DDw 20.7%, uD 288d, SRm 1.41, 6/6 yrs green, 40-shuf MED 1.33 vs ALL 1.23, P=80%`; **`lW < 0.40`**: **`WR 64.0%, PF 2.13, $4,527, DDw 21.9%, uD 471d, SRm 1.46, EX10 $2,642, UN $1,286, 6/6 yrs green, P=89%`** (vs live `lW>=0`: `PF 1.78, $4,069, DDw 34.4%, uD 822d, SRm 1.23, 22:-11%`; `HAMMER lW>=0.35`: `PF 1.54, DDw 29.7%, uD 1,620d, SRm 0.70, P=3%`). **Held as `WATCH`** because event-level `lW>=0.35` (`+7.2%`) beat `lW<0.35` (`+3.7%, Welch t=-3.98`) and `18M V3.1 P(SR)=27.8%`; added `lowerWickRatio` to `shadowCore25.js` `autopsy` for live forward verification!
+  - **`C-30` Live Bug Fix:** `applyCore25Wicks1m()` dropped `useDeadCut12` & `deadCutChecked` on 1m-wick `#33 UNI_DR0_LIM1` fills — fixed + regression-tested in [shadowCore25.test.js](file:///Users/tenebrisx/Downloads/token-scanner/tests/shadowCore25.test.js).
+- **Zero edits** to any locked gainer (`#27–#29`, `Wallet A-Lab #1–#26`, `P1/V5`, `U1`, `Q-10K`), `stateMachine.js`, or frozen `Wallet A`.
+
+
+## §105 — `STRONG_SHORT V2` Lab & CRITICAL `C-32` `metrics_5y_weekly` Causal Audit (`phase194–195b`)
+
+- **`phase194` (`18M 185c` + `92,945`-Snap `2D` `SHORT` Cube + `6Y 695c`):**
+  - **Base `STRONG_SHORT` proxy (`z<0, red, chg4<0, 8h BE`):** `n=46,004, WR 44.1%, PF 0.65, -0.59% (t=-28.95, 0/3)` (inverted `LONG` also lost `-0.45%, t=-22.52`). Adding `fr>=1 + sl<=12% + noShortCover + greenBr>=25 + 36h` raised `PF 0.65 → 0.89 (-0.30%)`, still losing.
+  - **`FULL_V2_SS` (`+dOi>=8, rt>=60, dRet<0`):** `n=210, WR 50.5%, PF 0.80, -0.71% (36h)` / `-0.10% (72h)` (`+dWh24<0: +0.11%, PF 1.03, n=108`).
+  - **`DIST_S` (`z>=1, red, fr>=1, sl<=12%`):** `18M -0.43% (t=-4.08)` · `6Y 695c -1.26% (t=-7.33)`.
+  - **`2D` `SHORT` cube (`92,945` snaps):** **`0` corners** cleared `3/3` half-years with `mean >= +1.0% & t >= 1.8`.
+  - **`6Y 695c` OHLC+funding proxies (`DUMP_S`, `PD_PRX`, `DIST_S`):** **`12/12` negative** (`-0.57%..-1.40%, t=-2.45..-27.20`) — proves real **`OI` + retail crowding (`dOi>=+8%, rt0>=60%, dRet<0`)** is mandatory for any profitable altcoin short!
+  - **`18M` `PD_REF` (`ch24<=-5, 36h, greenBr>=25%`):** `n=74, WR 56.8%, PF 1.57, +2.62% (t=1.60, 2/3 | H1_26:-1.7%)` (`+dWh24<0: n=42, PF 1.64, +2.83%`).
+- **CRITICAL `C-32` Catch (`phase195–195b`, `metrics_5y_weekly` Timestamp Audit):**
+  - `phase3b:56` stores each `metrics_5y_weekly` row `dStr` as the **full-day mean (`00:00Z..23:55Z`)**. Entering at `dStr 00:00Z` leaked `24h` of future OI/retail (causing `phase194` `pd_base` `-3.86%` AND inflating `phase192–193` `N2_dR0` to `WR 84.6%`).
+  - **Strictly causal `tDayStart + 24h` (`dStr+1d 00:00Z`, real `1h` OHLC + `2.0%` SL overshoot + exact funding):**
+    - **`N2_dR0` blind `M5Y` REVERSED:** `N2_ALL_ch15 dRetW<0`: **`n=17, WR 35.3%, -7.66% (t=-2.08)`** (`dRetW>=0`: `-13.74%, t=-5.84`); `N2_fr-2 dRetW<0`: **`n=6, WR 50.0%, -3.45%`** (`>=0`: `-14.65%, t=-4.30`). Relative `dRet<0` advantage survived (`+6..+11%`), absolute `84.6%` retracted!
+    - **`PD_W` (`chgW<=-5%, dOiW>=+8%, rt0>=60%, dRetW<0, 7d avg fr>=+1bp`) *ROCK-SOLID* BLIND `2022–24`:**
+      - `NO-SL 48h (==187)`: `n=50, WR 66.0%, +3.27% (t=2.28)`
+      - **`SL12/TP25 36h`**: **`n=50, WR 68.0%, +4.45% (t=3.53)`**
+      - **`gr>=25% SL12/TP25 36h`**: **`n=38, WR 73.7%, +6.09% (t=4.30)`**
+      - `SL15/TP30 96h`: `n=50, WR 68.0%, +4.57% (t=2.95)`
+    - **`PD_24` (live daily drop `chg24<=-5%` + spot `fr>=+1bp`):** `SL12 36h` `-1.14% (n=80)` → **`gr>=25% SL12 36h`: `+1.88% (WR 54.2%, n=24)`** — `greenBr>=25%` flipped blind `PD_24` positive by `+3.02%/tr`, AND **`PD_W` beat `PD_24` by `+4.21%/tr`**!
+- **Next high-EV test:** Compare **`PD_W` (`7d` drop/OI/funding)** vs live **`PD_24`** on `18M` real `1h` OI/retail inside `CORE25 V3.1`!

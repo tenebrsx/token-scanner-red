@@ -7,7 +7,8 @@ import { computeSystemicBreadth, assessSkewTrap, computeYangZhangVol } from './m
 import { evaluateStrongLongSuite } from './strategies/strongLong.js';
 import { evaluateSqueezeSurge15m } from './strategies/squeezeSurge15m.js';
 import { evaluateLongWatch, recordAndCompute2mDelta } from './longWatch.js';
-import { recordLiveTapeCycle } from './liveTape.js';
+import { recordLiveTapeCycle, recordLiveTapeV22Cycle, makeDecisionId, dispatchV22OpenPosTelemetry } from './liveTape.js';
+import { recordR29PassiveTelemetryCycle } from './r29PassiveTelemetry.js';
 import { recordIndicatorMonitorScan } from './indicatorMonitor.js';
 import { recordShadowWalletSqueezeScan } from '../backtest/shadowWalletSqueeze.js';
 import { recordShadowWalletSqueeze2Scan } from '../backtest/shadowWalletSqueeze2.js';
@@ -17,6 +18,10 @@ import { recordShadowWalletResMomScan } from '../backtest/shadowWalletResMom.js'
 import { dispatchTransitionAlerts } from '../alerts/telegram.js';
 import { recordLiveScan } from '../backtest/paperLogger.js';
 import { recordShadowWalletALabScan } from '../backtest/shadowWalletALab.js';
+import { recordShadowLongLab3043Scan } from '../backtest/shadowLongLab3043.js';
+import { recordShadowDnBasisCarryScan } from '../backtest/shadowDnBasisCarry.js';
+import { recordShadowSlSsExecScan } from '../backtest/shadowSlSsExecLab.js';
+import { recordShadowWalletAM15Scan } from '../backtest/shadowWalletAM15Lab.js';
 import { recordShadowCarryApexScan } from '../backtest/shadowCarryApex.js';
 import { recordShadowWalletBScan } from '../backtest/shadowWalletB.js';
 import { recordShadowWalletCScan, recordShadowWalletCCoreScan } from '../backtest/shadowWalletC.js';
@@ -155,8 +160,41 @@ export async function runScan({ source = CONFIG.defaultSource, limit = CONFIG.sc
       }
       snapMetaBySymbol.set(snap.symbol, { low48, nextFundingTimeMs: snap.nextFundingTimeMs || 0 });
     }
-    recordLiveScan(feed.source, results).catch(() => {});
+    if (process.env.LIVE_TAPE_VERSION === 'v2_2') {
+      const evaluatedAtMs = nowMs;
+      const cycleId = `${feed.source}:${evaluatedAtMs}`;
+      const decisionIdBySym = new Map(feed.snapshots.map((s) => [s.symbol, makeDecisionId(cycleId, (s.exchange || 'UNKNOWN').toUpperCase(), s.symbol)]));
+      const entryExitEvents = [];
+      let openTradesSnap = [];
+      recordLiveScan(feed.source, results, undefined, {
+        decisionIdBySym,
+        onPaperEvent: (e) => entryExitEvents.push(e),
+        onOpenTradesSnapshot: (list) => { openTradesSnap = list; },
+      })
+        .catch(() => {})
+        .then(() => {
+          const telemetryMeta = dispatchV22OpenPosTelemetry(openTradesSnap, {
+            cycleId,
+            evaluatedAtMs,
+          });
+          return recordLiveTapeV22Cycle({
+            source: feed.source,
+            snapshots: feed.snapshots,
+            evaluated: results,
+            evaluatedAtMs,
+            observedWallMs: Date.now(),
+            entryExitEvents,
+            telemetryMeta,
+          });
+        })
+        .catch(() => {});
+    } else {
+      recordLiveScan(feed.source, results).catch(() => {});
+    }
     recordShadowWalletALabScan(feed.source, results, { snapshots: feed.snapshots, snapMetaBySymbol }).catch(() => {});
+    recordShadowLongLab3043Scan(feed.source, results, { snapshots: feed.snapshots }).catch(() => {});
+    recordShadowDnBasisCarryScan(feed.source, results).catch(() => {});
+    recordShadowSlSsExecScan(feed.source, results).catch(() => {});
     recordShadowCarryApexScan(feed.source, results, {
       flushRatePct: systemicBreadth?.flushBreadthPct ?? null,
       breadthPct: systemicBreadth?.breadthPct ?? null,
@@ -173,6 +211,8 @@ export async function runScan({ source = CONFIG.defaultSource, limit = CONFIG.sc
     recordShadowWalletEManualScan(feed.source, results, { snapMetaBySymbol }).catch(() => {});
     recordManualWalletMScan(feed.source, results).catch(() => {});
     recordLiveTapeCycle({ source: feed.source, snapshots: feed.snapshots, evaluated: results }).catch(() => {});
+    recordR29PassiveTelemetryCycle({ feed, results, systemicBreadth, nowMs }).catch(() => {});
+    recordShadowWalletAM15Scan({ feed, results, nowMs }).catch(() => {});
     recordShadowWalletSqueezeScan(feed.source, feed.snapshots).catch(() => {});
     recordShadowWalletSqueeze2Scan(feed.source, feed.snapshots).catch(() => {});
     recordShadowWalletKScan(feed.source, feed.snapshots, results).catch(() => {});

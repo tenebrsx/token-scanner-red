@@ -2,6 +2,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CONFIG } from '../config.js';
 import { readJsonStoreSafe, writeJsonStoreAtomic } from './safeJsonStore.js';
+import {
+  WALLET_A_SL_CAP_FRAC,
+  fitOnlineWalletABrain,
+  evaluateWalletAMlMonitor,
+  loadWalletAMonV2,
+  loadMarketBreadthFromCore25
+} from '../engine/walletAMlMonitor.js';
+import { recordV22SyncEvent } from '../engine/liveTape.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '../..');
@@ -24,7 +32,9 @@ function emptyStore() {
     startedAt: new Date().toISOString(),
     openTrades: [],
     closedTrades: [],
-    vetoesLogged: []
+    vetoesLogged: [],
+    mlBrain: null,
+    mlDecisions: []
   };
 }
 
@@ -35,7 +45,9 @@ export async function loadPaperStore(storePath = DEFAULT_STORE_PATH) {
     startedAt: parsed.startedAt || new Date().toISOString(),
     openTrades: Array.isArray(parsed.openTrades) ? parsed.openTrades : [],
     closedTrades: Array.isArray(parsed.closedTrades) ? parsed.closedTrades : [],
-    vetoesLogged: Array.isArray(parsed.vetoesLogged) ? parsed.vetoesLogged : []
+    vetoesLogged: Array.isArray(parsed.vetoesLogged) ? parsed.vetoesLogged : [],
+    mlBrain: parsed.mlBrain || null,
+    mlDecisions: Array.isArray(parsed.mlDecisions) ? parsed.mlDecisions : []
   };
 }
 
@@ -58,7 +70,14 @@ function calcLegPnlPct(direction, entryPrice, exitPrice) {
 export function processScanIntoPaperStore(store, tokens = [], {
   nowMs = Date.now(),
   feeAndSlippagePct = FEE_AND_SLIPPAGE_PCT,
-  maxHoldMs = MAX_HOLD_MS
+  maxHoldMs = MAX_HOLD_MS,
+  enableMl = false,
+  monModel = null,
+  liveTelemetryBySym = new Map(),
+  flPct = NaN,
+  brPct = NaN,
+  decisionIdBySym = null,
+  onPaperEvent = null
 } = {}) {
   const priceBySymbol = new Map();
   for (const t of tokens) {
@@ -66,11 +85,16 @@ export function processScanIntoPaperStore(store, tokens = [], {
       priceBySymbol.set(t.symbol, t.price);
     }
   }
+  if (!Array.isArray(store.mlDecisions)) store.mlDecisions = [];
+  if (enableMl && !store.mlBrain?.ready && (store.closedTrades?.length || 0) >= 25) {
+    store.mlBrain = fitOnlineWalletABrain(store.closedTrades, { nowMs });
+  }
 
   let opened = 0;
   let closed = 0;
   let vetoesAdded = 0;
   let priceUpdated = 0;
+  let mlExits = 0;
 
   // 1. Grade open trades
   const stillOpen = [];
@@ -82,31 +106,118 @@ export function processScanIntoPaperStore(store, tokens = [], {
     }
 
     const isShort = trade.direction === 'SHORT';
-    const slHit = isShort ? livePrice >= trade.stopLoss : livePrice <= trade.stopLoss;
-    const tp1Hit = !trade.tp1Filled && (isShort ? livePrice <= trade.tp1 : livePrice >= trade.tp1);
-    const tp2Hit = isShort ? livePrice <= trade.tp2 : livePrice >= trade.tp2;
-    const ageMs = nowMs - new Date(trade.entryTime).getTime();
+    const isLong = !isShort;
+    const liveCtx = liveTelemetryBySym.get(trade.symbol) || {};
+    const bars1m = Array.isArray(liveCtx.bars1m)
+      ? liveCtx.bars1m.filter((b) => Number(b[0]) + 60_000 > (Date.parse(trade.entryTime || '') || 0))
+      : [];
+
+    // Cap oversized uncapped SLs (e.g. MAGMAUSDT 35.2% -> 15%) when ML risk control is active
+    if (enableMl && !trade.tp1Filled && trade.entryPrice > 0 && trade.stopLoss > 0) {
+      const slDistFrac = Math.abs((trade.entryPrice - trade.stopLoss) / trade.entryPrice);
+      if (slDistFrac > WALLET_A_SL_CAP_FRAC) {
+        trade.rawStopLoss = trade.rawStopLoss || trade.stopLoss;
+        trade.stopLoss = Number((isLong ? trade.entryPrice * (1 - WALLET_A_SL_CAP_FRAC) : trade.entryPrice * (1 + WALLET_A_SL_CAP_FRAC)).toPrecision(6));
+        trade.initialStopLoss = trade.stopLoss;
+        trade.slCapped = true;
+        priceUpdated++;
+      }
+    }
 
     let exitPrice = null;
     let exitReason = null;
+    const curRNow = ((isLong ? (livePrice - trade.entryPrice) : (trade.entryPrice - livePrice)) / trade.entryPrice) * 100;
+    if (curRNow > Number(trade.mfePct ?? -999)) trade.mfePct = Number(curRNow.toFixed(3));
+    if (curRNow < Number(trade.maePct ?? 999)) trade.maePct = Number(curRNow.toFixed(3));
 
-    if (slHit) {
-      exitPrice = trade.stopLoss;
-      exitReason = trade.tp1Filled ? 'BE_STOP' : 'HARD_SL';
-    } else if (tp2Hit) {
-      exitPrice = trade.tp2;
-      exitReason = 'TP2_HIT';
+    if (enableMl && bars1m.length) {
+      for (const b of bars1m) {
+        const o = Number(b[1]), h = Number(b[2]), l = Number(b[3]);
+        const hiR = ((isLong ? (h - trade.entryPrice) : (trade.entryPrice - l)) / trade.entryPrice) * 100;
+        const loR = ((isLong ? (l - trade.entryPrice) : (trade.entryPrice - h)) / trade.entryPrice) * 100;
+        if (hiR > Number(trade.mfePct ?? -999)) trade.mfePct = Number(hiR.toFixed(3));
+        if (loR < Number(trade.maePct ?? 999)) trade.maePct = Number(loR.toFixed(3));
+        // Exact SL-before-TP intrabar wick check
+        if (isShort ? h >= trade.stopLoss : l <= trade.stopLoss) {
+          exitPrice = trade.stopLoss;
+          exitReason = trade.tp1Filled ? 'BE_STOP' : (trade.slCapped ? 'SL_CAP_15' : 'HARD_SL');
+          break;
+        }
+        if (isShort ? l <= trade.tp2 : h >= trade.tp2) {
+          exitPrice = trade.tp2;
+          exitReason = 'TP2_HIT';
+          break;
+        }
+        if (!trade.tp1Filled && (isShort ? l <= trade.tp1 : h >= trade.tp1)) {
+          trade.tp1Filled = true;
+          trade.tp1FilledAt = new Date(Number(b[0]) + 60_000).toISOString();
+          trade.stopLoss = trade.entryPrice;
+          priceUpdated++;
+        }
+        void o;
+      }
     } else {
-      if (tp1Hit) {
+      const slHit = isShort ? livePrice >= trade.stopLoss : livePrice <= trade.stopLoss;
+      const tp1Hit = !trade.tp1Filled && (isShort ? livePrice <= trade.tp1 : livePrice >= trade.tp1);
+      const tp2Hit = isShort ? livePrice <= trade.tp2 : livePrice >= trade.tp2;
+      if (slHit) {
+        exitPrice = trade.stopLoss;
+        exitReason = trade.tp1Filled ? 'BE_STOP' : (trade.slCapped ? 'SL_CAP_15' : 'HARD_SL');
+      } else if (tp2Hit) {
+        exitPrice = trade.tp2;
+        exitReason = 'TP2_HIT';
+      } else if (tp1Hit) {
         trade.tp1Filled = true;
         trade.tp1FilledAt = new Date(nowMs).toISOString();
         trade.stopLoss = trade.entryPrice; // lock breakeven
         priceUpdated++;
       }
-      if (ageMs >= maxHoldMs) {
-        exitPrice = livePrice;
-        exitReason = 'TIME_EXIT';
+    }
+
+    const ageMs = nowMs - new Date(trade.entryTime).getTime();
+    if (enableMl) {
+      const mlRes = evaluateWalletAMlMonitor(
+        trade,
+        {
+          price: livePrice,
+          frBps: liveCtx.frBps,
+          dOi4Pct: liveCtx.dOi4Pct,
+          priceSource: liveCtx.priceSource || 'binance_live',
+          flPct,
+          brPct
+        },
+        { monModel, mlBrain: store.mlBrain, nowMs, maxHoldMs }
+      );
+      if (JSON.stringify(trade.ml?.status) !== JSON.stringify(mlRes.status) || Math.abs((trade.ml?.pSL ?? -1) - (mlRes.telemetry.pSL ?? -1)) >= 0.005) {
+        priceUpdated++;
       }
+      trade.ml = mlRes.telemetry;
+      if (exitPrice === null && mlRes.shouldClose) {
+        exitPrice = livePrice;
+        exitReason = mlRes.exitReason;
+        mlExits++;
+        store.mlDecisions.push({
+          tradeId: trade.id,
+          symbol: trade.symbol,
+          state: trade.state,
+          direction: trade.direction,
+          exitReason,
+          exitPrice,
+          curRPct: mlRes.telemetry.curRPct,
+          pSL: mlRes.telemetry.pSL,
+          predR: mlRes.telemetry.predR,
+          predP: mlRes.telemetry.predP,
+          frBps: mlRes.telemetry.frBps,
+          dOi4Pct: mlRes.telemetry.dOi4Pct,
+          reason: mlRes.telemetry.reason,
+          at: new Date(nowMs).toISOString()
+        });
+        if (store.mlDecisions.length > 200) store.mlDecisions = store.mlDecisions.slice(-200);
+      }
+    }
+    if (exitPrice === null && ageMs >= maxHoldMs) {
+      exitPrice = livePrice;
+      exitReason = 'TIME_EXIT';
     }
 
     if (exitPrice !== null) {
@@ -123,7 +234,13 @@ export function processScanIntoPaperStore(store, tokens = [], {
         exitReason,
         netPnlPct
       });
+      if (onPaperEvent) {
+        onPaperEvent({ kind: 'EXIT', tradeId: trade.id, decisionId: trade.decisionId || null, symbol: trade.symbol, exchange: trade.exchange, reason: exitReason, price: exitPrice, ts: nowMs });
+      }
       closed++;
+      if (enableMl) {
+        store.mlBrain = fitOnlineWalletABrain(store.closedTrades, { nowMs });
+      }
     } else {
       if (trade.lastPrice !== livePrice) {
         priceUpdated++;
@@ -159,6 +276,9 @@ export function processScanIntoPaperStore(store, tokens = [], {
           reason: token.vetoes[0].reason
         });
         vetoesAdded++;
+        if (onPaperEvent) {
+          onPaperEvent({ kind: 'VETO', decisionId: decisionIdBySym?.get(token.symbol) || null, symbol: token.symbol, exchange: token.exchange, reason: token.vetoes[0].code, price: token.price, ts: nowMs });
+        }
       }
       continue;
     }
@@ -170,8 +290,16 @@ export function processScanIntoPaperStore(store, tokens = [], {
       token.tradePlan?.tp1 &&
       token.tradePlan?.tp2
     ) {
+      const rawSl = Number(token.tradePlan.stopLoss);
+      const isL = token.tradePlan.direction === 'LONG';
+      const rawSlDistFrac = token.price > 0 ? Math.abs((token.price - rawSl) / token.price) : 0;
+      const slCapped = Boolean(enableMl && rawSlDistFrac > WALLET_A_SL_CAP_FRAC);
+      const effSl = slCapped
+        ? Number((isL ? token.price * (1 - WALLET_A_SL_CAP_FRAC) : token.price * (1 + WALLET_A_SL_CAP_FRAC)).toPrecision(6))
+        : rawSl;
       store.openTrades.push({
         id: `${token.symbol}-${nowMs}`,
+        ...(decisionIdBySym?.get(token.symbol) ? { decisionId: decisionIdBySym.get(token.symbol) } : {}),
         symbol: token.symbol,
         exchange: token.exchange,
         state: code,
@@ -180,11 +308,15 @@ export function processScanIntoPaperStore(store, tokens = [], {
         entryTime: new Date(nowMs).toISOString(),
         entryPrice: token.price,
         lastPrice: token.price,
-        stopLoss: token.tradePlan.stopLoss,
-        initialStopLoss: token.tradePlan.stopLoss,
+        stopLoss: effSl,
+        initialStopLoss: effSl,
+        rawStopLoss: rawSl,
+        slCapped,
         tp1: token.tradePlan.tp1,
         tp2: token.tradePlan.tp2,
         tp1Filled: false,
+        mfePct: 0,
+        maePct: 0,
         snapshotMetrics: {
           fundingRatePct: token.metrics?.fundingRatePct,
           fundingVelocityPct: token.metrics?.fundingVelocityPct,
@@ -198,10 +330,13 @@ export function processScanIntoPaperStore(store, tokens = [], {
       });
       openSymbols.add(token.symbol);
       opened++;
+      if (onPaperEvent) {
+        onPaperEvent({ kind: 'ENTRY', tradeId: `${token.symbol}-${nowMs}`, decisionId: decisionIdBySym?.get(token.symbol) || null, symbol: token.symbol, exchange: token.exchange, state: code, price: token.price, ts: nowMs });
+      }
     }
   }
 
-  return { opened, closed, vetoesAdded, priceUpdated };
+  return { opened, closed, vetoesAdded, priceUpdated, mlExits };
 }
 
 export function buildPaperScorecard(store, {
@@ -299,42 +434,126 @@ export function buildPaperScorecard(store, {
     byState,
     openTrades: openWithUsd,
     recentClosedTrades: closedWithUsd.slice(-25).reverse(),
-    recentVetoes: store.vetoesLogged.slice(-25).reverse()
+    recentVetoes: store.vetoesLogged.slice(-25).reverse(),
+    mlBrain: store.mlBrain ? {
+      model: store.mlBrain.model,
+      ready: Boolean(store.mlBrain.ready),
+      trainedOn: store.mlBrain.trainedOn || 0,
+      lastFitAt: store.mlBrain.lastFitAt || null,
+      sampleWinRatePct: store.mlBrain.sampleWinRatePct ?? null,
+      sampleAvgPct: store.mlBrain.sampleAvgPct ?? null
+    } : null,
+    mlDecisions: (store.mlDecisions || []).slice(-20).reverse()
   };
 }
 
-export async function recordLiveScan(source, tokens, storePath = DEFAULT_STORE_PATH) {
+async function fetchLiveTelemetryForOpen(openTrades = []) {
+  const map = new Map();
+  const base = CONFIG.endpoints.binanceFuturesBase;
+  const origin = new URL(base).origin;
+  await Promise.all(openTrades.slice(0, 20).map(async (t) => {
+    const sym = t.symbol;
+    const entry = {};
+    try {
+      const [kRes, pRes, oRes] = await Promise.all([
+        fetch(`${base}/klines?symbol=${sym}&interval=1m&limit=3`, { signal: AbortSignal.timeout(4000) }).catch(() => null),
+        fetch(`${base}/premiumIndex?symbol=${sym}`, { signal: AbortSignal.timeout(4000) }).catch(() => null),
+        fetch(`${origin}/futures/data/openInterestHist?symbol=${sym}&period=1h&limit=8`, { signal: AbortSignal.timeout(4000) }).catch(() => null)
+      ]);
+      if (kRes?.ok) {
+        const k = await kRes.json();
+        if (Array.isArray(k) && k.length) { entry.bars1m = k; entry.priceSource = 'binance_1m'; }
+      }
+      if (pRes?.ok) {
+        const pm = await pRes.json();
+        if (pm?.lastFundingRate !== undefined) entry.frBps = Number(pm.lastFundingRate || 0) * 10000;
+      }
+      if (oRes?.ok) {
+        const oi = await oRes.json();
+        if (Array.isArray(oi) && oi.length >= 6) {
+          const oi0 = Number(oi.at(-2)?.sumOpenInterest || 0);
+          const oi4 = Number(oi.at(-6)?.sumOpenInterest || 0);
+          if (oi0 > 0 && oi4 > 0) entry.dOi4Pct = ((oi0 - oi4) / oi4) * 100;
+        }
+      }
+    } catch {}
+    if (Object.keys(entry).length) map.set(sym, entry);
+  }));
+  return map;
+}
+
+export async function recordLiveScan(source, tokens, storePath = DEFAULT_STORE_PATH, opts = {}) {
   // Never pollute the real forward-test scorecard with simulator runs
   if (source === 'sim' || !Array.isArray(tokens) || !tokens.length) {
-    return { skipped: true, opened: 0, closed: 0, vetoesAdded: 0, priceUpdated: 0 };
+    return { skipped: true, opened: 0, closed: 0, vetoesAdded: 0, priceUpdated: 0, mlExits: 0 };
   }
   const store = await loadPaperStore(storePath);
-  const delta = processScanIntoPaperStore(store, tokens);
+  const [monModel, breadth, liveTelemetryBySym] = await Promise.all([
+    opts.monModelLoader ? opts.monModelLoader() : loadWalletAMonV2(),
+    opts.breadthLoader ? opts.breadthLoader() : loadMarketBreadthFromCore25(),
+    store.openTrades?.length ? (opts.telemetryFetcher ? opts.telemetryFetcher(store.openTrades) : fetchLiveTelemetryForOpen(store.openTrades)) : Promise.resolve(new Map())
+  ]);
+  const delta = processScanIntoPaperStore(store, tokens, {
+    enableMl: true,
+    monModel,
+    liveTelemetryBySym,
+    flPct: breadth.flPct,
+    brPct: breadth.brPct,
+    decisionIdBySym: opts.decisionIdBySym || null,
+    onPaperEvent: opts.onPaperEvent || null
+  });
   if (delta.opened > 0 || delta.closed > 0 || delta.vetoesAdded > 0 || delta.priceUpdated > 0) {
     await savePaperStore(store, storePath);
   }
+  if (opts.onOpenTradesSnapshot) opts.onOpenTradesSnapshot([...store.openTrades]);
   return { skipped: false, ...delta };
 }
 
 /**
- * Directly refreshes live prices for every open paper trade from Binance Futures
- * so mark-to-market PnL stays live even if a token temporarily drops out of the top-18 scan.
+ * Directly refreshes live prices, 1m wicks, funding, OI, and ML close-writer decisions
+ * for every open Wallet A trade so protection stays active even if a token drops out of top-18 scan.
  */
-async function syncOpenTradePrices(store, storePath) {
+export async function syncOpenTradePrices(store, storePath, opts = {}) {
   if (!store.openTrades?.length) return;
   try {
-    const res = await fetch(`${CONFIG.endpoints.binanceFuturesBase}/ticker/price`);
-    if (!res.ok) return;
-    const all = await res.json();
+    const fetchFn = opts.fetchImpl || fetch;
+    const [priceRes, monModel, breadth, liveTelemetryBySym] = await Promise.all([
+      fetchFn(`${CONFIG.endpoints.binanceFuturesBase}/ticker/price`, { signal: AbortSignal.timeout(4500) }),
+      opts.monModelLoader ? opts.monModelLoader() : loadWalletAMonV2(),
+      opts.breadthLoader ? opts.breadthLoader() : loadMarketBreadthFromCore25(),
+      opts.telemetryFetcher ? opts.telemetryFetcher(store.openTrades) : fetchLiveTelemetryForOpen(store.openTrades)
+    ]);
+    if (!priceRes.ok) return;
+    const all = await priceRes.json();
     if (!Array.isArray(all)) return;
 
     const priceMap = new Map(all.map((x) => [x.symbol, Number(x.price)]));
     const pseudoTokens = store.openTrades
-      .filter((t) => priceMap.get(t.symbol) > 0)
-      .map((t) => ({ symbol: t.symbol, price: priceMap.get(t.symbol) }));
+      .map((t) => {
+        const bars = liveTelemetryBySym.get(t.symbol)?.bars1m;
+        const barPx = Array.isArray(bars) && bars.length ? Number(bars.at(-1)?.[4] || 0) : 0;
+        const px = barPx > 0 ? barPx : (priceMap.get(t.symbol) || t.lastPrice || 0);
+        return px > 0 ? { symbol: t.symbol, price: px } : null;
+      })
+      .filter(Boolean);
 
     if (!pseudoTokens.length) return;
-    const delta = processScanIntoPaperStore(store, pseudoTokens);
+    const onSyncEvt = process.env.LIVE_TAPE_VERSION === 'v2_2'
+      ? (e) => {
+          if (e.kind === 'EXIT') {
+            recordV22SyncEvent({ ...e, kind: 'SYNC_EXIT' }, { dir: opts.tapeDir }).catch(() => {});
+          }
+          if (opts.onPaperEvent) opts.onPaperEvent(e);
+        }
+      : (opts.onPaperEvent || null);
+    const delta = processScanIntoPaperStore(store, pseudoTokens, {
+      enableMl: true,
+      monModel,
+      liveTelemetryBySym,
+      flPct: breadth.flPct,
+      brPct: breadth.brPct,
+      onPaperEvent: onSyncEvt
+    });
     if (delta.closed > 0 || delta.priceUpdated > 0) {
       await savePaperStore(store, storePath);
     }
