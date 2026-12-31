@@ -1,0 +1,374 @@
+{
+  "cycle": "R15_CYCLE4_EXHAUSTIVE_AUTOPSY_M1_M2",
+  "M1": {
+    "n": 111,
+    "nDays": 61,
+    "raw48": {
+      "tot": 3.927,
+      "dir": 2.363,
+      "univTot": 4.139,
+      "univDir": 4.014
+    },
+    "exhaustiveExUniv48": {
+      "tot": -0.211,
+      "dir": -1.651,
+      "dayT_exTot": 0.23,
+      "dayT_exDir": -0.36,
+      "byEra": {
+        "H2_25": {
+          "n": 81,
+          "tot": 6.893,
+          "exUnivTot": 0.958,
+          "exUnivDir": -0.595
+        },
+        "H1_26": {
+          "n": 21,
+          "tot": -5.93,
+          "exUnivTot": -5.584,
+          "exUnivDir": -7.092
+        },
+        "H2_26": {
+          "n": 9,
+          "tot": 0.24,
+          "exUnivTot": 1.798,
+          "exUnivDir": 1.533
+        }
+      }
+    },
+    "top5Days": [
+      {
+        "date": "2025-10-14",
+        "n": 1,
+        "avgTot": 191.39,
+        "avgExUniv": 187.62
+      },
+      {
+        "date": "2025-12-19",
+        "n": 1,
+        "avgTot": 67.45,
+        "avgExUniv": 67.67
+      },
+      {
+        "date": "2026-08-09",
+        "n": 1,
+        "avgTot": 48.45,
+        "avgExUniv": 49
+      },
+      {
+        "date": "2025-08-31",
+        "n": 1,
+        "avgTot": 37.23,
+        "avgExUniv": 42.46
+      },
+      {
+        "date": "2025-06-27",
+        "n": 1,
+        "avgTot": 34.21,
+        "avgExUniv": 28.77
+      }
+    ],
+    "leaveTopDays": {
+      "drop1": {
+        "n": 110,
+        "tot": 2.223,
+        "dir": 0.879,
+        "exUnivTot": -1.919
+      },
+      "drop3": {
+        "n": 108,
+        "tot": 1.191,
+        "dir": -0.146,
+        "exUnivTot": -3.035
+      },
+      "drop5": {
+        "n": 106,
+        "tot": 0.54,
+        "dir": -0.703,
+        "exUnivTot": -3.764
+      }
+    },
+    "simpson": {
+      "H2_25": {
+        "lo": {
+          "n": 76,
+          "tot": 4.832,
+          "exUnivTot": -1.535,
+          "exUnivDir": -2.575
+        },
+        "hi": {
+          "n": 5,
+          "tot": 38.223,
+          "exUnivTot": 38.861,
+          "exUnivDir": 29.5
+        }
+      },
+      "H1_26": {
+        "lo": {
+          "n": 16,
+          "tot": -5.692,
+          "exUnivTot": -5.105,
+          "exUnivDir": -6.672
+        },
+        "hi": {
+          "n": 5,
+          "tot": -6.694,
+          "exUnivTot": -7.116,
+          "exUnivDir": -8.438
+        }
+      },
+      "H2_26": {
+        "lo": {
+          "n": 9,
+          "tot": 0.24,
+          "exUnivTot": 1.798,
+          "exUnivDir": 1.533
+        },
+        "hi": null
+      }
+    },
+    "horizons": {
+      "h12": {
+        "n": 111,
+        "tot": 0.541,
+        "dir": -0.048,
+        "fund": 0.589
+      },
+      "h24": {
+        "n": 111,
+        "tot": -1.646,
+        "dir": -2.628,
+        "fund": 0.982
+      },
+      "h48": {
+        "n": 111,
+        "tot": 3.927,
+        "dir": 2.363,
+        "fund": 1.564
+      },
+      "h72": {
+        "n": 111,
+        "tot": 5.453,
+        "dir": 2.646,
+        "fund": 2.807
+      },
+      "h96": {
+        "n": 111,
+        "tot": 4.974,
+        "dir": 1.456,
+        "fund": 3.518
+      }
+    },
+    "advStats": {
+      "p25Usd": 34119097,
+      "medUsd": 89970970
+    },
+    "impliedCapacity": [
+      {
+        "advUsd": 34119097,
+        "v15mUsd": 355407,
+        "optimalSlotUsd": 3654792,
+        "optimalAumUsd": 73095850,
+        "slotPctOfAdv": 10.71,
+        "impactRtAtStarBps": 261.83,
+        "netEdgeAtStarPct": 1.31,
+        "maxMonthlyProfitUsd": 287082,
+        "breakEvenAumUsd": 164465662
+      },
+      {
+        "advUsd": 89970970,
+        "v15mUsd": 937198,
+        "optimalSlotUsd": 9637571,
+        "optimalAumUsd": 192751423,
+        "slotPctOfAdv": 10.71,
+        "impactRtAtStarBps": 261.83,
+        "netEdgeAtStarPct": 1.31,
+        "maxMonthlyProfitUsd": 757027,
+        "breakEvenAumUsd": 433690702
+      }
+    ]
+  },
+  "M2": {
+    "n": 153,
+    "nDays": 88,
+    "raw48": {
+      "tot": -0.248,
+      "dir": -0.188,
+      "univTot": 0.173,
+      "univDir": 0.115
+    },
+    "exhaustiveExUniv48": {
+      "tot": -0.421,
+      "dir": -0.304,
+      "dayT_exTot": -1,
+      "dayT_exDir": -0.91,
+      "byEra": {
+        "H2_25": {
+          "n": 83,
+          "tot": 0.41,
+          "exUnivTot": -0.609,
+          "exUnivDir": -0.522
+        },
+        "H1_26": {
+          "n": 33,
+          "tot": 0.877,
+          "exUnivTot": 1.247,
+          "exUnivDir": 1.564
+        },
+        "H2_26": {
+          "n": 37,
+          "tot": -2.727,
+          "exUnivTot": -1.488,
+          "exUnivDir": -1.479
+        }
+      }
+    },
+    "top5Days": [
+      {
+        "date": "2026-06-11",
+        "n": 1,
+        "avgTot": 51.3,
+        "avgExUniv": 50.38
+      },
+      {
+        "date": "2025-07-26",
+        "n": 3,
+        "avgTot": 45.64,
+        "avgExUniv": 42.73
+      },
+      {
+        "date": "2026-01-31",
+        "n": 1,
+        "avgTot": 45.17,
+        "avgExUniv": 57.78
+      },
+      {
+        "date": "2025-06-28",
+        "n": 1,
+        "avgTot": 30.66,
+        "avgExUniv": 21.37
+      },
+      {
+        "date": "2026-03-10",
+        "n": 1,
+        "avgTot": 26.71,
+        "avgExUniv": 25.07
+      }
+    ],
+    "leaveTopDays": {
+      "drop1": {
+        "n": 152,
+        "tot": -0.587,
+        "dir": -0.51,
+        "exUnivTot": -0.755
+      },
+      "drop3": {
+        "n": 148,
+        "tot": -1.833,
+        "dir": -1.76,
+        "exUnivTot": -2.032
+      },
+      "drop5": {
+        "n": 146,
+        "tot": -2.251,
+        "dir": -2.176,
+        "exUnivTot": -2.378
+      }
+    },
+    "simpson": {
+      "H2_25": {
+        "lo": {
+          "n": 61,
+          "tot": -0.695,
+          "exUnivTot": -1.796,
+          "exUnivDir": -1.725
+        },
+        "hi": {
+          "n": 22,
+          "tot": 3.475,
+          "exUnivTot": 2.685,
+          "exUnivDir": 2.813
+        }
+      },
+      "H1_26": {
+        "lo": {
+          "n": 30,
+          "tot": 1.422,
+          "exUnivTot": 1.15,
+          "exUnivDir": 1.485
+        },
+        "hi": {
+          "n": 3,
+          "tot": -4.565,
+          "exUnivTot": 2.208,
+          "exUnivDir": 2.348
+        }
+      },
+      "H2_26": {
+        "lo": {
+          "n": 18,
+          "tot": -5.6,
+          "exUnivTot": -2.685,
+          "exUnivDir": -2.629
+        },
+        "hi": {
+          "n": 19,
+          "tot": -0.005,
+          "exUnivTot": -0.353,
+          "exUnivDir": -0.391
+        }
+      }
+    },
+    "horizons": {
+      "h12": {
+        "n": 153,
+        "tot": -0.044,
+        "dir": -0.026,
+        "fund": -0.018
+      },
+      "h24": {
+        "n": 153,
+        "tot": -0.372,
+        "dir": -0.327,
+        "fund": -0.045
+      },
+      "h48": {
+        "n": 153,
+        "tot": -0.248,
+        "dir": -0.188,
+        "fund": -0.059
+      },
+      "h72": {
+        "n": 152,
+        "tot": 0.695,
+        "dir": 0.621,
+        "fund": 0.075
+      },
+      "h96": {
+        "n": 148,
+        "tot": -1.684,
+        "dir": -2.224,
+        "fund": 0.539
+      }
+    },
+    "advStats": {
+      "p25Usd": 1860842,
+      "medUsd": 7425594
+    },
+    "impliedCapacity": [
+      {
+        "advUsd": 1860842,
+        "optimalSlotUsd": 0,
+        "optimalAumUsd": 0,
+        "maxMonthlyProfitUsd": 0,
+        "breakEvenAumUsd": 0
+      },
+      {
+        "advUsd": 7425594,
+        "optimalSlotUsd": 0,
+        "optimalAumUsd": 0,
+        "maxMonthlyProfitUsd": 0,
+        "breakEvenAumUsd": 0
+      }
+    ]
+  }
+}

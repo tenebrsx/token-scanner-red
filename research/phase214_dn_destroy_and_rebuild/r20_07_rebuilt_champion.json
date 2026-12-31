@@ -1,0 +1,892 @@
+{
+  "lab": "phase214_07_rebuilt_champion",
+  "gapCap35": [
+    {
+      "sym": "HYPERUSDT",
+      "t": "2025-07-10T13:00:00.000Z",
+      "advPct": 94.87,
+      "closeB": -14.21
+    },
+    {
+      "sym": "YGGUSDT",
+      "t": "2023-08-07T12:00:00.000Z",
+      "advPct": 83.03,
+      "closeB": -21.37
+    }
+  ],
+  "gapCap50": [],
+  "out": {
+    "ALL_NEG50_CAP35 (2x,B100,F40)": {
+      "label": "ALL_NEG50_CAP35 (2x,B100,F40)",
+      "n": 1628,
+      "gaps": 3,
+      "eq": 15405.95,
+      "cagr": 7.59,
+      "dd": 9.87,
+      "srm": 1.15,
+      "posM": 46,
+      "rsn": {
+        "FUND_FLIP": 1354,
+        "SPOT_CAP": 150,
+        "TIME": 121,
+        "GAP_LIQ": 3
+      },
+      "yrEq": {
+        "2021": -161.52,
+        "2022": -87.8,
+        "2023": -43.32,
+        "2024": 16.48,
+        "2025": 1070.93,
+        "2026": 4611.19
+      },
+      "top10": [
+        "SENTUSDT",
+        "BARDUSDT",
+        "ORCAUSDT",
+        "0GUSDT",
+        "ARKUSDT",
+        "LAUSDT",
+        "LPTUSDT",
+        "MOVEUSDT",
+        "SAHARAUSDT",
+        "HOMEUSDT"
+      ],
+      "ex10Eq": 12711.7,
+      "ex10Cagr": 4.14,
+      "ex10Dd": 9.76,
+      "ex10Srm": 0.79
+    },
+    "N50_B1_CAP35_96 (2x,B100,F40)": {
+      "label": "N50_B1_CAP35_96 (2x,B100,F40)",
+      "n": 762,
+      "gaps": 2,
+      "eq": 20207.68,
+      "cagr": 12.64,
+      "dd": 5.07,
+      "srm": 1.78,
+      "posM": 57,
+      "rsn": {
+        "FUND_FLIP": 572,
+        "SPOT_CAP": 85,
+        "GAP_LIQ": 2,
+        "TIME": 103
+      },
+      "yrEq": {
+        "2021": -69.74,
+        "2022": 238.1,
+        "2023": 100.56,
+        "2024": 339.65,
+        "2025": 2538.47,
+        "2026": 7060.66
+      },
+      "top10": [
+        "BARDUSDT",
+        "ORCAUSDT",
+        "API3USDT",
+        "SENTUSDT",
+        "HOMEUSDT",
+        "0GUSDT",
+        "ARKUSDT",
+        "ENSOUSDT",
+        "LAUSDT",
+        "SAHARAUSDT"
+      ],
+      "ex10Eq": 16244.56,
+      "ex10Cagr": 8.56,
+      "ex10Dd": 5.07,
+      "ex10Srm": 1.65
+    },
+    "N50_B1_CAP35_96 (2x,B100,F100)": {
+      "label": "N50_B1_CAP35_96 (2x,B100,F100)",
+      "n": 762,
+      "gaps": 2,
+      "eq": 16091.16,
+      "cagr": 8.38,
+      "dd": 5.24,
+      "srm": 1.47,
+      "posM": 51,
+      "rsn": {
+        "FUND_FLIP": 572,
+        "SPOT_CAP": 85,
+        "GAP_LIQ": 2,
+        "TIME": 103
+      },
+      "yrEq": {
+        "2021": -90.6,
+        "2022": 128.65,
+        "2023": -78.42,
+        "2024": 197.62,
+        "2025": 1574.41,
+        "2026": 4359.5
+      },
+      "top10": [
+        "BARDUSDT",
+        "SENTUSDT",
+        "API3USDT",
+        "ORCAUSDT",
+        "HOMEUSDT",
+        "0GUSDT",
+        "ARKUSDT",
+        "LAUSDT",
+        "LPTUSDT",
+        "ENSOUSDT"
+      ],
+      "ex10Eq": 13403.11,
+      "ex10Cagr": 5.08,
+      "ex10Dd": 5.24,
+      "ex10Srm": 1.12
+    },
+    "N50_B1_CAP35_96 (2x,B200,F100)": {
+      "label": "N50_B1_CAP35_96 (2x,B200,F100)",
+      "n": 762,
+      "gaps": 2,
+      "eq": 14590.64,
+      "cagr": 6.6,
+      "dd": 5.25,
+      "srm": 1.31,
+      "posM": 49,
+      "rsn": {
+        "FUND_FLIP": 572,
+        "SPOT_CAP": 85,
+        "GAP_LIQ": 2,
+        "TIME": 103
+      },
+      "yrEq": {
+        "2021": -94.77,
+        "2022": 93.58,
+        "2023": -147.32,
+        "2024": 159.05,
+        "2025": 1217.38,
+        "2026": 3362.73
+      },
+      "top10": [
+        "BARDUSDT",
+        "SENTUSDT",
+        "API3USDT",
+        "ORCAUSDT",
+        "HOMEUSDT",
+        "ARKUSDT",
+        "LAUSDT",
+        "0GUSDT",
+        "LPTUSDT",
+        "GLMUSDT"
+      ],
+      "ex10Eq": 12390.08,
+      "ex10Cagr": 3.69,
+      "ex10Dd": 5.25,
+      "ex10Srm": 0.87
+    },
+    "N50_B1_CAP35_96 (2x,B365,F100)": {
+      "label": "N50_B1_CAP35_96 (2x,B365,F100)",
+      "n": 762,
+      "gaps": 2,
+      "eq": 12413.97,
+      "cagr": 3.73,
+      "dd": 6.01,
+      "srm": 0.9,
+      "posM": 46,
+      "rsn": {
+        "FUND_FLIP": 572,
+        "SPOT_CAP": 85,
+        "GAP_LIQ": 2,
+        "TIME": 103
+      },
+      "yrEq": {
+        "2021": -101.66,
+        "2022": 36.03,
+        "2023": -258.81,
+        "2024": 97.44,
+        "2025": 670.4,
+        "2026": 1970.56
+      },
+      "top10": [
+        "SENTUSDT",
+        "API3USDT",
+        "BARDUSDT",
+        "ORCAUSDT",
+        "HOMEUSDT",
+        "ARKUSDT",
+        "LPTUSDT",
+        "LAUSDT",
+        "GASUSDT",
+        "GLMUSDT"
+      ],
+      "ex10Eq": 10837.61,
+      "ex10Cagr": 1.37,
+      "ex10Dd": 6.08,
+      "ex10Srm": 0.38
+    },
+    "N50_B1_CAP35_96 (2x,B365,F150)": {
+      "label": "N50_B1_CAP35_96 (2x,B365,F150)",
+      "n": 762,
+      "gaps": 2,
+      "eq": 10266.42,
+      "cagr": 0.45,
+      "dd": 7.41,
+      "srm": 0.14,
+      "posM": 36,
+      "rsn": {
+        "FUND_FLIP": 572,
+        "SPOT_CAP": 85,
+        "GAP_LIQ": 2,
+        "TIME": 103
+      },
+      "yrEq": {
+        "2021": -118.99,
+        "2022": -52.89,
+        "2023": -396.15,
+        "2024": -6.86,
+        "2025": 72.08,
+        "2026": 769.23
+      },
+      "top10": [
+        "SENTUSDT",
+        "API3USDT",
+        "BARDUSDT",
+        "ORCAUSDT",
+        "HOMEUSDT",
+        "ARKUSDT",
+        "GASUSDT",
+        "LPTUSDT",
+        "GLMUSDT",
+        "LAUSDT"
+      ],
+      "ex10Eq": 9177.89,
+      "ex10Cagr": -1.44,
+      "ex10Dd": 10.85,
+      "ex10Srm": -0.4
+    },
+    "N50_B1_CAP35_168(2x,B100,F40)": {
+      "label": "N50_B1_CAP35_168(2x,B100,F40)",
+      "n": 729,
+      "gaps": 2,
+      "eq": 20486.09,
+      "cagr": 12.9,
+      "dd": 5.07,
+      "srm": 1.76,
+      "posM": 57,
+      "rsn": {
+        "FUND_FLIP": 614,
+        "SPOT_CAP": 86,
+        "GAP_LIQ": 2,
+        "TIME": 27
+      },
+      "yrEq": {
+        "2021": -69.74,
+        "2022": 238.1,
+        "2023": 79.91,
+        "2024": 343.96,
+        "2025": 2519.34,
+        "2026": 7374.52
+      },
+      "top10": [
+        "ORCAUSDT",
+        "BARDUSDT",
+        "API3USDT",
+        "HOMEUSDT",
+        "SENTUSDT",
+        "0GUSDT",
+        "ENSOUSDT",
+        "ARKUSDT",
+        "SAHARAUSDT",
+        "LAUSDT"
+      ],
+      "ex10Eq": 16454.15,
+      "ex10Cagr": 8.79,
+      "ex10Dd": 5.07,
+      "ex10Srm": 1.64
+    },
+    "N50_B1_CAP35_168(2x,B200,F100)": {
+      "label": "N50_B1_CAP35_168(2x,B200,F100)",
+      "n": 729,
+      "gaps": 2,
+      "eq": 14856.9,
+      "cagr": 6.93,
+      "dd": 5.25,
+      "srm": 1.32,
+      "posM": 49,
+      "rsn": {
+        "FUND_FLIP": 614,
+        "SPOT_CAP": 86,
+        "GAP_LIQ": 2,
+        "TIME": 27
+      },
+      "yrEq": {
+        "2021": -94.77,
+        "2022": 93.58,
+        "2023": -164.99,
+        "2024": 162.56,
+        "2025": 1212.98,
+        "2026": 3647.55
+      },
+      "top10": [
+        "SENTUSDT",
+        "API3USDT",
+        "HOMEUSDT",
+        "ORCAUSDT",
+        "BARDUSDT",
+        "ARKUSDT",
+        "ENSOUSDT",
+        "0GUSDT",
+        "LAUSDT",
+        "GLMUSDT"
+      ],
+      "ex10Eq": 12593.28,
+      "ex10Cagr": 3.98,
+      "ex10Dd": 5.25,
+      "ex10Srm": 0.97
+    },
+    "N50_B1_CAP50_96 (2.5x,B100,F40)": {
+      "label": "N50_B1_CAP50_96 (2.5x,B100,F40)",
+      "n": 744,
+      "gaps": 0,
+      "eq": 20004.16,
+      "cagr": 12.45,
+      "dd": 0.93,
+      "srm": 2.22,
+      "posM": 60,
+      "rsn": {
+        "FUND_FLIP": 583,
+        "SPOT_CAP": 51,
+        "TIME": 110
+      },
+      "yrEq": {
+        "2021": -9.36,
+        "2022": 242.6,
+        "2023": 448.1,
+        "2024": 318.37,
+        "2025": 2923.79,
+        "2026": 6080.66
+      },
+      "top10": [
+        "BARDUSDT",
+        "SENTUSDT",
+        "HOMEUSDT",
+        "0GUSDT",
+        "ORCAUSDT",
+        "API3USDT",
+        "TRBUSDT",
+        "LAYERUSDT",
+        "ENSOUSDT",
+        "ARKUSDT"
+      ],
+      "ex10Eq": 16527.07,
+      "ex10Cagr": 8.87,
+      "ex10Dd": 0.93,
+      "ex10Srm": 2.31
+    },
+    "N50_B1_CAP50_96 (2.5x,B200,F100)": {
+      "label": "N50_B1_CAP50_96 (2.5x,B200,F100)",
+      "n": 744,
+      "gaps": 0,
+      "eq": 15454.74,
+      "cagr": 7.64,
+      "dd": 1.08,
+      "srm": 2.05,
+      "posM": 53,
+      "rsn": {
+        "FUND_FLIP": 583,
+        "SPOT_CAP": 51,
+        "TIME": 110
+      },
+      "yrEq": {
+        "2021": -27.6,
+        "2022": 127.41,
+        "2023": 238.14,
+        "2024": 171.31,
+        "2025": 1781.05,
+        "2026": 3164.44
+      },
+      "top10": [
+        "SENTUSDT",
+        "BARDUSDT",
+        "HOMEUSDT",
+        "API3USDT",
+        "ORCAUSDT",
+        "0GUSDT",
+        "ARKUSDT",
+        "TRBUSDT",
+        "LAYERUSDT",
+        "LAUSDT"
+      ],
+      "ex10Eq": 13333.89,
+      "ex10Cagr": 4.99,
+      "ex10Dd": 1.08,
+      "ex10Srm": 2.02
+    },
+    "N100_B1_CAP35_168(2x,B100,F40)": {
+      "label": "N100_B1_CAP35_168(2x,B100,F40)",
+      "n": 518,
+      "gaps": 1,
+      "eq": 19918.95,
+      "cagr": 12.37,
+      "dd": 5.07,
+      "srm": 1.92,
+      "posM": 45,
+      "rsn": {
+        "FUND_FLIP": 430,
+        "SPOT_CAP": 63,
+        "TIME": 24,
+        "GAP_LIQ": 1
+      },
+      "yrEq": {
+        "2022": 226.69,
+        "2023": 572.26,
+        "2024": 329.67,
+        "2025": 2146.51,
+        "2026": 6643.81
+      },
+      "top10": [
+        "BARDUSDT",
+        "ORCAUSDT",
+        "API3USDT",
+        "SENTUSDT",
+        "0GUSDT",
+        "ENSOUSDT",
+        "HOMEUSDT",
+        "ARKUSDT",
+        "SAHARAUSDT",
+        "LAUSDT"
+      ],
+      "ex10Eq": 16250.32,
+      "ex10Cagr": 8.56,
+      "ex10Dd": 5.07,
+      "ex10Srm": 1.84
+    },
+    "N100_B1_CAP35_168(2x,B200,F100)": {
+      "label": "N100_B1_CAP35_168(2x,B200,F100)",
+      "n": 518,
+      "gaps": 1,
+      "eq": 15705.88,
+      "cagr": 7.94,
+      "dd": 5.25,
+      "srm": 1.64,
+      "posM": 40,
+      "rsn": {
+        "FUND_FLIP": 430,
+        "SPOT_CAP": 63,
+        "TIME": 24,
+        "GAP_LIQ": 1
+      },
+      "yrEq": {
+        "2022": 181.01,
+        "2023": 377.82,
+        "2024": 178.92,
+        "2025": 1111.17,
+        "2026": 3856.95
+      },
+      "top10": [
+        "SENTUSDT",
+        "ORCAUSDT",
+        "API3USDT",
+        "BARDUSDT",
+        "ARKUSDT",
+        "ENSOUSDT",
+        "HOMEUSDT",
+        "0GUSDT",
+        "SAHARAUSDT",
+        "LAUSDT"
+      ],
+      "ex10Eq": 13422.62,
+      "ex10Cagr": 5.11,
+      "ex10Dd": 5.25,
+      "ex10Srm": 1.41
+    },
+    "N100_B1_CAP35_168(2x,B365,F150)": {
+      "label": "N100_B1_CAP35_168(2x,B365,F150)",
+      "n": 518,
+      "gaps": 1,
+      "eq": 12040.8,
+      "cagr": 3.19,
+      "dd": 5.46,
+      "srm": 0.95,
+      "posM": 35,
+      "rsn": {
+        "FUND_FLIP": 430,
+        "SPOT_CAP": 63,
+        "TIME": 24,
+        "GAP_LIQ": 1
+      },
+      "yrEq": {
+        "2022": 133.28,
+        "2023": 173.64,
+        "2024": 33.34,
+        "2025": 134.93,
+        "2026": 1565.61
+      },
+      "top10": [
+        "SENTUSDT",
+        "ORCAUSDT",
+        "API3USDT",
+        "BARDUSDT",
+        "ARKUSDT",
+        "GASUSDT",
+        "SOLUSDT",
+        "HOMEUSDT",
+        "SAHARAUSDT",
+        "LAUSDT"
+      ],
+      "ex10Eq": 10801.94,
+      "ex10Cagr": 1.31,
+      "ex10Dd": 5.56,
+      "ex10Srm": 0.46
+    },
+    "UNIF_N50B1_96 (1.5x,B100,F40)": {
+      "label": "UNIF_N50B1_96 (1.5x,B100,F40)",
+      "n": 726,
+      "gaps": 0,
+      "eq": 38671.89,
+      "cagr": 25.72,
+      "dd": 1.59,
+      "srm": 2.32,
+      "posM": 61,
+      "rsn": {
+        "FUND_FLIP": 601,
+        "BASIS_SL": 4,
+        "TIME": 121
+      },
+      "yrEq": {
+        "2021": 86.51,
+        "2022": 617.6,
+        "2023": 870.27,
+        "2024": 793.66,
+        "2025": 7589.8,
+        "2026": 18714.06
+      },
+      "top10": [
+        "BARDUSDT",
+        "0GUSDT",
+        "HOMEUSDT",
+        "SENTUSDT",
+        "ORCAUSDT",
+        "ENSOUSDT",
+        "API3USDT",
+        "TNSRUSDT",
+        "LAYERUSDT",
+        "HYPERUSDT"
+      ],
+      "ex10Eq": 27292.41,
+      "ex10Cagr": 18.52,
+      "ex10Dd": 1.59,
+      "ex10Srm": 2.53
+    },
+    "UNIF_N50B1_96 (1.5x,B365,F100)": {
+      "label": "UNIF_N50B1_96 (1.5x,B365,F100)",
+      "n": 726,
+      "gaps": 0,
+      "eq": 20162.57,
+      "cagr": 12.6,
+      "dd": 1.78,
+      "srm": 2.13,
+      "posM": 51,
+      "rsn": {
+        "FUND_FLIP": 601,
+        "BASIS_SL": 4,
+        "TIME": 121
+      },
+      "yrEq": {
+        "2021": 44.16,
+        "2022": 333.84,
+        "2023": 320.19,
+        "2024": 393.99,
+        "2025": 3589.18,
+        "2026": 5481.21
+      },
+      "top10": [
+        "BARDUSDT",
+        "SENTUSDT",
+        "HOMEUSDT",
+        "0GUSDT",
+        "API3USDT",
+        "ENSOUSDT",
+        "ORCAUSDT",
+        "HYPERUSDT",
+        "ARKUSDT",
+        "TNSRUSDT"
+      ],
+      "ex10Eq": 15915.48,
+      "ex10Cagr": 8.18,
+      "ex10Dd": 1.78,
+      "ex10Srm": 2.22
+    },
+    "UNIF_N50B1_168(1.5x,B100,F100)": {
+      "label": "UNIF_N50B1_168(1.5x,B100,F100)",
+      "n": 688,
+      "gaps": 0,
+      "eq": 29853.16,
+      "cagr": 20.33,
+      "dd": 1.69,
+      "srm": 2.23,
+      "posM": 58,
+      "rsn": {
+        "FUND_FLIP": 647,
+        "BASIS_SL": 5,
+        "TIME": 36
+      },
+      "yrEq": {
+        "2021": 62.36,
+        "2022": 480.53,
+        "2023": 647.49,
+        "2024": 591.34,
+        "2025": 5671.24,
+        "2026": 12400.2
+      },
+      "top10": [
+        "BARDUSDT",
+        "SENTUSDT",
+        "0GUSDT",
+        "ENSOUSDT",
+        "API3USDT",
+        "ORCAUSDT",
+        "HOMEUSDT",
+        "TNSRUSDT",
+        "HYPERUSDT",
+        "AXSUSDT"
+      ],
+      "ex10Eq": 22129.54,
+      "ex10Cagr": 14.39,
+      "ex10Dd": 1.69,
+      "ex10Srm": 2.47
+    },
+    "TWO_N50B1+P30 (2x,B100,F40)": {
+      "label": "TWO_N50B1+P30 (2x,B100,F40)",
+      "n": 884,
+      "gaps": 2,
+      "eq": 20628,
+      "cagr": 13.03,
+      "dd": 5.09,
+      "srm": 1.83,
+      "posM": 57,
+      "rsn": {
+        "FUND_FLIP": 663,
+        "SPOT_CAP": 91,
+        "TIME": 128,
+        "GAP_LIQ": 2
+      },
+      "yrEq": {
+        "2021": 127.24,
+        "2022": 247.87,
+        "2023": 102.61,
+        "2024": 342.28,
+        "2025": 2603.12,
+        "2026": 7204.89
+      },
+      "top10": [
+        "BARDUSDT",
+        "ORCAUSDT",
+        "API3USDT",
+        "SENTUSDT",
+        "HOMEUSDT",
+        "0GUSDT",
+        "ARKUSDT",
+        "ENSOUSDT",
+        "LAUSDT",
+        "SAHARAUSDT"
+      ],
+      "ex10Eq": 16585.79,
+      "ex10Cagr": 8.94,
+      "ex10Dd": 5.09,
+      "ex10Srm": 1.72
+    },
+    "TWO_N50B1+P30 (2x,B100,F100)": {
+      "label": "TWO_N50B1+P30 (2x,B100,F100)",
+      "n": 884,
+      "gaps": 2,
+      "eq": 15835.55,
+      "cagr": 8.09,
+      "dd": 5.76,
+      "srm": 1.41,
+      "posM": 49,
+      "rsn": {
+        "FUND_FLIP": 663,
+        "SPOT_CAP": 91,
+        "TIME": 128,
+        "GAP_LIQ": 2
+      },
+      "yrEq": {
+        "2021": -225.01,
+        "2022": 128.76,
+        "2023": -77.37,
+        "2024": 179,
+        "2025": 1545.64,
+        "2026": 4284.53
+      },
+      "top10": [
+        "BARDUSDT",
+        "SENTUSDT",
+        "ORCAUSDT",
+        "API3USDT",
+        "HOMEUSDT",
+        "0GUSDT",
+        "ARKUSDT",
+        "LAUSDT",
+        "LPTUSDT",
+        "ENSOUSDT"
+      ],
+      "ex10Eq": 13196.83,
+      "ex10Cagr": 4.81,
+      "ex10Dd": 5.76,
+      "ex10Srm": 1.05
+    },
+    "TWO_N50B1+P30 (2x,B200,F100)": {
+      "label": "TWO_N50B1+P30 (2x,B200,F100)",
+      "n": 884,
+      "gaps": 2,
+      "eq": 14359.53,
+      "cagr": 6.31,
+      "dd": 6.28,
+      "srm": 1.24,
+      "posM": 47,
+      "rsn": {
+        "FUND_FLIP": 663,
+        "SPOT_CAP": 91,
+        "TIME": 128,
+        "GAP_LIQ": 2
+      },
+      "yrEq": {
+        "2021": -228.68,
+        "2022": 94.17,
+        "2023": -145.36,
+        "2024": 141.18,
+        "2025": 1194.24,
+        "2026": 3303.99
+      },
+      "top10": [
+        "BARDUSDT",
+        "SENTUSDT",
+        "API3USDT",
+        "ORCAUSDT",
+        "HOMEUSDT",
+        "ARKUSDT",
+        "LAUSDT",
+        "0GUSDT",
+        "LPTUSDT",
+        "GLMUSDT"
+      ],
+      "ex10Eq": 12199.95,
+      "ex10Cagr": 3.42,
+      "ex10Dd": 6.29,
+      "ex10Srm": 0.8
+    },
+    "TWO_N50B1+P30 (2x,B365,F150)": {
+      "label": "TWO_N50B1+P30 (2x,B365,F150)",
+      "n": 884,
+      "gaps": 2,
+      "eq": 9800.96,
+      "cagr": -0.34,
+      "dd": 11.14,
+      "srm": -0.08,
+      "posM": 34,
+      "rsn": {
+        "FUND_FLIP": 663,
+        "SPOT_CAP": 91,
+        "TIME": 128,
+        "GAP_LIQ": 2
+      },
+      "yrEq": {
+        "2021": -518.69,
+        "2022": -51.34,
+        "2023": -380.1,
+        "2024": -30.03,
+        "2025": 53.52,
+        "2026": 727.59
+      },
+      "top10": [
+        "SENTUSDT",
+        "API3USDT",
+        "BARDUSDT",
+        "ORCAUSDT",
+        "HOMEUSDT",
+        "ARKUSDT",
+        "GASUSDT",
+        "LPTUSDT",
+        "GLMUSDT",
+        "LAUSDT"
+      ],
+      "ex10Eq": 8768.38,
+      "ex10Cagr": -2.2,
+      "ex10Dd": 14.8,
+      "ex10Srm": -0.61
+    },
+    "TWO_168+P30   (2x,B100,F40)": {
+      "label": "TWO_168+P30   (2x,B100,F40)",
+      "n": 851,
+      "gaps": 2,
+      "eq": 20912.2,
+      "cagr": 13.3,
+      "dd": 5.09,
+      "srm": 1.82,
+      "posM": 57,
+      "rsn": {
+        "FUND_FLIP": 705,
+        "SPOT_CAP": 92,
+        "TIME": 52,
+        "GAP_LIQ": 2
+      },
+      "yrEq": {
+        "2021": 127.24,
+        "2022": 247.87,
+        "2023": 81.53,
+        "2024": 346.69,
+        "2025": 2583.57,
+        "2026": 7525.3
+      },
+      "top10": [
+        "ORCAUSDT",
+        "BARDUSDT",
+        "API3USDT",
+        "HOMEUSDT",
+        "SENTUSDT",
+        "0GUSDT",
+        "ENSOUSDT",
+        "ARKUSDT",
+        "SAHARAUSDT",
+        "LAUSDT"
+      ],
+      "ex10Eq": 16799.79,
+      "ex10Cagr": 9.17,
+      "ex10Dd": 5.09,
+      "ex10Srm": 1.71
+    },
+    "TWO_168+P30   (2x,B200,F100)": {
+      "label": "TWO_168+P30   (2x,B200,F100)",
+      "n": 851,
+      "gaps": 2,
+      "eq": 14621.58,
+      "cagr": 6.64,
+      "dd": 6.28,
+      "srm": 1.25,
+      "posM": 47,
+      "rsn": {
+        "FUND_FLIP": 705,
+        "SPOT_CAP": 92,
+        "TIME": 52,
+        "GAP_LIQ": 2
+      },
+      "yrEq": {
+        "2021": -228.68,
+        "2022": 94.17,
+        "2023": -162.79,
+        "2024": 144.67,
+        "2025": 1189.91,
+        "2026": 3584.3
+      },
+      "top10": [
+        "SENTUSDT",
+        "HOMEUSDT",
+        "ORCAUSDT",
+        "API3USDT",
+        "BARDUSDT",
+        "ARKUSDT",
+        "ENSOUSDT",
+        "0GUSDT",
+        "LAUSDT",
+        "GLMUSDT"
+      ],
+      "ex10Eq": 12400.03,
+      "ex10Cagr": 3.71,
+      "ex10Dd": 6.28,
+      "ex10Srm": 0.9
+    }
+  }
+}

@@ -1,0 +1,786 @@
+{
+  "cycle": "R15_CYCLE3_UNSEEN223_ORTHOGONAL_MECHANISMS",
+  "status": "DIAGNOSTIC_1H_NO_1M_WICK_PARITY_NO_EXACT_SETTLE_MARK",
+  "trialLedgerUpdate": {
+    "previousGlobal": 668,
+    "newMechanisms": 3,
+    "conservativeGlobal": 671,
+    "previousLong": 537,
+    "newLong": 540
+  },
+  "statsSkip": {
+    "excluded": 1,
+    "deadEntry": 76,
+    "wickSkip": 240060,
+    "fundConflicts": 1,
+    "shortCoin": 0
+  },
+  "results": {
+    "M1_NEG_FUND_FLUSH_RECLAIM": {
+      "n": 111,
+      "coins": 82,
+      "nDays": 61,
+      "slPct": 35.14,
+      "wrPct": 56.76,
+      "avgTotPct": 3.927,
+      "avgDirPct": 2.363,
+      "avgFundPct": 1.564,
+      "avg2xPct": 2.927,
+      "exTop5Pct": 0.27,
+      "dayT_Tot": 0.05,
+      "dayT_Dir": -0.58,
+      "k336_avgTotPct": 4.991,
+      "portfolio": {
+        "n": 85,
+        "finalEq": 1140.17,
+        "maxDdPct": 7.2,
+        "killed": false
+      },
+      "portfolio2x": {
+        "n": 85,
+        "finalEq": 1093.38,
+        "maxDdPct": 9.9,
+        "killed": false
+      },
+      "portfolioExTop10": {
+        "n": 78,
+        "finalEq": 958.8,
+        "maxDdPct": 10.66,
+        "killed": false
+      },
+      "top10Coins": [
+        "COAIUSDT",
+        "VINEUSDT",
+        "MERLUSDT",
+        "MUSDT",
+        "PROVEUSDT",
+        "OPENUSDT",
+        "BTRUSDT",
+        "IPUSDT",
+        "MELANIAUSDT",
+        "AVNTUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 81,
+          "tot": 6.893,
+          "dir": 5.189,
+          "fund": 1.704
+        },
+        "H1_26": {
+          "n": 21,
+          "tot": -5.93,
+          "dir": -7.529,
+          "fund": 1.599
+        },
+        "H2_26": {
+          "n": 9,
+          "tot": 0.24,
+          "dir": 0.01,
+          "fund": 0.231
+        }
+      },
+      "qvBuckets": {
+        "lt1M": null,
+        "b1_5M": {
+          "n": 4,
+          "tot": 0.575,
+          "dir": 0.469
+        },
+        "b5_25M": {
+          "n": 19,
+          "tot": 4.868,
+          "dir": 4.289
+        },
+        "gt25M": {
+          "n": 88,
+          "tot": 3.877,
+          "dir": 2.033
+        }
+      },
+      "macro": {
+        "dvol55": {
+          "lo": {
+            "n": 104,
+            "tot": 3.978
+          },
+          "hi": {
+            "n": 7,
+            "tot": 3.176
+          }
+        },
+        "vix20": {
+          "lo": {
+            "n": 101,
+            "tot": 2.755
+          },
+          "hi": {
+            "n": 10,
+            "tot": 15.765
+          }
+        },
+        "fng40": {
+          "lo": {
+            "n": 38,
+            "tot": 2.781
+          },
+          "hi": {
+            "n": 73,
+            "tot": 4.525
+          }
+        }
+      },
+      "matchedRand": {
+        "avgTotPct": 3.727,
+        "avgDirPct": 3.64,
+        "beatsPct": 66,
+        "covered": 86
+      }
+    },
+    "M2_VOL_COMPRESS_RS_BREAK": {
+      "n": 153,
+      "coins": 105,
+      "nDays": 88,
+      "slPct": 16.34,
+      "wrPct": 34.64,
+      "avgTotPct": -0.248,
+      "avgDirPct": -0.188,
+      "avgFundPct": -0.059,
+      "avg2xPct": -0.925,
+      "exTop5Pct": -2.974,
+      "dayT_Tot": -1.26,
+      "dayT_Dir": -1.21,
+      "k336_avgTotPct": -0.341,
+      "portfolio": {
+        "n": 122,
+        "finalEq": 952.78,
+        "maxDdPct": 11.48,
+        "killed": false
+      },
+      "portfolio2x": {
+        "n": 117,
+        "finalEq": 907.26,
+        "maxDdPct": 15.25,
+        "killed": true
+      },
+      "portfolioExTop10": {
+        "n": 87,
+        "finalEq": 855.49,
+        "maxDdPct": 15.21,
+        "killed": true
+      },
+      "top10Coins": [
+        "VINEUSDT",
+        "HUSDT",
+        "XNYUSDT",
+        "CYSUSDT",
+        "SAPIENUSDT",
+        "SHAZUSDT",
+        "BOTUSDT",
+        "ALCHUSDT",
+        "AZTECUSDT",
+        "BANANAS31USDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 83,
+          "tot": 0.41,
+          "dir": 0.4,
+          "fund": 0.01
+        },
+        "H1_26": {
+          "n": 33,
+          "tot": 0.877,
+          "dir": 1.129,
+          "fund": -0.252
+        },
+        "H2_26": {
+          "n": 37,
+          "tot": -2.727,
+          "dir": -2.684,
+          "fund": -0.043
+        }
+      },
+      "qvBuckets": {
+        "lt1M": {
+          "n": 13,
+          "tot": -0.863,
+          "dir": -0.811
+        },
+        "b1_5M": {
+          "n": 55,
+          "tot": 0.151,
+          "dir": 0.271
+        },
+        "b5_25M": {
+          "n": 45,
+          "tot": -0.461,
+          "dir": -0.356
+        },
+        "gt25M": {
+          "n": 40,
+          "tot": -0.355,
+          "dir": -0.429
+        }
+      },
+      "macro": {
+        "dvol55": {
+          "lo": {
+            "n": 147,
+            "tot": -0.091
+          },
+          "hi": {
+            "n": 6,
+            "tot": -4.091
+          }
+        },
+        "vix20": {
+          "lo": {
+            "n": 78,
+            "tot": -0.253
+          },
+          "hi": {
+            "n": 75,
+            "tot": -0.242
+          }
+        },
+        "fng40": {
+          "lo": {
+            "n": 109,
+            "tot": -0.923
+          },
+          "hi": {
+            "n": 44,
+            "tot": 1.424
+          }
+        }
+      },
+      "matchedRand": {
+        "avgTotPct": -2.006,
+        "avgDirPct": -1.992,
+        "beatsPct": 100,
+        "covered": 110
+      }
+    },
+    "M3_POST_LISTING_BASE_BREAK": {
+      "n": 3390,
+      "coins": 190,
+      "nDays": 616,
+      "slPct": 19.38,
+      "wrPct": 39.94,
+      "avgTotPct": -0.926,
+      "avgDirPct": -1.059,
+      "avgFundPct": 0.134,
+      "avg2xPct": -1.653,
+      "exTop5Pct": -3.384,
+      "dayT_Tot": -3.6,
+      "dayT_Dir": -3.87,
+      "k336_avgTotPct": -0.844,
+      "portfolio": {
+        "n": 40,
+        "finalEq": 825.54,
+        "maxDdPct": 18.55,
+        "killed": true
+      },
+      "portfolio2x": {
+        "n": 38,
+        "finalEq": 800.71,
+        "maxDdPct": 20.93,
+        "killed": true
+      },
+      "portfolioExTop10": {
+        "n": 40,
+        "finalEq": 825.54,
+        "maxDdPct": 18.55,
+        "killed": true
+      },
+      "top10Coins": [
+        "XPINUSDT",
+        "TAUSDT",
+        "BASEDUSDT",
+        "NAORISUSDT",
+        "SPKUSDT",
+        "BOBUSDT",
+        "TUTUSDT",
+        "SLXUSDT",
+        "BEATUSDT",
+        "KGENUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 2700,
+          "tot": -0.975,
+          "dir": -1.105,
+          "fund": 0.131
+        },
+        "H1_26": {
+          "n": 550,
+          "tot": -0.321,
+          "dir": -0.485,
+          "fund": 0.164
+        },
+        "H2_26": {
+          "n": 140,
+          "tot": -2.36,
+          "dir": -2.437,
+          "fund": 0.077
+        }
+      },
+      "qvBuckets": {
+        "lt1M": {
+          "n": 33,
+          "tot": -4.508,
+          "dir": -4.434
+        },
+        "b1_5M": {
+          "n": 546,
+          "tot": -0.498,
+          "dir": -0.432
+        },
+        "b5_25M": {
+          "n": 1380,
+          "tot": -0.427,
+          "dir": -0.516
+        },
+        "gt25M": {
+          "n": 1431,
+          "tot": -1.487,
+          "dir": -1.745
+        }
+      },
+      "macro": {
+        "dvol55": {
+          "lo": {
+            "n": 3076,
+            "tot": -0.655
+          },
+          "hi": {
+            "n": 314,
+            "tot": -3.577
+          }
+        },
+        "vix20": {
+          "lo": {
+            "n": 2435,
+            "tot": -0.788
+          },
+          "hi": {
+            "n": 955,
+            "tot": -1.277
+          }
+        },
+        "fng40": {
+          "lo": {
+            "n": 1566,
+            "tot": -1.135
+          },
+          "hi": {
+            "n": 1824,
+            "tot": -0.746
+          }
+        }
+      },
+      "matchedRand": {
+        "avgTotPct": -0.87,
+        "avgDirPct": -0.94,
+        "beatsPct": 44,
+        "covered": 1884
+      }
+    },
+    "C_RAW_NEG_FUND": {
+      "n": 6530,
+      "coins": 214,
+      "nDays": 675,
+      "slPct": 20.89,
+      "wrPct": 37.81,
+      "avgTotPct": -0.46,
+      "avgDirPct": -1.835,
+      "avgFundPct": 1.374,
+      "avg2xPct": -1.211,
+      "exTop5Pct": -3.521,
+      "dayT_Tot": -1.99,
+      "dayT_Dir": -6.28,
+      "k336_avgTotPct": -0.639,
+      "portfolio": {
+        "n": 418,
+        "finalEq": 855.16,
+        "maxDdPct": 21.23,
+        "killed": true
+      },
+      "portfolio2x": {
+        "n": 199,
+        "finalEq": 886.93,
+        "maxDdPct": 16,
+        "killed": true
+      },
+      "portfolioExTop10": {
+        "n": 167,
+        "finalEq": 928.48,
+        "maxDdPct": 15.04,
+        "killed": true
+      },
+      "top10Coins": [
+        "MYXUSDT",
+        "MUSDT",
+        "TAIKOUSDT",
+        "FUNUSDT",
+        "RAVEUSDT",
+        "HUSDT",
+        "FOLKSUSDT",
+        "DMCUSDT",
+        "SPKUSDT",
+        "SKRUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 3254,
+          "tot": 0.618,
+          "dir": -0.951,
+          "fund": 1.569
+        },
+        "H1_26": {
+          "n": 2205,
+          "tot": -1.215,
+          "dir": -2.506,
+          "fund": 1.291
+        },
+        "H2_26": {
+          "n": 1071,
+          "tot": -2.181,
+          "dir": -3.135,
+          "fund": 0.954
+        }
+      },
+      "qvBuckets": {
+        "lt1M": {
+          "n": 275,
+          "tot": -0.415,
+          "dir": -0.71
+        },
+        "b1_5M": {
+          "n": 1027,
+          "tot": 0.168,
+          "dir": -0.328
+        },
+        "b5_25M": {
+          "n": 2156,
+          "tot": -1.121,
+          "dir": -2.01
+        },
+        "gt25M": {
+          "n": 3072,
+          "tot": -0.211,
+          "dir": -2.316
+        }
+      },
+      "macro": {
+        "dvol55": {
+          "lo": {
+            "n": 6002,
+            "tot": -0.511
+          },
+          "hi": {
+            "n": 528,
+            "tot": 0.112
+          }
+        },
+        "vix20": {
+          "lo": {
+            "n": 4730,
+            "tot": -0.6
+          },
+          "hi": {
+            "n": 1800,
+            "tot": -0.094
+          }
+        },
+        "fng40": {
+          "lo": {
+            "n": 4095,
+            "tot": -1.082
+          },
+          "hi": {
+            "n": 2435,
+            "tot": 0.586
+          }
+        }
+      },
+      "matchedRand": {
+        "avgTotPct": -0.495,
+        "avgDirPct": -0.579,
+        "beatsPct": 62,
+        "covered": 4280
+      }
+    },
+    "C_SIMPLE_MOM_24H": {
+      "n": 28545,
+      "coins": 223,
+      "nDays": 691,
+      "slPct": 16.56,
+      "wrPct": 37.62,
+      "avgTotPct": -0.619,
+      "avgDirPct": -0.759,
+      "avgFundPct": 0.141,
+      "avg2xPct": -1.298,
+      "exTop5Pct": -3.337,
+      "dayT_Tot": -4.64,
+      "dayT_Dir": -5.44,
+      "k336_avgTotPct": -0.637,
+      "portfolio": {
+        "n": 54,
+        "finalEq": 850.5,
+        "maxDdPct": 15.47,
+        "killed": true
+      },
+      "portfolio2x": {
+        "n": 44,
+        "finalEq": 877.83,
+        "maxDdPct": 15.93,
+        "killed": true
+      },
+      "portfolioExTop10": {
+        "n": 54,
+        "finalEq": 850.5,
+        "maxDdPct": 15.47,
+        "killed": true
+      },
+      "top10Coins": [
+        "MYXUSDT",
+        "RAVEUSDT",
+        "HUSDT",
+        "COAIUSDT",
+        "MUSDT",
+        "TUTUSDT",
+        "BEATUSDT",
+        "BULLAUSDT",
+        "AIAUSDT",
+        "IRYSUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 11551,
+          "tot": -0.324,
+          "dir": -0.599,
+          "fund": 0.276
+        },
+        "H1_26": {
+          "n": 9503,
+          "tot": -0.64,
+          "dir": -0.739,
+          "fund": 0.099
+        },
+        "H2_26": {
+          "n": 7491,
+          "tot": -1.046,
+          "dir": -1.032,
+          "fund": -0.014
+        }
+      },
+      "qvBuckets": {
+        "lt1M": {
+          "n": 1610,
+          "tot": -0.24,
+          "dir": -0.157
+        },
+        "b1_5M": {
+          "n": 10930,
+          "tot": -0.626,
+          "dir": -0.596
+        },
+        "b5_25M": {
+          "n": 9435,
+          "tot": -0.84,
+          "dir": -0.9
+        },
+        "gt25M": {
+          "n": 6570,
+          "tot": -0.382,
+          "dir": -0.978
+        }
+      },
+      "macro": {
+        "dvol55": {
+          "lo": {
+            "n": 26427,
+            "tot": -0.625
+          },
+          "hi": {
+            "n": 2118,
+            "tot": -0.541
+          }
+        },
+        "vix20": {
+          "lo": {
+            "n": 22118,
+            "tot": -0.64
+          },
+          "hi": {
+            "n": 6427,
+            "tot": -0.546
+          }
+        },
+        "fng40": {
+          "lo": {
+            "n": 17151,
+            "tot": -0.929
+          },
+          "hi": {
+            "n": 11394,
+            "tot": -0.152
+          }
+        }
+      },
+      "matchedRand": {
+        "avgTotPct": -0.664,
+        "avgDirPct": -0.723,
+        "beatsPct": 74,
+        "covered": 19252
+      }
+    },
+    "C_AGE_3_45_ALL": {
+      "n": 9505,
+      "coins": 223,
+      "nDays": 693,
+      "slPct": 20.44,
+      "wrPct": 40.03,
+      "avgTotPct": -0.978,
+      "avgDirPct": -1.19,
+      "avgFundPct": 0.212,
+      "avg2xPct": -1.722,
+      "exTop5Pct": -3.458,
+      "dayT_Tot": -4.49,
+      "dayT_Dir": -5.29,
+      "k336_avgTotPct": -1.016,
+      "portfolio": {
+        "n": 28,
+        "finalEq": 824.14,
+        "maxDdPct": 18.85,
+        "killed": true
+      },
+      "portfolio2x": {
+        "n": 28,
+        "finalEq": 801.94,
+        "maxDdPct": 21.01,
+        "killed": true
+      },
+      "portfolioExTop10": {
+        "n": 28,
+        "finalEq": 824.14,
+        "maxDdPct": 18.85,
+        "killed": true
+      },
+      "top10Coins": [
+        "COAIUSDT",
+        "XPINUSDT",
+        "AIAUSDT",
+        "BEATUSDT",
+        "MYXUSDT",
+        "AVNTUSDT",
+        "HUSDT",
+        "BSBUSDT",
+        "IPUSDT",
+        "SPKUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 7180,
+          "tot": -0.851,
+          "dir": -1.063,
+          "fund": 0.213
+        },
+        "H1_26": {
+          "n": 1402,
+          "tot": -0.941,
+          "dir": -1.234,
+          "fund": 0.293
+        },
+        "H2_26": {
+          "n": 923,
+          "tot": -2.022,
+          "dir": -2.105,
+          "fund": 0.083
+        }
+      },
+      "qvBuckets": {
+        "lt1M": {
+          "n": 490,
+          "tot": -0.736,
+          "dir": -0.729
+        },
+        "b1_5M": {
+          "n": 1577,
+          "tot": -0.71,
+          "dir": -0.719
+        },
+        "b5_25M": {
+          "n": 3173,
+          "tot": -0.92,
+          "dir": -0.991
+        },
+        "gt25M": {
+          "n": 4265,
+          "tot": -1.147,
+          "dir": -1.564
+        }
+      },
+      "macro": {
+        "dvol55": {
+          "lo": {
+            "n": 8694,
+            "tot": -0.793
+          },
+          "hi": {
+            "n": 811,
+            "tot": -2.957
+          }
+        },
+        "vix20": {
+          "lo": {
+            "n": 6907,
+            "tot": -1.053
+          },
+          "hi": {
+            "n": 2598,
+            "tot": -0.777
+          }
+        },
+        "fng40": {
+          "lo": {
+            "n": 3880,
+            "tot": -1.029
+          },
+          "hi": {
+            "n": 5625,
+            "tot": -0.942
+          }
+        }
+      },
+      "matchedRand": {
+        "avgTotPct": -0.267,
+        "avgDirPct": -0.337,
+        "beatsPct": 0,
+        "covered": 5321
+      }
+    }
+  },
+  "invertedShortCheck": {
+    "M1_NEG_FUND_FLUSH_RECLAIM": {
+      "n": 111,
+      "avgTotPct": -4.818,
+      "avgDirPct": -3.782,
+      "avgFundPct": -1.036
+    },
+    "M2_VOL_COMPRESS_RS_BREAK": {
+      "n": 153,
+      "avgTotPct": -2.04,
+      "avgDirPct": -2.076,
+      "avgFundPct": 0.036
+    },
+    "M3_POST_LISTING_BASE_BREAK": {
+      "n": 3390,
+      "avgTotPct": -1.004,
+      "avgDirPct": -0.967,
+      "avgFundPct": -0.037
+    }
+  }
+}

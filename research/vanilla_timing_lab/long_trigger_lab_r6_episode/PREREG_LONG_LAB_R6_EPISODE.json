@@ -1,0 +1,82 @@
+{
+  "preregId": "PREREG_LONG_LAB_R6_EPISODE",
+  "status": "QUEUED_FRESH_EVIDENCE_ONLY_INACTIVE",
+  "frozenAtUtc": "2026-12-29T23:28:00Z",
+  "activationGate": "EXPLICIT_OWNER_APPROVAL_AND_LONG_R5_SCHEMA_V2_3_FRESH_DATA_AND_MAC_HEADROOM",
+  "pilotPidExcluded": 55030,
+  "noPilotReadsOrWrites": true,
+  "noBacktestReplayExecuted": true,
+  "noNetworkOrCollection": true,
+  "cumulativeTrialLedger": {
+    "priorLong": 511,
+    "priorGlobal": 615,
+    "r6NewFrozenMechanisms": 1,
+    "r6Note": "H3_FIRST_ENTRY_EPISODE is a causal de-overlapping fix on frozen R4 H3 E1 (NOT a retuned variant). M_ACCUM_TRANSITION_V1 is 1 distinct pre-registered continuous-accumulator mechanism. Cumulative: Long=513, Global=617 (incl. H3_EPISODE arm).",
+    "cumulativeLong": 513,
+    "cumulativeGlobal": 617
+  },
+  "financingAndParityAuditFindings": [
+    {
+      "id": "F1_FIXED_QTY_FUNDING_VS_ENTRY_NOTIONAL",
+      "locations": ["long_trigger_lab_r3/lib_long_lab_r3.mjs:158", "long_trigger_lab_r4/lib_long_lab_r4.mjs (re-export)", "long_trigger_lab_r5_forward/forward_evaluator.mjs:198,241"],
+      "defect": "Inherited formula used fundPct = -sum(rate)*100 (entry-notional proxy). Exact fixed-qty LONG cash flow is -qty * settlementMarkPx * fundingRate, i.e., -(settlementMarkPx/entryPx)*fundingRate*100 of entry notional.",
+      "policy": "Rate-only archives lack settlementMarkPx -> NEVER substitute entryPx or candle close! Mark cash leg requires exact exchange settlementMarkPx else BLOCKED_MISSING_SETTLEMENT_MARK."
+    },
+    {
+      "id": "F2_ACTUAL_EXIT_FEE_VS_ENTRY_NOTIONAL_RT",
+      "locations": ["long_trigger_lab_r3/lib_long_lab_r3.mjs:291", "long_trigger_lab_r4/lib_long_lab_r4.mjs:119", "long_trigger_lab_r5_forward/forward_evaluator.mjs:245"],
+      "defect": "Inherited fee charged fixed entryNotional * rtFeePct. Exact fixed-qty fee is qty*entryPx*entryFeeRate + qty*exitPx*exitFeeRate, i.e., -(entryFeeFrac + (exitPx/entryPx)*exitFeeFrac)*100 of entry notional.",
+      "policy": "Compute entry and exit fee legs separately on actual fill notionals (qty*entryPx and qty*exitPx)."
+    },
+    {
+      "id": "F3_INTRABAR_STOP_VS_SETTLEMENT_AND_15S_AMBIGUITY",
+      "locations": ["long_trigger_lab_r3/lib_long_lab_r3.mjs:260-275", "long_trigger_lab_r5_forward/forward_evaluator.mjs:225-238"],
+      "defect": "Intrabar SL exits set exitTs = mts + M1 and break before markGrid funding loop, while verifier sums <= exitTs — silently assuming settlement occurred before stop. Binance settles ±15s around nominal HH:00:00.",
+      "policy": "Flag AMBIGUOUS_STOP_AT_SETTLEMENT and BOUNDARY_15S_AMBIGUITY whenever settlement falls inside an SL bar [mts-15s, mts+60s+15s] or within ±15s of execTs/exitTs. Stress BOTH include & exclude; report conservative (worse) bound as primary."
+    },
+    {
+      "id": "F4_DYNAMIC_FUNDING_INTERVAL_GAPS",
+      "locations": ["long_trigger_lab_r3/lib_long_lab_r3.mjs:131", "long_trigger_lab_r5_forward/forward_evaluator.mjs:188"],
+      "defect": "R3 hardcoded maxGapMs = 10h (misses missing 1h/2h/4h settlements). R5 still kept defaultMaxGapMs = 10h on entry/first/exit boundaries and did not check interval-switch transitions (1h/2h/4h/8h).",
+      "policy": "Use active interval (1h/2h/4h/8h) on entry, internal, and exit checks with max(iv*1h + 5m, iv*1h * 1.05); on interval switch allow max(prevIv, curIv) * 1.05; missing/unknown interval -> BLOCKED_UNKNOWN_INTERVAL."
+    },
+    {
+      "id": "F5_R4_H1_LINE_544_545_FUTURE_FILTER_BEFORE_COOLDOWN",
+      "locations": ["long_trigger_lab_r4/run_long_lab_r4.mjs:539-545"],
+      "defect": "if (br.status !== 'OK' || e2B.status !== 'EXECUTED' || e1B.status !== 'EXECUTED') { audit.h1Censored++; continue; } runs BEFORE cdH1 = execTs. Future 1m/funding censoring leaks backwards to (a) bypass the 12h cooldown and re-fire 15m later, (b) drop censored candidates before trainTop10Cut calibration and ranking denominator, and (c) couple 24h E2 eligibility to 48h E1 censoring.",
+      "policy": "Parity fix prepared ONLY (NOT executed): record ALL causally eligible candidates and lock cdH1 = execTs BEFORE inspecting any future label/outcome; track censoring explicitly per horizon separately during evaluation."
+    }
+  ],
+  "episodeStateMachine": {
+    "states": ["IDLE", "ACTIVE_FIRST", "ACTIVE_CONT"],
+    "causalResetRule": "Once ACTIVE, repeated qualifying bars emit CONTINUATION_TELEMETRY ONLY (no separate trade, no averaging, no extra leverage). Return to IDLE requires BOTH (a) >=4 consecutive closed 15m bars (1h) where precursor is strictly INACTIVE (no coil/absorption break, never inferred from missing data — missing bars reset streak to 0!), AND (b) >=12h elapsed since ACTIVE_FIRST entry (prevents rapid flip-flop while never substituting for observed precursor reset).",
+    "h3FrozenPrecursor": "Exact R4 H3 E1 condition unchanged (qv24 >= $5M, |ret15m|<=1.0%, |ret1h|<=2.5%, takerImb15m<=-5%, oiBase non-shrinking, >=14/15 complete book mins, >=12/15 obi02>=0.10 & obi1>=0.10, mean(last3 bid1/ask1) > mean(first3 bid1/ask1))."
+  },
+  "distinctEarlierTransitionHypothesis": {
+    "armId": "M_ACCUM_TRANSITION_V1",
+    "redundancyAudit": {
+      "vs_C1_SL_SCORE72_EARLY": "DISTINCT — C1 requires spotCvdSlope>=10, trigStruct (post-move), and vanilla longScore>=72. M_ACCUM uses zero vanilla score and fires inside a pre-discovery flat coil.",
+      "vs_C2_HOLD_PRE_BOS_68": "DISTINCT — C2 requires UPTREND, aboveVwap, perpCvdSlope>=5, spotCvdSlope>=10, longScore>=68. M_ACCUM fires before trend/BOS while |ret1h|<=2.5%.",
+      "vs_R4_H3_E1": "DISTINCT — H3 uses a brittle binary 12/15 snapshot count + static takerImb15m<=-5% with no demand inflection. M_ACCUM tracks continuous bounded evidence accumulation (leaky integrator) combining multi-band bid cushion, rising taker demand inflection (delta > 0), and base-unit OI build."
+    },
+    "frozenEquations": {
+      "coilGate": "qv24 >= $5M && |ret15m| <= 1.2% && |ret1h| <= 2.5% (outside coil -> E_t = 0, cannot chase pumps; missing book/OI -> BLOCKED_MISSING_EVIDENCE, no forward-fill)",
+      "bidPersist_t": "clip((fracValidMins(obi02 >= 0.05 && obi1 >= 0.05) - 0.50) / 0.50, -1, 1) (requires >=14/15 complete synced closed book mins)",
+      "demandShift_t": "clip((takerImb15m_t - takerImb15m_{t-1}) / 20, -1, 1)",
+      "oiBuild_t": "clip(oiBaseChg15mPct_t / 1.0, -1, 1)",
+      "accumulator": "E_t = clamp(0.75 * E_{t-1} + 0.40 * bidPersist_t + 0.35 * demandShift_t + 0.25 * oiBuild_t, 0, 3.0)",
+      "fireCondition": "E_t >= 1.50 && demandShift_t > 0 (impossible in 1 bar since max single-bar delta = +1.00; requires multi-bar persistent build!)",
+      "resetCondition": "4 consecutive closed valid 15m bars with E_t < 0.50 (or out-of-coil then 4 bars < 0.50) AND >=12h since ACTIVE_FIRST"
+    }
+  },
+  "executionAndTargets": {
+    "entryRule": "First permissible next 1m open (or observed executable ask quote strictly after receipt) >= ceil(max(decisionCloseTsMs, maxFieldReceiptWallMs) / 60000) * 60000. NEVER earlier open fill.",
+    "leadMetric": "vanillaFirstExecTs - candidateFirstExecTs (positive = actionable earlier lead; requires both receipt timestamps).",
+    "riskLocked": "$1,000 start, $50 fixed slot (5%), max 20 conc, 1.0x gross, permanent 15% synced 15m adverse-low MTM kill, 0.40% RT base (20 bps/side on actual fill notionals) & 2x stress (40 bps/side + 4% SL overshoot), ex-best-5% trades, ex-top-10 coins, Bonferroni-adjusted CI (513 Long / 617 Global).",
+    "targetsUnproven": {
+      "target_1000_to_2000_30d": "UNPROVEN (+100% in 30d requires ~$33.33/day fixed $50 slots = +200% monthly annualized >1000x; no tested mechanism remotely approaches this).",
+      "target_1000_to_2000_18m_compounded": "UNPROVEN (+100% in 18m compounded requires +3.93%/mo, i.e., ~+0.13%/day geometric = ~$1.28/day initial — still requires statistically proven positive net edge after 2x costs, ex-winners, zero 15% kill, and Bonferroni CI > 0 on fresh data)."
+    },
+    "promotion": "FRESH_EVIDENCE_ONLY — ZERO live promotion, zero threshold sweeps, zero rerolls."
+  }
+}

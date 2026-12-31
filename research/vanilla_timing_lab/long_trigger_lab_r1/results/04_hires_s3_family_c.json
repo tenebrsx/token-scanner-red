@@ -1,0 +1,88 @@
+{
+  "generatedAtUtc": "2026-12-29T13:23:22.120Z",
+  "window": "2026-11-26..2026-12-25",
+  "altCoinsCount": 25,
+  "fieldCov": {
+    "bars": 43089,
+    "hasBook": 43089,
+    "hasPrem": 43089,
+    "has5mOi": 43089,
+    "hasTopLS": 43089,
+    "hasTakerLS": 43089
+  },
+  "note": "Small-sample 25-alt diagnostic with real L2 OBI, mark/index basis, and 5m OI (NOT pooled with 18M 1h OI).",
+  "summary": {
+    "H_C3_BASE": {
+      "signals": 62,
+      "filled": 58,
+      "censored": 4,
+      "uniqueCoins": 7,
+      "opp12Pct": 4.92,
+      "exBtc24h": -1.882,
+      "avgNet48Pct": -1.526,
+      "portEq": 874.44,
+      "pf": 0.57,
+      "maxDdPct": 14.2
+    },
+    "H_C3_PLUS_L2_BASIS_5MOI": {
+      "signals": 33,
+      "filled": 32,
+      "censored": 1,
+      "uniqueCoins": 6,
+      "opp12Pct": 12.5,
+      "exBtc24h": -1.982,
+      "avgNet48Pct": -0.555,
+      "portEq": 947.03,
+      "pf": 0.68,
+      "maxDdPct": 7.43
+    },
+    "H_C_L2_OBI_POS": {
+      "signals": 157,
+      "filled": 143,
+      "censored": 14,
+      "uniqueCoins": 22,
+      "opp12Pct": 14.47,
+      "exBtc24h": -0.01,
+      "avgNet48Pct": -1.82,
+      "portEq": 953.54,
+      "pf": 0.89,
+      "maxDdPct": 12.62
+    },
+    "H_C_NEG_BASIS_ACCUM": {
+      "signals": 328,
+      "filled": 316,
+      "censored": 12,
+      "uniqueCoins": 19,
+      "opp12Pct": 6.48,
+      "exBtc24h": -0.218,
+      "avgNet48Pct": -1.008,
+      "portEq": 788.45,
+      "pf": 0.64,
+      "maxDdPct": 24.2
+    },
+    "H_C_5MOI_FLUSH_RECLAIM": {
+      "signals": 103,
+      "filled": 101,
+      "censored": 2,
+      "uniqueCoins": 16,
+      "opp12Pct": 6.86,
+      "exBtc24h": -0.852,
+      "avgNet48Pct": -0.861,
+      "portEq": 906.7,
+      "pf": 0.73,
+      "maxDdPct": 14.14
+    },
+    "H_BASE_MOM": {
+      "signals": 321,
+      "filled": 305,
+      "censored": 16,
+      "uniqueCoins": 23,
+      "opp12Pct": 19.11,
+      "exBtc24h": 0.514,
+      "avgNet48Pct": -0.449,
+      "portEq": 847.91,
+      "pf": 0.74,
+      "maxDdPct": 22.16
+    }
+  }
+}

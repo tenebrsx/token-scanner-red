@@ -1,0 +1,31 @@
+{
+  "preregId": "PREREG_LONG_LAB_R8_MACHINE",
+  "status": "FIXTURE_VERIFIED_QUEUED_NO_MARKET_PROOF",
+  "frozenAtUtc": "2026-12-29T23:52:00Z",
+  "hostContext": "Post-reboot lightweight pass (load ~160 settling, 44GiB disk free, 34% RAM free, 50MB swap); uncleanly terminated 24h pilot's 6 saved blocks untouched and unread.",
+  "trialLedger": {
+    "confirmedPriorGlobalBeforeR6b": 638,
+    "queuedLongR5R6Reserved": 6,
+    "r6bFactorialCells": 4,
+    "r7NewMechanisms": 2,
+    "r8NewMechanisms": 2,
+    "conservativeGlobalForCi": 652,
+    "longTrackTotalWithQueued": 521
+  },
+  "ownerTarget": "$1,000 -> $2,000 EVERY 30d for 18 consecutive months compounding without reset ($262,144,000) — UNPROVEN & capacity-impossible late months.",
+  "r8Upgrades": {
+    "chronologyValidators": "validateOhlcFlowBar (OHLC + flow bounds + closed + venue + receipt), validateOiPair (<= decisionClose, exact 15m spacing, BASE_TOKEN, receipt), validatePremObs (timestamped + <= decisionClose + |val|<=0.20 + receipt), validateRefPxObs (exact t-1h), validatePrior1mBaseline (exact 60 contiguous closed timestamped 1m bars).",
+    "signal_S_NW_CUSUM_KYLE_V2": "Replaces fake one-shot Wald alpha=0.01 with Siegmund resettable Page-CUSUM ARL_0=2000 bars (~20.8d/coin), Newey-West Bartlett long-run variance scaling (handles AR(1) serial dependence!), Huber bounded influence (handles fat tails!), spoof-immune Kyle lambda asymmetry, non-double-negative OI fuel, and Vol-Adjusted Cost Hurdle (costHurdleZ <= 0.35).",
+    "timing_T_BAYES_IGNITION_V2": "Replaces brittle 6-AND cliff checks with 2-state Bayesian log-odds 1m filter (decay=0.65, fire>=2.0, barsSeen>=2, close>coilHigh15m, zClv>=0) inside strict contiguous 1m clock (ANY skipped minute disarms immediately!). Rejects 1-tick upper-wick ask-iceberg fakeouts.",
+    "evaluator_evaluateMachineR8": "Dual-estimand Walsh-Hadamard + Manski trimmed-support tail sweep U in {30, 60, 100}% + exact breakdown frontier U* + exposure-adjusted expectedDailyCapitalReturnBps (exposes fewer-trades mirages!) + missing-label prediction counts."
+  },
+  "constraints": {
+    "noArchiveReads": true,
+    "noPilotPayloadReads": true,
+    "noNetwork": true,
+    "noCollectorsOrRestarts": true,
+    "noLiveOrPaperActivation": true,
+    "heapCapMB": 64,
+    "rssCapMB": 128
+  }
+}

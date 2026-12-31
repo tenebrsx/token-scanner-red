@@ -1,0 +1,6764 @@
+{
+  "generatedAt": "2026-12-30T00:55:09.519Z",
+  "negEvents": 2452,
+  "negCoins": 258,
+  "negByYr": {
+    "2021": 94,
+    "2022": 98,
+    "2023": 164,
+    "2024": 145,
+    "2025": 903,
+    "2026": 1048
+  },
+  "negWindows": [
+    {
+      "sym": "0GUSDT",
+      "isMargin": true,
+      "startMs": 1758456000000,
+      "endMs": 1761872400000
+    },
+    {
+      "sym": "0GUSDT",
+      "isMargin": true,
+      "startMs": 1761008400000,
+      "endMs": 1764205200000
+    },
+    {
+      "sym": "0GUSDT",
+      "isMargin": true,
+      "startMs": 1763694000000,
+      "endMs": 1764918000000
+    },
+    {
+      "sym": "0GUSDT",
+      "isMargin": true,
+      "startMs": 1766318400000,
+      "endMs": 1767931200000
+    },
+    {
+      "sym": "0GUSDT",
+      "isMargin": true,
+      "startMs": 1769011200000,
+      "endMs": 1772006400000
+    },
+    {
+      "sym": "0GUSDT",
+      "isMargin": true,
+      "startMs": 1771560000000,
+      "endMs": 1772510400000
+    },
+    {
+      "sym": "0GUSDT",
+      "isMargin": true,
+      "startMs": 1775966400000,
+      "endMs": 1776916800000
+    },
+    {
+      "sym": "0GUSDT",
+      "isMargin": true,
+      "startMs": 1788163200000,
+      "endMs": 1789113600000
+    },
+    {
+      "sym": "1000CATUSDT",
+      "isMargin": true,
+      "startMs": 1793577600000,
+      "endMs": 1794758400000
+    },
+    {
+      "sym": "1INCHUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "1INCHUSDT",
+      "isMargin": true,
+      "startMs": 1689494400000,
+      "endMs": 1690444800000
+    },
+    {
+      "sym": "2ZUSDT",
+      "isMargin": true,
+      "startMs": 1763668800000,
+      "endMs": 1764619200000
+    },
+    {
+      "sym": "2ZUSDT",
+      "isMargin": true,
+      "startMs": 1764676800000,
+      "endMs": 1765627200000
+    },
+    {
+      "sym": "2ZUSDT",
+      "isMargin": true,
+      "startMs": 1790380800000,
+      "endMs": 1791849600000
+    },
+    {
+      "sym": "AAVEUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "ACEUSDT",
+      "isMargin": true,
+      "startMs": 1795305600000,
+      "endMs": 1796860800000
+    },
+    {
+      "sym": "ACHUSDT",
+      "isMargin": true,
+      "startMs": 1737878400000,
+      "endMs": 1738828800000
+    },
+    {
+      "sym": "ACHUSDT",
+      "isMargin": true,
+      "startMs": 1739779200000,
+      "endMs": 1740729600000
+    },
+    {
+      "sym": "AEROUSDT",
+      "isMargin": true,
+      "startMs": 1738468800000,
+      "endMs": 1739836800000
+    },
+    {
+      "sym": "AEROUSDT",
+      "isMargin": true,
+      "startMs": 1750219200000,
+      "endMs": 1751169600000
+    },
+    {
+      "sym": "AEROUSDT",
+      "isMargin": true,
+      "startMs": 1760054400000,
+      "endMs": 1761004800000
+    },
+    {
+      "sym": "AEVOUSDT",
+      "isMargin": true,
+      "startMs": 1710288000000,
+      "endMs": 1712390400000
+    },
+    {
+      "sym": "AEVOUSDT",
+      "isMargin": true,
+      "startMs": 1713038400000,
+      "endMs": 1715428800000
+    },
+    {
+      "sym": "AEVOUSDT",
+      "isMargin": true,
+      "startMs": 1715500800000,
+      "endMs": 1716451200000
+    },
+    {
+      "sym": "AGLDUSDT",
+      "isMargin": true,
+      "startMs": 1731398400000,
+      "endMs": 1732348800000
+    },
+    {
+      "sym": "AGLDUSDT",
+      "isMargin": true,
+      "startMs": 1734710400000,
+      "endMs": 1736640000000
+    },
+    {
+      "sym": "AGLDUSDT",
+      "isMargin": true,
+      "startMs": 1738915200000,
+      "endMs": 1739865600000
+    },
+    {
+      "sym": "AIGENSYNUSDT",
+      "isMargin": true,
+      "startMs": 1778990400000,
+      "endMs": 1779940800000
+    },
+    {
+      "sym": "AIGENSYNUSDT",
+      "isMargin": true,
+      "startMs": 1779955200000,
+      "endMs": 1781107200000
+    },
+    {
+      "sym": "AIGENSYNUSDT",
+      "isMargin": true,
+      "startMs": 1782705600000,
+      "endMs": 1784116800000
+    },
+    {
+      "sym": "AIGENSYNUSDT",
+      "isMargin": true,
+      "startMs": 1795320000000,
+      "endMs": 1796270400000
+    },
+    {
+      "sym": "ALGOUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "ALICEUSDT",
+      "isMargin": true,
+      "startMs": 1618646400000,
+      "endMs": 1619596800000
+    },
+    {
+      "sym": "ALICEUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "ALICEUSDT",
+      "isMargin": true,
+      "startMs": 1630944000000,
+      "endMs": 1631894400000
+    },
+    {
+      "sym": "ALICEUSDT",
+      "isMargin": true,
+      "startMs": 1744588800000,
+      "endMs": 1745539200000
+    },
+    {
+      "sym": "ALLOUSDT",
+      "isMargin": true,
+      "startMs": 1762819200000,
+      "endMs": 1764561600000
+    },
+    {
+      "sym": "ALPINEUSDT",
+      "isMargin": true,
+      "startMs": 1751875200000,
+      "endMs": 1752912000000
+    },
+    {
+      "sym": "ALPINEUSDT",
+      "isMargin": true,
+      "startMs": 1760054400000,
+      "endMs": 1761004800000
+    },
+    {
+      "sym": "ALTUSDT",
+      "isMargin": true,
+      "startMs": 1720987200000,
+      "endMs": 1721937600000
+    },
+    {
+      "sym": "ALTUSDT",
+      "isMargin": true,
+      "startMs": 1750075200000,
+      "endMs": 1751025600000
+    },
+    {
+      "sym": "ALTUSDT",
+      "isMargin": true,
+      "startMs": 1792598400000,
+      "endMs": 1793880000000
+    },
+    {
+      "sym": "ANIMEUSDT",
+      "isMargin": true,
+      "startMs": 1763697600000,
+      "endMs": 1764648000000
+    },
+    {
+      "sym": "ANIMEUSDT",
+      "isMargin": true,
+      "startMs": 1766188800000,
+      "endMs": 1767524400000
+    },
+    {
+      "sym": "ANIMEUSDT",
+      "isMargin": true,
+      "startMs": 1767772800000,
+      "endMs": 1768809600000
+    },
+    {
+      "sym": "ANIMEUSDT",
+      "isMargin": true,
+      "startMs": 1769918400000,
+      "endMs": 1771070400000
+    },
+    {
+      "sym": "ANIMEUSDT",
+      "isMargin": true,
+      "startMs": 1773705600000,
+      "endMs": 1774656000000
+    },
+    {
+      "sym": "ANIMEUSDT",
+      "isMargin": true,
+      "startMs": 1788998400000,
+      "endMs": 1789948800000
+    },
+    {
+      "sym": "ANIMEUSDT",
+      "isMargin": true,
+      "startMs": 1792022400000,
+      "endMs": 1794024000000
+    },
+    {
+      "sym": "ANKRUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "ANKRUSDT",
+      "isMargin": true,
+      "startMs": 1660147200000,
+      "endMs": 1661097600000
+    },
+    {
+      "sym": "ANKRUSDT",
+      "isMargin": true,
+      "startMs": 1676908800000,
+      "endMs": 1677859200000
+    },
+    {
+      "sym": "APEUSDT",
+      "isMargin": true,
+      "startMs": 1647504000000,
+      "endMs": 1648454400000
+    },
+    {
+      "sym": "APEUSDT",
+      "isMargin": true,
+      "startMs": 1651219200000,
+      "endMs": 1652169600000
+    },
+    {
+      "sym": "API3USDT",
+      "isMargin": true,
+      "startMs": 1645660800000,
+      "endMs": 1646611200000
+    },
+    {
+      "sym": "API3USDT",
+      "isMargin": true,
+      "startMs": 1691251200000,
+      "endMs": 1692633600000
+    },
+    {
+      "sym": "API3USDT",
+      "isMargin": true,
+      "startMs": 1693152000000,
+      "endMs": 1694246400000
+    },
+    {
+      "sym": "API3USDT",
+      "isMargin": true,
+      "startMs": 1699243200000,
+      "endMs": 1700193600000
+    },
+    {
+      "sym": "API3USDT",
+      "isMargin": true,
+      "startMs": 1705636800000,
+      "endMs": 1707264000000
+    },
+    {
+      "sym": "API3USDT",
+      "isMargin": true,
+      "startMs": 1742169600000,
+      "endMs": 1743782400000
+    },
+    {
+      "sym": "API3USDT",
+      "isMargin": true,
+      "startMs": 1744444800000,
+      "endMs": 1745481600000
+    },
+    {
+      "sym": "API3USDT",
+      "isMargin": true,
+      "startMs": 1755417600000,
+      "endMs": 1758715200000
+    },
+    {
+      "sym": "API3USDT",
+      "isMargin": true,
+      "startMs": 1759795200000,
+      "endMs": 1761724800000
+    },
+    {
+      "sym": "API3USDT",
+      "isMargin": true,
+      "startMs": 1761811200000,
+      "endMs": 1762761600000
+    },
+    {
+      "sym": "API3USDT",
+      "isMargin": true,
+      "startMs": 1770422400000,
+      "endMs": 1771372800000
+    },
+    {
+      "sym": "API3USDT",
+      "isMargin": true,
+      "startMs": 1776470400000,
+      "endMs": 1778472000000
+    },
+    {
+      "sym": "API3USDT",
+      "isMargin": true,
+      "startMs": 1791187200000,
+      "endMs": 1792137600000
+    },
+    {
+      "sym": "APTUSDT",
+      "isMargin": true,
+      "startMs": 1666425600000,
+      "endMs": 1667376000000
+    },
+    {
+      "sym": "APTUSDT",
+      "isMargin": true,
+      "startMs": 1762416000000,
+      "endMs": 1763366400000
+    },
+    {
+      "sym": "ARKMUSDT",
+      "isMargin": true,
+      "startMs": 1741593600000,
+      "endMs": 1742544000000
+    },
+    {
+      "sym": "ARKUSDT",
+      "isMargin": true,
+      "startMs": 1695110400000,
+      "endMs": 1696176000000
+    },
+    {
+      "sym": "ARKUSDT",
+      "isMargin": true,
+      "startMs": 1700928000000,
+      "endMs": 1701878400000
+    },
+    {
+      "sym": "ARKUSDT",
+      "isMargin": true,
+      "startMs": 1706083200000,
+      "endMs": 1707120000000
+    },
+    {
+      "sym": "ARKUSDT",
+      "isMargin": true,
+      "startMs": 1726790400000,
+      "endMs": 1727740800000
+    },
+    {
+      "sym": "ARKUSDT",
+      "isMargin": true,
+      "startMs": 1736265600000,
+      "endMs": 1737302400000
+    },
+    {
+      "sym": "ARKUSDT",
+      "isMargin": true,
+      "startMs": 1739692800000,
+      "endMs": 1740816000000
+    },
+    {
+      "sym": "ARKUSDT",
+      "isMargin": true,
+      "startMs": 1743811200000,
+      "endMs": 1745726400000
+    },
+    {
+      "sym": "ARKUSDT",
+      "isMargin": true,
+      "startMs": 1790730000000,
+      "endMs": 1791982800000
+    },
+    {
+      "sym": "ARKUSDT",
+      "isMargin": true,
+      "startMs": 1792713600000,
+      "endMs": 1793750400000
+    },
+    {
+      "sym": "ARPAUSDT",
+      "isMargin": true,
+      "startMs": 1644163200000,
+      "endMs": 1645113600000
+    },
+    {
+      "sym": "ARPAUSDT",
+      "isMargin": true,
+      "startMs": 1655971200000,
+      "endMs": 1656921600000
+    },
+    {
+      "sym": "ARPAUSDT",
+      "isMargin": true,
+      "startMs": 1660924800000,
+      "endMs": 1661961600000
+    },
+    {
+      "sym": "ARPAUSDT",
+      "isMargin": true,
+      "startMs": 1665792000000,
+      "endMs": 1666742400000
+    },
+    {
+      "sym": "ARPAUSDT",
+      "isMargin": true,
+      "startMs": 1683820800000,
+      "endMs": 1685894400000
+    },
+    {
+      "sym": "ARPAUSDT",
+      "isMargin": true,
+      "startMs": 1724025600000,
+      "endMs": 1724976000000
+    },
+    {
+      "sym": "ARPAUSDT",
+      "isMargin": true,
+      "startMs": 1738368000000,
+      "endMs": 1739318400000
+    },
+    {
+      "sym": "ASRUSDT",
+      "isMargin": true,
+      "startMs": 1755691200000,
+      "endMs": 1756814400000
+    },
+    {
+      "sym": "ATOMUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "ATUSDT",
+      "isMargin": true,
+      "startMs": 1764172800000,
+      "endMs": 1766332800000
+    },
+    {
+      "sym": "AUCTIONUSDT",
+      "isMargin": true,
+      "startMs": 1702598400000,
+      "endMs": 1704585600000
+    },
+    {
+      "sym": "AUCTIONUSDT",
+      "isMargin": true,
+      "startMs": 1716897600000,
+      "endMs": 1717848000000
+    },
+    {
+      "sym": "AUCTIONUSDT",
+      "isMargin": true,
+      "startMs": 1722340800000,
+      "endMs": 1723291200000
+    },
+    {
+      "sym": "AUCTIONUSDT",
+      "isMargin": true,
+      "startMs": 1724140800000,
+      "endMs": 1725177600000
+    },
+    {
+      "sym": "AUCTIONUSDT",
+      "isMargin": true,
+      "startMs": 1742025600000,
+      "endMs": 1745208000000
+    },
+    {
+      "sym": "AUCTIONUSDT",
+      "isMargin": true,
+      "startMs": 1752307200000,
+      "endMs": 1753257600000
+    },
+    {
+      "sym": "AUCTIONUSDT",
+      "isMargin": true,
+      "startMs": 1760846400000,
+      "endMs": 1762920000000
+    },
+    {
+      "sym": "AUCTIONUSDT",
+      "isMargin": true,
+      "startMs": 1764288000000,
+      "endMs": 1765238400000
+    },
+    {
+      "sym": "AUCTIONUSDT",
+      "isMargin": true,
+      "startMs": 1769299200000,
+      "endMs": 1770969600000
+    },
+    {
+      "sym": "AUDIOUSDT",
+      "isMargin": true,
+      "startMs": 1674489600000,
+      "endMs": 1675440000000
+    },
+    {
+      "sym": "AUDIOUSDT",
+      "isMargin": true,
+      "startMs": 1691395200000,
+      "endMs": 1692345600000
+    },
+    {
+      "sym": "AVAXUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "AVNTUSDT",
+      "isMargin": true,
+      "startMs": 1757404800000,
+      "endMs": 1758772800000
+    },
+    {
+      "sym": "AVNTUSDT",
+      "isMargin": true,
+      "startMs": 1760054400000,
+      "endMs": 1762358400000
+    },
+    {
+      "sym": "AVNTUSDT",
+      "isMargin": true,
+      "startMs": 1763020800000,
+      "endMs": 1764187200000
+    },
+    {
+      "sym": "AVNTUSDT",
+      "isMargin": true,
+      "startMs": 1766376000000,
+      "endMs": 1769486400000
+    },
+    {
+      "sym": "AVNTUSDT",
+      "isMargin": true,
+      "startMs": 1769227200000,
+      "endMs": 1770177600000
+    },
+    {
+      "sym": "AVNTUSDT",
+      "isMargin": true,
+      "startMs": 1773201600000,
+      "endMs": 1774152000000
+    },
+    {
+      "sym": "AWEUSDT",
+      "isMargin": true,
+      "startMs": 1751428800000,
+      "endMs": 1752465600000
+    },
+    {
+      "sym": "AWEUSDT",
+      "isMargin": true,
+      "startMs": 1753257600000,
+      "endMs": 1754208000000
+    },
+    {
+      "sym": "AWEUSDT",
+      "isMargin": true,
+      "startMs": 1758686400000,
+      "endMs": 1759723200000
+    },
+    {
+      "sym": "AWEUSDT",
+      "isMargin": true,
+      "startMs": 1763251200000,
+      "endMs": 1765195200000
+    },
+    {
+      "sym": "AWEUSDT",
+      "isMargin": true,
+      "startMs": 1771430400000,
+      "endMs": 1772841600000
+    },
+    {
+      "sym": "AXLUSDT",
+      "isMargin": true,
+      "startMs": 1749513600000,
+      "endMs": 1750906800000
+    },
+    {
+      "sym": "AXSUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "AXSUSDT",
+      "isMargin": true,
+      "startMs": 1625587200000,
+      "endMs": 1626537600000
+    },
+    {
+      "sym": "AXSUSDT",
+      "isMargin": true,
+      "startMs": 1768291200000,
+      "endMs": 1771732800000
+    },
+    {
+      "sym": "AXSUSDT",
+      "isMargin": true,
+      "startMs": 1770940800000,
+      "endMs": 1772582400000
+    },
+    {
+      "sym": "AXSUSDT",
+      "isMargin": true,
+      "startMs": 1773403200000,
+      "endMs": 1774353600000
+    },
+    {
+      "sym": "AXSUSDT",
+      "isMargin": true,
+      "startMs": 1777032000000,
+      "endMs": 1777982400000
+    },
+    {
+      "sym": "BABYUSDT",
+      "isMargin": true,
+      "startMs": 1753300800000,
+      "endMs": 1754251200000
+    },
+    {
+      "sym": "BABYUSDT",
+      "isMargin": true,
+      "startMs": 1762905600000,
+      "endMs": 1763856000000
+    },
+    {
+      "sym": "BABYUSDT",
+      "isMargin": true,
+      "startMs": 1767744000000,
+      "endMs": 1768694400000
+    },
+    {
+      "sym": "BABYUSDT",
+      "isMargin": true,
+      "startMs": 1772928000000,
+      "endMs": 1773878400000
+    },
+    {
+      "sym": "BABYUSDT",
+      "isMargin": true,
+      "startMs": 1780617600000,
+      "endMs": 1781568000000
+    },
+    {
+      "sym": "BABYUSDT",
+      "isMargin": true,
+      "startMs": 1792900800000,
+      "endMs": 1793851200000
+    },
+    {
+      "sym": "BABYUSDT",
+      "isMargin": true,
+      "startMs": 1795593600000,
+      "endMs": 1796544000000
+    },
+    {
+      "sym": "BANANAS31USDT",
+      "isMargin": true,
+      "startMs": 1752408000000,
+      "endMs": 1753358400000
+    },
+    {
+      "sym": "BANANAS31USDT",
+      "isMargin": true,
+      "startMs": 1753675200000,
+      "endMs": 1754625600000
+    },
+    {
+      "sym": "BANANAUSDT",
+      "isMargin": true,
+      "startMs": 1739131200000,
+      "endMs": 1740211200000
+    },
+    {
+      "sym": "BANANAUSDT",
+      "isMargin": true,
+      "startMs": 1741708800000,
+      "endMs": 1743350400000
+    },
+    {
+      "sym": "BANDUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "BANDUSDT",
+      "isMargin": true,
+      "startMs": 1644595200000,
+      "endMs": 1645545600000
+    },
+    {
+      "sym": "BANDUSDT",
+      "isMargin": true,
+      "startMs": 1667433600000,
+      "endMs": 1669017600000
+    },
+    {
+      "sym": "BANDUSDT",
+      "isMargin": true,
+      "startMs": 1672243200000,
+      "endMs": 1673193600000
+    },
+    {
+      "sym": "BANKUSDT",
+      "isMargin": true,
+      "startMs": 1785312000000,
+      "endMs": 1786867200000
+    },
+    {
+      "sym": "BARDUSDT",
+      "isMargin": true,
+      "startMs": 1758196800000,
+      "endMs": 1759147200000
+    },
+    {
+      "sym": "BARDUSDT",
+      "isMargin": true,
+      "startMs": 1771992000000,
+      "endMs": 1775426400000
+    },
+    {
+      "sym": "BARDUSDT",
+      "isMargin": true,
+      "startMs": 1774562400000,
+      "endMs": 1777075200000
+    },
+    {
+      "sym": "BARDUSDT",
+      "isMargin": true,
+      "startMs": 1784764800000,
+      "endMs": 1785715200000
+    },
+    {
+      "sym": "BARDUSDT",
+      "isMargin": true,
+      "startMs": 1794441600000,
+      "endMs": 1796169600000
+    },
+    {
+      "sym": "BATUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "BEAMXUSDT",
+      "isMargin": true,
+      "startMs": 1717056000000,
+      "endMs": 1718006400000
+    },
+    {
+      "sym": "BEAMXUSDT",
+      "isMargin": true,
+      "startMs": 1742587200000,
+      "endMs": 1743537600000
+    },
+    {
+      "sym": "BELUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "BELUSDT",
+      "isMargin": true,
+      "startMs": 1626480000000,
+      "endMs": 1627430400000
+    },
+    {
+      "sym": "BELUSDT",
+      "isMargin": true,
+      "startMs": 1653408000000,
+      "endMs": 1655193600000
+    },
+    {
+      "sym": "BELUSDT",
+      "isMargin": true,
+      "startMs": 1676851200000,
+      "endMs": 1677801600000
+    },
+    {
+      "sym": "BELUSDT",
+      "isMargin": true,
+      "startMs": 1680998400000,
+      "endMs": 1683129600000
+    },
+    {
+      "sym": "BELUSDT",
+      "isMargin": true,
+      "startMs": 1712707200000,
+      "endMs": 1713772800000
+    },
+    {
+      "sym": "BELUSDT",
+      "isMargin": true,
+      "startMs": 1760572800000,
+      "endMs": 1761523200000
+    },
+    {
+      "sym": "BELUSDT",
+      "isMargin": true,
+      "startMs": 1771718400000,
+      "endMs": 1772668800000
+    },
+    {
+      "sym": "BELUSDT",
+      "isMargin": true,
+      "startMs": 1782518400000,
+      "endMs": 1784188800000
+    },
+    {
+      "sym": "BERAUSDT",
+      "isMargin": true,
+      "startMs": 1756123200000,
+      "endMs": 1757073600000
+    },
+    {
+      "sym": "BERAUSDT",
+      "isMargin": true,
+      "startMs": 1768348800000,
+      "endMs": 1771761600000
+    },
+    {
+      "sym": "BERAUSDT",
+      "isMargin": true,
+      "startMs": 1770940800000,
+      "endMs": 1772280000000
+    },
+    {
+      "sym": "BERAUSDT",
+      "isMargin": true,
+      "startMs": 1775289600000,
+      "endMs": 1776240000000
+    },
+    {
+      "sym": "BERAUSDT",
+      "isMargin": true,
+      "startMs": 1794542400000,
+      "endMs": 1795492800000
+    },
+    {
+      "sym": "BIGTIMEUSDT",
+      "isMargin": true,
+      "startMs": 1725436800000,
+      "endMs": 1726387200000
+    },
+    {
+      "sym": "BIGTIMEUSDT",
+      "isMargin": true,
+      "startMs": 1743580800000,
+      "endMs": 1744531200000
+    },
+    {
+      "sym": "BIGTIMEUSDT",
+      "isMargin": true,
+      "startMs": 1744819200000,
+      "endMs": 1745769600000
+    },
+    {
+      "sym": "BIGTIMEUSDT",
+      "isMargin": true,
+      "startMs": 1795564800000,
+      "endMs": 1796688000000
+    },
+    {
+      "sym": "BIOUSDT",
+      "isMargin": true,
+      "startMs": 1744819200000,
+      "endMs": 1745769600000
+    },
+    {
+      "sym": "BIOUSDT",
+      "isMargin": true,
+      "startMs": 1755504000000,
+      "endMs": 1758038400000
+    },
+    {
+      "sym": "BIOUSDT",
+      "isMargin": true,
+      "startMs": 1760860800000,
+      "endMs": 1763172000000
+    },
+    {
+      "sym": "BIOUSDT",
+      "isMargin": true,
+      "startMs": 1763218800000,
+      "endMs": 1764169200000
+    },
+    {
+      "sym": "BIOUSDT",
+      "isMargin": true,
+      "startMs": 1771560000000,
+      "endMs": 1772510400000
+    },
+    {
+      "sym": "BIOUSDT",
+      "isMargin": true,
+      "startMs": 1776168000000,
+      "endMs": 1777118400000
+    },
+    {
+      "sym": "BIOUSDT",
+      "isMargin": true,
+      "startMs": 1780329600000,
+      "endMs": 1781280000000
+    },
+    {
+      "sym": "BLURUSDT",
+      "isMargin": true,
+      "startMs": 1687766400000,
+      "endMs": 1688716800000
+    },
+    {
+      "sym": "BLURUSDT",
+      "isMargin": true,
+      "startMs": 1712966400000,
+      "endMs": 1713916800000
+    },
+    {
+      "sym": "BLURUSDT",
+      "isMargin": true,
+      "startMs": 1791763200000,
+      "endMs": 1793001600000
+    },
+    {
+      "sym": "BLURUSDT",
+      "isMargin": true,
+      "startMs": 1793145600000,
+      "endMs": 1794340800000
+    },
+    {
+      "sym": "BLURUSDT",
+      "isMargin": true,
+      "startMs": 1795708800000,
+      "endMs": 1796832000000
+    },
+    {
+      "sym": "BMTUSDT",
+      "isMargin": true,
+      "startMs": 1751673600000,
+      "endMs": 1752624000000
+    },
+    {
+      "sym": "BMTUSDT",
+      "isMargin": true,
+      "startMs": 1786708800000,
+      "endMs": 1789862400000
+    },
+    {
+      "sym": "BMTUSDT",
+      "isMargin": true,
+      "startMs": 1792468800000,
+      "endMs": 1795492800000
+    },
+    {
+      "sym": "BMTUSDT",
+      "isMargin": true,
+      "startMs": 1795060800000,
+      "endMs": 1796011200000
+    },
+    {
+      "sym": "BNTUSDT",
+      "isMargin": true,
+      "startMs": 1691654400000,
+      "endMs": 1693180800000
+    },
+    {
+      "sym": "BNTUSDT",
+      "isMargin": true,
+      "startMs": 1696752000000,
+      "endMs": 1697702400000
+    },
+    {
+      "sym": "BREVUSDT",
+      "isMargin": true,
+      "startMs": 1767672000000,
+      "endMs": 1770782400000
+    },
+    {
+      "sym": "BREVUSDT",
+      "isMargin": true,
+      "startMs": 1770364800000,
+      "endMs": 1771416000000
+    },
+    {
+      "sym": "BREVUSDT",
+      "isMargin": true,
+      "startMs": 1782950400000,
+      "endMs": 1784102400000
+    },
+    {
+      "sym": "BREVUSDT",
+      "isMargin": true,
+      "startMs": 1794873600000,
+      "endMs": 1796356800000
+    },
+    {
+      "sym": "BROCCOLI714USDT",
+      "isMargin": true,
+      "startMs": 1743019200000,
+      "endMs": 1743969600000
+    },
+    {
+      "sym": "C98USDT",
+      "isMargin": true,
+      "startMs": 1630944000000,
+      "endMs": 1631894400000
+    },
+    {
+      "sym": "C98USDT",
+      "isMargin": true,
+      "startMs": 1668297600000,
+      "endMs": 1669248000000
+    },
+    {
+      "sym": "C98USDT",
+      "isMargin": true,
+      "startMs": 1691481600000,
+      "endMs": 1692432000000
+    },
+    {
+      "sym": "CELOUSDT",
+      "isMargin": true,
+      "startMs": 1647417600000,
+      "endMs": 1648368000000
+    },
+    {
+      "sym": "CELOUSDT",
+      "isMargin": true,
+      "startMs": 1669478400000,
+      "endMs": 1671004800000
+    },
+    {
+      "sym": "CELOUSDT",
+      "isMargin": true,
+      "startMs": 1690963200000,
+      "endMs": 1691913600000
+    },
+    {
+      "sym": "CELRUSDT",
+      "isMargin": true,
+      "startMs": 1618819200000,
+      "endMs": 1619769600000
+    },
+    {
+      "sym": "CELRUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "CELRUSDT",
+      "isMargin": true,
+      "startMs": 1656000000000,
+      "endMs": 1656950400000
+    },
+    {
+      "sym": "CFGUSDT",
+      "isMargin": true,
+      "startMs": 1773619200000,
+      "endMs": 1775721600000
+    },
+    {
+      "sym": "CFGUSDT",
+      "isMargin": true,
+      "startMs": 1788753600000,
+      "endMs": 1789704000000
+    },
+    {
+      "sym": "CFGUSDT",
+      "isMargin": true,
+      "startMs": 1795737600000,
+      "endMs": 1796860800000
+    },
+    {
+      "sym": "CGPTUSDT",
+      "isMargin": true,
+      "startMs": 1736424000000,
+      "endMs": 1737460800000
+    },
+    {
+      "sym": "CHIPUSDT",
+      "isMargin": true,
+      "startMs": 1776744000000,
+      "endMs": 1777780800000
+    },
+    {
+      "sym": "CHIPUSDT",
+      "isMargin": true,
+      "startMs": 1778140800000,
+      "endMs": 1779091200000
+    },
+    {
+      "sym": "CHIPUSDT",
+      "isMargin": true,
+      "startMs": 1779192000000,
+      "endMs": 1780142400000
+    },
+    {
+      "sym": "CHRUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "CHRUSDT",
+      "isMargin": true,
+      "startMs": 1661558400000,
+      "endMs": 1662508800000
+    },
+    {
+      "sym": "CHZUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "CHZUSDT",
+      "isMargin": true,
+      "startMs": 1630944000000,
+      "endMs": 1631894400000
+    },
+    {
+      "sym": "CHZUSDT",
+      "isMargin": true,
+      "startMs": 1728403200000,
+      "endMs": 1729353600000
+    },
+    {
+      "sym": "CKBUSDT",
+      "isMargin": true,
+      "startMs": 1707782400000,
+      "endMs": 1708732800000
+    },
+    {
+      "sym": "CKBUSDT",
+      "isMargin": true,
+      "startMs": 1726128000000,
+      "endMs": 1727164800000
+    },
+    {
+      "sym": "COMPUSDT",
+      "isMargin": true,
+      "startMs": 1687968000000,
+      "endMs": 1688918400000
+    },
+    {
+      "sym": "COMPUSDT",
+      "isMargin": true,
+      "startMs": 1689408000000,
+      "endMs": 1690358400000
+    },
+    {
+      "sym": "COMPUSDT",
+      "isMargin": true,
+      "startMs": 1690761600000,
+      "endMs": 1691798400000
+    },
+    {
+      "sym": "COMPUSDT",
+      "isMargin": true,
+      "startMs": 1743494400000,
+      "endMs": 1744444800000
+    },
+    {
+      "sym": "COOKIEUSDT",
+      "isMargin": true,
+      "startMs": 1739073600000,
+      "endMs": 1740110400000
+    },
+    {
+      "sym": "COTIUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "COTIUSDT",
+      "isMargin": true,
+      "startMs": 1630944000000,
+      "endMs": 1631894400000
+    },
+    {
+      "sym": "COTIUSDT",
+      "isMargin": true,
+      "startMs": 1640160000000,
+      "endMs": 1641110400000
+    },
+    {
+      "sym": "COTIUSDT",
+      "isMargin": true,
+      "startMs": 1664726400000,
+      "endMs": 1665676800000
+    },
+    {
+      "sym": "COTIUSDT",
+      "isMargin": true,
+      "startMs": 1690819200000,
+      "endMs": 1691769600000
+    },
+    {
+      "sym": "COTIUSDT",
+      "isMargin": true,
+      "startMs": 1708732800000,
+      "endMs": 1709683200000
+    },
+    {
+      "sym": "COWUSDT",
+      "isMargin": true,
+      "startMs": 1740398400000,
+      "endMs": 1742025600000
+    },
+    {
+      "sym": "COWUSDT",
+      "isMargin": true,
+      "startMs": 1744444800000,
+      "endMs": 1745395200000
+    },
+    {
+      "sym": "COWUSDT",
+      "isMargin": true,
+      "startMs": 1759032000000,
+      "endMs": 1759982400000
+    },
+    {
+      "sym": "COWUSDT",
+      "isMargin": true,
+      "startMs": 1771027200000,
+      "endMs": 1772668800000
+    },
+    {
+      "sym": "COWUSDT",
+      "isMargin": true,
+      "startMs": 1786752000000,
+      "endMs": 1787702400000
+    },
+    {
+      "sym": "CRVUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "CRVUSDT",
+      "isMargin": true,
+      "startMs": 1669075200000,
+      "endMs": 1670025600000
+    },
+    {
+      "sym": "CTKUSDT",
+      "isMargin": true,
+      "startMs": 1611187200000,
+      "endMs": 1612137600000
+    },
+    {
+      "sym": "CTKUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "CTKUSDT",
+      "isMargin": true,
+      "startMs": 1630944000000,
+      "endMs": 1631894400000
+    },
+    {
+      "sym": "CTKUSDT",
+      "isMargin": true,
+      "startMs": 1661500800000,
+      "endMs": 1662537600000
+    },
+    {
+      "sym": "CTKUSDT",
+      "isMargin": true,
+      "startMs": 1751169600000,
+      "endMs": 1752120000000
+    },
+    {
+      "sym": "CTKUSDT",
+      "isMargin": true,
+      "startMs": 1791763200000,
+      "endMs": 1792713600000
+    },
+    {
+      "sym": "CTSIUSDT",
+      "isMargin": true,
+      "startMs": 1670515200000,
+      "endMs": 1671465600000
+    },
+    {
+      "sym": "CTSIUSDT",
+      "isMargin": true,
+      "startMs": 1684252800000,
+      "endMs": 1685203200000
+    },
+    {
+      "sym": "CTSIUSDT",
+      "isMargin": true,
+      "startMs": 1791446400000,
+      "endMs": 1792396800000
+    },
+    {
+      "sym": "CUSDT",
+      "isMargin": true,
+      "startMs": 1752753600000,
+      "endMs": 1753704000000
+    },
+    {
+      "sym": "CUSDT",
+      "isMargin": true,
+      "startMs": 1773446400000,
+      "endMs": 1776110400000
+    },
+    {
+      "sym": "CVCUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "CVCUSDT",
+      "isMargin": true,
+      "startMs": 1630684800000,
+      "endMs": 1631635200000
+    },
+    {
+      "sym": "CYBERUSDT",
+      "isMargin": true,
+      "startMs": 1693353600000,
+      "endMs": 1694520000000
+    },
+    {
+      "sym": "CYBERUSDT",
+      "isMargin": true,
+      "startMs": 1718640000000,
+      "endMs": 1719590400000
+    },
+    {
+      "sym": "CYBERUSDT",
+      "isMargin": true,
+      "startMs": 1794052800000,
+      "endMs": 1796256000000
+    },
+    {
+      "sym": "DASHUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "DASHUSDT",
+      "isMargin": true,
+      "startMs": 1762358400000,
+      "endMs": 1765065600000
+    },
+    {
+      "sym": "DASHUSDT",
+      "isMargin": true,
+      "startMs": 1768262400000,
+      "endMs": 1769616000000
+    },
+    {
+      "sym": "DIAUSDT",
+      "isMargin": true,
+      "startMs": 1727985600000,
+      "endMs": 1730044800000
+    },
+    {
+      "sym": "DIAUSDT",
+      "isMargin": true,
+      "startMs": 1752883200000,
+      "endMs": 1753934400000
+    },
+    {
+      "sym": "DIAUSDT",
+      "isMargin": true,
+      "startMs": 1756094400000,
+      "endMs": 1757044800000
+    },
+    {
+      "sym": "DIAUSDT",
+      "isMargin": true,
+      "startMs": 1761436800000,
+      "endMs": 1762387200000
+    },
+    {
+      "sym": "DODOUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "DOGEUSDT",
+      "isMargin": true,
+      "startMs": 1611820800000,
+      "endMs": 1613001600000
+    },
+    {
+      "sym": "DOLOUSDT",
+      "isMargin": true,
+      "startMs": 1756584000000,
+      "endMs": 1757534400000
+    },
+    {
+      "sym": "DOLOUSDT",
+      "isMargin": true,
+      "startMs": 1757793600000,
+      "endMs": 1758744000000
+    },
+    {
+      "sym": "DOLOUSDT",
+      "isMargin": true,
+      "startMs": 1768176000000,
+      "endMs": 1769126400000
+    },
+    {
+      "sym": "DUSKUSDT",
+      "isMargin": true,
+      "startMs": 1655049600000,
+      "endMs": 1656000000000
+    },
+    {
+      "sym": "DUSKUSDT",
+      "isMargin": true,
+      "startMs": 1675958400000,
+      "endMs": 1677024000000
+    },
+    {
+      "sym": "DYMUSDT",
+      "isMargin": true,
+      "startMs": 1712952000000,
+      "endMs": 1713902400000
+    },
+    {
+      "sym": "DYMUSDT",
+      "isMargin": true,
+      "startMs": 1721160000000,
+      "endMs": 1722110400000
+    },
+    {
+      "sym": "DYMUSDT",
+      "isMargin": true,
+      "startMs": 1742256000000,
+      "endMs": 1743206400000
+    },
+    {
+      "sym": "DYMUSDT",
+      "isMargin": true,
+      "startMs": 1763596800000,
+      "endMs": 1765612800000
+    },
+    {
+      "sym": "DYMUSDT",
+      "isMargin": true,
+      "startMs": 1770768000000,
+      "endMs": 1771718400000
+    },
+    {
+      "sym": "EDENUSDT",
+      "isMargin": true,
+      "startMs": 1780430400000,
+      "endMs": 1781654400000
+    },
+    {
+      "sym": "EGLDUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "EGLDUSDT",
+      "isMargin": true,
+      "startMs": 1637625600000,
+      "endMs": 1638748800000
+    },
+    {
+      "sym": "EGLDUSDT",
+      "isMargin": true,
+      "startMs": 1682496000000,
+      "endMs": 1683446400000
+    },
+    {
+      "sym": "EIGENUSDT",
+      "isMargin": true,
+      "startMs": 1760054400000,
+      "endMs": 1761004800000
+    },
+    {
+      "sym": "ENAUSDT",
+      "isMargin": true,
+      "startMs": 1713240000000,
+      "endMs": 1714190400000
+    },
+    {
+      "sym": "ENAUSDT",
+      "isMargin": true,
+      "startMs": 1717372800000,
+      "endMs": 1718654400000
+    },
+    {
+      "sym": "ENAUSDT",
+      "isMargin": true,
+      "startMs": 1734638400000,
+      "endMs": 1735588800000
+    },
+    {
+      "sym": "ENAUSDT",
+      "isMargin": true,
+      "startMs": 1740081600000,
+      "endMs": 1741032000000
+    },
+    {
+      "sym": "ENJUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "ENJUSDT",
+      "isMargin": true,
+      "startMs": 1630944000000,
+      "endMs": 1631894400000
+    },
+    {
+      "sym": "ENJUSDT",
+      "isMargin": true,
+      "startMs": 1674028800000,
+      "endMs": 1674979200000
+    },
+    {
+      "sym": "ENJUSDT",
+      "isMargin": true,
+      "startMs": 1695657600000,
+      "endMs": 1696608000000
+    },
+    {
+      "sym": "ENJUSDT",
+      "isMargin": true,
+      "startMs": 1745107200000,
+      "endMs": 1746172800000
+    },
+    {
+      "sym": "ENJUSDT",
+      "isMargin": true,
+      "startMs": 1790913600000,
+      "endMs": 1791864000000
+    },
+    {
+      "sym": "ENSOUSDT",
+      "isMargin": true,
+      "startMs": 1761638400000,
+      "endMs": 1763193600000
+    },
+    {
+      "sym": "ENSOUSDT",
+      "isMargin": true,
+      "startMs": 1763697600000,
+      "endMs": 1764648000000
+    },
+    {
+      "sym": "ENSOUSDT",
+      "isMargin": true,
+      "startMs": 1769068800000,
+      "endMs": 1772481600000
+    },
+    {
+      "sym": "ENSOUSDT",
+      "isMargin": true,
+      "startMs": 1771704000000,
+      "endMs": 1774641600000
+    },
+    {
+      "sym": "ENSOUSDT",
+      "isMargin": true,
+      "startMs": 1777046400000,
+      "endMs": 1778472000000
+    },
+    {
+      "sym": "ENSOUSDT",
+      "isMargin": true,
+      "startMs": 1795147200000,
+      "endMs": 1796270400000
+    },
+    {
+      "sym": "ERAUSDT",
+      "isMargin": true,
+      "startMs": 1752710400000,
+      "endMs": 1754280000000
+    },
+    {
+      "sym": "ERAUSDT",
+      "isMargin": true,
+      "startMs": 1762329600000,
+      "endMs": 1764230400000
+    },
+    {
+      "sym": "ERAUSDT",
+      "isMargin": true,
+      "startMs": 1779667200000,
+      "endMs": 1780617600000
+    },
+    {
+      "sym": "ERAUSDT",
+      "isMargin": true,
+      "startMs": 1784592000000,
+      "endMs": 1786953600000
+    },
+    {
+      "sym": "ERAUSDT",
+      "isMargin": true,
+      "startMs": 1788048000000,
+      "endMs": 1788998400000
+    },
+    {
+      "sym": "ERAUSDT",
+      "isMargin": true,
+      "startMs": 1791417600000,
+      "endMs": 1794772800000
+    },
+    {
+      "sym": "ERAUSDT",
+      "isMargin": true,
+      "startMs": 1793966400000,
+      "endMs": 1795262400000
+    },
+    {
+      "sym": "ESPUSDT",
+      "isMargin": true,
+      "startMs": 1770825600000,
+      "endMs": 1773457200000
+    },
+    {
+      "sym": "ESPUSDT",
+      "isMargin": true,
+      "startMs": 1785211200000,
+      "endMs": 1786248000000
+    },
+    {
+      "sym": "ETHFIUSDT",
+      "isMargin": true,
+      "startMs": 1721188800000,
+      "endMs": 1722139200000
+    },
+    {
+      "sym": "EULUSDT",
+      "isMargin": true,
+      "startMs": 1760356800000,
+      "endMs": 1761307200000
+    },
+    {
+      "sym": "EULUSDT",
+      "isMargin": true,
+      "startMs": 1784952000000,
+      "endMs": 1786795200000
+    },
+    {
+      "sym": "FIDAUSDT",
+      "isMargin": true,
+      "startMs": 1727078400000,
+      "endMs": 1728028800000
+    },
+    {
+      "sym": "FIDAUSDT",
+      "isMargin": true,
+      "startMs": 1737187200000,
+      "endMs": 1738137600000
+    },
+    {
+      "sym": "FILUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "FILUSDT",
+      "isMargin": true,
+      "startMs": 1762387200000,
+      "endMs": 1763337600000
+    },
+    {
+      "sym": "FOGOUSDT",
+      "isMargin": true,
+      "startMs": 1768406400000,
+      "endMs": 1769356800000
+    },
+    {
+      "sym": "FOGOUSDT",
+      "isMargin": true,
+      "startMs": 1771848000000,
+      "endMs": 1772798400000
+    },
+    {
+      "sym": "FOGOUSDT",
+      "isMargin": true,
+      "startMs": 1782345600000,
+      "endMs": 1783296000000
+    },
+    {
+      "sym": "FRAXUSDT",
+      "isMargin": true,
+      "startMs": 1768478400000,
+      "endMs": 1771776000000
+    },
+    {
+      "sym": "FTTUSDT",
+      "isMargin": true,
+      "startMs": 1667836800000,
+      "endMs": 1669219200000
+    },
+    {
+      "sym": "FUSDT",
+      "isMargin": true,
+      "startMs": 1750204800000,
+      "endMs": 1752019200000
+    },
+    {
+      "sym": "FUSDT",
+      "isMargin": true,
+      "startMs": 1761008400000,
+      "endMs": 1762567200000
+    },
+    {
+      "sym": "FUSDT",
+      "isMargin": true,
+      "startMs": 1762689600000,
+      "endMs": 1763769600000
+    },
+    {
+      "sym": "FUSDT",
+      "isMargin": true,
+      "startMs": 1766102400000,
+      "endMs": 1767585600000
+    },
+    {
+      "sym": "FUSDT",
+      "isMargin": true,
+      "startMs": 1769918400000,
+      "endMs": 1771459200000
+    },
+    {
+      "sym": "FUSDT",
+      "isMargin": true,
+      "startMs": 1789689600000,
+      "endMs": 1790726400000
+    },
+    {
+      "sym": "GALAUSDT",
+      "isMargin": true,
+      "startMs": 1667433600000,
+      "endMs": 1668816000000
+    },
+    {
+      "sym": "GALAUSDT",
+      "isMargin": true,
+      "startMs": 1672963200000,
+      "endMs": 1673913600000
+    },
+    {
+      "sym": "GASUSDT",
+      "isMargin": true,
+      "startMs": 1698926400000,
+      "endMs": 1700496000000
+    },
+    {
+      "sym": "GASUSDT",
+      "isMargin": true,
+      "startMs": 1713412800000,
+      "endMs": 1714363200000
+    },
+    {
+      "sym": "GASUSDT",
+      "isMargin": true,
+      "startMs": 1726819200000,
+      "endMs": 1727769600000
+    },
+    {
+      "sym": "GASUSDT",
+      "isMargin": true,
+      "startMs": 1736265600000,
+      "endMs": 1737388800000
+    },
+    {
+      "sym": "GASUSDT",
+      "isMargin": true,
+      "startMs": 1744156800000,
+      "endMs": 1745632800000
+    },
+    {
+      "sym": "GENIUSUSDT",
+      "isMargin": true,
+      "startMs": 1776513600000,
+      "endMs": 1777464000000
+    },
+    {
+      "sym": "GENIUSUSDT",
+      "isMargin": true,
+      "startMs": 1779984000000,
+      "endMs": 1781640000000
+    },
+    {
+      "sym": "GLMUSDT",
+      "isMargin": true,
+      "startMs": 1714176000000,
+      "endMs": 1715774400000
+    },
+    {
+      "sym": "GLMUSDT",
+      "isMargin": true,
+      "startMs": 1718596800000,
+      "endMs": 1719547200000
+    },
+    {
+      "sym": "GLMUSDT",
+      "isMargin": true,
+      "startMs": 1720252800000,
+      "endMs": 1721289600000
+    },
+    {
+      "sym": "GLMUSDT",
+      "isMargin": true,
+      "startMs": 1722614400000,
+      "endMs": 1724284800000
+    },
+    {
+      "sym": "GLMUSDT",
+      "isMargin": true,
+      "startMs": 1726804800000,
+      "endMs": 1728547200000
+    },
+    {
+      "sym": "GLMUSDT",
+      "isMargin": true,
+      "startMs": 1732435200000,
+      "endMs": 1733558400000
+    },
+    {
+      "sym": "GLMUSDT",
+      "isMargin": true,
+      "startMs": 1736496000000,
+      "endMs": 1737446400000
+    },
+    {
+      "sym": "GLMUSDT",
+      "isMargin": true,
+      "startMs": 1739664000000,
+      "endMs": 1742788800000
+    },
+    {
+      "sym": "GLMUSDT",
+      "isMargin": true,
+      "startMs": 1744430400000,
+      "endMs": 1745380800000
+    },
+    {
+      "sym": "GMTUSDT",
+      "isMargin": true,
+      "startMs": 1647302400000,
+      "endMs": 1648713600000
+    },
+    {
+      "sym": "GMTUSDT",
+      "isMargin": true,
+      "startMs": 1653552000000,
+      "endMs": 1654675200000
+    },
+    {
+      "sym": "GMTUSDT",
+      "isMargin": true,
+      "startMs": 1727596800000,
+      "endMs": 1728547200000
+    },
+    {
+      "sym": "GMTUSDT",
+      "isMargin": true,
+      "startMs": 1735142400000,
+      "endMs": 1736179200000
+    },
+    {
+      "sym": "GMTUSDT",
+      "isMargin": true,
+      "startMs": 1744963200000,
+      "endMs": 1746000000000
+    },
+    {
+      "sym": "GPSUSDT",
+      "isMargin": true,
+      "startMs": 1739750400000,
+      "endMs": 1740873600000
+    },
+    {
+      "sym": "GPSUSDT",
+      "isMargin": true,
+      "startMs": 1763683200000,
+      "endMs": 1765324800000
+    },
+    {
+      "sym": "GPSUSDT",
+      "isMargin": true,
+      "startMs": 1767916800000,
+      "endMs": 1770249600000
+    },
+    {
+      "sym": "GPSUSDT",
+      "isMargin": true,
+      "startMs": 1770422400000,
+      "endMs": 1771488000000
+    },
+    {
+      "sym": "GPSUSDT",
+      "isMargin": true,
+      "startMs": 1771833600000,
+      "endMs": 1772870400000
+    },
+    {
+      "sym": "GRTUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "GTCUSDT",
+      "isMargin": true,
+      "startMs": 1624752000000,
+      "endMs": 1625702400000
+    },
+    {
+      "sym": "GTCUSDT",
+      "isMargin": true,
+      "startMs": 1640073600000,
+      "endMs": 1641024000000
+    },
+    {
+      "sym": "GTCUSDT",
+      "isMargin": true,
+      "startMs": 1693728000000,
+      "endMs": 1694678400000
+    },
+    {
+      "sym": "GTCUSDT",
+      "isMargin": true,
+      "startMs": 1790870400000,
+      "endMs": 1794297600000
+    },
+    {
+      "sym": "GTCUSDT",
+      "isMargin": true,
+      "startMs": 1794081600000,
+      "endMs": 1795032000000
+    },
+    {
+      "sym": "GUNUSDT",
+      "isMargin": true,
+      "startMs": 1751486400000,
+      "endMs": 1752436800000
+    },
+    {
+      "sym": "GUNUSDT",
+      "isMargin": true,
+      "startMs": 1767888000000,
+      "endMs": 1768838400000
+    },
+    {
+      "sym": "GUNUSDT",
+      "isMargin": true,
+      "startMs": 1777132800000,
+      "endMs": 1778083200000
+    },
+    {
+      "sym": "GUNUSDT",
+      "isMargin": true,
+      "startMs": 1780200000000,
+      "endMs": 1781683200000
+    },
+    {
+      "sym": "GUSDT",
+      "isMargin": true,
+      "startMs": 1736208000000,
+      "endMs": 1737158400000
+    },
+    {
+      "sym": "GUSDT",
+      "isMargin": true,
+      "startMs": 1765324800000,
+      "endMs": 1766275200000
+    },
+    {
+      "sym": "GUSDT",
+      "isMargin": true,
+      "startMs": 1767758400000,
+      "endMs": 1768708800000
+    },
+    {
+      "sym": "GUSDT",
+      "isMargin": true,
+      "startMs": 1769299200000,
+      "endMs": 1771718400000
+    },
+    {
+      "sym": "GUSDT",
+      "isMargin": true,
+      "startMs": 1773619200000,
+      "endMs": 1774659600000
+    },
+    {
+      "sym": "GUSDT",
+      "isMargin": true,
+      "startMs": 1774929600000,
+      "endMs": 1775880000000
+    },
+    {
+      "sym": "GUSDT",
+      "isMargin": true,
+      "startMs": 1789804800000,
+      "endMs": 1791172800000
+    },
+    {
+      "sym": "HAEDALUSDT",
+      "isMargin": true,
+      "startMs": 1746086400000,
+      "endMs": 1747036800000
+    },
+    {
+      "sym": "HAEDALUSDT",
+      "isMargin": true,
+      "startMs": 1747742400000,
+      "endMs": 1748779200000
+    },
+    {
+      "sym": "HAEDALUSDT",
+      "isMargin": true,
+      "startMs": 1750032000000,
+      "endMs": 1750982400000
+    },
+    {
+      "sym": "HAEDALUSDT",
+      "isMargin": true,
+      "startMs": 1756051200000,
+      "endMs": 1757001600000
+    },
+    {
+      "sym": "HAEDALUSDT",
+      "isMargin": true,
+      "startMs": 1795737600000,
+      "endMs": 1796688000000
+    },
+    {
+      "sym": "HBARUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "HEMIUSDT",
+      "isMargin": true,
+      "startMs": 1764028800000,
+      "endMs": 1764979200000
+    },
+    {
+      "sym": "HEMIUSDT",
+      "isMargin": true,
+      "startMs": 1765065600000,
+      "endMs": 1766016000000
+    },
+    {
+      "sym": "HEMIUSDT",
+      "isMargin": true,
+      "startMs": 1788580800000,
+      "endMs": 1789747200000
+    },
+    {
+      "sym": "HIVEUSDT",
+      "isMargin": true,
+      "startMs": 1735142400000,
+      "endMs": 1738555200000
+    },
+    {
+      "sym": "HIVEUSDT",
+      "isMargin": true,
+      "startMs": 1737691200000,
+      "endMs": 1740585600000
+    },
+    {
+      "sym": "HIVEUSDT",
+      "isMargin": true,
+      "startMs": 1740801600000,
+      "endMs": 1741752000000
+    },
+    {
+      "sym": "HIVEUSDT",
+      "isMargin": true,
+      "startMs": 1742860800000,
+      "endMs": 1743811200000
+    },
+    {
+      "sym": "HIVEUSDT",
+      "isMargin": true,
+      "startMs": 1744171200000,
+      "endMs": 1745121600000
+    },
+    {
+      "sym": "HIVEUSDT",
+      "isMargin": true,
+      "startMs": 1746230400000,
+      "endMs": 1747180800000
+    },
+    {
+      "sym": "HOLOUSDT",
+      "isMargin": true,
+      "startMs": 1757592000000,
+      "endMs": 1758542400000
+    },
+    {
+      "sym": "HOLOUSDT",
+      "isMargin": true,
+      "startMs": 1760054400000,
+      "endMs": 1761004800000
+    },
+    {
+      "sym": "HOLOUSDT",
+      "isMargin": true,
+      "startMs": 1763726400000,
+      "endMs": 1764676800000
+    },
+    {
+      "sym": "HOLOUSDT",
+      "isMargin": true,
+      "startMs": 1770350400000,
+      "endMs": 1771300800000
+    },
+    {
+      "sym": "HOLOUSDT",
+      "isMargin": true,
+      "startMs": 1771977600000,
+      "endMs": 1773230400000
+    },
+    {
+      "sym": "HOMEUSDT",
+      "isMargin": true,
+      "startMs": 1753084800000,
+      "endMs": 1754035200000
+    },
+    {
+      "sym": "HOMEUSDT",
+      "isMargin": true,
+      "startMs": 1780185600000,
+      "endMs": 1782903600000
+    },
+    {
+      "sym": "HOMEUSDT",
+      "isMargin": true,
+      "startMs": 1784073600000,
+      "endMs": 1785470400000
+    },
+    {
+      "sym": "HOMEUSDT",
+      "isMargin": true,
+      "startMs": 1785744000000,
+      "endMs": 1788926400000
+    },
+    {
+      "sym": "HUMAUSDT",
+      "isMargin": true,
+      "startMs": 1750233600000,
+      "endMs": 1751184000000
+    },
+    {
+      "sym": "HUMAUSDT",
+      "isMargin": true,
+      "startMs": 1772971200000,
+      "endMs": 1775476800000
+    },
+    {
+      "sym": "HUMAUSDT",
+      "isMargin": true,
+      "startMs": 1793764800000,
+      "endMs": 1796284800000
+    },
+    {
+      "sym": "HYPERUSDT",
+      "isMargin": true,
+      "startMs": 1752033600000,
+      "endMs": 1754366400000
+    },
+    {
+      "sym": "HYPERUSDT",
+      "isMargin": true,
+      "startMs": 1765267200000,
+      "endMs": 1766217600000
+    },
+    {
+      "sym": "HYPERUSDT",
+      "isMargin": true,
+      "startMs": 1768089600000,
+      "endMs": 1769040000000
+    },
+    {
+      "sym": "HYPERUSDT",
+      "isMargin": true,
+      "startMs": 1777075200000,
+      "endMs": 1778025600000
+    },
+    {
+      "sym": "HYPERUSDT",
+      "isMargin": true,
+      "startMs": 1785628800000,
+      "endMs": 1786579200000
+    },
+    {
+      "sym": "ICPUSDT",
+      "isMargin": true,
+      "startMs": 1773129600000,
+      "endMs": 1774080000000
+    },
+    {
+      "sym": "IDUSDT",
+      "isMargin": true,
+      "startMs": 1707264000000,
+      "endMs": 1708214400000
+    },
+    {
+      "sym": "IDUSDT",
+      "isMargin": true,
+      "startMs": 1739692800000,
+      "endMs": 1740643200000
+    },
+    {
+      "sym": "IDUSDT",
+      "isMargin": true,
+      "startMs": 1741680000000,
+      "endMs": 1742630400000
+    },
+    {
+      "sym": "IDUSDT",
+      "isMargin": true,
+      "startMs": 1775894400000,
+      "endMs": 1776844800000
+    },
+    {
+      "sym": "IDUSDT",
+      "isMargin": true,
+      "startMs": 1780012800000,
+      "endMs": 1782921600000
+    },
+    {
+      "sym": "IDUSDT",
+      "isMargin": true,
+      "startMs": 1782979200000,
+      "endMs": 1784260800000
+    },
+    {
+      "sym": "IMXUSDT",
+      "isMargin": true,
+      "startMs": 1646582400000,
+      "endMs": 1647532800000
+    },
+    {
+      "sym": "IMXUSDT",
+      "isMargin": true,
+      "startMs": 1690444800000,
+      "endMs": 1691395200000
+    },
+    {
+      "sym": "IMXUSDT",
+      "isMargin": true,
+      "startMs": 1695196800000,
+      "endMs": 1696147200000
+    },
+    {
+      "sym": "IMXUSDT",
+      "isMargin": true,
+      "startMs": 1745308800000,
+      "endMs": 1746259200000
+    },
+    {
+      "sym": "INJUSDT",
+      "isMargin": true,
+      "startMs": 1771401600000,
+      "endMs": 1772352000000
+    },
+    {
+      "sym": "IOSTUSDT",
+      "isMargin": true,
+      "startMs": 1614153600000,
+      "endMs": 1615104000000
+    },
+    {
+      "sym": "IOSTUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "IOSTUSDT",
+      "isMargin": true,
+      "startMs": 1631145600000,
+      "endMs": 1632096000000
+    },
+    {
+      "sym": "IOSTUSDT",
+      "isMargin": true,
+      "startMs": 1736323200000,
+      "endMs": 1737273600000
+    },
+    {
+      "sym": "IOSTUSDT",
+      "isMargin": true,
+      "startMs": 1741564800000,
+      "endMs": 1742832000000
+    },
+    {
+      "sym": "IOSTUSDT",
+      "isMargin": true,
+      "startMs": 1792483200000,
+      "endMs": 1793941200000
+    },
+    {
+      "sym": "IOTAUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "IOUSDT",
+      "isMargin": true,
+      "startMs": 1779969600000,
+      "endMs": 1780920000000
+    },
+    {
+      "sym": "JASMYUSDT",
+      "isMargin": true,
+      "startMs": 1672588800000,
+      "endMs": 1673539200000
+    },
+    {
+      "sym": "JOEUSDT",
+      "isMargin": true,
+      "startMs": 1693440000000,
+      "endMs": 1694390400000
+    },
+    {
+      "sym": "JOEUSDT",
+      "isMargin": true,
+      "startMs": 1704614400000,
+      "endMs": 1705564800000
+    },
+    {
+      "sym": "JOEUSDT",
+      "isMargin": true,
+      "startMs": 1775520000000,
+      "endMs": 1776470400000
+    },
+    {
+      "sym": "JSTUSDT",
+      "isMargin": true,
+      "startMs": 1756080000000,
+      "endMs": 1757030400000
+    },
+    {
+      "sym": "JTOUSDT",
+      "isMargin": true,
+      "startMs": 1740038400000,
+      "endMs": 1740988800000
+    },
+    {
+      "sym": "JTOUSDT",
+      "isMargin": true,
+      "startMs": 1769515200000,
+      "endMs": 1770465600000
+    },
+    {
+      "sym": "JTOUSDT",
+      "isMargin": true,
+      "startMs": 1771286400000,
+      "endMs": 1772323200000
+    },
+    {
+      "sym": "JTOUSDT",
+      "isMargin": true,
+      "startMs": 1774238400000,
+      "endMs": 1775188800000
+    },
+    {
+      "sym": "JTOUSDT",
+      "isMargin": true,
+      "startMs": 1777996800000,
+      "endMs": 1778947200000
+    },
+    {
+      "sym": "KAIAUSDT",
+      "isMargin": true,
+      "startMs": 1791504000000,
+      "endMs": 1792540800000
+    },
+    {
+      "sym": "KAITOUSDT",
+      "isMargin": true,
+      "startMs": 1740052800000,
+      "endMs": 1742299200000
+    },
+    {
+      "sym": "KAITOUSDT",
+      "isMargin": true,
+      "startMs": 1746504000000,
+      "endMs": 1747540800000
+    },
+    {
+      "sym": "KAITOUSDT",
+      "isMargin": true,
+      "startMs": 1757304000000,
+      "endMs": 1759924800000
+    },
+    {
+      "sym": "KAITOUSDT",
+      "isMargin": true,
+      "startMs": 1761307200000,
+      "endMs": 1762257600000
+    },
+    {
+      "sym": "KAITOUSDT",
+      "isMargin": true,
+      "startMs": 1763337600000,
+      "endMs": 1765051200000
+    },
+    {
+      "sym": "KAITOUSDT",
+      "isMargin": true,
+      "startMs": 1766793600000,
+      "endMs": 1768276800000
+    },
+    {
+      "sym": "KAITOUSDT",
+      "isMargin": true,
+      "startMs": 1768420800000,
+      "endMs": 1770004800000
+    },
+    {
+      "sym": "KAITOUSDT",
+      "isMargin": true,
+      "startMs": 1786118400000,
+      "endMs": 1787414400000
+    },
+    {
+      "sym": "KATUSDT",
+      "isMargin": true,
+      "startMs": 1774440000000,
+      "endMs": 1776412800000
+    },
+    {
+      "sym": "KATUSDT",
+      "isMargin": true,
+      "startMs": 1776902400000,
+      "endMs": 1778025600000
+    },
+    {
+      "sym": "KATUSDT",
+      "isMargin": true,
+      "startMs": 1780963200000,
+      "endMs": 1781913600000
+    },
+    {
+      "sym": "KATUSDT",
+      "isMargin": true,
+      "startMs": 1783670400000,
+      "endMs": 1784620800000
+    },
+    {
+      "sym": "KATUSDT",
+      "isMargin": true,
+      "startMs": 1792800000000,
+      "endMs": 1794124800000
+    },
+    {
+      "sym": "KAVAUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "KAVAUSDT",
+      "isMargin": true,
+      "startMs": 1622563200000,
+      "endMs": 1623513600000
+    },
+    {
+      "sym": "KAVAUSDT",
+      "isMargin": true,
+      "startMs": 1684742400000,
+      "endMs": 1685692800000
+    },
+    {
+      "sym": "KAVAUSDT",
+      "isMargin": true,
+      "startMs": 1794686400000,
+      "endMs": 1796212800000
+    },
+    {
+      "sym": "KERNELUSDT",
+      "isMargin": true,
+      "startMs": 1744689600000,
+      "endMs": 1745870400000
+    },
+    {
+      "sym": "KERNELUSDT",
+      "isMargin": true,
+      "startMs": 1747886400000,
+      "endMs": 1748836800000
+    },
+    {
+      "sym": "KERNELUSDT",
+      "isMargin": true,
+      "startMs": 1753315200000,
+      "endMs": 1754265600000
+    },
+    {
+      "sym": "KERNELUSDT",
+      "isMargin": true,
+      "startMs": 1761796800000,
+      "endMs": 1762747200000
+    },
+    {
+      "sym": "KERNELUSDT",
+      "isMargin": true,
+      "startMs": 1762776000000,
+      "endMs": 1763841600000
+    },
+    {
+      "sym": "KERNELUSDT",
+      "isMargin": true,
+      "startMs": 1770696000000,
+      "endMs": 1771646400000
+    },
+    {
+      "sym": "KERNELUSDT",
+      "isMargin": true,
+      "startMs": 1773216000000,
+      "endMs": 1774166400000
+    },
+    {
+      "sym": "KERNELUSDT",
+      "isMargin": true,
+      "startMs": 1775044800000,
+      "endMs": 1777507200000
+    },
+    {
+      "sym": "KERNELUSDT",
+      "isMargin": true,
+      "startMs": 1789963200000,
+      "endMs": 1791000000000
+    },
+    {
+      "sym": "KERNELUSDT",
+      "isMargin": true,
+      "startMs": 1795132800000,
+      "endMs": 1796083200000
+    },
+    {
+      "sym": "KITEUSDT",
+      "isMargin": true,
+      "startMs": 1762099200000,
+      "endMs": 1763136000000
+    },
+    {
+      "sym": "KITEUSDT",
+      "isMargin": true,
+      "startMs": 1772812800000,
+      "endMs": 1775822400000
+    },
+    {
+      "sym": "KMNOUSDT",
+      "isMargin": true,
+      "startMs": 1746489600000,
+      "endMs": 1747440000000
+    },
+    {
+      "sym": "KNCUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "KNCUSDT",
+      "isMargin": true,
+      "startMs": 1690905600000,
+      "endMs": 1691856000000
+    },
+    {
+      "sym": "KSMUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "KSMUSDT",
+      "isMargin": true,
+      "startMs": 1652457600000,
+      "endMs": 1653523200000
+    },
+    {
+      "sym": "KSMUSDT",
+      "isMargin": true,
+      "startMs": 1703347200000,
+      "endMs": 1704297600000
+    },
+    {
+      "sym": "KSMUSDT",
+      "isMargin": true,
+      "startMs": 1732320000000,
+      "endMs": 1733270400000
+    },
+    {
+      "sym": "LAUSDT",
+      "isMargin": true,
+      "startMs": 1749081600000,
+      "endMs": 1751810400000
+    },
+    {
+      "sym": "LAUSDT",
+      "isMargin": true,
+      "startMs": 1751659200000,
+      "endMs": 1753102800000
+    },
+    {
+      "sym": "LAUSDT",
+      "isMargin": true,
+      "startMs": 1758110400000,
+      "endMs": 1759550400000
+    },
+    {
+      "sym": "LAUSDT",
+      "isMargin": true,
+      "startMs": 1760673600000,
+      "endMs": 1761624000000
+    },
+    {
+      "sym": "LAUSDT",
+      "isMargin": true,
+      "startMs": 1763107200000,
+      "endMs": 1764910800000
+    },
+    {
+      "sym": "LAUSDT",
+      "isMargin": true,
+      "startMs": 1767225600000,
+      "endMs": 1768176000000
+    },
+    {
+      "sym": "LAUSDT",
+      "isMargin": true,
+      "startMs": 1770422400000,
+      "endMs": 1773820800000
+    },
+    {
+      "sym": "LAUSDT",
+      "isMargin": true,
+      "startMs": 1780617600000,
+      "endMs": 1781568000000
+    },
+    {
+      "sym": "LAUSDT",
+      "isMargin": true,
+      "startMs": 1783051200000,
+      "endMs": 1784001600000
+    },
+    {
+      "sym": "LAUSDT",
+      "isMargin": true,
+      "startMs": 1784592000000,
+      "endMs": 1786593600000
+    },
+    {
+      "sym": "LAUSDT",
+      "isMargin": true,
+      "startMs": 1788307200000,
+      "endMs": 1790395200000
+    },
+    {
+      "sym": "LAUSDT",
+      "isMargin": true,
+      "startMs": 1792756800000,
+      "endMs": 1793707200000
+    },
+    {
+      "sym": "LAYERUSDT",
+      "isMargin": true,
+      "startMs": 1739232000000,
+      "endMs": 1740355200000
+    },
+    {
+      "sym": "LAYERUSDT",
+      "isMargin": true,
+      "startMs": 1746403200000,
+      "endMs": 1747861200000
+    },
+    {
+      "sym": "LAYERUSDT",
+      "isMargin": true,
+      "startMs": 1748372400000,
+      "endMs": 1749322800000
+    },
+    {
+      "sym": "LAYERUSDT",
+      "isMargin": true,
+      "startMs": 1750420800000,
+      "endMs": 1751457600000
+    },
+    {
+      "sym": "LAYERUSDT",
+      "isMargin": true,
+      "startMs": 1762560000000,
+      "endMs": 1763596800000
+    },
+    {
+      "sym": "LAYERUSDT",
+      "isMargin": true,
+      "startMs": 1763697600000,
+      "endMs": 1766624400000
+    },
+    {
+      "sym": "LAYERUSDT",
+      "isMargin": true,
+      "startMs": 1766620800000,
+      "endMs": 1767571200000
+    },
+    {
+      "sym": "LAYERUSDT",
+      "isMargin": true,
+      "startMs": 1769313600000,
+      "endMs": 1770264000000
+    },
+    {
+      "sym": "LAYERUSDT",
+      "isMargin": true,
+      "startMs": 1772164800000,
+      "endMs": 1773115200000
+    },
+    {
+      "sym": "LAYERUSDT",
+      "isMargin": true,
+      "startMs": 1778313600000,
+      "endMs": 1779264000000
+    },
+    {
+      "sym": "LAYERUSDT",
+      "isMargin": true,
+      "startMs": 1780876800000,
+      "endMs": 1781827200000
+    },
+    {
+      "sym": "LAYERUSDT",
+      "isMargin": true,
+      "startMs": 1782086400000,
+      "endMs": 1783036800000
+    },
+    {
+      "sym": "LAYERUSDT",
+      "isMargin": true,
+      "startMs": 1795579200000,
+      "endMs": 1796529600000
+    },
+    {
+      "sym": "LDOUSDT",
+      "isMargin": true,
+      "startMs": 1672531200000,
+      "endMs": 1674057600000
+    },
+    {
+      "sym": "LINEAUSDT",
+      "isMargin": true,
+      "startMs": 1760054400000,
+      "endMs": 1761004800000
+    },
+    {
+      "sym": "LINEAUSDT",
+      "isMargin": true,
+      "startMs": 1770782400000,
+      "endMs": 1771732800000
+    },
+    {
+      "sym": "LISTAUSDT",
+      "isMargin": true,
+      "startMs": 1753257600000,
+      "endMs": 1754208000000
+    },
+    {
+      "sym": "LPTUSDT",
+      "isMargin": true,
+      "startMs": 1640678400000,
+      "endMs": 1641628800000
+    },
+    {
+      "sym": "LPTUSDT",
+      "isMargin": true,
+      "startMs": 1691366400000,
+      "endMs": 1694678400000
+    },
+    {
+      "sym": "LPTUSDT",
+      "isMargin": true,
+      "startMs": 1707984000000,
+      "endMs": 1709035200000
+    },
+    {
+      "sym": "LPTUSDT",
+      "isMargin": true,
+      "startMs": 1745308800000,
+      "endMs": 1746259200000
+    },
+    {
+      "sym": "LPTUSDT",
+      "isMargin": true,
+      "startMs": 1748563200000,
+      "endMs": 1750215600000
+    },
+    {
+      "sym": "LPTUSDT",
+      "isMargin": true,
+      "startMs": 1750953600000,
+      "endMs": 1752109200000
+    },
+    {
+      "sym": "LQTYUSDT",
+      "isMargin": true,
+      "startMs": 1678464000000,
+      "endMs": 1679414400000
+    },
+    {
+      "sym": "LSKUSDT",
+      "isMargin": true,
+      "startMs": 1707105600000,
+      "endMs": 1708056000000
+    },
+    {
+      "sym": "LSKUSDT",
+      "isMargin": true,
+      "startMs": 1713398400000,
+      "endMs": 1714896000000
+    },
+    {
+      "sym": "LSKUSDT",
+      "isMargin": true,
+      "startMs": 1736337600000,
+      "endMs": 1737604800000
+    },
+    {
+      "sym": "LSKUSDT",
+      "isMargin": true,
+      "startMs": 1793275200000,
+      "endMs": 1795651200000
+    },
+    {
+      "sym": "LUNAUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "LUNAUSDT",
+      "isMargin": true,
+      "startMs": 1652140800000,
+      "endMs": 1653177600000
+    },
+    {
+      "sym": "MAGICUSDT",
+      "isMargin": true,
+      "startMs": 1745020800000,
+      "endMs": 1746230400000
+    },
+    {
+      "sym": "MAGICUSDT",
+      "isMargin": true,
+      "startMs": 1750060800000,
+      "endMs": 1751011200000
+    },
+    {
+      "sym": "MAGICUSDT",
+      "isMargin": true,
+      "startMs": 1751932800000,
+      "endMs": 1753027200000
+    },
+    {
+      "sym": "MAGICUSDT",
+      "isMargin": true,
+      "startMs": 1754006400000,
+      "endMs": 1754956800000
+    },
+    {
+      "sym": "MAGICUSDT",
+      "isMargin": true,
+      "startMs": 1755172800000,
+      "endMs": 1756382400000
+    },
+    {
+      "sym": "MAGICUSDT",
+      "isMargin": true,
+      "startMs": 1760270400000,
+      "endMs": 1761537600000
+    },
+    {
+      "sym": "MAGICUSDT",
+      "isMargin": true,
+      "startMs": 1762545600000,
+      "endMs": 1763496000000
+    },
+    {
+      "sym": "MAGICUSDT",
+      "isMargin": true,
+      "startMs": 1763510400000,
+      "endMs": 1764460800000
+    },
+    {
+      "sym": "MAGICUSDT",
+      "isMargin": true,
+      "startMs": 1765152000000,
+      "endMs": 1766188800000
+    },
+    {
+      "sym": "MAGICUSDT",
+      "isMargin": true,
+      "startMs": 1767830400000,
+      "endMs": 1768780800000
+    },
+    {
+      "sym": "MAGICUSDT",
+      "isMargin": true,
+      "startMs": 1771257600000,
+      "endMs": 1772208000000
+    },
+    {
+      "sym": "MAGICUSDT",
+      "isMargin": true,
+      "startMs": 1782619200000,
+      "endMs": 1783569600000
+    },
+    {
+      "sym": "MAGICUSDT",
+      "isMargin": true,
+      "startMs": 1791547200000,
+      "endMs": 1792497600000
+    },
+    {
+      "sym": "MANAUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "MANAUSDT",
+      "isMargin": true,
+      "startMs": 1630944000000,
+      "endMs": 1631894400000
+    },
+    {
+      "sym": "MANTRAUSDT",
+      "isMargin": true,
+      "startMs": 1772582400000,
+      "endMs": 1775188800000
+    },
+    {
+      "sym": "MANTRAUSDT",
+      "isMargin": true,
+      "startMs": 1777622400000,
+      "endMs": 1778572800000
+    },
+    {
+      "sym": "MANTRAUSDT",
+      "isMargin": true,
+      "startMs": 1795593600000,
+      "endMs": 1796544000000
+    },
+    {
+      "sym": "MASKUSDT",
+      "isMargin": true,
+      "startMs": 1666944000000,
+      "endMs": 1668326400000
+    },
+    {
+      "sym": "MASKUSDT",
+      "isMargin": true,
+      "startMs": 1743465600000,
+      "endMs": 1744416000000
+    },
+    {
+      "sym": "MASKUSDT",
+      "isMargin": true,
+      "startMs": 1749168000000,
+      "endMs": 1750525200000
+    },
+    {
+      "sym": "MEMEUSDT",
+      "isMargin": true,
+      "startMs": 1744934400000,
+      "endMs": 1745971200000
+    },
+    {
+      "sym": "METUSDT",
+      "isMargin": true,
+      "startMs": 1763366400000,
+      "endMs": 1764316800000
+    },
+    {
+      "sym": "METUSDT",
+      "isMargin": true,
+      "startMs": 1791316800000,
+      "endMs": 1792267200000
+    },
+    {
+      "sym": "MEUSDT",
+      "isMargin": true,
+      "startMs": 1733788800000,
+      "endMs": 1734739200000
+    },
+    {
+      "sym": "MEUSDT",
+      "isMargin": true,
+      "startMs": 1738958400000,
+      "endMs": 1740974400000
+    },
+    {
+      "sym": "MEUSDT",
+      "isMargin": true,
+      "startMs": 1744804800000,
+      "endMs": 1745755200000
+    },
+    {
+      "sym": "MEUSDT",
+      "isMargin": true,
+      "startMs": 1748908800000,
+      "endMs": 1749859200000
+    },
+    {
+      "sym": "MEUSDT",
+      "isMargin": true,
+      "startMs": 1758427200000,
+      "endMs": 1759636800000
+    },
+    {
+      "sym": "MEUSDT",
+      "isMargin": true,
+      "startMs": 1760054400000,
+      "endMs": 1761004800000
+    },
+    {
+      "sym": "MEUSDT",
+      "isMargin": true,
+      "startMs": 1761523200000,
+      "endMs": 1762650000000
+    },
+    {
+      "sym": "MEUSDT",
+      "isMargin": true,
+      "startMs": 1763740800000,
+      "endMs": 1764691200000
+    },
+    {
+      "sym": "MEUSDT",
+      "isMargin": true,
+      "startMs": 1768363200000,
+      "endMs": 1769731200000
+    },
+    {
+      "sym": "MEUSDT",
+      "isMargin": true,
+      "startMs": 1770854400000,
+      "endMs": 1771891200000
+    },
+    {
+      "sym": "MEUSDT",
+      "isMargin": true,
+      "startMs": 1779523200000,
+      "endMs": 1780473600000
+    },
+    {
+      "sym": "MEUSDT",
+      "isMargin": true,
+      "startMs": 1780891200000,
+      "endMs": 1781841600000
+    },
+    {
+      "sym": "MEUSDT",
+      "isMargin": true,
+      "startMs": 1782950400000,
+      "endMs": 1783900800000
+    },
+    {
+      "sym": "MEUSDT",
+      "isMargin": true,
+      "startMs": 1795651200000,
+      "endMs": 1796688000000
+    },
+    {
+      "sym": "MINAUSDT",
+      "isMargin": true,
+      "startMs": 1698048000000,
+      "endMs": 1698998400000
+    },
+    {
+      "sym": "MIRAUSDT",
+      "isMargin": true,
+      "startMs": 1758844800000,
+      "endMs": 1760076000000
+    },
+    {
+      "sym": "MIRAUSDT",
+      "isMargin": true,
+      "startMs": 1760328000000,
+      "endMs": 1761724800000
+    },
+    {
+      "sym": "MIRAUSDT",
+      "isMargin": true,
+      "startMs": 1772064000000,
+      "endMs": 1773244800000
+    },
+    {
+      "sym": "MIRAUSDT",
+      "isMargin": true,
+      "startMs": 1783051200000,
+      "endMs": 1784088000000
+    },
+    {
+      "sym": "MIRAUSDT",
+      "isMargin": true,
+      "startMs": 1784678400000,
+      "endMs": 1786939200000
+    },
+    {
+      "sym": "MIRAUSDT",
+      "isMargin": true,
+      "startMs": 1788912000000,
+      "endMs": 1789862400000
+    },
+    {
+      "sym": "MITOUSDT",
+      "isMargin": true,
+      "startMs": 1756382400000,
+      "endMs": 1758110400000
+    },
+    {
+      "sym": "MITOUSDT",
+      "isMargin": true,
+      "startMs": 1762300800000,
+      "endMs": 1763251200000
+    },
+    {
+      "sym": "MMTUSDT",
+      "isMargin": true,
+      "startMs": 1762243200000,
+      "endMs": 1764604800000
+    },
+    {
+      "sym": "MMTUSDT",
+      "isMargin": true,
+      "startMs": 1765915200000,
+      "endMs": 1766865600000
+    },
+    {
+      "sym": "MMTUSDT",
+      "isMargin": true,
+      "startMs": 1769140800000,
+      "endMs": 1770091200000
+    },
+    {
+      "sym": "MMTUSDT",
+      "isMargin": true,
+      "startMs": 1775347200000,
+      "endMs": 1776297600000
+    },
+    {
+      "sym": "MMTUSDT",
+      "isMargin": true,
+      "startMs": 1785499200000,
+      "endMs": 1786449600000
+    },
+    {
+      "sym": "MMTUSDT",
+      "isMargin": true,
+      "startMs": 1795680000000,
+      "endMs": 1796788800000
+    },
+    {
+      "sym": "MONUSDT",
+      "isMargin": true,
+      "startMs": 1763913600000,
+      "endMs": 1764864000000
+    },
+    {
+      "sym": "MOVEUSDT",
+      "isMargin": true,
+      "startMs": 1733716800000,
+      "endMs": 1734667200000
+    },
+    {
+      "sym": "MOVEUSDT",
+      "isMargin": true,
+      "startMs": 1742832000000,
+      "endMs": 1746014400000
+    },
+    {
+      "sym": "MOVEUSDT",
+      "isMargin": true,
+      "startMs": 1746043200000,
+      "endMs": 1747540800000
+    },
+    {
+      "sym": "MOVEUSDT",
+      "isMargin": true,
+      "startMs": 1750579200000,
+      "endMs": 1751889600000
+    },
+    {
+      "sym": "MOVEUSDT",
+      "isMargin": true,
+      "startMs": 1752076800000,
+      "endMs": 1753027200000
+    },
+    {
+      "sym": "MOVEUSDT",
+      "isMargin": true,
+      "startMs": 1753473600000,
+      "endMs": 1754424000000
+    },
+    {
+      "sym": "MOVEUSDT",
+      "isMargin": true,
+      "startMs": 1763352000000,
+      "endMs": 1764302400000
+    },
+    {
+      "sym": "MOVEUSDT",
+      "isMargin": true,
+      "startMs": 1765252800000,
+      "endMs": 1767484800000
+    },
+    {
+      "sym": "MOVEUSDT",
+      "isMargin": true,
+      "startMs": 1768363200000,
+      "endMs": 1771804800000
+    },
+    {
+      "sym": "MOVEUSDT",
+      "isMargin": true,
+      "startMs": 1771113600000,
+      "endMs": 1772064000000
+    },
+    {
+      "sym": "MOVEUSDT",
+      "isMargin": true,
+      "startMs": 1776499200000,
+      "endMs": 1777449600000
+    },
+    {
+      "sym": "MOVEUSDT",
+      "isMargin": true,
+      "startMs": 1778400000000,
+      "endMs": 1779350400000
+    },
+    {
+      "sym": "MOVEUSDT",
+      "isMargin": true,
+      "startMs": 1780891200000,
+      "endMs": 1781841600000
+    },
+    {
+      "sym": "MOVEUSDT",
+      "isMargin": true,
+      "startMs": 1787356800000,
+      "endMs": 1788408000000
+    },
+    {
+      "sym": "MOVEUSDT",
+      "isMargin": true,
+      "startMs": 1795651200000,
+      "endMs": 1796601600000
+    },
+    {
+      "sym": "MTLUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "MTLUSDT",
+      "isMargin": true,
+      "startMs": 1622966400000,
+      "endMs": 1623916800000
+    },
+    {
+      "sym": "MTLUSDT",
+      "isMargin": true,
+      "startMs": 1626048000000,
+      "endMs": 1626998400000
+    },
+    {
+      "sym": "MTLUSDT",
+      "isMargin": true,
+      "startMs": 1630339200000,
+      "endMs": 1631289600000
+    },
+    {
+      "sym": "MTLUSDT",
+      "isMargin": true,
+      "startMs": 1649692800000,
+      "endMs": 1650643200000
+    },
+    {
+      "sym": "MTLUSDT",
+      "isMargin": true,
+      "startMs": 1671494400000,
+      "endMs": 1673337600000
+    },
+    {
+      "sym": "MTLUSDT",
+      "isMargin": true,
+      "startMs": 1675584000000,
+      "endMs": 1676534400000
+    },
+    {
+      "sym": "MTLUSDT",
+      "isMargin": true,
+      "startMs": 1676764800000,
+      "endMs": 1677715200000
+    },
+    {
+      "sym": "MTLUSDT",
+      "isMargin": true,
+      "startMs": 1683216000000,
+      "endMs": 1684252800000
+    },
+    {
+      "sym": "MTLUSDT",
+      "isMargin": true,
+      "startMs": 1686038400000,
+      "endMs": 1687075200000
+    },
+    {
+      "sym": "MTLUSDT",
+      "isMargin": true,
+      "startMs": 1719043200000,
+      "endMs": 1720080000000
+    },
+    {
+      "sym": "MTLUSDT",
+      "isMargin": true,
+      "startMs": 1792886400000,
+      "endMs": 1793836800000
+    },
+    {
+      "sym": "NEOUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "NEWTUSDT",
+      "isMargin": true,
+      "startMs": 1750694400000,
+      "endMs": 1752350400000
+    },
+    {
+      "sym": "NEWTUSDT",
+      "isMargin": true,
+      "startMs": 1753200000000,
+      "endMs": 1754712000000
+    },
+    {
+      "sym": "NEWTUSDT",
+      "isMargin": true,
+      "startMs": 1756958400000,
+      "endMs": 1757908800000
+    },
+    {
+      "sym": "NEWTUSDT",
+      "isMargin": true,
+      "startMs": 1772150400000,
+      "endMs": 1773100800000
+    },
+    {
+      "sym": "NEWTUSDT",
+      "isMargin": true,
+      "startMs": 1788998400000,
+      "endMs": 1789948800000
+    },
+    {
+      "sym": "NIGHTUSDT",
+      "isMargin": true,
+      "startMs": 1765324800000,
+      "endMs": 1767326400000
+    },
+    {
+      "sym": "NIGHTUSDT",
+      "isMargin": true,
+      "startMs": 1775332800000,
+      "endMs": 1776283200000
+    },
+    {
+      "sym": "NILUSDT",
+      "isMargin": true,
+      "startMs": 1766707200000,
+      "endMs": 1767657600000
+    },
+    {
+      "sym": "NILUSDT",
+      "isMargin": true,
+      "startMs": 1775448000000,
+      "endMs": 1776398400000
+    },
+    {
+      "sym": "NILUSDT",
+      "isMargin": true,
+      "startMs": 1778126400000,
+      "endMs": 1779076800000
+    },
+    {
+      "sym": "NILUSDT",
+      "isMargin": true,
+      "startMs": 1785657600000,
+      "endMs": 1786608000000
+    },
+    {
+      "sym": "NILUSDT",
+      "isMargin": true,
+      "startMs": 1793001600000,
+      "endMs": 1794283200000
+    },
+    {
+      "sym": "NMRUSDT",
+      "isMargin": true,
+      "startMs": 1693612800000,
+      "endMs": 1694851200000
+    },
+    {
+      "sym": "NMRUSDT",
+      "isMargin": true,
+      "startMs": 1703836800000,
+      "endMs": 1704873600000
+    },
+    {
+      "sym": "NMRUSDT",
+      "isMargin": true,
+      "startMs": 1706097600000,
+      "endMs": 1707048000000
+    },
+    {
+      "sym": "NMRUSDT",
+      "isMargin": true,
+      "startMs": 1724025600000,
+      "endMs": 1724976000000
+    },
+    {
+      "sym": "NMRUSDT",
+      "isMargin": true,
+      "startMs": 1742227200000,
+      "endMs": 1743177600000
+    },
+    {
+      "sym": "NMRUSDT",
+      "isMargin": true,
+      "startMs": 1791244800000,
+      "endMs": 1792195200000
+    },
+    {
+      "sym": "NOMUSDT",
+      "isMargin": true,
+      "startMs": 1769227200000,
+      "endMs": 1771804800000
+    },
+    {
+      "sym": "NOMUSDT",
+      "isMargin": true,
+      "startMs": 1774656000000,
+      "endMs": 1777536000000
+    },
+    {
+      "sym": "NOTUSDT",
+      "isMargin": true,
+      "startMs": 1715817600000,
+      "endMs": 1716768000000
+    },
+    {
+      "sym": "OGNUSDT",
+      "isMargin": true,
+      "startMs": 1618646400000,
+      "endMs": 1619596800000
+    },
+    {
+      "sym": "OGNUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622908800000
+    },
+    {
+      "sym": "OGNUSDT",
+      "isMargin": true,
+      "startMs": 1647129600000,
+      "endMs": 1648166400000
+    },
+    {
+      "sym": "OGNUSDT",
+      "isMargin": true,
+      "startMs": 1657036800000,
+      "endMs": 1658419200000
+    },
+    {
+      "sym": "OGNUSDT",
+      "isMargin": true,
+      "startMs": 1690070400000,
+      "endMs": 1691251200000
+    },
+    {
+      "sym": "OGNUSDT",
+      "isMargin": true,
+      "startMs": 1694073600000,
+      "endMs": 1695024000000
+    },
+    {
+      "sym": "OGNUSDT",
+      "isMargin": true,
+      "startMs": 1696032000000,
+      "endMs": 1696982400000
+    },
+    {
+      "sym": "OGNUSDT",
+      "isMargin": true,
+      "startMs": 1735257600000,
+      "endMs": 1736208000000
+    },
+    {
+      "sym": "OGNUSDT",
+      "isMargin": true,
+      "startMs": 1791187200000,
+      "endMs": 1792699200000
+    },
+    {
+      "sym": "OGUSDT",
+      "isMargin": true,
+      "startMs": 1754553600000,
+      "endMs": 1755504000000
+    },
+    {
+      "sym": "OGUSDT",
+      "isMargin": true,
+      "startMs": 1758974400000,
+      "endMs": 1759924800000
+    },
+    {
+      "sym": "OGUSDT",
+      "isMargin": true,
+      "startMs": 1767312000000,
+      "endMs": 1768262400000
+    },
+    {
+      "sym": "ONDOUSDT",
+      "isMargin": true,
+      "startMs": 1737086400000,
+      "endMs": 1738036800000
+    },
+    {
+      "sym": "ONDOUSDT",
+      "isMargin": true,
+      "startMs": 1760054400000,
+      "endMs": 1761004800000
+    },
+    {
+      "sym": "ONEUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "ONEUSDT",
+      "isMargin": true,
+      "startMs": 1630944000000,
+      "endMs": 1631894400000
+    },
+    {
+      "sym": "ONEUSDT",
+      "isMargin": true,
+      "startMs": 1790730000000,
+      "endMs": 1792108800000
+    },
+    {
+      "sym": "ONEUSDT",
+      "isMargin": true,
+      "startMs": 1794225600000,
+      "endMs": 1796601600000
+    },
+    {
+      "sym": "ONGUSDT",
+      "isMargin": true,
+      "startMs": 1713067200000,
+      "endMs": 1714752000000
+    },
+    {
+      "sym": "ONGUSDT",
+      "isMargin": true,
+      "startMs": 1714795200000,
+      "endMs": 1715745600000
+    },
+    {
+      "sym": "ONGUSDT",
+      "isMargin": true,
+      "startMs": 1718164800000,
+      "endMs": 1719892800000
+    },
+    {
+      "sym": "ONGUSDT",
+      "isMargin": true,
+      "startMs": 1726804800000,
+      "endMs": 1727755200000
+    },
+    {
+      "sym": "ONGUSDT",
+      "isMargin": true,
+      "startMs": 1728475200000,
+      "endMs": 1729425600000
+    },
+    {
+      "sym": "ONGUSDT",
+      "isMargin": true,
+      "startMs": 1736294400000,
+      "endMs": 1737619200000
+    },
+    {
+      "sym": "ONGUSDT",
+      "isMargin": true,
+      "startMs": 1744171200000,
+      "endMs": 1745121600000
+    },
+    {
+      "sym": "ONTUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "ONTUSDT",
+      "isMargin": true,
+      "startMs": 1680710400000,
+      "endMs": 1681660800000
+    },
+    {
+      "sym": "ONTUSDT",
+      "isMargin": true,
+      "startMs": 1713427200000,
+      "endMs": 1714377600000
+    },
+    {
+      "sym": "ONTUSDT",
+      "isMargin": true,
+      "startMs": 1736726400000,
+      "endMs": 1737676800000
+    },
+    {
+      "sym": "ONTUSDT",
+      "isMargin": true,
+      "startMs": 1738339200000,
+      "endMs": 1739289600000
+    },
+    {
+      "sym": "OPENUSDT",
+      "isMargin": true,
+      "startMs": 1757304000000,
+      "endMs": 1758355200000
+    },
+    {
+      "sym": "OPENUSDT",
+      "isMargin": true,
+      "startMs": 1759377600000,
+      "endMs": 1762416000000
+    },
+    {
+      "sym": "OPGUSDT",
+      "isMargin": true,
+      "startMs": 1781438400000,
+      "endMs": 1782388800000
+    },
+    {
+      "sym": "ORCAUSDT",
+      "isMargin": true,
+      "startMs": 1742515200000,
+      "endMs": 1743998400000
+    },
+    {
+      "sym": "ORCAUSDT",
+      "isMargin": true,
+      "startMs": 1744272000000,
+      "endMs": 1745668800000
+    },
+    {
+      "sym": "ORCAUSDT",
+      "isMargin": true,
+      "startMs": 1752408000000,
+      "endMs": 1753358400000
+    },
+    {
+      "sym": "ORCAUSDT",
+      "isMargin": true,
+      "startMs": 1754539200000,
+      "endMs": 1755489600000
+    },
+    {
+      "sym": "ORCAUSDT",
+      "isMargin": true,
+      "startMs": 1764201600000,
+      "endMs": 1765710000000
+    },
+    {
+      "sym": "ORCAUSDT",
+      "isMargin": true,
+      "startMs": 1765854000000,
+      "endMs": 1766804400000
+    },
+    {
+      "sym": "ORCAUSDT",
+      "isMargin": true,
+      "startMs": 1767571200000,
+      "endMs": 1768521600000
+    },
+    {
+      "sym": "ORCAUSDT",
+      "isMargin": true,
+      "startMs": 1771286400000,
+      "endMs": 1773619200000
+    },
+    {
+      "sym": "ORCAUSDT",
+      "isMargin": true,
+      "startMs": 1777089600000,
+      "endMs": 1779854400000
+    },
+    {
+      "sym": "ORCAUSDT",
+      "isMargin": true,
+      "startMs": 1788667200000,
+      "endMs": 1789617600000
+    },
+    {
+      "sym": "ORCAUSDT",
+      "isMargin": true,
+      "startMs": 1795219200000,
+      "endMs": 1796169600000
+    },
+    {
+      "sym": "PARTIUSDT",
+      "isMargin": true,
+      "startMs": 1746331200000,
+      "endMs": 1747555200000
+    },
+    {
+      "sym": "PARTIUSDT",
+      "isMargin": true,
+      "startMs": 1748520000000,
+      "endMs": 1749758400000
+    },
+    {
+      "sym": "PARTIUSDT",
+      "isMargin": true,
+      "startMs": 1753286400000,
+      "endMs": 1754236800000
+    },
+    {
+      "sym": "PARTIUSDT",
+      "isMargin": true,
+      "startMs": 1756987200000,
+      "endMs": 1757937600000
+    },
+    {
+      "sym": "PARTIUSDT",
+      "isMargin": true,
+      "startMs": 1760068800000,
+      "endMs": 1761019200000
+    },
+    {
+      "sym": "PARTIUSDT",
+      "isMargin": true,
+      "startMs": 1762848000000,
+      "endMs": 1764633600000
+    },
+    {
+      "sym": "PARTIUSDT",
+      "isMargin": true,
+      "startMs": 1775764800000,
+      "endMs": 1776715200000
+    },
+    {
+      "sym": "PARTIUSDT",
+      "isMargin": true,
+      "startMs": 1783641600000,
+      "endMs": 1784592000000
+    },
+    {
+      "sym": "PENGUUSDT",
+      "isMargin": true,
+      "startMs": 1760054400000,
+      "endMs": 1761004800000
+    },
+    {
+      "sym": "PEOPLEUSDT",
+      "isMargin": true,
+      "startMs": 1653062400000,
+      "endMs": 1654012800000
+    },
+    {
+      "sym": "PIXELUSDT",
+      "isMargin": true,
+      "startMs": 1745164800000,
+      "endMs": 1746115200000
+    },
+    {
+      "sym": "PIXELUSDT",
+      "isMargin": true,
+      "startMs": 1773100800000,
+      "endMs": 1776427200000
+    },
+    {
+      "sym": "PLUMEUSDT",
+      "isMargin": true,
+      "startMs": 1760054400000,
+      "endMs": 1761004800000
+    },
+    {
+      "sym": "PLUMEUSDT",
+      "isMargin": true,
+      "startMs": 1764140400000,
+      "endMs": 1765191600000
+    },
+    {
+      "sym": "PLUMEUSDT",
+      "isMargin": true,
+      "startMs": 1766340000000,
+      "endMs": 1767571200000
+    },
+    {
+      "sym": "POLYXUSDT",
+      "isMargin": true,
+      "startMs": 1698624000000,
+      "endMs": 1699574400000
+    },
+    {
+      "sym": "POLYXUSDT",
+      "isMargin": true,
+      "startMs": 1704672000000,
+      "endMs": 1705622400000
+    },
+    {
+      "sym": "POLYXUSDT",
+      "isMargin": true,
+      "startMs": 1720584000000,
+      "endMs": 1721620800000
+    },
+    {
+      "sym": "POLYXUSDT",
+      "isMargin": true,
+      "startMs": 1739692800000,
+      "endMs": 1740643200000
+    },
+    {
+      "sym": "PROMUSDT",
+      "isMargin": true,
+      "startMs": 1768464000000,
+      "endMs": 1769918400000
+    },
+    {
+      "sym": "PROMUSDT",
+      "isMargin": true,
+      "startMs": 1784793600000,
+      "endMs": 1785844800000
+    },
+    {
+      "sym": "PROMUSDT",
+      "isMargin": true,
+      "startMs": 1786417200000,
+      "endMs": 1788062400000
+    },
+    {
+      "sym": "PROVEUSDT",
+      "isMargin": true,
+      "startMs": 1754366400000,
+      "endMs": 1755316800000
+    },
+    {
+      "sym": "PROVEUSDT",
+      "isMargin": true,
+      "startMs": 1756785600000,
+      "endMs": 1757736000000
+    },
+    {
+      "sym": "PROVEUSDT",
+      "isMargin": true,
+      "startMs": 1758960000000,
+      "endMs": 1759910400000
+    },
+    {
+      "sym": "PROVEUSDT",
+      "isMargin": true,
+      "startMs": 1760112000000,
+      "endMs": 1761667200000
+    },
+    {
+      "sym": "PROVEUSDT",
+      "isMargin": true,
+      "startMs": 1770364800000,
+      "endMs": 1771315200000
+    },
+    {
+      "sym": "PROVEUSDT",
+      "isMargin": true,
+      "startMs": 1774396800000,
+      "endMs": 1775520000000
+    },
+    {
+      "sym": "PROVEUSDT",
+      "isMargin": true,
+      "startMs": 1779264000000,
+      "endMs": 1780300800000
+    },
+    {
+      "sym": "PROVEUSDT",
+      "isMargin": true,
+      "startMs": 1789948800000,
+      "endMs": 1790899200000
+    },
+    {
+      "sym": "PUNDIXUSDT",
+      "isMargin": true,
+      "startMs": 1746230400000,
+      "endMs": 1748318400000
+    },
+    {
+      "sym": "PUNDIXUSDT",
+      "isMargin": true,
+      "startMs": 1780185600000,
+      "endMs": 1781136000000
+    },
+    {
+      "sym": "PUNDIXUSDT",
+      "isMargin": true,
+      "startMs": 1782446400000,
+      "endMs": 1783396800000
+    },
+    {
+      "sym": "PUNDIXUSDT",
+      "isMargin": true,
+      "startMs": 1789185600000,
+      "endMs": 1790222400000
+    },
+    {
+      "sym": "PYTHUSDT",
+      "isMargin": true,
+      "startMs": 1716048000000,
+      "endMs": 1716998400000
+    },
+    {
+      "sym": "QNTUSDT",
+      "isMargin": true,
+      "startMs": 1666310400000,
+      "endMs": 1667260800000
+    },
+    {
+      "sym": "QNTUSDT",
+      "isMargin": true,
+      "startMs": 1668009600000,
+      "endMs": 1668960000000
+    },
+    {
+      "sym": "QTUMUSDT",
+      "isMargin": true,
+      "startMs": 1613030400000,
+      "endMs": 1613980800000
+    },
+    {
+      "sym": "QTUMUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "QTUMUSDT",
+      "isMargin": true,
+      "startMs": 1738281600000,
+      "endMs": 1739520000000
+    },
+    {
+      "sym": "RADUSDT",
+      "isMargin": true,
+      "startMs": 1683705600000,
+      "endMs": 1684656000000
+    },
+    {
+      "sym": "RAREUSDT",
+      "isMargin": true,
+      "startMs": 1723680000000,
+      "endMs": 1725091200000
+    },
+    {
+      "sym": "RAREUSDT",
+      "isMargin": true,
+      "startMs": 1730419200000,
+      "endMs": 1731369600000
+    },
+    {
+      "sym": "RAREUSDT",
+      "isMargin": true,
+      "startMs": 1741478400000,
+      "endMs": 1742817600000
+    },
+    {
+      "sym": "RAREUSDT",
+      "isMargin": true,
+      "startMs": 1743580800000,
+      "endMs": 1746619200000
+    },
+    {
+      "sym": "RAREUSDT",
+      "isMargin": true,
+      "startMs": 1750939200000,
+      "endMs": 1751889600000
+    },
+    {
+      "sym": "RAREUSDT",
+      "isMargin": true,
+      "startMs": 1794700800000,
+      "endMs": 1796284800000
+    },
+    {
+      "sym": "RAYUSDT",
+      "isMargin": true,
+      "startMs": 1629964800000,
+      "endMs": 1631894400000
+    },
+    {
+      "sym": "REDUSDT",
+      "isMargin": true,
+      "startMs": 1741708800000,
+      "endMs": 1743753600000
+    },
+    {
+      "sym": "REDUSDT",
+      "isMargin": true,
+      "startMs": 1756972800000,
+      "endMs": 1758384000000
+    },
+    {
+      "sym": "REDUSDT",
+      "isMargin": true,
+      "startMs": 1764806400000,
+      "endMs": 1765756800000
+    },
+    {
+      "sym": "REDUSDT",
+      "isMargin": true,
+      "startMs": 1772150400000,
+      "endMs": 1773100800000
+    },
+    {
+      "sym": "REDUSDT",
+      "isMargin": true,
+      "startMs": 1775433600000,
+      "endMs": 1777867200000
+    },
+    {
+      "sym": "REDUSDT",
+      "isMargin": true,
+      "startMs": 1786752000000,
+      "endMs": 1788076800000
+    },
+    {
+      "sym": "RESOLVUSDT",
+      "isMargin": true,
+      "startMs": 1749571200000,
+      "endMs": 1750521600000
+    },
+    {
+      "sym": "RESOLVUSDT",
+      "isMargin": true,
+      "startMs": 1750737600000,
+      "endMs": 1753084800000
+    },
+    {
+      "sym": "RESOLVUSDT",
+      "isMargin": true,
+      "startMs": 1753113600000,
+      "endMs": 1754064000000
+    },
+    {
+      "sym": "RESOLVUSDT",
+      "isMargin": true,
+      "startMs": 1762243200000,
+      "endMs": 1765627200000
+    },
+    {
+      "sym": "RESOLVUSDT",
+      "isMargin": true,
+      "startMs": 1765116000000,
+      "endMs": 1767304800000
+    },
+    {
+      "sym": "RESOLVUSDT",
+      "isMargin": true,
+      "startMs": 1768780800000,
+      "endMs": 1771689600000
+    },
+    {
+      "sym": "RESOLVUSDT",
+      "isMargin": true,
+      "startMs": 1773432000000,
+      "endMs": 1774382400000
+    },
+    {
+      "sym": "REUSDT",
+      "isMargin": true,
+      "startMs": 1781740800000,
+      "endMs": 1783713600000
+    },
+    {
+      "sym": "REZUSDT",
+      "isMargin": true,
+      "startMs": 1740369600000,
+      "endMs": 1742788800000
+    },
+    {
+      "sym": "REZUSDT",
+      "isMargin": true,
+      "startMs": 1743206400000,
+      "endMs": 1744704000000
+    },
+    {
+      "sym": "REZUSDT",
+      "isMargin": true,
+      "startMs": 1745870400000,
+      "endMs": 1746820800000
+    },
+    {
+      "sym": "RIFUSDT",
+      "isMargin": true,
+      "startMs": 1697860800000,
+      "endMs": 1699113600000
+    },
+    {
+      "sym": "RIFUSDT",
+      "isMargin": true,
+      "startMs": 1699286400000,
+      "endMs": 1700236800000
+    },
+    {
+      "sym": "RLCUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "RLCUSDT",
+      "isMargin": true,
+      "startMs": 1656518400000,
+      "endMs": 1657555200000
+    },
+    {
+      "sym": "RLCUSDT",
+      "isMargin": true,
+      "startMs": 1660089600000,
+      "endMs": 1661040000000
+    },
+    {
+      "sym": "RLCUSDT",
+      "isMargin": true,
+      "startMs": 1668902400000,
+      "endMs": 1669968000000
+    },
+    {
+      "sym": "RLCUSDT",
+      "isMargin": true,
+      "startMs": 1682726400000,
+      "endMs": 1683676800000
+    },
+    {
+      "sym": "RLCUSDT",
+      "isMargin": true,
+      "startMs": 1791223200000,
+      "endMs": 1792612800000
+    },
+    {
+      "sym": "ROBOUSDT",
+      "isMargin": true,
+      "startMs": 1772553600000,
+      "endMs": 1773504000000
+    },
+    {
+      "sym": "ROBOUSDT",
+      "isMargin": true,
+      "startMs": 1773590400000,
+      "endMs": 1775980800000
+    },
+    {
+      "sym": "RONINUSDT",
+      "isMargin": true,
+      "startMs": 1718596800000,
+      "endMs": 1719547200000
+    },
+    {
+      "sym": "RONINUSDT",
+      "isMargin": true,
+      "startMs": 1768622400000,
+      "endMs": 1770004800000
+    },
+    {
+      "sym": "RONINUSDT",
+      "isMargin": true,
+      "startMs": 1779062400000,
+      "endMs": 1780099200000
+    },
+    {
+      "sym": "ROSEUSDT",
+      "isMargin": true,
+      "startMs": 1641801600000,
+      "endMs": 1642838400000
+    },
+    {
+      "sym": "RPLUSDT",
+      "isMargin": true,
+      "startMs": 1739059200000,
+      "endMs": 1740009600000
+    },
+    {
+      "sym": "RSRUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "RSRUSDT",
+      "isMargin": true,
+      "startMs": 1655596800000,
+      "endMs": 1656547200000
+    },
+    {
+      "sym": "RSRUSDT",
+      "isMargin": true,
+      "startMs": 1664553600000,
+      "endMs": 1665504000000
+    },
+    {
+      "sym": "RSRUSDT",
+      "isMargin": true,
+      "startMs": 1791763200000,
+      "endMs": 1792915200000
+    },
+    {
+      "sym": "RUNEUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "RUNEUSDT",
+      "isMargin": true,
+      "startMs": 1630944000000,
+      "endMs": 1631894400000
+    },
+    {
+      "sym": "RUNEUSDT",
+      "isMargin": true,
+      "startMs": 1692057600000,
+      "endMs": 1693008000000
+    },
+    {
+      "sym": "RVNUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "RVNUSDT",
+      "isMargin": true,
+      "startMs": 1662249600000,
+      "endMs": 1663200000000
+    },
+    {
+      "sym": "RVNUSDT",
+      "isMargin": true,
+      "startMs": 1749081600000,
+      "endMs": 1750910400000
+    },
+    {
+      "sym": "SAGAUSDT",
+      "isMargin": true,
+      "startMs": 1776312000000,
+      "endMs": 1777262400000
+    },
+    {
+      "sym": "SAGAUSDT",
+      "isMargin": true,
+      "startMs": 1790409600000,
+      "endMs": 1791360000000
+    },
+    {
+      "sym": "SAHARAUSDT",
+      "isMargin": true,
+      "startMs": 1751072400000,
+      "endMs": 1752328800000
+    },
+    {
+      "sym": "SAHARAUSDT",
+      "isMargin": true,
+      "startMs": 1753257600000,
+      "endMs": 1754208000000
+    },
+    {
+      "sym": "SAHARAUSDT",
+      "isMargin": true,
+      "startMs": 1764475200000,
+      "endMs": 1765425600000
+    },
+    {
+      "sym": "SAHARAUSDT",
+      "isMargin": true,
+      "startMs": 1765944000000,
+      "endMs": 1766894400000
+    },
+    {
+      "sym": "SAHARAUSDT",
+      "isMargin": true,
+      "startMs": 1772150400000,
+      "endMs": 1775361600000
+    },
+    {
+      "sym": "SAHARAUSDT",
+      "isMargin": true,
+      "startMs": 1775145600000,
+      "endMs": 1776384000000
+    },
+    {
+      "sym": "SAHARAUSDT",
+      "isMargin": true,
+      "startMs": 1777118400000,
+      "endMs": 1778068800000
+    },
+    {
+      "sym": "SAHARAUSDT",
+      "isMargin": true,
+      "startMs": 1780920000000,
+      "endMs": 1782763200000
+    },
+    {
+      "sym": "SAHARAUSDT",
+      "isMargin": true,
+      "startMs": 1795478400000,
+      "endMs": 1796428800000
+    },
+    {
+      "sym": "SANDUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "SANDUSDT",
+      "isMargin": true,
+      "startMs": 1630944000000,
+      "endMs": 1631894400000
+    },
+    {
+      "sym": "SANDUSDT",
+      "isMargin": true,
+      "startMs": 1790870400000,
+      "endMs": 1791936000000
+    },
+    {
+      "sym": "SANDUSDT",
+      "isMargin": true,
+      "startMs": 1792166400000,
+      "endMs": 1793260800000
+    },
+    {
+      "sym": "SANTOSUSDT",
+      "isMargin": true,
+      "startMs": 1730664000000,
+      "endMs": 1731614400000
+    },
+    {
+      "sym": "SANTOSUSDT",
+      "isMargin": true,
+      "startMs": 1732536000000,
+      "endMs": 1733486400000
+    },
+    {
+      "sym": "SANTOSUSDT",
+      "isMargin": true,
+      "startMs": 1738008000000,
+      "endMs": 1738958400000
+    },
+    {
+      "sym": "SAPIENUSDT",
+      "isMargin": true,
+      "startMs": 1764734400000,
+      "endMs": 1765771200000
+    },
+    {
+      "sym": "SAPIENUSDT",
+      "isMargin": true,
+      "startMs": 1766361600000,
+      "endMs": 1767312000000
+    },
+    {
+      "sym": "SAPIENUSDT",
+      "isMargin": true,
+      "startMs": 1767355200000,
+      "endMs": 1768305600000
+    },
+    {
+      "sym": "SEIUSDT",
+      "isMargin": true,
+      "startMs": 1692259200000,
+      "endMs": 1693209600000
+    },
+    {
+      "sym": "SENTUSDT",
+      "isMargin": true,
+      "startMs": 1769587200000,
+      "endMs": 1772730000000
+    },
+    {
+      "sym": "SENTUSDT",
+      "isMargin": true,
+      "startMs": 1772769600000,
+      "endMs": 1773806400000
+    },
+    {
+      "sym": "SENTUSDT",
+      "isMargin": true,
+      "startMs": 1774771200000,
+      "endMs": 1775721600000
+    },
+    {
+      "sym": "SFPUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "SFPUSDT",
+      "isMargin": true,
+      "startMs": 1668297600000,
+      "endMs": 1669334400000
+    },
+    {
+      "sym": "SIGNUSDT",
+      "isMargin": true,
+      "startMs": 1745827200000,
+      "endMs": 1747393200000
+    },
+    {
+      "sym": "SIGNUSDT",
+      "isMargin": true,
+      "startMs": 1750863600000,
+      "endMs": 1751814000000
+    },
+    {
+      "sym": "SIGNUSDT",
+      "isMargin": true,
+      "startMs": 1762142400000,
+      "endMs": 1763265600000
+    },
+    {
+      "sym": "SIGNUSDT",
+      "isMargin": true,
+      "startMs": 1764633600000,
+      "endMs": 1765584000000
+    },
+    {
+      "sym": "SIGNUSDT",
+      "isMargin": true,
+      "startMs": 1770422400000,
+      "endMs": 1771459200000
+    },
+    {
+      "sym": "SIGNUSDT",
+      "isMargin": true,
+      "startMs": 1776254400000,
+      "endMs": 1777474800000
+    },
+    {
+      "sym": "SKLUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "SKLUSDT",
+      "isMargin": true,
+      "startMs": 1644508800000,
+      "endMs": 1645459200000
+    },
+    {
+      "sym": "SKLUSDT",
+      "isMargin": true,
+      "startMs": 1675987200000,
+      "endMs": 1676937600000
+    },
+    {
+      "sym": "SKLUSDT",
+      "isMargin": true,
+      "startMs": 1700438400000,
+      "endMs": 1701388800000
+    },
+    {
+      "sym": "SKLUSDT",
+      "isMargin": true,
+      "startMs": 1737820800000,
+      "endMs": 1738771200000
+    },
+    {
+      "sym": "SKLUSDT",
+      "isMargin": true,
+      "startMs": 1791417600000,
+      "endMs": 1792713600000
+    },
+    {
+      "sym": "SKYUSDT",
+      "isMargin": true,
+      "startMs": 1757520000000,
+      "endMs": 1758470400000
+    },
+    {
+      "sym": "SNXUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "SNXUSDT",
+      "isMargin": true,
+      "startMs": 1655625600000,
+      "endMs": 1656576000000
+    },
+    {
+      "sym": "SOLUSDT",
+      "isMargin": true,
+      "startMs": 1609718400000,
+      "endMs": 1610841600000
+    },
+    {
+      "sym": "SOLUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "SOLUSDT",
+      "isMargin": true,
+      "startMs": 1667865600000,
+      "endMs": 1670486400000
+    },
+    {
+      "sym": "SOLUSDT",
+      "isMargin": true,
+      "startMs": 1672675200000,
+      "endMs": 1673625600000
+    },
+    {
+      "sym": "SOLVUSDT",
+      "isMargin": true,
+      "startMs": 1775246400000,
+      "endMs": 1776513600000
+    },
+    {
+      "sym": "SOMIUSDT",
+      "isMargin": true,
+      "startMs": 1756929600000,
+      "endMs": 1758139200000
+    },
+    {
+      "sym": "SOMIUSDT",
+      "isMargin": true,
+      "startMs": 1759219200000,
+      "endMs": 1761004800000
+    },
+    {
+      "sym": "SOMIUSDT",
+      "isMargin": true,
+      "startMs": 1769227200000,
+      "endMs": 1770451200000
+    },
+    {
+      "sym": "SOMIUSDT",
+      "isMargin": true,
+      "startMs": 1770883200000,
+      "endMs": 1771833600000
+    },
+    {
+      "sym": "SOPHUSDT",
+      "isMargin": true,
+      "startMs": 1748390400000,
+      "endMs": 1751014800000
+    },
+    {
+      "sym": "SOPHUSDT",
+      "isMargin": true,
+      "startMs": 1751821200000,
+      "endMs": 1753146000000
+    },
+    {
+      "sym": "SOPHUSDT",
+      "isMargin": true,
+      "startMs": 1753200000000,
+      "endMs": 1754323200000
+    },
+    {
+      "sym": "SOPHUSDT",
+      "isMargin": true,
+      "startMs": 1766102400000,
+      "endMs": 1767139200000
+    },
+    {
+      "sym": "SOPHUSDT",
+      "isMargin": true,
+      "startMs": 1774742400000,
+      "endMs": 1775692800000
+    },
+    {
+      "sym": "SOPHUSDT",
+      "isMargin": true,
+      "startMs": 1781236800000,
+      "endMs": 1782187200000
+    },
+    {
+      "sym": "SOPHUSDT",
+      "isMargin": true,
+      "startMs": 1788782400000,
+      "endMs": 1789732800000
+    },
+    {
+      "sym": "SOPHUSDT",
+      "isMargin": true,
+      "startMs": 1793318400000,
+      "endMs": 1794268800000
+    },
+    {
+      "sym": "SOPHUSDT",
+      "isMargin": true,
+      "startMs": 1794585600000,
+      "endMs": 1795845600000
+    },
+    {
+      "sym": "SPELLUSDT",
+      "isMargin": true,
+      "startMs": 1670112000000,
+      "endMs": 1671062400000
+    },
+    {
+      "sym": "SPELLUSDT",
+      "isMargin": true,
+      "startMs": 1680134400000,
+      "endMs": 1681084800000
+    },
+    {
+      "sym": "SPELLUSDT",
+      "isMargin": true,
+      "startMs": 1694476800000,
+      "endMs": 1695427200000
+    },
+    {
+      "sym": "SPELLUSDT",
+      "isMargin": true,
+      "startMs": 1737043200000,
+      "endMs": 1739692800000
+    },
+    {
+      "sym": "SPELLUSDT",
+      "isMargin": true,
+      "startMs": 1739664000000,
+      "endMs": 1740614400000
+    },
+    {
+      "sym": "SPELLUSDT",
+      "isMargin": true,
+      "startMs": 1741996800000,
+      "endMs": 1742947200000
+    },
+    {
+      "sym": "SPELLUSDT",
+      "isMargin": true,
+      "startMs": 1744243200000,
+      "endMs": 1745193600000
+    },
+    {
+      "sym": "SPKUSDT",
+      "isMargin": true,
+      "startMs": 1750118400000,
+      "endMs": 1751068800000
+    },
+    {
+      "sym": "SPKUSDT",
+      "isMargin": true,
+      "startMs": 1753056000000,
+      "endMs": 1754712000000
+    },
+    {
+      "sym": "SPKUSDT",
+      "isMargin": true,
+      "startMs": 1756051200000,
+      "endMs": 1758182400000
+    },
+    {
+      "sym": "SPKUSDT",
+      "isMargin": true,
+      "startMs": 1758729600000,
+      "endMs": 1759680000000
+    },
+    {
+      "sym": "SPKUSDT",
+      "isMargin": true,
+      "startMs": 1776830400000,
+      "endMs": 1777867200000
+    },
+    {
+      "sym": "STEEMUSDT",
+      "isMargin": true,
+      "startMs": 1713873600000,
+      "endMs": 1715400000000
+    },
+    {
+      "sym": "STEEMUSDT",
+      "isMargin": true,
+      "startMs": 1731384000000,
+      "endMs": 1732334400000
+    },
+    {
+      "sym": "STEEMUSDT",
+      "isMargin": true,
+      "startMs": 1734825600000,
+      "endMs": 1737273600000
+    },
+    {
+      "sym": "STEEMUSDT",
+      "isMargin": true,
+      "startMs": 1737633600000,
+      "endMs": 1738584000000
+    },
+    {
+      "sym": "STEEMUSDT",
+      "isMargin": true,
+      "startMs": 1739073600000,
+      "endMs": 1740024000000
+    },
+    {
+      "sym": "STEEMUSDT",
+      "isMargin": true,
+      "startMs": 1744171200000,
+      "endMs": 1745452800000
+    },
+    {
+      "sym": "STEEMUSDT",
+      "isMargin": true,
+      "startMs": 1792886400000,
+      "endMs": 1793836800000
+    },
+    {
+      "sym": "STOUSDT",
+      "isMargin": true,
+      "startMs": 1768608000000,
+      "endMs": 1769644800000
+    },
+    {
+      "sym": "STOUSDT",
+      "isMargin": true,
+      "startMs": 1774987200000,
+      "endMs": 1776585600000
+    },
+    {
+      "sym": "STOUSDT",
+      "isMargin": true,
+      "startMs": 1776945600000,
+      "endMs": 1777896000000
+    },
+    {
+      "sym": "STRAXUSDT",
+      "isMargin": true,
+      "startMs": 1696996800000,
+      "endMs": 1699675200000
+    },
+    {
+      "sym": "STRAXUSDT",
+      "isMargin": true,
+      "startMs": 1704240000000,
+      "endMs": 1705190400000
+    },
+    {
+      "sym": "STRAXUSDT",
+      "isMargin": true,
+      "startMs": 1706068800000,
+      "endMs": 1707019200000
+    },
+    {
+      "sym": "SUNUSDT",
+      "isMargin": true,
+      "startMs": 1724356800000,
+      "endMs": 1725307200000
+    },
+    {
+      "sym": "SUPERUSDT",
+      "isMargin": true,
+      "startMs": 1701057600000,
+      "endMs": 1702555200000
+    },
+    {
+      "sym": "SUPERUSDT",
+      "isMargin": true,
+      "startMs": 1759104000000,
+      "endMs": 1761501600000
+    },
+    {
+      "sym": "SUPERUSDT",
+      "isMargin": true,
+      "startMs": 1763697600000,
+      "endMs": 1766304000000
+    },
+    {
+      "sym": "SUPERUSDT",
+      "isMargin": true,
+      "startMs": 1766275200000,
+      "endMs": 1767225600000
+    },
+    {
+      "sym": "SUPERUSDT",
+      "isMargin": true,
+      "startMs": 1774483200000,
+      "endMs": 1776484800000
+    },
+    {
+      "sym": "SUPERUSDT",
+      "isMargin": true,
+      "startMs": 1779580800000,
+      "endMs": 1780531200000
+    },
+    {
+      "sym": "SUPERUSDT",
+      "isMargin": true,
+      "startMs": 1787558400000,
+      "endMs": 1788508800000
+    },
+    {
+      "sym": "SXTUSDT",
+      "isMargin": true,
+      "startMs": 1783728000000,
+      "endMs": 1784880000000
+    },
+    {
+      "sym": "SYNUSDT",
+      "isMargin": true,
+      "startMs": 1723795200000,
+      "endMs": 1724832000000
+    },
+    {
+      "sym": "SYNUSDT",
+      "isMargin": true,
+      "startMs": 1735531200000,
+      "endMs": 1736481600000
+    },
+    {
+      "sym": "SYNUSDT",
+      "isMargin": true,
+      "startMs": 1739246400000,
+      "endMs": 1740196800000
+    },
+    {
+      "sym": "SYNUSDT",
+      "isMargin": true,
+      "startMs": 1745380800000,
+      "endMs": 1746331200000
+    },
+    {
+      "sym": "SYNUSDT",
+      "isMargin": true,
+      "startMs": 1769587200000,
+      "endMs": 1771142400000
+    },
+    {
+      "sym": "SYNUSDT",
+      "isMargin": true,
+      "startMs": 1781481600000,
+      "endMs": 1783454400000
+    },
+    {
+      "sym": "SYNUSDT",
+      "isMargin": true,
+      "startMs": 1785499200000,
+      "endMs": 1786593600000
+    },
+    {
+      "sym": "SYRUPUSDT",
+      "isMargin": true,
+      "startMs": 1753329600000,
+      "endMs": 1754280000000
+    },
+    {
+      "sym": "TAOUSDT",
+      "isMargin": true,
+      "startMs": 1771142400000,
+      "endMs": 1772092800000
+    },
+    {
+      "sym": "TAOUSDT",
+      "isMargin": true,
+      "startMs": 1773504000000,
+      "endMs": 1774454400000
+    },
+    {
+      "sym": "THETAUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "TLMUSDT",
+      "isMargin": true,
+      "startMs": 1723968000000,
+      "endMs": 1724918400000
+    },
+    {
+      "sym": "TNSRUSDT",
+      "isMargin": true,
+      "startMs": 1763424000000,
+      "endMs": 1766743200000
+    },
+    {
+      "sym": "TNSRUSDT",
+      "isMargin": true,
+      "startMs": 1766073600000,
+      "endMs": 1767607200000
+    },
+    {
+      "sym": "TNSRUSDT",
+      "isMargin": true,
+      "startMs": 1770768000000,
+      "endMs": 1771848000000
+    },
+    {
+      "sym": "TNSRUSDT",
+      "isMargin": true,
+      "startMs": 1782000000000,
+      "endMs": 1783267200000
+    },
+    {
+      "sym": "TOWNSUSDT",
+      "isMargin": true,
+      "startMs": 1754409600000,
+      "endMs": 1755360000000
+    },
+    {
+      "sym": "TRBUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "TRBUSDT",
+      "isMargin": true,
+      "startMs": 1661932800000,
+      "endMs": 1663056000000
+    },
+    {
+      "sym": "TRBUSDT",
+      "isMargin": true,
+      "startMs": 1693555200000,
+      "endMs": 1697011200000
+    },
+    {
+      "sym": "TRBUSDT",
+      "isMargin": true,
+      "startMs": 1697961600000,
+      "endMs": 1700409600000
+    },
+    {
+      "sym": "TRBUSDT",
+      "isMargin": true,
+      "startMs": 1703721600000,
+      "endMs": 1704931200000
+    },
+    {
+      "sym": "TREEUSDT",
+      "isMargin": true,
+      "startMs": 1754553600000,
+      "endMs": 1755504000000
+    },
+    {
+      "sym": "TREEUSDT",
+      "isMargin": true,
+      "startMs": 1756281600000,
+      "endMs": 1757808000000
+    },
+    {
+      "sym": "TREEUSDT",
+      "isMargin": true,
+      "startMs": 1760068800000,
+      "endMs": 1761019200000
+    },
+    {
+      "sym": "TREEUSDT",
+      "isMargin": true,
+      "startMs": 1762747200000,
+      "endMs": 1764648000000
+    },
+    {
+      "sym": "TREEUSDT",
+      "isMargin": true,
+      "startMs": 1792843200000,
+      "endMs": 1793952000000
+    },
+    {
+      "sym": "TRUMPUSDT",
+      "isMargin": true,
+      "startMs": 1760054400000,
+      "endMs": 1761004800000
+    },
+    {
+      "sym": "TRUMPUSDT",
+      "isMargin": true,
+      "startMs": 1773316800000,
+      "endMs": 1774267200000
+    },
+    {
+      "sym": "TURBOUSDT",
+      "isMargin": true,
+      "startMs": 1745308800000,
+      "endMs": 1746259200000
+    },
+    {
+      "sym": "TURTLEUSDT",
+      "isMargin": true,
+      "startMs": 1761163200000,
+      "endMs": 1762113600000
+    },
+    {
+      "sym": "TUSDT",
+      "isMargin": true,
+      "startMs": 1677686400000,
+      "endMs": 1678636800000
+    },
+    {
+      "sym": "TUSDT",
+      "isMargin": true,
+      "startMs": 1697040000000,
+      "endMs": 1697990400000
+    },
+    {
+      "sym": "TUSDT",
+      "isMargin": true,
+      "startMs": 1714204800000,
+      "endMs": 1715155200000
+    },
+    {
+      "sym": "TUSDT",
+      "isMargin": true,
+      "startMs": 1723305600000,
+      "endMs": 1724572800000
+    },
+    {
+      "sym": "TUSDT",
+      "isMargin": true,
+      "startMs": 1731974400000,
+      "endMs": 1733011200000
+    },
+    {
+      "sym": "TUSDT",
+      "isMargin": true,
+      "startMs": 1742256000000,
+      "endMs": 1743206400000
+    },
+    {
+      "sym": "TUSDT",
+      "isMargin": true,
+      "startMs": 1744934400000,
+      "endMs": 1746417600000
+    },
+    {
+      "sym": "TUSDT",
+      "isMargin": true,
+      "startMs": 1749945600000,
+      "endMs": 1751299200000
+    },
+    {
+      "sym": "TUSDT",
+      "isMargin": true,
+      "startMs": 1767758400000,
+      "endMs": 1768708800000
+    },
+    {
+      "sym": "TUSDT",
+      "isMargin": true,
+      "startMs": 1783728000000,
+      "endMs": 1785452400000
+    },
+    {
+      "sym": "TUSDT",
+      "isMargin": true,
+      "startMs": 1788307200000,
+      "endMs": 1790380800000
+    },
+    {
+      "sym": "TUSDT",
+      "isMargin": true,
+      "startMs": 1792886400000,
+      "endMs": 1794009600000
+    },
+    {
+      "sym": "TUTUSDT",
+      "isMargin": true,
+      "startMs": 1743019200000,
+      "endMs": 1744113600000
+    },
+    {
+      "sym": "TUTUSDT",
+      "isMargin": true,
+      "startMs": 1787918400000,
+      "endMs": 1789862400000
+    },
+    {
+      "sym": "UMAUSDT",
+      "isMargin": true,
+      "startMs": 1690444800000,
+      "endMs": 1691395200000
+    },
+    {
+      "sym": "UMAUSDT",
+      "isMargin": true,
+      "startMs": 1705536000000,
+      "endMs": 1707091200000
+    },
+    {
+      "sym": "UMAUSDT",
+      "isMargin": true,
+      "startMs": 1715126400000,
+      "endMs": 1716076800000
+    },
+    {
+      "sym": "UMAUSDT",
+      "isMargin": true,
+      "startMs": 1741564800000,
+      "endMs": 1743134400000
+    },
+    {
+      "sym": "UMAUSDT",
+      "isMargin": true,
+      "startMs": 1749297600000,
+      "endMs": 1750334400000
+    },
+    {
+      "sym": "UMAUSDT",
+      "isMargin": true,
+      "startMs": 1791187200000,
+      "endMs": 1792137600000
+    },
+    {
+      "sym": "UNIUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "USUALUSDT",
+      "isMargin": true,
+      "startMs": 1737172800000,
+      "endMs": 1738123200000
+    },
+    {
+      "sym": "USUALUSDT",
+      "isMargin": true,
+      "startMs": 1738137600000,
+      "endMs": 1739707200000
+    },
+    {
+      "sym": "USUALUSDT",
+      "isMargin": true,
+      "startMs": 1743652800000,
+      "endMs": 1746043200000
+    },
+    {
+      "sym": "VANAUSDT",
+      "isMargin": true,
+      "startMs": 1734307200000,
+      "endMs": 1735257600000
+    },
+    {
+      "sym": "VANAUSDT",
+      "isMargin": true,
+      "startMs": 1736222400000,
+      "endMs": 1738857600000
+    },
+    {
+      "sym": "VANAUSDT",
+      "isMargin": true,
+      "startMs": 1738972800000,
+      "endMs": 1739923200000
+    },
+    {
+      "sym": "VANAUSDT",
+      "isMargin": true,
+      "startMs": 1740326400000,
+      "endMs": 1741276800000
+    },
+    {
+      "sym": "VANAUSDT",
+      "isMargin": true,
+      "startMs": 1742054400000,
+      "endMs": 1743566400000
+    },
+    {
+      "sym": "VANAUSDT",
+      "isMargin": true,
+      "startMs": 1770595200000,
+      "endMs": 1772496000000
+    },
+    {
+      "sym": "VANAUSDT",
+      "isMargin": true,
+      "startMs": 1784001600000,
+      "endMs": 1784952000000
+    },
+    {
+      "sym": "VETUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "VTHOUSDT",
+      "isMargin": true,
+      "startMs": 1737504000000,
+      "endMs": 1739361600000
+    },
+    {
+      "sym": "VTHOUSDT",
+      "isMargin": true,
+      "startMs": 1744588800000,
+      "endMs": 1745625600000
+    },
+    {
+      "sym": "VTHOUSDT",
+      "isMargin": true,
+      "startMs": 1766275200000,
+      "endMs": 1767225600000
+    },
+    {
+      "sym": "VTHOUSDT",
+      "isMargin": true,
+      "startMs": 1771718400000,
+      "endMs": 1772668800000
+    },
+    {
+      "sym": "VTHOUSDT",
+      "isMargin": true,
+      "startMs": 1780099200000,
+      "endMs": 1781049600000
+    },
+    {
+      "sym": "VTHOUSDT",
+      "isMargin": true,
+      "startMs": 1788998400000,
+      "endMs": 1790380800000
+    },
+    {
+      "sym": "WALUSDT",
+      "isMargin": true,
+      "startMs": 1743033600000,
+      "endMs": 1744156800000
+    },
+    {
+      "sym": "WALUSDT",
+      "isMargin": true,
+      "startMs": 1748476800000,
+      "endMs": 1749427200000
+    },
+    {
+      "sym": "WALUSDT",
+      "isMargin": true,
+      "startMs": 1760054400000,
+      "endMs": 1761004800000
+    },
+    {
+      "sym": "WALUSDT",
+      "isMargin": true,
+      "startMs": 1761148800000,
+      "endMs": 1762099200000
+    },
+    {
+      "sym": "WALUSDT",
+      "isMargin": true,
+      "startMs": 1762502400000,
+      "endMs": 1763452800000
+    },
+    {
+      "sym": "WALUSDT",
+      "isMargin": true,
+      "startMs": 1786752000000,
+      "endMs": 1787702400000
+    },
+    {
+      "sym": "WALUSDT",
+      "isMargin": true,
+      "startMs": 1791604800000,
+      "endMs": 1792900800000
+    },
+    {
+      "sym": "WAXPUSDT",
+      "isMargin": true,
+      "startMs": 1697601600000,
+      "endMs": 1699243200000
+    },
+    {
+      "sym": "WAXPUSDT",
+      "isMargin": true,
+      "startMs": 1732564800000,
+      "endMs": 1733515200000
+    },
+    {
+      "sym": "WAXPUSDT",
+      "isMargin": true,
+      "startMs": 1736568000000,
+      "endMs": 1737518400000
+    },
+    {
+      "sym": "WAXPUSDT",
+      "isMargin": true,
+      "startMs": 1744948800000,
+      "endMs": 1745899200000
+    },
+    {
+      "sym": "WCTUSDT",
+      "isMargin": true,
+      "startMs": 1744704000000,
+      "endMs": 1745827200000
+    },
+    {
+      "sym": "WCTUSDT",
+      "isMargin": true,
+      "startMs": 1748606400000,
+      "endMs": 1750651200000
+    },
+    {
+      "sym": "WCTUSDT",
+      "isMargin": true,
+      "startMs": 1763251200000,
+      "endMs": 1764374400000
+    },
+    {
+      "sym": "WCTUSDT",
+      "isMargin": true,
+      "startMs": 1766016000000,
+      "endMs": 1766966400000
+    },
+    {
+      "sym": "WCTUSDT",
+      "isMargin": true,
+      "startMs": 1770494400000,
+      "endMs": 1771444800000
+    },
+    {
+      "sym": "WCTUSDT",
+      "isMargin": true,
+      "startMs": 1795824000000,
+      "endMs": 1796774400000
+    },
+    {
+      "sym": "WIFUSDT",
+      "isMargin": true,
+      "startMs": 1760054400000,
+      "endMs": 1761004800000
+    },
+    {
+      "sym": "WIFUSDT",
+      "isMargin": true,
+      "startMs": 1777968000000,
+      "endMs": 1778918400000
+    },
+    {
+      "sym": "WLFIUSDT",
+      "isMargin": true,
+      "startMs": 1795766400000,
+      "endMs": 1796716800000
+    },
+    {
+      "sym": "WUSDT",
+      "isMargin": true,
+      "startMs": 1742630400000,
+      "endMs": 1743580800000
+    },
+    {
+      "sym": "XAIUSDT",
+      "isMargin": true,
+      "startMs": 1717488000000,
+      "endMs": 1718438400000
+    },
+    {
+      "sym": "XAIUSDT",
+      "isMargin": true,
+      "startMs": 1720195200000,
+      "endMs": 1721145600000
+    },
+    {
+      "sym": "XAIUSDT",
+      "isMargin": true,
+      "startMs": 1745136000000,
+      "endMs": 1746086400000
+    },
+    {
+      "sym": "XAIUSDT",
+      "isMargin": true,
+      "startMs": 1763596800000,
+      "endMs": 1764547200000
+    },
+    {
+      "sym": "XAIUSDT",
+      "isMargin": true,
+      "startMs": 1768521600000,
+      "endMs": 1769472000000
+    },
+    {
+      "sym": "XAIUSDT",
+      "isMargin": true,
+      "startMs": 1773100800000,
+      "endMs": 1774915200000
+    },
+    {
+      "sym": "YBUSDT",
+      "isMargin": true,
+      "startMs": 1795046400000,
+      "endMs": 1796112000000
+    },
+    {
+      "sym": "YGGUSDT",
+      "isMargin": true,
+      "startMs": 1691251200000,
+      "endMs": 1692288000000
+    },
+    {
+      "sym": "ZECUSDT",
+      "isMargin": true,
+      "startMs": 1743926400000,
+      "endMs": 1745395200000
+    },
+    {
+      "sym": "ZENUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "ZILUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "ZILUSDT",
+      "isMargin": true,
+      "startMs": 1648252800000,
+      "endMs": 1649203200000
+    },
+    {
+      "sym": "ZILUSDT",
+      "isMargin": true,
+      "startMs": 1769990400000,
+      "endMs": 1771574400000
+    },
+    {
+      "sym": "ZILUSDT",
+      "isMargin": true,
+      "startMs": 1771617600000,
+      "endMs": 1772568000000
+    },
+    {
+      "sym": "ZILUSDT",
+      "isMargin": true,
+      "startMs": 1785196800000,
+      "endMs": 1786233600000
+    },
+    {
+      "sym": "ZKCUSDT",
+      "isMargin": true,
+      "startMs": 1759204800000,
+      "endMs": 1760284800000
+    },
+    {
+      "sym": "ZKCUSDT",
+      "isMargin": true,
+      "startMs": 1760572800000,
+      "endMs": 1761667200000
+    },
+    {
+      "sym": "ZKCUSDT",
+      "isMargin": true,
+      "startMs": 1766577600000,
+      "endMs": 1767528000000
+    },
+    {
+      "sym": "ZKCUSDT",
+      "isMargin": true,
+      "startMs": 1769299200000,
+      "endMs": 1770883200000
+    },
+    {
+      "sym": "ZKCUSDT",
+      "isMargin": true,
+      "startMs": 1781395200000,
+      "endMs": 1782432000000
+    },
+    {
+      "sym": "ZKCUSDT",
+      "isMargin": true,
+      "startMs": 1784764800000,
+      "endMs": 1785715200000
+    },
+    {
+      "sym": "ZKCUSDT",
+      "isMargin": true,
+      "startMs": 1788048000000,
+      "endMs": 1789088400000
+    },
+    {
+      "sym": "ZKCUSDT",
+      "isMargin": true,
+      "startMs": 1794960000000,
+      "endMs": 1795996800000
+    },
+    {
+      "sym": "ZKPUSDT",
+      "isMargin": true,
+      "startMs": 1766649600000,
+      "endMs": 1769788800000
+    },
+    {
+      "sym": "ZKPUSDT",
+      "isMargin": true,
+      "startMs": 1769832000000,
+      "endMs": 1772020800000
+    },
+    {
+      "sym": "ZKPUSDT",
+      "isMargin": true,
+      "startMs": 1783036800000,
+      "endMs": 1783987200000
+    },
+    {
+      "sym": "ZKPUSDT",
+      "isMargin": true,
+      "startMs": 1788004800000,
+      "endMs": 1788955200000
+    },
+    {
+      "sym": "ZKPUSDT",
+      "isMargin": true,
+      "startMs": 1794960000000,
+      "endMs": 1795910400000
+    },
+    {
+      "sym": "ZROUSDT",
+      "isMargin": true,
+      "startMs": 1741939200000,
+      "endMs": 1742976000000
+    },
+    {
+      "sym": "ZRXUSDT",
+      "isMargin": true,
+      "startMs": 1621353600000,
+      "endMs": 1622304000000
+    },
+    {
+      "sym": "ZRXUSDT",
+      "isMargin": true,
+      "startMs": 1680249600000,
+      "endMs": 1681200000000
+    },
+    {
+      "sym": "ZRXUSDT",
+      "isMargin": true,
+      "startMs": 1696723200000,
+      "endMs": 1697673600000
+    }
+  ],
+  "posEvents": 533,
+  "posCoins": 97,
+  "posByYr": {
+    "2021": 487,
+    "2022": 1,
+    "2024": 19,
+    "2025": 25,
+    "2026": 1
+  },
+  "posWindows": [
+    {
+      "sym": "1INCHUSDT",
+      "isMargin": true,
+      "startMs": 1610150400000,
+      "endMs": 1611100800000
+    },
+    {
+      "sym": "1INCHUSDT",
+      "isMargin": true,
+      "startMs": 1612224000000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "1INCHUSDT",
+      "isMargin": true,
+      "startMs": 1617580800000,
+      "endMs": 1618531200000
+    },
+    {
+      "sym": "AAVEUSDT",
+      "isMargin": true,
+      "startMs": 1609862400000,
+      "endMs": 1611129600000
+    },
+    {
+      "sym": "AAVEUSDT",
+      "isMargin": true,
+      "startMs": 1612339200000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "AAVEUSDT",
+      "isMargin": true,
+      "startMs": 1618128000000,
+      "endMs": 1619193600000
+    },
+    {
+      "sym": "ADAUSDT",
+      "isMargin": true,
+      "startMs": 1613664000000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "ADAUSDT",
+      "isMargin": true,
+      "startMs": 1618300800000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "AEROUSDT",
+      "isMargin": true,
+      "startMs": 1733428800000,
+      "endMs": 1734379200000
+    },
+    {
+      "sym": "AIXBTUSDT",
+      "isMargin": true,
+      "startMs": 1734652800000,
+      "endMs": 1735603200000
+    },
+    {
+      "sym": "ALGOUSDT",
+      "isMargin": true,
+      "startMs": 1613664000000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "ALGOUSDT",
+      "isMargin": true,
+      "startMs": 1618300800000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "ALICEUSDT",
+      "isMargin": true,
+      "startMs": 1617379200000,
+      "endMs": 1619193600000
+    },
+    {
+      "sym": "ANKRUSDT",
+      "isMargin": true,
+      "startMs": 1612425600000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "API3USDT",
+      "isMargin": true,
+      "startMs": 1757649600000,
+      "endMs": 1758600000000
+    },
+    {
+      "sym": "ASTERUSDT",
+      "isMargin": true,
+      "startMs": 1758268800000,
+      "endMs": 1759219200000
+    },
+    {
+      "sym": "ATOMUSDT",
+      "isMargin": true,
+      "startMs": 1609660800000,
+      "endMs": 1611129600000
+    },
+    {
+      "sym": "ATOMUSDT",
+      "isMargin": true,
+      "startMs": 1612310400000,
+      "endMs": 1613376000000
+    },
+    {
+      "sym": "ATOMUSDT",
+      "isMargin": true,
+      "startMs": 1617609600000,
+      "endMs": 1619395200000
+    },
+    {
+      "sym": "AVAXUSDT",
+      "isMargin": true,
+      "startMs": 1609660800000,
+      "endMs": 1610611200000
+    },
+    {
+      "sym": "AVAXUSDT",
+      "isMargin": true,
+      "startMs": 1613059200000,
+      "endMs": 1614672000000
+    },
+    {
+      "sym": "AVAXUSDT",
+      "isMargin": true,
+      "startMs": 1617379200000,
+      "endMs": 1619395200000
+    },
+    {
+      "sym": "AVNTUSDT",
+      "isMargin": true,
+      "startMs": 1757419200000,
+      "endMs": 1758369600000
+    },
+    {
+      "sym": "AXSUSDT",
+      "isMargin": true,
+      "startMs": 1609948800000,
+      "endMs": 1610899200000
+    },
+    {
+      "sym": "AXSUSDT",
+      "isMargin": true,
+      "startMs": 1612742400000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "BANANAS31USDT",
+      "isMargin": true,
+      "startMs": 1743019200000,
+      "endMs": 1743969600000
+    },
+    {
+      "sym": "BANANAS31USDT",
+      "isMargin": true,
+      "startMs": 1752120000000,
+      "endMs": 1753070400000
+    },
+    {
+      "sym": "BANDUSDT",
+      "isMargin": true,
+      "startMs": 1609660800000,
+      "endMs": 1611100800000
+    },
+    {
+      "sym": "BANDUSDT",
+      "isMargin": true,
+      "startMs": 1612310400000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "BANDUSDT",
+      "isMargin": true,
+      "startMs": 1617609600000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "BANKUSDT",
+      "isMargin": true,
+      "startMs": 1760054400000,
+      "endMs": 1761004800000
+    },
+    {
+      "sym": "BATUSDT",
+      "isMargin": true,
+      "startMs": 1612828800000,
+      "endMs": 1614672000000
+    },
+    {
+      "sym": "BCHUSDT",
+      "isMargin": true,
+      "startMs": 1612857600000,
+      "endMs": 1614614400000
+    },
+    {
+      "sym": "BELUSDT",
+      "isMargin": true,
+      "startMs": 1612310400000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "BELUSDT",
+      "isMargin": true,
+      "startMs": 1617350400000,
+      "endMs": 1619193600000
+    },
+    {
+      "sym": "BNBUSDT",
+      "isMargin": true,
+      "startMs": 1609660800000,
+      "endMs": 1610611200000
+    },
+    {
+      "sym": "BNBUSDT",
+      "isMargin": true,
+      "startMs": 1612713600000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "BROCCOLI714USDT",
+      "isMargin": true,
+      "startMs": 1767283200000,
+      "endMs": 1768233600000
+    },
+    {
+      "sym": "CELRUSDT",
+      "isMargin": true,
+      "startMs": 1618300800000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "CHRUSDT",
+      "isMargin": true,
+      "startMs": 1617350400000,
+      "endMs": 1619222400000
+    },
+    {
+      "sym": "CHZUSDT",
+      "isMargin": true,
+      "startMs": 1612828800000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "CHZUSDT",
+      "isMargin": true,
+      "startMs": 1617350400000,
+      "endMs": 1619481600000
+    },
+    {
+      "sym": "COTIUSDT",
+      "isMargin": true,
+      "startMs": 1617264000000,
+      "endMs": 1619193600000
+    },
+    {
+      "sym": "CRVUSDT",
+      "isMargin": true,
+      "startMs": 1610150400000,
+      "endMs": 1611100800000
+    },
+    {
+      "sym": "CRVUSDT",
+      "isMargin": true,
+      "startMs": 1612857600000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "CRVUSDT",
+      "isMargin": true,
+      "startMs": 1618243200000,
+      "endMs": 1619395200000
+    },
+    {
+      "sym": "CRVUSDT",
+      "isMargin": true,
+      "startMs": 1632009600000,
+      "endMs": 1632960000000
+    },
+    {
+      "sym": "CTKUSDT",
+      "isMargin": true,
+      "startMs": 1612742400000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "CTKUSDT",
+      "isMargin": true,
+      "startMs": 1617350400000,
+      "endMs": 1619395200000
+    },
+    {
+      "sym": "CVCUSDT",
+      "isMargin": true,
+      "startMs": 1610150400000,
+      "endMs": 1611100800000
+    },
+    {
+      "sym": "CVCUSDT",
+      "isMargin": true,
+      "startMs": 1612454400000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "CVCUSDT",
+      "isMargin": true,
+      "startMs": 1617350400000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "DASHUSDT",
+      "isMargin": true,
+      "startMs": 1613577600000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "DODOUSDT",
+      "isMargin": true,
+      "startMs": 1613692800000,
+      "endMs": 1614643200000
+    },
+    {
+      "sym": "DODOUSDT",
+      "isMargin": true,
+      "startMs": 1618300800000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "DOGEUSDT",
+      "isMargin": true,
+      "startMs": 1612339200000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "DOLOUSDT",
+      "isMargin": true,
+      "startMs": 1748361600000,
+      "endMs": 1749312000000
+    },
+    {
+      "sym": "DOTUSDT",
+      "isMargin": true,
+      "startMs": 1609660800000,
+      "endMs": 1610611200000
+    },
+    {
+      "sym": "DOTUSDT",
+      "isMargin": true,
+      "startMs": 1612713600000,
+      "endMs": 1614038400000
+    },
+    {
+      "sym": "DOTUSDT",
+      "isMargin": true,
+      "startMs": 1618243200000,
+      "endMs": 1619193600000
+    },
+    {
+      "sym": "EGLDUSDT",
+      "isMargin": true,
+      "startMs": 1609603200000,
+      "endMs": 1611100800000
+    },
+    {
+      "sym": "EGLDUSDT",
+      "isMargin": true,
+      "startMs": 1612310400000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "EGLDUSDT",
+      "isMargin": true,
+      "startMs": 1618243200000,
+      "endMs": 1619395200000
+    },
+    {
+      "sym": "ENJUSDT",
+      "isMargin": true,
+      "startMs": 1610150400000,
+      "endMs": 1611100800000
+    },
+    {
+      "sym": "ENJUSDT",
+      "isMargin": true,
+      "startMs": 1612425600000,
+      "endMs": 1614672000000
+    },
+    {
+      "sym": "ENJUSDT",
+      "isMargin": true,
+      "startMs": 1618128000000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "ETCUSDT",
+      "isMargin": true,
+      "startMs": 1610150400000,
+      "endMs": 1611100800000
+    },
+    {
+      "sym": "ETCUSDT",
+      "isMargin": true,
+      "startMs": 1613088000000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "ETHUSDT",
+      "isMargin": true,
+      "startMs": 1609660800000,
+      "endMs": 1611100800000
+    },
+    {
+      "sym": "FILUSDT",
+      "isMargin": true,
+      "startMs": 1610179200000,
+      "endMs": 1611129600000
+    },
+    {
+      "sym": "FILUSDT",
+      "isMargin": true,
+      "startMs": 1612828800000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "FORMUSDT",
+      "isMargin": true,
+      "startMs": 1759809600000,
+      "endMs": 1760760000000
+    },
+    {
+      "sym": "FUSDT",
+      "isMargin": true,
+      "startMs": 1757721600000,
+      "endMs": 1758672000000
+    },
+    {
+      "sym": "GIGGLEUSDT",
+      "isMargin": true,
+      "startMs": 1759968000000,
+      "endMs": 1761566400000
+    },
+    {
+      "sym": "GRTUSDT",
+      "isMargin": true,
+      "startMs": 1609660800000,
+      "endMs": 1611129600000
+    },
+    {
+      "sym": "GRTUSDT",
+      "isMargin": true,
+      "startMs": 1612281600000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "GRTUSDT",
+      "isMargin": true,
+      "startMs": 1618272000000,
+      "endMs": 1619395200000
+    },
+    {
+      "sym": "HBARUSDT",
+      "isMargin": true,
+      "startMs": 1617264000000,
+      "endMs": 1619366400000
+    },
+    {
+      "sym": "HEMIUSDT",
+      "isMargin": true,
+      "startMs": 1756468800000,
+      "endMs": 1757419200000
+    },
+    {
+      "sym": "HEMIUSDT",
+      "isMargin": true,
+      "startMs": 1758067200000,
+      "endMs": 1759348800000
+    },
+    {
+      "sym": "HOTUSDT",
+      "isMargin": false,
+      "startMs": 1617379200000,
+      "endMs": 1619395200000
+    },
+    {
+      "sym": "HYPEUSDT",
+      "isMargin": true,
+      "startMs": 1760054400000,
+      "endMs": 1761004800000
+    },
+    {
+      "sym": "IOSTUSDT",
+      "isMargin": true,
+      "startMs": 1612425600000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "IOTAUSDT",
+      "isMargin": true,
+      "startMs": 1609660800000,
+      "endMs": 1611100800000
+    },
+    {
+      "sym": "IOTAUSDT",
+      "isMargin": true,
+      "startMs": 1612454400000,
+      "endMs": 1614643200000
+    },
+    {
+      "sym": "IOTAUSDT",
+      "isMargin": true,
+      "startMs": 1618300800000,
+      "endMs": 1620201600000
+    },
+    {
+      "sym": "IOTAUSDT",
+      "isMargin": true,
+      "startMs": 1632816000000,
+      "endMs": 1633766400000
+    },
+    {
+      "sym": "KAVAUSDT",
+      "isMargin": true,
+      "startMs": 1609862400000,
+      "endMs": 1610899200000
+    },
+    {
+      "sym": "KAVAUSDT",
+      "isMargin": true,
+      "startMs": 1612425600000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "KAVAUSDT",
+      "isMargin": true,
+      "startMs": 1618300800000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "KNCUSDT",
+      "isMargin": true,
+      "startMs": 1612713600000,
+      "endMs": 1614672000000
+    },
+    {
+      "sym": "KNCUSDT",
+      "isMargin": true,
+      "startMs": 1618300800000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "KSMUSDT",
+      "isMargin": true,
+      "startMs": 1609632000000,
+      "endMs": 1610870400000
+    },
+    {
+      "sym": "KSMUSDT",
+      "isMargin": true,
+      "startMs": 1612310400000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "KSMUSDT",
+      "isMargin": true,
+      "startMs": 1618300800000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "LINKUSDT",
+      "isMargin": true,
+      "startMs": 1609660800000,
+      "endMs": 1610611200000
+    },
+    {
+      "sym": "LINKUSDT",
+      "isMargin": true,
+      "startMs": 1612828800000,
+      "endMs": 1614614400000
+    },
+    {
+      "sym": "LINKUSDT",
+      "isMargin": true,
+      "startMs": 1618300800000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "LSKUSDT",
+      "isMargin": true,
+      "startMs": 1709553600000,
+      "endMs": 1710504000000
+    },
+    {
+      "sym": "LTCUSDT",
+      "isMargin": true,
+      "startMs": 1613088000000,
+      "endMs": 1614038400000
+    },
+    {
+      "sym": "LTCUSDT",
+      "isMargin": true,
+      "startMs": 1618300800000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "LUNAUSDT",
+      "isMargin": true,
+      "startMs": 1612252800000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "LUNAUSDT",
+      "isMargin": true,
+      "startMs": 1618300800000,
+      "endMs": 1619395200000
+    },
+    {
+      "sym": "MANAUSDT",
+      "isMargin": true,
+      "startMs": 1617264000000,
+      "endMs": 1618214400000
+    },
+    {
+      "sym": "MANAUSDT",
+      "isMargin": true,
+      "startMs": 1618300800000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "MMTUSDT",
+      "isMargin": true,
+      "startMs": 1762214400000,
+      "endMs": 1763164800000
+    },
+    {
+      "sym": "MONUSDT",
+      "isMargin": true,
+      "startMs": 1763928000000,
+      "endMs": 1764878400000
+    },
+    {
+      "sym": "MTLUSDT",
+      "isMargin": true,
+      "startMs": 1617264000000,
+      "endMs": 1619481600000
+    },
+    {
+      "sym": "NEARUSDT",
+      "isMargin": true,
+      "startMs": 1612857600000,
+      "endMs": 1614153600000
+    },
+    {
+      "sym": "NEARUSDT",
+      "isMargin": true,
+      "startMs": 1618300800000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "NEOUSDT",
+      "isMargin": true,
+      "startMs": 1612771200000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "OGNUSDT",
+      "isMargin": true,
+      "startMs": 1617350400000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "ONDOUSDT",
+      "isMargin": true,
+      "startMs": 1705809600000,
+      "endMs": 1706760000000
+    },
+    {
+      "sym": "ONDOUSDT",
+      "isMargin": true,
+      "startMs": 1711396800000,
+      "endMs": 1712779200000
+    },
+    {
+      "sym": "ONEUSDT",
+      "isMargin": true,
+      "startMs": 1617206400000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "ONTUSDT",
+      "isMargin": true,
+      "startMs": 1612713600000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "PUMPUSDT",
+      "isMargin": true,
+      "startMs": 1752451200000,
+      "endMs": 1753401600000
+    },
+    {
+      "sym": "QTUMUSDT",
+      "isMargin": true,
+      "startMs": 1612828800000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "QTUMUSDT",
+      "isMargin": true,
+      "startMs": 1618243200000,
+      "endMs": 1619193600000
+    },
+    {
+      "sym": "RAYUSDT",
+      "isMargin": true,
+      "startMs": 1630108800000,
+      "endMs": 1631059200000
+    },
+    {
+      "sym": "RAYUSDT",
+      "isMargin": true,
+      "startMs": 1668412800000,
+      "endMs": 1669363200000
+    },
+    {
+      "sym": "RLCUSDT",
+      "isMargin": true,
+      "startMs": 1609948800000,
+      "endMs": 1610899200000
+    },
+    {
+      "sym": "RLCUSDT",
+      "isMargin": true,
+      "startMs": 1612281600000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "RLCUSDT",
+      "isMargin": true,
+      "startMs": 1618300800000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "RSRUSDT",
+      "isMargin": true,
+      "startMs": 1609660800000,
+      "endMs": 1610611200000
+    },
+    {
+      "sym": "RSRUSDT",
+      "isMargin": true,
+      "startMs": 1612281600000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "RSRUSDT",
+      "isMargin": true,
+      "startMs": 1617379200000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "RUNEUSDT",
+      "isMargin": true,
+      "startMs": 1609660800000,
+      "endMs": 1610899200000
+    },
+    {
+      "sym": "RUNEUSDT",
+      "isMargin": true,
+      "startMs": 1612224000000,
+      "endMs": 1614614400000
+    },
+    {
+      "sym": "RVNUSDT",
+      "isMargin": true,
+      "startMs": 1617264000000,
+      "endMs": 1619193600000
+    },
+    {
+      "sym": "SANDUSDT",
+      "isMargin": true,
+      "startMs": 1612425600000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "SANDUSDT",
+      "isMargin": true,
+      "startMs": 1617350400000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "SAPIENUSDT",
+      "isMargin": true,
+      "startMs": 1755806400000,
+      "endMs": 1756756800000
+    },
+    {
+      "sym": "SCUSDT",
+      "isMargin": false,
+      "startMs": 1618560000000,
+      "endMs": 1619510400000
+    },
+    {
+      "sym": "SFPUSDT",
+      "isMargin": true,
+      "startMs": 1617350400000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "SKLUSDT",
+      "isMargin": true,
+      "startMs": 1612425600000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "SKLUSDT",
+      "isMargin": true,
+      "startMs": 1617350400000,
+      "endMs": 1619193600000
+    },
+    {
+      "sym": "SNXUSDT",
+      "isMargin": true,
+      "startMs": 1612713600000,
+      "endMs": 1614614400000
+    },
+    {
+      "sym": "SOLUSDT",
+      "isMargin": true,
+      "startMs": 1610150400000,
+      "endMs": 1611100800000
+    },
+    {
+      "sym": "SOLUSDT",
+      "isMargin": true,
+      "startMs": 1612771200000,
+      "endMs": 1613808000000
+    },
+    {
+      "sym": "SUSHIUSDT",
+      "isMargin": true,
+      "startMs": 1612454400000,
+      "endMs": 1614614400000
+    },
+    {
+      "sym": "THETAUSDT",
+      "isMargin": true,
+      "startMs": 1612454400000,
+      "endMs": 1614643200000
+    },
+    {
+      "sym": "THETAUSDT",
+      "isMargin": true,
+      "startMs": 1618243200000,
+      "endMs": 1619193600000
+    },
+    {
+      "sym": "TRBUSDT",
+      "isMargin": true,
+      "startMs": 1612454400000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "TRBUSDT",
+      "isMargin": true,
+      "startMs": 1617264000000,
+      "endMs": 1619222400000
+    },
+    {
+      "sym": "TRBUSDT",
+      "isMargin": true,
+      "startMs": 1704009600000,
+      "endMs": 1704960000000
+    },
+    {
+      "sym": "TRXUSDT",
+      "isMargin": true,
+      "startMs": 1612828800000,
+      "endMs": 1614614400000
+    },
+    {
+      "sym": "TRXUSDT",
+      "isMargin": true,
+      "startMs": 1618128000000,
+      "endMs": 1619366400000
+    },
+    {
+      "sym": "TSTUSDT",
+      "isMargin": false,
+      "startMs": 1745539200000,
+      "endMs": 1746489600000
+    },
+    {
+      "sym": "UNIUSDT",
+      "isMargin": true,
+      "startMs": 1612771200000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "VETUSDT",
+      "isMargin": true,
+      "startMs": 1609660800000,
+      "endMs": 1611129600000
+    },
+    {
+      "sym": "VETUSDT",
+      "isMargin": true,
+      "startMs": 1612454400000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "WIFUSDT",
+      "isMargin": true,
+      "startMs": 1705795200000,
+      "endMs": 1708819200000
+    },
+    {
+      "sym": "WIFUSDT",
+      "isMargin": true,
+      "startMs": 1708977600000,
+      "endMs": 1711296000000
+    },
+    {
+      "sym": "XLMUSDT",
+      "isMargin": true,
+      "startMs": 1610150400000,
+      "endMs": 1611100800000
+    },
+    {
+      "sym": "XLMUSDT",
+      "isMargin": true,
+      "startMs": 1611849600000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "XLMUSDT",
+      "isMargin": true,
+      "startMs": 1618243200000,
+      "endMs": 1619395200000
+    },
+    {
+      "sym": "XRPUSDT",
+      "isMargin": true,
+      "startMs": 1609632000000,
+      "endMs": 1610582400000
+    },
+    {
+      "sym": "XRPUSDT",
+      "isMargin": true,
+      "startMs": 1612713600000,
+      "endMs": 1613664000000
+    },
+    {
+      "sym": "XRPUSDT",
+      "isMargin": true,
+      "startMs": 1613692800000,
+      "endMs": 1614643200000
+    },
+    {
+      "sym": "XRPUSDT",
+      "isMargin": true,
+      "startMs": 1618444800000,
+      "endMs": 1619395200000
+    },
+    {
+      "sym": "XTZUSDT",
+      "isMargin": true,
+      "startMs": 1612828800000,
+      "endMs": 1614614400000
+    },
+    {
+      "sym": "XTZUSDT",
+      "isMargin": true,
+      "startMs": 1617580800000,
+      "endMs": 1618531200000
+    },
+    {
+      "sym": "YFIUSDT",
+      "isMargin": true,
+      "startMs": 1609920000000,
+      "endMs": 1610870400000
+    },
+    {
+      "sym": "YFIUSDT",
+      "isMargin": true,
+      "startMs": 1612771200000,
+      "endMs": 1614614400000
+    },
+    {
+      "sym": "ZECUSDT",
+      "isMargin": true,
+      "startMs": 1612857600000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "ZENUSDT",
+      "isMargin": true,
+      "startMs": 1609660800000,
+      "endMs": 1610611200000
+    },
+    {
+      "sym": "ZENUSDT",
+      "isMargin": true,
+      "startMs": 1612425600000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "ZILUSDT",
+      "isMargin": true,
+      "startMs": 1609660800000,
+      "endMs": 1611129600000
+    },
+    {
+      "sym": "ZILUSDT",
+      "isMargin": true,
+      "startMs": 1612425600000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "ZILUSDT",
+      "isMargin": true,
+      "startMs": 1618300800000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "ZRXUSDT",
+      "isMargin": true,
+      "startMs": 1610150400000,
+      "endMs": 1611100800000
+    },
+    {
+      "sym": "ZRXUSDT",
+      "isMargin": true,
+      "startMs": 1612713600000,
+      "endMs": 1614700800000
+    },
+    {
+      "sym": "ZRXUSDT",
+      "isMargin": true,
+      "startMs": 1618300800000,
+      "endMs": 1619251200000
+    },
+    {
+      "sym": "币安人生USDT",
+      "isMargin": true,
+      "startMs": 1760932800000,
+      "endMs": 1762171200000
+    },
+    {
+      "sym": "币安人生USDT",
+      "isMargin": true,
+      "startMs": 1762660800000,
+      "endMs": 1763611200000
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "labId": "long_trigger_lab_r1",
+  "frozenAtUtc": "2026-12-29T12:58:00Z",
+  "status": "FROZEN_BEFORE_OUTCOME_EVAL",
+  "cutoffUtcIso": "2026-12-29T12:28:00Z",
+  "cutoffUtcMs": 1798547280000,
+  "priorMiningDisclosure": "18M, 2025-H1, and hires_s3 are previously cached/mined historical archives = DIAGNOSTIC, NOT a fresh holdout.",
+  "splits18m": {
+    "train": ["2025-07-01T00:00:00Z", "2026-03-29T23:45:00Z"],
+    "purge1": ["2026-03-30T00:00:00Z", "2026-03-31T23:45:00Z"],
+    "dev": ["2026-04-01T00:00:00Z", "2026-07-29T23:45:00Z"],
+    "purge2": ["2026-07-30T00:00:00Z", "2026-07-31T23:45:00Z"],
+    "holdoutInt": ["2026-08-01T00:00:00Z", "2026-12-25T23:45:00Z"],
+    "labelPurgeHours": 48
+  },
+  "blind2025h1": ["2025-01-01T00:00:00Z", "2025-06-30T23:45:00Z"],
+  "hiresS3": ["2026-11-26T00:00:00Z", "2026-12-25T23:45:00Z"],
+  "startBarIndex": 48,
+  "signalDedupHours": 12,
+  "eligibility": {
+    "fullMinQv24Usd": 5000000,
+    "highVolMinAbsChg24Pct": 5,
+    "highVolMinAtr15mPct": 1.5,
+    "alphaLowMidMaxQv24Usd": 50000000,
+    "liveTop18Limit": 18,
+    "liveTop18MinAbsChg24Pct": 5,
+    "binTop18MinAbsChg24Pct": 8
+  },
+  "opportunityLabels": {
+    "OPP_8_5_8H": { "tpFrac": 0.08, "slFrac": 0.05, "holdMin": 480 },
+    "OPP_12_7_24H": { "tpFrac": 0.12, "slFrac": 0.07, "holdMin": 1440 },
+    "OPP_15_8_48H": { "tpFrac": 0.15, "slFrac": 0.08, "holdMin": 2880 },
+    "OPP_SUST_24H": { "minRet24Pct": 10, "maxDdBeforePeakPct": -7, "minRetainRatio": 0.5 },
+    "episodeDedupHours": 12,
+    "episodeStrictWindowHours": [0, 12],
+    "episodeEarlyWindowHours": [-4, 12],
+    "markoutHorizonsMin": [60, 240, 720, 1440]
+  },
+  "execution": {
+    "primary": { "holdMin": 2880, "slFrac": 0.15, "tpFrac": 0, "rtFeePct": 0.40, "slOvershootFrac": 0.02 },
+    "secondary": { "holdMin": 1440, "slFrac": 0.10, "tpFrac": 0, "rtFeePct": 0.40, "slOvershootFrac": 0.02 },
+    "stress2x": { "holdMin": 2880, "slFrac": 0.15, "tpFrac": 0, "rtFeePct": 0.80, "slOvershootFrac": 0.04 },
+    "min1mCoverageFrac": 0.75,
+    "fundingWindow": "strictly execTs < fundTs <= exitTs"
+  },
+  "portfolio": {
+    "startEquityUsd": 1000,
+    "fixedNotionalUsd": 100,
+    "maxConcurrent": 10,
+    "tieBreak": ["qv24 DESC", "symbol ASC"],
+    "permanentKillPct": 15,
+    "killModes": ["INITIAL_EQUITY_850", "TRAILING_PEAK_DD_15"]
+  },
+  "arms": {
+    "baselines": ["V0_NATIVE_TOP18", "V0_NATIVE_UNMASK", "V0_EQ1H_15M", "REF_5L_TREND_60", "BASE_SIMPLE_MOM"],
+    "familyA": ["A1_UNMASK_SQZ", "A2_RELAX_STRUCT", "A3_SMOOTH_15M", "A4_SMOOTH_EQ1H"],
+    "familyB": ["B1_RS_ACCEL_COIL", "B2_PRE_BREAK_IGN", "B3_COIL_SCORE"],
+    "familyC": ["C1_ABSORB_DEMAND", "C2_CROWD_FUND_OI", "C3_FLOW_CROWD_SCORE"],
+    "familyD": ["D1_TREND_PB_RECLAIM", "D2_FAILED_BD_RECLAIM", "D3_PULLBACK_SCORE"],
+    "earlyLeadTiers": ["EARLY_A3", "EARLY_A4", "EARLY_B3", "EARLY_C3", "EARLY_D3"],
+    "controls": ["CTRL_RAND_MATCHED"]
+  },
+  "thresholds": {
+    "A3_A4": { "earlyScore": 60, "confirmedScore": 70, "maxFund8hEq": 0.00025, "minTakerImb3h": 5 },
+    "B1": { "maxBbPctile7d": 0.35, "minRs4h": 1.5, "minRsAccel": 0.5, "minClv": 0.60, "minVolRatio15m": 1.5, "chg24Range": [-5, 15] },
+    "B2": { "high24ProxRange": [0.96, 1.03], "minAtrRatio4v24": 1.05, "minRs1h": 0.5, "minClv": 0.55, "chg24Range": [-3, 15] },
+    "B3": { "earlyScore": 60, "confirmedScore": 72, "minClv": 0.55, "maxChg24": 18 },
+    "C1": { "maxRet4hAtr": -1.5, "maxPosIn24hRange": 0.40, "chg24Range": [-25, 5], "minTakerImb15m": 10, "minTakerDelta": 3, "minClv": 0.60, "minVolRatio15m": 1.3 },
+    "C2": { "maxFund8hEq": 0, "minRet1h": 0, "maxChg24": 15, "flushOi4hMax": -2.0, "flushOi1hMin": -0.5, "buildOi4hRange": [1.0, 10.0], "maxRetailPct": 58 },
+    "C3": { "earlyScore": 60, "confirmedScore": 70, "minCov": 0.60, "minTakerImb1h": 3 },
+    "D1": { "minRet48h": 4.0, "ddFrom24hHighRange": [2.0, 10.0], "distVwap24AtrAbs": 1.5, "minClv": 0.60, "maxZ48h": 2.0, "maxChg24": 25 },
+    "D2": { "minRet72h": 0, "minClv": 0.60, "maxChg24": 25 },
+    "D3": { "earlyScore": 60, "confirmedScore": 70, "maxZ48h": 2.0, "maxChg24": 25 }
+  }
+}

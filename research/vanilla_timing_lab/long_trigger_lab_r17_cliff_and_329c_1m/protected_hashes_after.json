@@ -1,0 +1,13 @@
+{
+  "capturedAtUtc": "2026-12-30T00:27:56.381Z",
+  "count": 6,
+  "mismatches": 0,
+  "hashes": {
+    "src/engine/stateMachine.js": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+    "src/engine/liveTape.js": "fa3415d9bbb2497bfab6f3218e26944c0c309cac1706f0d760e6f11ecbb6b776",
+    "src/backtest/shadowWalletResMom.js": "81095f3e397699eda30a0dce5d087e7b73831bbbe1689ef1ca47daa7d1a1d220",
+    "research/vanilla_timing_lab/long_trigger_lab_r15_capacity_and_real_limit/engine_r15_limit.mjs": "e9de8a0d4e041a6ba1cf069405819e61e20f5200716d5df6083d62fe46af8ddf",
+    "research/vanilla_timing_lab/long_trigger_lab_r16_exact_1m/04_cycle3_1m_settlement_and_torture.mjs": "d96bd30dcf517a3ae1d1d90d39b8da2ae1d489e9d12fd38df9f22dd63c4dd9ae",
+    "research/vanilla_timing_lab/long_trigger_lab_r16_exact_1m/r16_cycle3_torture.json": "889c81ca0a88270b65ec622fe570a6731514c331b45c2db1f0bbe3714f524eaf"
+  }
+}

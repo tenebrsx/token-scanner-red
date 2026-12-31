@@ -1,0 +1,72 @@
+{
+  "auditId": "FEASIBILITY_AUDIT_SHORT_LAB_R5",
+  "generatedAt": "2026-12-29T21:16:00.000Z",
+  "strictCutoffMs": 1798547280000,
+  "label": "DIAGNOSTIC_ONLY_PREVIOUSLY_MINED_NOT_FRESH",
+  "concurrentHeavyProcessObserved": {
+    "pid": 45019,
+    "command": "node --max-old-space-size=1024 .../long_trigger_lab_r3/run_long_lab_r3.mjs --headroom-verified",
+    "action": "DO_NOT_LAUNCH_HEAVY_REPLAY_YET; lightweight audit/prereg/unit-tests only (<=256MB)."
+  },
+  "datasets": {
+    "l10_premium_1h": {
+      "files": 10, "nonEmpty": 10,
+      "symbols": ["ADAUSDT","AVAXUSDT","BNBUSDT","BTCUSDT","DOGEUSDT","ETHUSDT","LINKUSDT","LTCUSDT","SOLUSDT","XRPUSDT"],
+      "span": "2021-01-01T00:00:00.000Z -> 2026-11-30T23:00:00.000Z",
+      "barsPerSymbol": "51648-51672",
+      "gapsPerSymbol": "4-5",
+      "schema": "[ts_open_ms, prem_open, prem_high, prem_low, prem_close]",
+      "pairedExecution": "l10_perp_flow_1h (10/10, 1h OHLCV + takerBuyQuoteVol); 1m archive covers only 2025-07..2026-12 (NOT 2021..2025-06)",
+      "fundingIntersection": "10/10 via mega_7y/funding",
+      "publicationLag": "Bar [ts, ts+1h) knowable strictly at ts+1h open",
+      "resolutionVerdict": "DIAGNOSTIC_LOWER_RES_1H_NOT_LIVE_CANDIDATE"
+    },
+    "t85_prem_1d": {
+      "files": 85, "nonEmpty": 85, "includesBtc": true, "includesDelistedSample": "LUNAUSDT",
+      "span": "2021-01-01T00:00:00.000Z -> 2026-11-30T00:00:00.000Z",
+      "totalDayGaps": 233,
+      "schema": "[ts_utc00_ms, prem_close]",
+      "pairedPerp1d": "85/85 via t85_perp_1d [ts, o, h, l, c, quoteVol, trades, takerBuyQuoteVol]",
+      "pairedSpot1d": "73/85 via t85_spot_1d",
+      "fundingIntersection": "84/85 via mega_7y/funding",
+      "publicationLag": "Daily close at UTC 00:00 of d+1; earliest causal entry is next day open (d+1)",
+      "resolutionVerdict": "DIAGNOSTIC_LOWER_RES_1D_NOT_LIVE_CANDIDATE"
+    },
+    "multivenue_1d": {
+      "files": 284, "nonEmpty": 282,
+      "prefixes": {
+        "bspot": { "files": 88, "nonEmpty": 86, "span": "2026-03-01 -> 2026-12-28", "schema": "[ts_utc00_ms, quoteVolUsd, takerBuyQuoteVolUsd]", "source": "Binance Spot Vision data-api.binance.vision/api/v3/klines" },
+        "gate":  { "files": 110, "nonEmpty": 110, "span": "2026-03-04 -> 2026-12-28", "schema": "[ts_utc00_ms, short_taker_size_contracts, long_taker_size_contracts]", "source": "api.gateio.ws/api/v4/futures/usdt/contract_stats" },
+        "okx":   { "files": 86, "nonEmpty": 86, "span": "2026-03-04T08:00Z -> 2026-12-27T16:00Z", "order": "REVERSE_CHRONOLOGICAL_NEWEST_FIRST", "clockAnomaly": "UTC+8 midnight (16:00Z), last row 08:00Z!", "schema": "[ts_open_ms, sell_vol, buy_vol]", "source": "www.okx.com/api/v5/rubik/stat/taker-volume-contract" }
+      },
+      "commonAcrossAll3AndAll697Perp1d": 69,
+      "btcPresent": false,
+      "isBasisOrFunding": false,
+      "rawUnitsComparable": false,
+      "dimensionlessImbalanceComparable": true,
+      "sameVenueExecutionAvailable": "BINANCE_1D_ONLY (through 2026-11-30); NO Gate/OKX historical 1m/1d execution OHLC cached!",
+      "downloaderProvenance": "research/archive_scripts/test_multivenue_zerolag_pcvd.mjs",
+      "resolutionVerdict": "DIAGNOSTIC_CROSS_VENUE_FLOW_ON_BINANCE_1D_NOT_BASIS_NOT_SAME_VENUE_OKX_GATE"
+    },
+    "liquidationCascades": {
+      "filesFound": 0,
+      "note": "No forceOrder / liquidation-orders / allLiquidation print archives exist locally. src/engine/microstructure.js estimateLiquidationMagnets() is a synthetic +/-4.5% price band heuristic, NOT real forced orders.",
+      "verdict": "BLOCKED_NO_LIQUIDATION_DATA (NO OI proxy substituted)"
+    }
+  },
+  "priorResearchOverlap": {
+    "frontier_f1b_cvd_basis_sz_verify": "Tested L10 cross-sectional PERP_BASIS_168h (-, 7T) L/S, LONG-only, SHORT-only, plus SPOT/PERP CVD_24h/72h/168h.",
+    "frontier_f4b_top85_spotcvd_basis_test": "Tested Top-85 cross-sectional PERP_BASIS_14d (-, 7T): $28,275 (SR 0.97), price-only collapsed to $10,434 (SR 0.14, H2 -0.61) — disguised funding carry.",
+    "phase202_beast_phase0_macro_and_flow": "Tested raw L10 Perp-Index Premium extremes across 4h/24h/48h/72h and Spot-Perp CVD divergence.",
+    "test_multivenue_zerolag_pcvd": "Tested unidirectional PCVD_RANK_DAILY L/S (long top / short bottom) across OKX/Gate/Binance — did NOT test cross-venue flow divergence short (perp buying vs spot selling / Gate+OKX selling vs Binance buying).",
+    "whatIsGenuinelyNewInR5": [
+      "H1: Self-normalized (vs coin's OWN lagged 30d distribution, excluding current bar) positive extreme premium (z >= +2.0) FOLLOWED BY a confirmed premium collapse/reversal + red perp bar, strictly separating funding carry from directional price P&L.",
+      "H2: Dimensionless cross-venue taker-flow divergence (OKX+Gate perp selling vs Binance perp buying, OR perp buying vs Binance spot selling) with strict causal UTC+8 OKX close-day alignment (nextUtc00 >= openTs + 24h) on Binance 1d next-day open."
+    ]
+  },
+  "evidenceNeededIfBlocked": {
+    "crossVenueBasisOrFunding": "Timestamped multi-venue mark/index/funding snapshots collected forward read-only (Binance + Gate + OKX + MEXC) over >= 6-12 months.",
+    "realLiquidationCascades": "Timestamped forced-order WebSocket print archive (Binance forceOrder, OKX liquidation-orders, Bybit allLiquidation) — never proxy OI.",
+    "1mExecutionParityForPremCollapse": "1m OHLC covering 2021-2025-06 for L10/T85 (currently only 2025-07..2026-12 exists in 1m vaults)."
+  }
+}

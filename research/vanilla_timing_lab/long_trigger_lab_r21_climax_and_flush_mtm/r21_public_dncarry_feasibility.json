@@ -1,0 +1,299 @@
+{
+  "checkedAt": "2026-12-30T01:08:46.822Z",
+  "note": "Public read-only snapshot only. Actual borrow inventory & live borrow APR require authenticated /sapi/v1/margin/* (NOT queried).",
+  "endpoints": {
+    "premiumIndex": {
+      "ok": true,
+      "status": 200
+    },
+    "fundingInfo": {
+      "ok": true,
+      "status": 200
+    },
+    "perpBook": {
+      "ok": true,
+      "status": 200
+    },
+    "spotMarginInfo": {
+      "ok": true,
+      "status": 200
+    },
+    "spotBook": {
+      "ok": true,
+      "status": 200
+    }
+  },
+  "totalUsdtMarginTradingSymbols": 813,
+  "liveNeg30bp": {
+    "count": 14,
+    "withSpotBook": 9,
+    "withMarginAllowed": 8,
+    "withMarginAndBasisLtM1": 4,
+    "rows": [
+      {
+        "sym": "FRAXUSDT",
+        "ivH": 4,
+        "ratePct": -0.8339,
+        "norm8hPct": -1.668,
+        "hasSpotBook": true,
+        "isMarginAllowed": true,
+        "basisPct": -2.228,
+        "pSpreadBps": 7,
+        "sSpreadBps": 13.7,
+        "twoLegHalfSpreadBps": 10.3
+      },
+      {
+        "sym": "BTWUSDT",
+        "ivH": 1,
+        "ratePct": -0.1969,
+        "norm8hPct": -1.575,
+        "hasSpotBook": false,
+        "isMarginAllowed": false,
+        "basisPct": -1.296,
+        "pSpreadBps": 2.3,
+        "sSpreadBps": null,
+        "twoLegHalfSpreadBps": null
+      },
+      {
+        "sym": "IDUSDT",
+        "ivH": 4,
+        "ratePct": -0.6682,
+        "norm8hPct": -1.336,
+        "hasSpotBook": true,
+        "isMarginAllowed": true,
+        "basisPct": -1.805,
+        "pSpreadBps": 5.8,
+        "sSpreadBps": 57.3,
+        "twoLegHalfSpreadBps": 31.5
+      },
+      {
+        "sym": "SKYAIUSDT",
+        "ivH": 4,
+        "ratePct": -0.6342,
+        "norm8hPct": -1.268,
+        "hasSpotBook": false,
+        "isMarginAllowed": false,
+        "basisPct": -1.265,
+        "pSpreadBps": 4.6,
+        "sSpreadBps": null,
+        "twoLegHalfSpreadBps": null
+      },
+      {
+        "sym": "ZRXUSDT",
+        "ivH": 4,
+        "ratePct": -0.4448,
+        "norm8hPct": -0.89,
+        "hasSpotBook": true,
+        "isMarginAllowed": true,
+        "basisPct": -4.83,
+        "pSpreadBps": 14.3,
+        "sSpreadBps": 27.2,
+        "twoLegHalfSpreadBps": 20.8
+      },
+      {
+        "sym": "POWRUSDT",
+        "ivH": 4,
+        "ratePct": -0.4288,
+        "norm8hPct": -0.858,
+        "hasSpotBook": true,
+        "isMarginAllowed": false,
+        "basisPct": -0.435,
+        "pSpreadBps": 7.5,
+        "sSpreadBps": 49.8,
+        "twoLegHalfSpreadBps": 28.6
+      },
+      {
+        "sym": "HYPERUSDT",
+        "ivH": 4,
+        "ratePct": -0.3492,
+        "norm8hPct": -0.698,
+        "hasSpotBook": true,
+        "isMarginAllowed": true,
+        "basisPct": -0.592,
+        "pSpreadBps": 5.7,
+        "sSpreadBps": 28.2,
+        "twoLegHalfSpreadBps": 16.9
+      },
+      {
+        "sym": "OUSDT",
+        "ivH": 1,
+        "ratePct": -0.0808,
+        "norm8hPct": -0.646,
+        "hasSpotBook": false,
+        "isMarginAllowed": false,
+        "basisPct": -0.582,
+        "pSpreadBps": 6.7,
+        "sSpreadBps": null,
+        "twoLegHalfSpreadBps": null
+      },
+      {
+        "sym": "ICNTUSDT",
+        "ivH": 1,
+        "ratePct": -0.0735,
+        "norm8hPct": -0.588,
+        "hasSpotBook": false,
+        "isMarginAllowed": false,
+        "basisPct": -0.573,
+        "pSpreadBps": 2.9,
+        "sSpreadBps": null,
+        "twoLegHalfSpreadBps": null
+      },
+      {
+        "sym": "MEMEUSDT",
+        "ivH": 4,
+        "ratePct": -0.2502,
+        "norm8hPct": -0.5,
+        "hasSpotBook": true,
+        "isMarginAllowed": true,
+        "basisPct": -1.147,
+        "pSpreadBps": 2.4,
+        "sSpreadBps": 48.3,
+        "twoLegHalfSpreadBps": 25.3
+      },
+      {
+        "sym": "CETUSUSDT",
+        "ivH": 4,
+        "ratePct": -0.2293,
+        "norm8hPct": -0.459,
+        "hasSpotBook": true,
+        "isMarginAllowed": true,
+        "basisPct": -0.298,
+        "pSpreadBps": 6.6,
+        "sSpreadBps": 13.3,
+        "twoLegHalfSpreadBps": 9.9
+      },
+      {
+        "sym": "BWETUSDT",
+        "ivH": 8,
+        "ratePct": -0.4367,
+        "norm8hPct": -0.437,
+        "hasSpotBook": false,
+        "isMarginAllowed": false,
+        "basisPct": -0.325,
+        "pSpreadBps": 9,
+        "sSpreadBps": null,
+        "twoLegHalfSpreadBps": null
+      },
+      {
+        "sym": "EDENUSDT",
+        "ivH": 4,
+        "ratePct": -0.202,
+        "norm8hPct": -0.404,
+        "hasSpotBook": true,
+        "isMarginAllowed": true,
+        "basisPct": -0.689,
+        "pSpreadBps": 1.9,
+        "sSpreadBps": 9.6,
+        "twoLegHalfSpreadBps": 5.8
+      },
+      {
+        "sym": "DIAUSDT",
+        "ivH": 1,
+        "ratePct": -0.0502,
+        "norm8hPct": -0.402,
+        "hasSpotBook": true,
+        "isMarginAllowed": true,
+        "basisPct": -0.738,
+        "pSpreadBps": 6.5,
+        "sSpreadBps": 25.7,
+        "twoLegHalfSpreadBps": 16.1
+      }
+    ]
+  },
+  "liveNeg80bp": {
+    "count": 6,
+    "withMarginAllowed": 3,
+    "withMarginAndBasisLtM1": 3
+  },
+  "r19NotableCoinsMarginCheck": {
+    "totalChecked": 14,
+    "marginAllowed": 13,
+    "notMarginAllowed": 1,
+    "coins": [
+      {
+        "sym": "1000CHEEMSUSDT",
+        "spotStatus": "TRADING",
+        "isMarginAllowed": true,
+        "hasSpotBook": true
+      },
+      {
+        "sym": "ACEUSDT",
+        "spotStatus": "TRADING",
+        "isMarginAllowed": true,
+        "hasSpotBook": true
+      },
+      {
+        "sym": "ARKUSDT",
+        "spotStatus": "TRADING",
+        "isMarginAllowed": true,
+        "hasSpotBook": true
+      },
+      {
+        "sym": "BARDUSDT",
+        "spotStatus": "TRADING",
+        "isMarginAllowed": true,
+        "hasSpotBook": true
+      },
+      {
+        "sym": "CFGUSDT",
+        "spotStatus": "TRADING",
+        "isMarginAllowed": true,
+        "hasSpotBook": true
+      },
+      {
+        "sym": "CKBUSDT",
+        "spotStatus": "TRADING",
+        "isMarginAllowed": true,
+        "hasSpotBook": true
+      },
+      {
+        "sym": "EDENUSDT",
+        "spotStatus": "TRADING",
+        "isMarginAllowed": true,
+        "hasSpotBook": true
+      },
+      {
+        "sym": "EULUSDT",
+        "spotStatus": "TRADING",
+        "isMarginAllowed": true,
+        "hasSpotBook": true
+      },
+      {
+        "sym": "IOTXUSDT",
+        "spotStatus": "NOT_LISTED_MARGIN",
+        "isMarginAllowed": false,
+        "hasSpotBook": true
+      },
+      {
+        "sym": "MEMEUSDT",
+        "spotStatus": "TRADING",
+        "isMarginAllowed": true,
+        "hasSpotBook": true
+      },
+      {
+        "sym": "MEUSDT",
+        "spotStatus": "TRADING",
+        "isMarginAllowed": true,
+        "hasSpotBook": true
+      },
+      {
+        "sym": "PHAUSDT",
+        "spotStatus": "TRADING",
+        "isMarginAllowed": true,
+        "hasSpotBook": true
+      },
+      {
+        "sym": "RAREUSDT",
+        "spotStatus": "TRADING",
+        "isMarginAllowed": true,
+        "hasSpotBook": true
+      },
+      {
+        "sym": "TLMUSDT",
+        "spotStatus": "TRADING",
+        "isMarginAllowed": true,
+        "hasSpotBook": true
+      }
+    ]
+  }
+}

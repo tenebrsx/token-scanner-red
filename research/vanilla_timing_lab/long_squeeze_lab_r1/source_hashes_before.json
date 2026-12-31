@@ -1,0 +1,29 @@
+{
+  "capturedAtUtc": "2026-12-29T13:38:01.363Z",
+  "count": 23,
+  "hashes": {
+    "src/config.js": "9501347f4e80053487b0f8a84d2c316b2099e457ff18d962a0154c377080cacf",
+    "src/engine/stateMachine.js": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+    "src/engine/microstructure.js": "99b8e198c434c1a0bc81399d43d01a5429d26626e85aeafc5940f21d5244194c",
+    "src/engine/aggregator.js": "MISSING",
+    "src/engine/paperLogger.js": "MISSING",
+    "src/engine/riskEngine.js": "6f810862fb9626914ecd3b9de4b0bb9c48de09ceaabc32799c240d6a3963c54e",
+    "src/engine/dailyAudit.js": "efcba537246e061990bfa56e8222a0ebcdcd55561f57629ede7c03ec590a10ff",
+    "src/engine/strategies/strongLong.js": "b37eaa60a04e6f9a221c0e17932b740ae85c8c0e98e263039306103c5f0e4efa",
+    "src/backtest/shadowWalletResMom.js": "81095f3e397699eda30a0dce5d087e7b73831bbbe1689ef1ca47daa7d1a1d220",
+    "src/backtest/shadowCarryApex.js": "a91b0c95624e5a0ef54245d6c6bb9483dad824e472c95181b490acf6708047f5",
+    "src/backtest/shadowWalletALab.js": "f1ea99a2b43897ddb88276fcf0db8f56d9e82238c227fc66a08040f40666730a",
+    "src/backtest/shadowWalletPerpCvd.js": "f19b38e70b95f67d7b64e275f7230fd5fd95e14662d477518b22abf2a810e936",
+    "src/backtest/shadowWalletU1.js": "e24b5ed603d2cc52cc1eed76f069a7e456251c6afe29958d4bb284163d9f0cb3",
+    "src/backtest/highFidelityArchive.js": "e3c72e7e5b32202143aad4fe8bf8028655caaedb8c9123f210fff71fa6185e4d",
+    "research/vanilla_timing_lab/long_trigger_lab_r1/LONG_TRIGGER_LAB_R1_REPORT.md": "a05267154a22128d111fe6892776d8089a044cc5c18ded8e6a23ccd0da7bb734",
+    "research/vanilla_timing_lab/long_trigger_lab_r1/PREREG_LONG_LAB_R1.json": "3534ca16b8f48a084eac2ae4906bf0938682e6b8501819efff4fe29c0299a786",
+    "research/vanilla_timing_lab/long_trigger_lab_r1/source_hashes_after.json": "09480eae4c6f7b5aa387d0c217fa823122f78b425f1ec73abf0608b9b7dee4a9",
+    "research/vanilla_timing_lab/short_lab_r2/PREREG_SHORT_LAB_R2.json": "a6a2412f958e702176d5647aaa04171ac9236e6d6e6719759f94cb789ceca136",
+    "research/vanilla_timing_lab/v4_3/coordinator_v4_3.mjs": "a24b464074c23d29a7314fe4729641d846daeec7952fb75b3fc5a3a138b62bfa",
+    "research/vanilla_timing_lab/v4_3/run_state/APPROVED_LAUNCH_LOCK.json": "e2e6ab1c28121ad18f2aac21fa339487408c447450b2d6050a1a122543561139",
+    "research/vanilla_timing_lab/leaderboard_v2/server.mjs": "90877d5bfff28781d1fb33788c31b67a7a8bc6971d9a052c1f24c2ee442c7ba4",
+    "docs/PROJECT_DIARY.md": "5f6b0cb0ffbd947759cb2ea6dad74bbd5b1de74017711f49d6299a1fe87000c9",
+    "docs/CRACK_REGISTER.md": "957808f174bcaea1a3098a84fccaef6bce1c807da462da1c32ec44c0d8019c1c"
+  }
+}

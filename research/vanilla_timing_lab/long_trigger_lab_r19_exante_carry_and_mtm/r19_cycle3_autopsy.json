@@ -1,0 +1,609 @@
+{
+  "cycle": "R19_CYCLE3_AUTOPSY",
+  "c1CarryEquilibrium": {
+    "buckets": {
+      "-0.5%..-0.3%": {
+        "n": 545,
+        "wr": 36.7,
+        "tot": -1.811,
+        "med": -3.472,
+        "dir": -3.197,
+        "fund": 1.386,
+        "dayT": -4.15
+      },
+      "-1.0%..-0.5%": {
+        "n": 303,
+        "wr": 34.98,
+        "tot": -0.857,
+        "med": -3.73,
+        "dir": -2.991,
+        "fund": 2.134,
+        "dayT": -1.32
+      },
+      "-2.0%..-1.0%": {
+        "n": 184,
+        "wr": 30.98,
+        "tot": 1.945,
+        "med": -5.385,
+        "dir": -1.762,
+        "fund": 3.707,
+        "dayT": 0.63
+      },
+      "<=-2.0%": {
+        "n": 96,
+        "wr": 36.46,
+        "tot": 0.004,
+        "med": -9.257,
+        "dir": -6.526,
+        "fund": 6.53,
+        "dayT": 0.17
+      }
+    },
+    "nRealFundGt2": 385,
+    "nRealDirNeg": 810,
+    "nTotal": 1128
+  },
+  "c6FlushAutopsy": {
+    "overall": {
+      "n": 1396,
+      "wr": 50.64,
+      "tot": 0.541,
+      "med": 0.142,
+      "dir": 0.469,
+      "fund": 0.072,
+      "dayT": -0.49
+    },
+    "exTop5PctTrades": {
+      "n": 1327,
+      "wr": 48.08,
+      "tot": -1.443,
+      "med": -0.226,
+      "dir": -1.497,
+      "fund": 0.054,
+      "dayT": -9.56
+    },
+    "trimmed5PctEachSide": {
+      "n": 1258,
+      "wr": 50.72,
+      "tot": -0.851,
+      "med": 0.142,
+      "dir": -0.911,
+      "fund": 0.061,
+      "dayT": -7.01
+    },
+    "byCluster": {
+      "isolated_0": {
+        "n": 728,
+        "wr": 42.17,
+        "tot": -0.026,
+        "med": -2.341,
+        "dir": -0.129,
+        "fund": 0.103,
+        "dayT": -0.75
+      },
+      "cluster_1_3": {
+        "n": 98,
+        "wr": 58.16,
+        "tot": 0.259,
+        "med": 1.377,
+        "dir": 0.195,
+        "fund": 0.064,
+        "dayT": 0.6
+      },
+      "cascade_4plus": {
+        "n": 570,
+        "wr": 60.18,
+        "tot": 1.314,
+        "med": 1.097,
+        "dir": 1.28,
+        "fund": 0.033,
+        "dayT": 0.89
+      }
+    },
+    "byClusterEra": {
+      "isolated_0": {
+        "H2_25": {
+          "n": 202,
+          "wr": 44.55,
+          "tot": 1.86,
+          "med": -1.498,
+          "dir": 1.84,
+          "fund": 0.02,
+          "dayT": 0.06
+        },
+        "H1_26": {
+          "n": 319,
+          "wr": 40.75,
+          "tot": -0.94,
+          "med": -2.674,
+          "dir": -1.116,
+          "fund": 0.176,
+          "dayT": -0.99
+        },
+        "Q3_26": {
+          "n": 207,
+          "wr": 42.03,
+          "tot": -0.458,
+          "med": -2.746,
+          "dir": -0.53,
+          "fund": 0.073,
+          "dayT": -0.45
+        }
+      },
+      "cluster_1plus": {
+        "H2_25": {
+          "n": 299,
+          "wr": 50.5,
+          "tot": -1.966,
+          "med": 0.066,
+          "dir": -1.988,
+          "fund": 0.023,
+          "dayT": -0.98
+        },
+        "H1_26": {
+          "n": 231,
+          "wr": 72.29,
+          "tot": 4.508,
+          "med": 4.416,
+          "dir": 4.446,
+          "fund": 0.061,
+          "dayT": -0.63
+        },
+        "Q3_26": {
+          "n": 138,
+          "wr": 59.42,
+          "tot": 2.323,
+          "med": 1.107,
+          "dir": 2.293,
+          "fund": 0.03,
+          "dayT": 1.64
+        }
+      }
+    },
+    "byBtc24h": {
+      "btc_lt_m3": {
+        "n": 347,
+        "wr": 63.11,
+        "tot": 1.387,
+        "med": 2.305,
+        "dir": 1.362,
+        "fund": 0.025,
+        "dayT": -0.27
+      },
+      "btc_m3_to_0": {
+        "n": 563,
+        "wr": 49.73,
+        "tot": 0.598,
+        "med": -0.073,
+        "dir": 0.511,
+        "fund": 0.087,
+        "dayT": -0.12
+      },
+      "btc_ge_0": {
+        "n": 486,
+        "wr": 42.8,
+        "tot": -0.129,
+        "med": -0.984,
+        "dir": -0.216,
+        "fund": 0.087,
+        "dayT": -0.74
+      }
+    },
+    "byFng40": {
+      "lt40": {
+        "n": 776,
+        "wr": 54.77,
+        "tot": 2.06,
+        "med": 1.429,
+        "dir": 1.965,
+        "fund": 0.095,
+        "dayT": 0.14
+      },
+      "ge40": {
+        "n": 620,
+        "wr": 45.48,
+        "tot": -1.36,
+        "med": -0.421,
+        "dir": -1.403,
+        "fund": 0.043,
+        "dayT": -1.67
+      }
+    },
+    "byQv24M": {
+      "lt10M": {
+        "n": 328,
+        "wr": 50,
+        "tot": 0.044,
+        "med": -0.001,
+        "dir": 0.055,
+        "fund": -0.011,
+        "dayT": -1.56
+      },
+      "10_50M": {
+        "n": 434,
+        "wr": 52.76,
+        "tot": 1.66,
+        "med": 0.501,
+        "dir": 1.613,
+        "fund": 0.048,
+        "dayT": 1.06
+      },
+      "ge50M": {
+        "n": 634,
+        "wr": 49.53,
+        "tot": 0.032,
+        "med": -0.112,
+        "dir": -0.1,
+        "fund": 0.132,
+        "dayT": -1.36
+      }
+    },
+    "worst5Days": [
+      {
+        "day": "2025-10-10",
+        "n": 72,
+        "meanTot": -11.58,
+        "sumUsd30": -250.07
+      },
+      {
+        "day": "2025-08-14",
+        "n": 39,
+        "meanTot": -2.16,
+        "sumUsd30": -25.24
+      },
+      {
+        "day": "2026-06-27",
+        "n": 6,
+        "meanTot": -8.79,
+        "sumUsd30": -15.82
+      },
+      {
+        "day": "2026-07-28",
+        "n": 5,
+        "meanTot": -10.5,
+        "sumUsd30": -15.74
+      },
+      {
+        "day": "2026-04-20",
+        "n": 4,
+        "meanTot": -12.25,
+        "sumUsd30": -14.7
+      }
+    ],
+    "best5Days": [
+      {
+        "day": "2026-02-06",
+        "n": 91,
+        "meanTot": 10.69,
+        "sumUsd30": 291.83
+      },
+      {
+        "day": "2025-10-15",
+        "n": 4,
+        "meanTot": 133.73,
+        "sumUsd30": 160.47
+      },
+      {
+        "day": "2025-11-21",
+        "n": 24,
+        "meanTot": 6.68,
+        "sumUsd30": 48.1
+      },
+      {
+        "day": "2026-08-22",
+        "n": 98,
+        "meanTot": 1.55,
+        "sumUsd30": 45.68
+      },
+      {
+        "day": "2026-07-18",
+        "n": 3,
+        "meanTot": 48.9,
+        "sumUsd30": 44.01
+      }
+    ],
+    "diagClosedPf_All": {
+      "n": 999,
+      "eq": 1058.28,
+      "dd": 14.62,
+      "kill": false
+    },
+    "diagClosedPf_Iso0": {
+      "n": 728,
+      "eq": 994.34,
+      "dd": 14.59,
+      "kill": false
+    },
+    "diagClosedPf_Iso0_d1": {
+      "n": 518,
+      "eq": 863.14,
+      "dd": 15.04,
+      "kill": true
+    },
+    "diagClosedPf_Iso0_d5": {
+      "n": 308,
+      "eq": 855.96,
+      "dd": 15.03,
+      "kill": true
+    },
+    "diagClosedPf_DayCap3": {
+      "n": 686,
+      "eq": 1052.99,
+      "dd": 11.6,
+      "kill": false
+    },
+    "dayCap3Summ": {
+      "n": 686,
+      "wr": 43.29,
+      "tot": 0.257,
+      "med": -2.189,
+      "dir": 0.144,
+      "fund": 0.113,
+      "dayT": -0.31
+    }
+  },
+  "byPrevInterval": {
+    "C1_EXANTE_RAW_30BP": {
+      "iv1h": {
+        "n": 196,
+        "tot": -0.683,
+        "dir": -4.784,
+        "fund": 4.101
+      },
+      "iv2h": null,
+      "iv4h": {
+        "n": 886,
+        "tot": -0.877,
+        "dir": -2.896,
+        "fund": 2.019
+      },
+      "iv8h": {
+        "n": 46,
+        "tot": 0.471,
+        "dir": -2.096,
+        "fund": 2.567
+      }
+    },
+    "C2_EXANTE_RAW_80BP": {
+      "iv1h": {
+        "n": 127,
+        "tot": -0.546,
+        "dir": -5.924,
+        "fund": 5.378
+      },
+      "iv2h": null,
+      "iv4h": {
+        "n": 419,
+        "tot": 0.79,
+        "dir": -2.652,
+        "fund": 3.442
+      },
+      "iv8h": {
+        "n": 20,
+        "tot": -2.781,
+        "dir": -7.516,
+        "fund": 4.735
+      }
+    },
+    "C3_EXANTE_SQUEEZE_FLOW": {
+      "iv1h": {
+        "n": 212,
+        "tot": -0.655,
+        "dir": -5.611,
+        "fund": 4.956
+      },
+      "iv2h": null,
+      "iv4h": {
+        "n": 764,
+        "tot": -0.584,
+        "dir": -2.732,
+        "fund": 2.148
+      },
+      "iv8h": {
+        "n": 30,
+        "tot": 1.565,
+        "dir": -0.724,
+        "fund": 2.289
+      }
+    },
+    "C4_EXANTE_PERSIST2_40BP": {
+      "iv1h": {
+        "n": 167,
+        "tot": -1.011,
+        "dir": -5.656,
+        "fund": 4.645
+      },
+      "iv2h": null,
+      "iv4h": {
+        "n": 376,
+        "tot": -2.09,
+        "dir": -4.892,
+        "fund": 2.801
+      },
+      "iv8h": {
+        "n": 15,
+        "tot": -3.056,
+        "dir": -6.114,
+        "fund": 3.058
+      }
+    },
+    "C5_EXANTE_FADE_SHORT_40BP": {
+      "iv1h": {
+        "n": 105,
+        "tot": -2.31,
+        "dir": 2.21,
+        "fund": -4.52
+      },
+      "iv2h": null,
+      "iv4h": {
+        "n": 384,
+        "tot": -1.223,
+        "dir": 0.538,
+        "fund": -1.761
+      },
+      "iv8h": {
+        "n": 17,
+        "tot": -1.717,
+        "dir": -0.356,
+        "fund": -1.361
+      }
+    },
+    "C6_LIQ_FLUSH_RECLAIM_LONG": {
+      "iv1h": {
+        "n": 49,
+        "tot": 1.954,
+        "dir": 0.615,
+        "fund": 1.339
+      },
+      "iv2h": null,
+      "iv4h": {
+        "n": 1149,
+        "tot": 0.378,
+        "dir": 0.349,
+        "fund": 0.029
+      },
+      "iv8h": {
+        "n": 198,
+        "tot": 1.14,
+        "dir": 1.132,
+        "fund": 0.007
+      }
+    },
+    "CTRL_NEUTRAL_FLOW_1M": {
+      "iv1h": {
+        "n": 204,
+        "tot": -0.353,
+        "dir": -1.33,
+        "fund": 0.977
+      },
+      "iv2h": null,
+      "iv4h": {
+        "n": 20479,
+        "tot": -0.312,
+        "dir": -0.32,
+        "fund": 0.009
+      },
+      "iv8h": {
+        "n": 9402,
+        "tot": -0.369,
+        "dir": -0.366,
+        "fund": -0.003
+      }
+    }
+  },
+  "mtmKillComparison": {
+    "C1_EXANTE_RAW_30BP": {
+      "closeEq": 1047.65,
+      "closeDd": 15.01,
+      "closeKill": true,
+      "closeKillTs": "2025-12-31T04:34:00.000Z",
+      "lowEq": 1047.82,
+      "lowDd": 15.01,
+      "lowKill": true,
+      "lowKillTs": "2025-12-31T04:32:00.000Z",
+      "monthly30d": {
+        "nMonths": 6,
+        "posMonths": 3,
+        "minPct": -6.84,
+        "medPct": -0.75,
+        "maxPct": 17.21
+      }
+    },
+    "C2_EXANTE_RAW_80BP": {
+      "closeEq": 1095.98,
+      "closeDd": 15,
+      "closeKill": true,
+      "closeKillTs": "2026-07-19T16:01:00.000Z",
+      "lowEq": 1096.12,
+      "lowDd": 15,
+      "lowKill": true,
+      "lowKillTs": "2026-07-19T16:00:00.000Z",
+      "monthly30d": {
+        "nMonths": 13,
+        "posMonths": 6,
+        "minPct": -4.87,
+        "medPct": -1.27,
+        "maxPct": 19.4
+      }
+    },
+    "C3_EXANTE_SQUEEZE_FLOW": {
+      "closeEq": 1039.35,
+      "closeDd": 15.1,
+      "closeKill": true,
+      "closeKillTs": "2026-02-05T20:25:00.000Z",
+      "lowEq": 1041.42,
+      "lowDd": 15.01,
+      "lowKill": true,
+      "lowKillTs": "2026-02-05T20:24:00.000Z",
+      "monthly30d": {
+        "nMonths": 8,
+        "posMonths": 4,
+        "minPct": -7.5,
+        "medPct": -0.82,
+        "maxPct": 15.14
+      }
+    },
+    "C4_EXANTE_PERSIST2_40BP": {
+      "closeEq": 878.17,
+      "closeDd": 15.01,
+      "closeKill": true,
+      "closeKillTs": "2025-12-16T05:03:00.000Z",
+      "lowEq": 878.38,
+      "lowDd": 15.02,
+      "lowKill": true,
+      "lowKillTs": "2025-12-16T04:49:00.000Z",
+      "monthly30d": {
+        "nMonths": 6,
+        "posMonths": 1,
+        "minPct": -4.53,
+        "medPct": -2.61,
+        "maxPct": 2.26
+      }
+    },
+    "C5_EXANTE_FADE_SHORT_40BP": {
+      "closeEq": 852.66,
+      "closeDd": 15.01,
+      "closeKill": true,
+      "closeKillTs": "2026-02-27T03:00:00.000Z",
+      "lowEq": 852.88,
+      "lowDd": 15.02,
+      "lowKill": true,
+      "lowKillTs": "2026-02-27T02:59:00.000Z",
+      "monthly30d": {
+        "nMonths": 8,
+        "posMonths": 2,
+        "minPct": -8.16,
+        "medPct": -1.09,
+        "maxPct": 0.67
+      }
+    },
+    "C6_LIQ_FLUSH_RECLAIM_LONG": {
+      "closeEq": 1055.25,
+      "closeDd": 14.51,
+      "closeKill": false,
+      "closeKillTs": null,
+      "lowEq": 864.65,
+      "lowDd": 15.21,
+      "lowKill": true,
+      "lowKillTs": "2025-10-10T21:31:00.000Z",
+      "monthly30d": {
+        "nMonths": 15,
+        "posMonths": 8,
+        "minPct": -5.13,
+        "medPct": 0.3,
+        "maxPct": 4.13
+      }
+    },
+    "CTRL_NEUTRAL_FLOW_1M": {
+      "closeEq": 1000,
+      "closeDd": 0,
+      "closeKill": false,
+      "closeKillTs": null,
+      "lowEq": 1000,
+      "lowDd": 0,
+      "lowKill": false,
+      "lowKillTs": null,
+      "monthly30d": null
+    }
+  }
+}

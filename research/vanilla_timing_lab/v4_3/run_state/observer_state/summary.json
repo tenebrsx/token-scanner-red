@@ -1,0 +1,170 @@
+{
+  "version": "v4.3",
+  "prospectiveStartUtc": "2026-12-29T12:28:00.000Z",
+  "cyclesProcessed": 1132,
+  "cyclesBeforeStartSkipped": 65,
+  "lateEventsDetected": 0,
+  "truncatedTailsSeen": 0,
+  "badJsonLinesSeen": 0,
+  "recoveredEventIdsFromLog": 0,
+  "depthFallbackReasons": {
+    "BOOK_PROVENANCE_MISSING": 96
+  },
+  "unmappedVenueTelemetrySeen": {
+    "GATE:GATE_UNAVAILABLE_OR_UNWIRED": 1511,
+    "MEXC:EMPTY_OR_UNLISTED": 18,
+    "MEXC:REUSED_EXISTING_SNAPSHOT": 305,
+    "OKX:OKX_UNAVAILABLE_FROM_HOST": 2011,
+    "MEXC:ERR_23": 7,
+    "MEXC:CAP_TRUNCATED": 198
+  },
+  "longComparison": {
+    "CTRL_LIVE_VANILLA_SL": {
+      "primaryStrictFullBarCohort": {
+        "n": 13,
+        "avgNetPriceOnly040Pct": -1.448,
+        "verifiedFundingClosed": 9,
+        "totalVerifiedFundingUsd": 0,
+        "verdict": "INSUFFICIENT_SAMPLE (13/100)"
+      },
+      "depthMidBarDiagnostics": {
+        "n": 0,
+        "avgNetPriceOnly040Pct": null
+      },
+      "coverage": {
+        "signalEpisodes": 23,
+        "filledBidAskDepth": 0,
+        "filledBidAskMidBarUnobs": 0,
+        "filledNext1mOpenSlip": 17,
+        "blockedRiskKill": 0,
+        "openNow": 2,
+        "pendingFundingClosed": 4,
+        "censored": 2
+      },
+      "portfolio": {
+        "realizedUsd": -27.32,
+        "maxMtmDdClosePct": 5.5,
+        "maxMtmDdWorstIntrabarPct": 5.55,
+        "riskKillTriggered": false
+      }
+    },
+    "C1_SL_SCORE72_EARLY": {
+      "primaryStrictFullBarCohort": {
+        "n": 23,
+        "avgNetPriceOnly040Pct": -1.069,
+        "verifiedFundingClosed": 18,
+        "totalVerifiedFundingUsd": 0,
+        "verdict": "INSUFFICIENT_SAMPLE (23/100)"
+      },
+      "depthMidBarDiagnostics": {
+        "n": 0,
+        "avgNetPriceOnly040Pct": null
+      },
+      "coverage": {
+        "signalEpisodes": 51,
+        "filledBidAskDepth": 0,
+        "filledBidAskMidBarUnobs": 0,
+        "filledNext1mOpenSlip": 28,
+        "blockedRiskKill": 0,
+        "openNow": 3,
+        "pendingFundingClosed": 5,
+        "censored": 2
+      },
+      "portfolio": {
+        "realizedUsd": -53.57,
+        "maxMtmDdClosePct": 7.98,
+        "maxMtmDdWorstIntrabarPct": 8.06,
+        "riskKillTriggered": false
+      }
+    },
+    "C2_HOLD_PRE_BOS_68": {
+      "primaryStrictFullBarCohort": {
+        "n": 25,
+        "avgNetPriceOnly040Pct": -1.357,
+        "verifiedFundingClosed": 18,
+        "totalVerifiedFundingUsd": 0,
+        "verdict": "INSUFFICIENT_SAMPLE (25/100)"
+      },
+      "depthMidBarDiagnostics": {
+        "n": 0,
+        "avgNetPriceOnly040Pct": null
+      },
+      "coverage": {
+        "signalEpisodes": 61,
+        "filledBidAskDepth": 0,
+        "filledBidAskMidBarUnobs": 0,
+        "filledNext1mOpenSlip": 30,
+        "blockedRiskKill": 0,
+        "openNow": 2,
+        "pendingFundingClosed": 7,
+        "censored": 3
+      },
+      "portfolio": {
+        "realizedUsd": -39.09,
+        "maxMtmDdClosePct": 5.53,
+        "maxMtmDdWorstIntrabarPct": 5.57,
+        "riskKillTriggered": false
+      }
+    }
+  },
+  "shortsDiagnostic": {
+    "CTRL_LIVE_VANILLA_SS": {
+      "primaryStrictFullBarCohort": {
+        "n": 1,
+        "avgNetPriceOnly040Pct": -10.938,
+        "verifiedFundingClosed": 0,
+        "totalVerifiedFundingUsd": 0,
+        "verdict": "INSUFFICIENT_SAMPLE (1/100)"
+      },
+      "depthMidBarDiagnostics": {
+        "n": 0,
+        "avgNetPriceOnly040Pct": null
+      },
+      "coverage": {
+        "signalEpisodes": 3,
+        "filledBidAskDepth": 0,
+        "filledBidAskMidBarUnobs": 0,
+        "filledNext1mOpenSlip": 3,
+        "blockedRiskKill": 0,
+        "openNow": 0,
+        "pendingFundingClosed": 1,
+        "censored": 2
+      },
+      "portfolio": {
+        "realizedUsd": -10.38,
+        "maxMtmDdClosePct": 1.85,
+        "maxMtmDdWorstIntrabarPct": 1.83,
+        "riskKillTriggered": false
+      }
+    },
+    "S1_SS_SCORE72_EARLY": {
+      "primaryStrictFullBarCohort": {
+        "n": 3,
+        "avgNetPriceOnly040Pct": -4.928,
+        "verifiedFundingClosed": 2,
+        "totalVerifiedFundingUsd": 0,
+        "verdict": "INSUFFICIENT_SAMPLE (3/100)"
+      },
+      "depthMidBarDiagnostics": {
+        "n": 0,
+        "avgNetPriceOnly040Pct": null
+      },
+      "coverage": {
+        "signalEpisodes": 11,
+        "filledBidAskDepth": 0,
+        "filledBidAskMidBarUnobs": 0,
+        "filledNext1mOpenSlip": 8,
+        "blockedRiskKill": 0,
+        "openNow": 1,
+        "pendingFundingClosed": 1,
+        "censored": 4
+      },
+      "portfolio": {
+        "realizedUsd": -18.94,
+        "maxMtmDdClosePct": 2.78,
+        "maxMtmDdWorstIntrabarPct": 2.73,
+        "riskKillTriggered": false
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "preregId": "PREREG_LONG_LAB_R7_FREE_RESEARCH",
+  "status": "DESIGN_AND_FIXTURE_VERIFIED_REAL_EVAL_QUEUED",
+  "frozenAtUtc": "2026-12-29T23:39:00Z",
+  "ownerGoal": "$1,000 -> $2,000 EVERY 30 days for 18 consecutive months compounding without reset ($262,144,000) — UNPROVEN & CAPACITY_IMPOSSIBLE_LATE_MONTHS",
+  "reconciledTrialLedger": {
+    "confirmedPriorGlobalBeforeR6b": 638,
+    "queuedLongR5R6Reserved": 6,
+    "r6bFactorialCells": 4,
+    "r7NewDistinctMechanisms": 2,
+    "conservativeGlobalForCi": 650,
+    "longTrackTotalWithQueued": 519
+  },
+  "r6bCracksBrokenInR7": [
+    "evaluateFactorial2x2R6b mixed 4 different executed subsets & mismatched pairwise deltas (Simpson's/selection-bias fake interaction mirage) -> fixed with Dual-Estimand ITT/Manski + Complete-4-Cell Walsh-Hadamard exact identity.",
+    "simulatePortfolioR6b only checked MTM kill at 15m ticks/entries, allowing realized intra-15m breach (<$850) to be masked by later TP before next 15m tick -> fixed via closePosAt() immediate kill check.",
+    "simulatePortfolioR6b capped gross against startEquityUsd ($1,000), allowing >1.0x effective leverage after drawdown -> fixed via capToCurrentEquity = min(startEq, curEq).",
+    "verifyPartialFirstBarTicks missing: mid-bar >5s gaps silently survived -> added explicit maxTickGapMs check.",
+    "M_ACCUM_TRANSITION_V1 weaknesses: fixed constant /20 scale, spoofable resting bidPersist wall (could drift to 1.60 with zero executed absorption!), noisy first-difference demandShift, 15m aliasing, blind OI build (couldn't separate short-piling vs absorption)."
+  ],
+  "newDistinctMechanisms": {
+    "signal_S_ABSORP_KYLE_SPRT_V1": {
+      "math": "Scale-invariant own-coin MAD/median normalized executed-trade Kyle lambda asymmetry ln(lamPos/lamNeg) (spoof-immune!) * sellShare + flow-OI sign consistency + basis z-score -> exact Wald SPRT log-likelihood ratio dL = (mu1/sigma0^2)*(u - mu1/2) with alpha=0.01, beta=0.20 => A=ln(80)=4.382, CUSUM barrier at 0.",
+      "honestCaveat": "Wald's alpha=0.01 bound assumes i.i.d. Gaussian noise; crypto autocorrelation (e.g. AR(1) rho=0.6) inflates false-alarm rate — MUST calibrate empirical false-alarm null on matched-time controls during real eval!"
+    },
+    "timing_T_MICRO_HAZARD_TRIGGER_V1": {
+      "math": "Armed 120m watch window on closed 1m bars. Fires strictly on first ask-vacuum release (r1m > 1.5*sigma1m, q1m >= 0.20, qv >= 2*medQv1m, clv >= 0.70, close > coilHigh15m, upside impact eff >= medSellLam1m) inside anti-chase ceiling (+1.5*sigmaCoil); invalidates on coil break (-2*sigmaCoil) or 120m timeout. Post-receipt positive latency enforced."
+    }
+  },
+  "dataNeededBeforeRealEval": [
+    "Full-universe closed 1m perp klines incl. quoteVol & takerBuyQuote (for Kyle lambda + T_MICRO_HAZARD_TRIGGER_V1!)",
+    "Closed 5m OI in base token units (oiBase) with eventTsMs & receiptWallMs",
+    "Closed 1m mark/index/premium prices with eventTsMs & receiptWallMs",
+    "Exact funding settlement stream with settlementMarkPrice, fundingIntervalHours (1/2/4/8h), & receiptWallMs",
+    "Top-of-book executable quotes (venue, px, availBase, quoteTsMs, receiptWallMs) + partial-first-bar 1s/aggTrade ticks",
+    "Untouched 6-month+ forward window (>=150 independent episodes, >=40 non-equity coins; BTCUSDT separate)"
+  ],
+  "noNetworkNoArchiveNoLiveNoPilot": true
+}

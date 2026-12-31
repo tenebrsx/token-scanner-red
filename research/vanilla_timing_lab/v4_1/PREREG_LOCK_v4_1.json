@@ -1,0 +1,77 @@
+{
+  "version": "v4.1",
+  "status": "LOCKED_PENDING_REVIEW_FUTURE_START",
+  "lockedAtUtc": "2026-12-29T12:14:00.000Z",
+  "lockedAtAst": "2026-12-29T08:14:00-04:00",
+  "prospectiveStartUtc": "2026-12-29T18:00:00.000Z",
+  "prospectiveStartAst": "2026-12-29T14:00:00-04:00",
+  "prospectiveStartMs": 1798567200000,
+  "startGate": "AFTER_DOT_REVIEW_APPROVAL_ONLY",
+  "priorSmokeLogsPreservedImmutable": "research/vanilla_timing_lab/v4/ (08:02 AST -> review: DIAGNOSTIC_ONLY; used snapshot.price and unverified funding).",
+  "networkCallsAllowedInLab": false,
+  "backgroundProcessAllowed": false,
+  "codeAndReferenceHashes": {
+    "research/vanilla_timing_lab/v4_1/funding_reconciler_v4_1.mjs": "5596d105b3ddff1fa567ea25a0c0629f293ff2397156ae0735ed7531ab86c0f1",
+    "research/vanilla_timing_lab/v4_1/followup_collector_v4_1.mjs": "ced22c51a3ea4f288338551b697a3db963746471b27e83241a30fffaf6fb9144",
+    "research/vanilla_timing_lab/v4_1/observer_v4_1.mjs": "dcc29f89ed7668a7a483b8aa3e5570f6e1cc46edd800e770bcdece366cba6425",
+    "research/vanilla_timing_lab/v4/PREREG_LOCK_v4.json": "b4186c74c73c57e0f8cfbb2e371aab7d049e380708ea3d19a811f1f759e50791",
+    "research/vanilla_timing_lab/v3/PRE_REGISTERED_CHALLENGERS.md": "b66545bba60eeccf2c21804ea265fdd2c9d72c74a7dd546138056bce2ffb2c09",
+    "src/engine/stateMachine.js": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8"
+  },
+  "frozenArms": {
+    "primaryLong": [
+      "CTRL_LIVE_VANILLA_SL",
+      "C1_SL_SCORE72_EARLY",
+      "C2_HOLD_PRE_BOS_68"
+    ],
+    "shortDiagnostic": [
+      "CTRL_LIVE_VANILLA_SS",
+      "S1_SS_SCORE72_EARLY"
+    ]
+  },
+  "blockedHighStates": [
+    "SQUEEZE_TRAP",
+    "CAPITULATION_FLIP",
+    "STRONG_SHORT",
+    "FLIP_SHORT",
+    "NEAR_EXHAUSTION"
+  ],
+  "shortVetoCodes": [
+    "VETO_SQUEEZE_TRAP",
+    "VETO_FUNDING_CLOCK"
+  ],
+  "matchingAndExecutionRules": {
+    "entryPriority1": "BID_ASK_DEPTH_VWAP on next strictly later fresh same-venue L2 book (<=60s, fails closed on empty/crossed/insufficient depth).",
+    "entryPriority2Fallback": "NEXT_FULL_1M_OPEN_SLIP (first full 1m open >= ceil(sigTs/M1)*M1, +5 bps adverse slippage).",
+    "next1mOpenAdverseSlipBps": 5,
+    "verifiedPathRule": "STRICT_CONTIGUOUS_CLOSED_1M_BARS_ONLY (bar1mOpenTs >= entryBarFloorTs, no pre-entry wick, missing minute -> permanent CENSORED_GAP_MISSING_1M).",
+    "sparseQuotesVerified": false,
+    "sameBarRule": "STOP_FIRST",
+    "gapThroughRule": "LONG min(open, sl); SHORT max(open, sl).",
+    "tp1ScaleOutFrac": 0.5,
+    "tp1MovesSlToBreakeven": true,
+    "signalEpisodeDebounceMs": 900000,
+    "bijectiveMatchWindowMs": {
+      "beforeCtrlMs": 14400000,
+      "afterCtrlMs": 15000
+    },
+    "maxCandleStalenessMs": 1200000,
+    "maxObsGapCensorMs": 900000,
+    "maxHoldMs": 28800000,
+    "crossVenueSubstitutionAllowed": false
+  },
+  "riskAndCostAssumptions": {
+    "baseEquityUsd": 1000,
+    "riskPerTradeUsd": 10,
+    "riskPerTradePct": 1,
+    "minStopDistFrac": 0.005,
+    "maxNotionalPerTradeUsd": 1000,
+    "maxGrossExposureUsd": 1000,
+    "maxConcurrentPositions": 10,
+    "killDdPct": 15,
+    "killSwitchPermanentUnreset": true,
+    "primaryFeeRtPct": 0.4,
+    "secondaryFeeRtPct": 0.12,
+    "minClosedCleanPerArm": 100
+  }
+}

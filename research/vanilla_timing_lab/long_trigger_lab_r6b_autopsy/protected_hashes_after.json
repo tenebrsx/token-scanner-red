@@ -1,0 +1,19 @@
+{
+  "capturedAtUtc": "2026-12-29T23:32:21.737Z",
+  "count": 12,
+  "mismatches": 0,
+  "hashes": {
+    "src/engine/stateMachine.js": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+    "src/engine/liveTape.js": "fa3415d9bbb2497bfab6f3218e26944c0c309cac1706f0d760e6f11ecbb6b776",
+    "research/vanilla_timing_lab/v4_3/PREREG_LOCK_v4_3.json": "437389477ce689d37aba91dd8ea63661b7ce9ab142b32785e2a1b055cc71bb4b",
+    "research/vanilla_timing_lab/long_trigger_lab_r3/lib_long_lab_r3.mjs": "2769383638d62f48f5fbc64ef28b4cb8d70086933eba9fe0af15107ac97a6e65",
+    "research/vanilla_timing_lab/long_trigger_lab_r4/lib_long_lab_r4.mjs": "35b8f4559efc58503da521a55cc3a424fa11d35e24b3bca5ea9b73210f6123ea",
+    "research/vanilla_timing_lab/long_trigger_lab_r4/run_long_lab_r4.mjs": "2786c2bdf12631276acdba36bcb098f4bd16639ec6eb4a706077a935513afac0",
+    "research/vanilla_timing_lab/long_trigger_lab_r5_forward/forward_evaluator.mjs": "15ea23db605c1a12d5d48adf658c1c6d0ba0f58003cefa88629ef24a8718149d",
+    "research/vanilla_timing_lab/long_trigger_lab_r5_forward/PREREG_LONG_LAB_R5_FORWARD.json": "5b5fd8d3befc6f713c22606b791305895a6c201660d5a82c27be11c539df49b2",
+    "research/vanilla_timing_lab/long_trigger_lab_r6_episode/episode_r6.mjs": "46a5471691c280e1244609a2a4496ce513d2b28715ff2563d2fa6a184cafafb2",
+    "research/vanilla_timing_lab/long_trigger_lab_r6_episode/test_long_r6_episode.mjs": "6c41cf9b642677fefb0f32128b689ad5aa6c9e98343f91bc2cad991470bb4e03",
+    "research/vanilla_timing_lab/long_trigger_lab_r6_episode/PREREG_LONG_LAB_R6_EPISODE.json": "eed5970edc4115c45179e6d7dd6dfb51c6d8691cdb66eb05f38dc6c7a2954f56",
+    "research/vanilla_timing_lab/long_trigger_lab_r6_episode/LONG_TRIGGER_LAB_R6_EPISODE_REPORT.md": "d521c5d6b70fcddb842e8bf4dbe20b8fb548ff41f44c1b50ab6d4e63c16c44bd"
+  }
+}

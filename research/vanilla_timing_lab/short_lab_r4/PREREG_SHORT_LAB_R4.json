@@ -1,0 +1,55 @@
+{
+  "id": "PREREG_SHORT_LAB_R4",
+  "lockedAt": "2026-12-29T20:56:00.000Z",
+  "strictCutoffMs": 1798547280000,
+  "label": "DIAGNOSTIC_ONLY_PREVIOUSLY_MINED_NOT_FRESH",
+  "priorTrialInventory": {
+    "round3_v2_1_totalTrialsForDsr": 247,
+    "round3_shortArms": 25,
+    "shortLabR1_armExits": 30,
+    "shortLabR2_armExitsPlusGrid": 39,
+    "shortLabR3_armRows": 15,
+    "shortLabR4_newArms": 14,
+    "cumulativeShortAndPriorTrials": 345,
+    "bonferroniShortArmsOnly": 103,
+    "note": "All prior trials counted transparently; zero hidden aliases or renamed A2 retunes."
+  },
+  "dataSources": {
+    "archive18m": "2025-07-01 -> 2026-12-26 (184 non-equity Binance UM Perp coins, BTCUSDT separate, mega_7y/funding, metrics_* oi1h). Used for M1, M2B, M3. Zero spot1m here (never proxied!).",
+    "archive30dSpotPerp": "token_scanner_30d_1m_coins (329 coins, 2026-11-26 -> 2026-12-26, real spot1m + perp1m taker-buy, mega_7y/funding, token_scanner_90d/klines15m/BTCUSDT.json). Used ONLY for M2A real spot/perp divergence; bars with <12/15 real spot1m bars marked BLOCKED_NO_REAL_SPOT."
+  },
+  "mechanismsMax3": [
+    {
+      "id": "M1_REL_REVERSAL_72H",
+      "description": "Relative reversal after 72h skip-4h beta-adjusted outperformance (top 20% cross-sectional res_72s4, qv24 >= $15M, non-equity, >=20 eligible, causal 72h OLS beta w/ min 48 paired 1h bars) + NO active pump (ret4h <= 0%) + causal failed continuation/retest (bar wicked above max(prior8High, ema16), closed red below ema16 and below prior4High, clv <= 0.35, perpImb15m <= -10%, fr >= -2bps, 6h CD). Exits: E2 (24h, SL 8%, TP 16%) & E3 (48h, SL 15%, no TP). Controls: C1_RAW_CONTRARIAN_RANK (raw ret_72s4 top 20%), C1_REVERSAL_NO_CONFIRM (top 20% res_72s4 without failed-retest bar), C1_MATCHED_LIQ_REG_RAND (exact same timestamp + qv24 tier + BTC 4h regime, 200-draw MC null)."
+    },
+    {
+      "id": "M2_REAL_FLOW_DIV_AND_OI_EXHAUST",
+      "subArms": {
+        "M2A_REAL_SPOT_PERP_DIV": "Strictly real timestamped spot1m + perp1m taker-buy divergence on token_scanner_30d_1m_coins (require >=12/15 spot1m bars & 15/15 perp1m bars; else BLOCKED_NO_REAL_SPOT). Setup: ret4h >= +2.0% & ((perpImb15m >= +8% & spotImb15m <= -8%) || (perpImb4b >= +5% & spotImb4b <= -5%)). Wait up to 8 bars (2h) for causal confirmation: red close < prior2Low, perpImb15m <= -8%, clv <= 0.35, fr >= -2bps. Control: C2A_SPOT_AVAIL_RAND (exact timestamp + liq tier + spot-verified eligible universe, 200-draw MC null).",
+        "M2B_OI_ABSORP_EXHAUST": "18M archive strictly on verified closed-prior-hour oi1h bars (missing oi marked BLOCKED_NO_OI). Setup: high >= prior24hHigh*0.995 in last 8 bars & ret4h >= +3.0% while oiChg4h <= -1.0% (hollow top / OI unwind exhaustion). Wait up to 8 bars (2h) for causal confirmation: red close < prior4Low, close < ema16, perpImb15m <= -10%, clv <= 0.35, fr >= -2bps. Control: C2B_OI_AVAIL_RAND (exact timestamp + liq tier + BTC 4h regime + OI-verified universe, 200-draw MC null)."
+      }
+    },
+    {
+      "id": "M3_CALIB_DIST_LOGREG",
+      "description": "Train-only L2-regularized logistic regression (fixed lambda=10.0, 200 GD steps, lr=0.1, ZERO hyperparameter tuning!) predicting P(net 24h short return E2 > 0%) after upside dislocation (chg24 >= +5% || res_72s4 >= +8%, qv24 >= $15M, non-equity, max 1 candidate/coin/12h). 8 causal features: res72s4, ret4h, perpImb15m, perpShift4b, distEma16Pct, upperWickFrac, oiChg4h (BLOCKED_NO_OI if missing!), frBps (BLOCKED_NO_FUND if missing!). 3 strictly purged expanding chronological walk-forward folds (48h purge): F1 train 2025-07..11 -> test 2025-12..2026-02; F2 train 2025-07..2026-02 -> test 2026-03..06; F3 train 2025-07..2026-06 -> test 2026-07..12-26. Frozen rules evaluated out-of-fold: p >= 0.55 AND train-frozen top-15% probability quantile. Comparators: C3_SIMPLE_DISLOC_RED (same dislocation + red bar + perpImb <= -10%) & C3_MATCHED_TIMING_RAND (exact same out-of-fold timestamps + liq tier + BTC 4h regime)."
+    }
+  ],
+  "fixedRiskAndCosts": {
+    "startEquity": 1000,
+    "slotFrac": 0.05,
+    "maxConcurrent": 20,
+    "maxGrossLeverage": 1.0,
+    "averagingDown": false,
+    "permanentKillDDPct": 15.0,
+    "baseFeeRtPct": 0.40,
+    "baseSlOvershootPct": 2.0,
+    "stress2xFeeRtPct": 0.80,
+    "stress2xSlOvershootPct": 4.0,
+    "exits": {
+      "E2_24H_SL8_TP16": { "maxHoldMin": 1440, "slFrac": 0.08, "tpFrac": 0.16 },
+      "E3_48H_SL15_NOTP": { "maxHoldMin": 2880, "slFrac": 0.15, "tpFrac": null }
+    },
+    "note": "Exact next 1m open, contiguous 1m OHLC (gap=>censor), SL-first, gap-open adverse fill, fixed-qty settlement funding (SHORT receives +rate, pays -rate), remove top 5% trades & top 10 coins re-sim, UTC day-block bootstrap CI + trial-adjusted CI95 (Bonferroni across 345 cumulative trials), clean -5% episode recall/precision/lead time vs Vanilla proxy."
+  }
+}

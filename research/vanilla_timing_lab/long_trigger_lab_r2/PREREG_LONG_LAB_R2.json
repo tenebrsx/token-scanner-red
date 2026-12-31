@@ -1,0 +1,45 @@
+{
+  "labId": "long_trigger_lab_r2",
+  "frozenAtUtc": "2026-12-29T13:41:00Z",
+  "status": "FROZEN_BEFORE_R2_REPLAY",
+  "cutoffUtcIso": "2026-12-29T12:28:00Z",
+  "heavyReplayStatus": "QUEUED_WAITING_SHORT_R2_AND_RAM_HEADROOM",
+  "splits18m": {
+    "train": ["2025-07-01T00:00:00Z", "2026-03-29T23:45:00Z"],
+    "dev": ["2026-04-01T00:00:00Z", "2026-07-29T23:45:00Z"],
+    "holdoutInt": ["2026-08-01T00:00:00Z", "2026-12-25T23:45:00Z"],
+    "labelPurgeHours": 48
+  },
+  "sizing": {
+    "primary": { "mode": "EQUAL_FIXED_RISK", "startEquityUsd": 1000, "riskUsd": 10, "maxNotionalPerSlotUsd": 250, "maxGrossUsd": 1000, "maxConcurrent": 10 },
+    "secondary": { "mode": "FIXED_NOTIONAL", "fixedNotionalUsd": 100, "maxConcurrent": 10 }
+  },
+  "killSwitch": {
+    "primary": { "permanent": true, "pct": 15, "mode": "MTM_BOTH_INITIAL_AND_PEAK", "markCadenceMin": 15, "adverseMark": "15m_low_and_close_reported" },
+    "diagnostic": { "mode": "NONE", "label": "UNCAPPED_DIAGNOSTIC" }
+  },
+  "costs": {
+    "base": { "rtFeePct": 0.40, "slOvershootFrac": 0.02 },
+    "stress2x": { "rtFeePct": 0.80, "slOvershootFrac": 0.04 }
+  },
+  "boundedTests": {
+    "test1_demandPersistConfirm": {
+      "primary": { "id": "T1_PERSIST_W4", "watchScoreMin": 60, "maxFund8hEq": 0.00025, "windowBars": 4, "minPosImbBars": 3, "confirmImb1hRange": [0, 18], "minLowHoldFrac": 0.995, "maxRunupPct": 4.0 },
+      "ablation": ["T1_HOLD_NO_CAP"],
+      "nearby": ["T1_PERSIST_W2", "T1_PERSIST_W8"]
+    },
+    "test2_overstretchAndRR": {
+      "primary": { "id": "T2_STRETCH_RR", "maxZ48h": 2.0, "maxDistVwap24Atr": 2.5, "maxChg24": 20, "minAtr1hPct": 1.2, "minSlDist": 0.05, "maxSlDist": 0.15, "rrMin": 1.5, "coilBbPct7dBypass": 0.65 },
+      "comparison": ["T2_BLIND_SCORE74"],
+      "nearby": { "maxZ48h": [1.5, 2.0, 2.5], "rrMin": [1.2, 1.5, 2.0] }
+    },
+    "test3_exitIsolation": {
+      "trigger": "A4_SMOOTH_EQ1H_UNCHANGED",
+      "arms": ["E0_BASE_48H_SL15", "E1_TIME_24H_SL10", "E2_STRUCT_ATR_TRAIL", "E3_PARTIAL_BE_48H"],
+      "e2Primary": { "slClamp": [0.05, 0.15], "atrMult": 2.5, "trailActR": 1.5, "trailAtrMult": 2.0, "trailClamp": [0.04, 0.12], "beBuffer": 0.004, "holdMin": 2880 },
+      "e3Primary": { "partialFrac": 0.5, "partialR": 2.0, "beBuffer": 0.004, "holdMin": 2880 },
+      "nearby": { "trailActR": [1.0, 1.5, 2.0], "partialR": [1.5, 2.0, 2.5] }
+    }
+  },
+  "controls": ["A4_SMOOTH_EQ1H_E0", "BASE_SIMPLE_MOM_E0", "CTRL_RAND_MATCHED"]
+}

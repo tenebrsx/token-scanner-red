@@ -1,0 +1,10 @@
+{
+  "updatedAtUtc": "2026-12-29T21:39:05.651Z",
+  "stage": "DONE",
+  "elapsedSec": 260.9,
+  "res": {
+    "rssMb": 228,
+    "heapMb": 139,
+    "freeGiB": 10.96
+  }
+}

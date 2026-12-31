@@ -1,0 +1,246 @@
+{
+  "cycle": "R16_CYCLE2_EXACT_1M_NEW_THEORIES",
+  "trialLedgerUpdate": {
+    "previousGlobal": 675,
+    "newMechanisms": 3,
+    "conservativeGlobal": 678,
+    "previousLong": 544,
+    "newLong": 547
+  },
+  "T1M_E_DELAYED_CASCADE_48h": {
+    "n": 21,
+    "coins": 10,
+    "days": 19,
+    "slPct": 61.9,
+    "wrPct": 23.81,
+    "grossPct": -3.656,
+    "fundPct": 1.538,
+    "net40bpPct": -2.51,
+    "net10bpHypoPct": -2.218,
+    "net0bpGrossPlusFundPct": -2.118,
+    "dayT_40bp": -0.25,
+    "mayAug40bp": {
+      "n": 15,
+      "tot": -0.121,
+      "gross": 0.275
+    },
+    "sepDec40bp": {
+      "n": 6,
+      "tot": -8.484,
+      "gross": -8.1
+    }
+  },
+  "T1M_E_DELAYED_CASCADE_4h": {
+    "n": 21,
+    "coins": 10,
+    "days": 19,
+    "slPct": 9.52,
+    "wrPct": 47.62,
+    "grossPct": 1.108,
+    "fundPct": 0.139,
+    "net40bpPct": 0.845,
+    "net10bpHypoPct": 1.147,
+    "net0bpGrossPlusFundPct": 1.247,
+    "dayT_40bp": 0.58,
+    "mayAug40bp": {
+      "n": 15,
+      "tot": 2.569,
+      "gross": 2.975
+    },
+    "sepDec40bp": {
+      "n": 6,
+      "tot": -3.468,
+      "gross": -3.074
+    }
+  },
+  "T1M_F_ALL_BAND_ALIGN_48h": {
+    "n": 1235,
+    "coins": 22,
+    "days": 211,
+    "slPct": 4.21,
+    "wrPct": 43.32,
+    "grossPct": 0.324,
+    "fundPct": -0.018,
+    "net40bpPct": -0.095,
+    "net10bpHypoPct": 0.206,
+    "net0bpGrossPlusFundPct": 0.306,
+    "dayT_40bp": -1.39,
+    "mayAug40bp": {
+      "n": 608,
+      "tot": -0.098,
+      "gross": 0.303
+    },
+    "sepDec40bp": {
+      "n": 627,
+      "tot": -0.092,
+      "gross": 0.308
+    }
+  },
+  "T1M_F_ALL_BAND_ALIGN_4h": {
+    "n": 1240,
+    "coins": 22,
+    "days": 213,
+    "slPct": 0.16,
+    "wrPct": 35.97,
+    "grossPct": -0.006,
+    "fundPct": -0.001,
+    "net40bpPct": -0.407,
+    "net10bpHypoPct": -0.107,
+    "net0bpGrossPlusFundPct": -0.007,
+    "dayT_40bp": -5.64,
+    "mayAug40bp": {
+      "n": 609,
+      "tot": -0.487,
+      "gross": -0.087
+    },
+    "sepDec40bp": {
+      "n": 631,
+      "tot": -0.33,
+      "gross": 0.071
+    }
+  },
+  "T1M_F_ALL_BAND_ALIGN_60m": {
+    "n": 1240,
+    "coins": 22,
+    "days": 213,
+    "slPct": 0,
+    "wrPct": 28.63,
+    "grossPct": 0.035,
+    "fundPct": 0,
+    "net40bpPct": -0.365,
+    "net10bpHypoPct": -0.065,
+    "net0bpGrossPlusFundPct": 0.035,
+    "dayT_40bp": -9.03,
+    "mayAug40bp": {
+      "n": 609,
+      "tot": -0.431,
+      "gross": -0.031
+    },
+    "sepDec40bp": {
+      "n": 631,
+      "tot": -0.302,
+      "gross": 0.098
+    }
+  },
+  "T1M_G_PRE_SETTLE_NEG_32m_LONG": {
+    "n": 1168,
+    "coins": 10,
+    "days": 113,
+    "slPct": 1.37,
+    "wrPct": 39.04,
+    "grossPct": -0.41,
+    "fundPct": 0.268,
+    "net40bpPct": -0.541,
+    "net10bpHypoPct": -0.242,
+    "net0bpGrossPlusFundPct": -0.142,
+    "dayT_40bp": -4.82,
+    "mayAug40bp": {
+      "n": 834,
+      "tot": -0.467,
+      "gross": -0.068
+    },
+    "sepDec40bp": {
+      "n": 334,
+      "tot": -0.726,
+      "gross": -0.327
+    }
+  },
+  "T1M_G_POST_SETTLE_32m_CTRL_LONG": {
+    "n": 1168,
+    "coins": 10,
+    "days": 110,
+    "slPct": 0.94,
+    "wrPct": 40.58,
+    "grossPct": 0.037,
+    "fundPct": 0,
+    "net40bpPct": -0.363,
+    "net10bpHypoPct": -0.063,
+    "net0bpGrossPlusFundPct": 0.037,
+    "dayT_40bp": -1.86,
+    "mayAug40bp": {
+      "n": 834,
+      "tot": -0.367,
+      "gross": 0.033
+    },
+    "sepDec40bp": {
+      "n": 334,
+      "tot": -0.354,
+      "gross": 0.046
+    }
+  },
+  "T1M_G_PRE_SETTLE_NEG_32m_SHORT": {
+    "n": 1168,
+    "coins": 10,
+    "days": 113,
+    "slPct": 0.86,
+    "wrPct": 40.75,
+    "grossPct": 0.324,
+    "fundPct": -0.268,
+    "net40bpPct": -0.344,
+    "net10bpHypoPct": -0.044,
+    "net0bpGrossPlusFundPct": 0.056,
+    "dayT_40bp": -1.76,
+    "mayAug40bp": {
+      "n": 834,
+      "tot": -0.445,
+      "gross": -0.046
+    },
+    "sepDec40bp": {
+      "n": 334,
+      "tot": -0.089,
+      "gross": 0.31
+    }
+  },
+  "T1M_D_FEE_AUTOPSY": {
+    "n": 41,
+    "avgGross4hPct": 0.201,
+    "avgGross48hPct": -0.593,
+    "avgFund48hPct": -0.019,
+    "coinCounts4h": {
+      "AXSUSDT": {
+        "n": 5,
+        "gross4h": -0.563
+      },
+      "DOGEUSDT": {
+        "n": 5,
+        "gross4h": 0.551
+      },
+      "DYDXUSDT": {
+        "n": 5,
+        "gross4h": 0.41
+      },
+      "EIGENUSDT": {
+        "n": 5,
+        "gross4h": -0.048
+      },
+      "HYPEUSDT": {
+        "n": 11,
+        "gross4h": -0.111
+      },
+      "NEARUSDT": {
+        "n": 3,
+        "gross4h": 1.44
+      },
+      "OPGUSDT": {
+        "n": 1,
+        "gross4h": 3.033
+      },
+      "SLXUSDT": {
+        "n": 1,
+        "gross4h": 1.934
+      },
+      "SOLUSDT": {
+        "n": 3,
+        "gross4h": -0.835
+      },
+      "WLDUSDT": {
+        "n": 1,
+        "gross4h": 1.205
+      },
+      "ZECUSDT": {
+        "n": 1,
+        "gross4h": -0.275
+      }
+    }
+  }
+}

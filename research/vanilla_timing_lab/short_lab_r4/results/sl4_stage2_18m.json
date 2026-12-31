@@ -1,0 +1,1085 @@
+{
+  "missingCounts": {
+    "m2bBlockedNoOi": 5,
+    "m3BlockedNoOi": 7,
+    "m3BlockedNoFund": 0,
+    "m3BlockedNoImb": 9450
+  },
+  "cleanDn5Episodes18m": 29778,
+  "mcNulls": {
+    "m1E2": {
+      "draws": 200,
+      "armMeanPct": -0.839,
+      "mcMeanPct": -0.545,
+      "mcP95Pct": -0.34,
+      "pBeatsMcPct": 3
+    },
+    "m1E3": {
+      "draws": 200,
+      "armMeanPct": -0.858,
+      "mcMeanPct": -0.359,
+      "mcP95Pct": -0.068,
+      "pBeatsMcPct": 0
+    },
+    "m2bE2": {
+      "draws": 200,
+      "armMeanPct": -0.834,
+      "mcMeanPct": -0.352,
+      "mcP95Pct": 0.012,
+      "pBeatsMcPct": 0
+    },
+    "m2bE3": {
+      "draws": 200,
+      "armMeanPct": -0.659,
+      "mcMeanPct": 0.105,
+      "mcP95Pct": 0.541,
+      "pBeatsMcPct": 0
+    }
+  },
+  "matchQuality": {
+    "m1ExactPct": 30.24,
+    "m1SameHrLiqRegPct": 97.86,
+    "m2bExactPct": 26.92,
+    "m2bSameHrLiqRegPct": 93.67
+  },
+  "E2": [
+    {
+      "armId": "M1_REL_REVERSAL_72H",
+      "standalone": {
+        "emitted": 1121,
+        "executed": 1120,
+        "censored": 1,
+        "unverifiedFunding": 0,
+        "wrPct": 49.02,
+        "priceAvgPct": -0.455,
+        "fundingAvgPct": 0.016,
+        "netAvgPct": -0.839,
+        "pctPF": 0.74,
+        "stress2xAvgPct": -1.772,
+        "stress2xPF": 0.55,
+        "ci": {
+          "meanPct": -0.839,
+          "sePct": 0.243,
+          "nDays": 448,
+          "ci95": [
+            -1.352,
+            -0.369
+          ],
+          "trialAdjCi": [
+            -1.764,
+            0.085
+          ],
+          "zAdj": 3.8
+        },
+        "top5Removed": {
+          "dropped": 56,
+          "remaining": 1064,
+          "avgNetPct": -1.681,
+          "pctPF": 0.51
+        },
+        "concentration": {
+          "nCoins": 171,
+          "top5TradeSharePct": 10.54,
+          "hhi": 0.01,
+          "top10PosCoinSharePct": 47.09
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 427,
+        "skippedKill": 660,
+        "finalEq": 847.33,
+        "ddMtmPct": 15.28,
+        "kill15": true,
+        "dollarPF": 0.75,
+        "ex10FinalEq": 847.64,
+        "stress2xFinalEq": 849.24,
+        "stress2xKill15": true
+      },
+      "alphaVsCtrl": {
+        "alphaPct": -0.449,
+        "ci95": [
+          -0.952,
+          0.057
+        ],
+        "pAlphaGt0Pct": 3.2,
+        "nDays": 450
+      },
+      "episodes": {
+        "totalEpisodes": 29778,
+        "captured": 203,
+        "recallPct": 0.68,
+        "precisionPct": 18.13,
+        "lagMinMedian": 90,
+        "pairedVsVanilla": 1,
+        "leadVsVanillaMedMin": 150
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 542,
+          "wrPct": 49.45,
+          "avgBasePct": -0.557
+        },
+        "DEV": {
+          "n": 261,
+          "wrPct": 46.74,
+          "avgBasePct": -1.496
+        },
+        "HOLDOUT_INT": {
+          "n": 317,
+          "wrPct": 50.16,
+          "avgBasePct": -0.781
+        }
+      },
+      "posMonths": "5/18"
+    },
+    {
+      "armId": "C1_RAW_CONTRARIAN_RANK",
+      "standalone": {
+        "emitted": 1104,
+        "executed": 1103,
+        "censored": 1,
+        "unverifiedFunding": 0,
+        "wrPct": 48.14,
+        "priceAvgPct": -0.491,
+        "fundingAvgPct": 0.016,
+        "netAvgPct": -0.875,
+        "pctPF": 0.73,
+        "stress2xAvgPct": -1.82,
+        "stress2xPF": 0.55,
+        "ci": {
+          "meanPct": -0.875,
+          "sePct": 0.227,
+          "nDays": 449,
+          "ci95": [
+            -1.349,
+            -0.4
+          ],
+          "trialAdjCi": [
+            -1.739,
+            -0.012
+          ],
+          "zAdj": 3.8
+        },
+        "top5Removed": {
+          "dropped": 56,
+          "remaining": 1047,
+          "avgNetPct": -1.735,
+          "pctPF": 0.5
+        },
+        "concentration": {
+          "nCoins": 168,
+          "top5TradeSharePct": 10.61,
+          "hhi": 0.01,
+          "top10PosCoinSharePct": 50.53
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 264,
+        "skippedKill": 817,
+        "finalEq": 851.7,
+        "ddMtmPct": 15.12,
+        "kill15": true,
+        "dollarPF": 0.59,
+        "ex10FinalEq": 850.51,
+        "stress2xFinalEq": 849.54,
+        "stress2xKill15": true
+      },
+      "alphaVsCtrl": {
+        "alphaPct": -0.485,
+        "ci95": [
+          -1.029,
+          0.019
+        ],
+        "pAlphaGt0Pct": 2.8,
+        "nDays": 463
+      },
+      "episodes": {
+        "totalEpisodes": 29778,
+        "captured": 204,
+        "recallPct": 0.69,
+        "precisionPct": 18.5,
+        "lagMinMedian": 97.5,
+        "pairedVsVanilla": 1,
+        "leadVsVanillaMedMin": 150
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 531,
+          "wrPct": 49.15,
+          "avgBasePct": -0.612
+        },
+        "DEV": {
+          "n": 255,
+          "wrPct": 43.53,
+          "avgBasePct": -1.558
+        },
+        "HOLDOUT_INT": {
+          "n": 317,
+          "wrPct": 50.16,
+          "avgBasePct": -0.767
+        }
+      },
+      "posMonths": "6/18"
+    },
+    {
+      "armId": "C1_REVERSAL_NO_CONFIRM",
+      "standalone": {
+        "emitted": 24752,
+        "executed": 24701,
+        "censored": 51,
+        "unverifiedFunding": 0,
+        "wrPct": 47.5,
+        "priceAvgPct": -0.517,
+        "fundingAvgPct": 0.013,
+        "netAvgPct": -0.904,
+        "pctPF": 0.73,
+        "stress2xAvgPct": -1.869,
+        "stress2xPF": 0.55,
+        "ci": {
+          "meanPct": -0.904,
+          "sePct": 0.121,
+          "nDays": 538,
+          "ci95": [
+            -1.127,
+            -0.679
+          ],
+          "trialAdjCi": [
+            -1.365,
+            -0.444
+          ],
+          "zAdj": 3.8
+        },
+        "top5Removed": {
+          "dropped": 1236,
+          "remaining": 23465,
+          "avgNetPct": -1.774,
+          "pctPF": 0.5
+        },
+        "concentration": {
+          "nCoins": 184,
+          "top5TradeSharePct": 8.69,
+          "hhi": 0.008,
+          "top10PosCoinSharePct": 50.91
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 158,
+        "skippedKill": 24311,
+        "finalEq": 811.87,
+        "ddMtmPct": 18.81,
+        "kill15": true,
+        "dollarPF": 0.3,
+        "ex10FinalEq": 821.08,
+        "stress2xFinalEq": 817.4,
+        "stress2xKill15": true
+      },
+      "alphaVsCtrl": {
+        "alphaPct": -0.514,
+        "ci95": [
+          -0.923,
+          -0.08
+        ],
+        "pAlphaGt0Pct": 0.8,
+        "nDays": 538
+      },
+      "episodes": {
+        "totalEpisodes": 29778,
+        "captured": 7273,
+        "recallPct": 24.42,
+        "precisionPct": 29.44,
+        "lagMinMedian": 150,
+        "pairedVsVanilla": 28,
+        "leadVsVanillaMedMin": -75
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 11784,
+          "wrPct": 47.81,
+          "avgBasePct": -0.834
+        },
+        "DEV": {
+          "n": 5195,
+          "wrPct": 46.7,
+          "avgBasePct": -1.007
+        },
+        "HOLDOUT_INT": {
+          "n": 7722,
+          "wrPct": 47.57,
+          "avgBasePct": -0.942
+        }
+      },
+      "posMonths": "0/18"
+    },
+    {
+      "armId": "C1_MATCHED_LIQ_REG_RAND",
+      "standalone": {
+        "emitted": 1121,
+        "executed": 1043,
+        "censored": 78,
+        "unverifiedFunding": 0,
+        "wrPct": 51.97,
+        "priceAvgPct": 0.047,
+        "fundingAvgPct": -0.037,
+        "netAvgPct": -0.39,
+        "pctPF": 0.85,
+        "stress2xAvgPct": -1.192,
+        "stress2xPF": 0.64,
+        "ci": {
+          "meanPct": -0.39,
+          "sePct": 0.237,
+          "nDays": 440,
+          "ci95": [
+            -0.839,
+            0.083
+          ],
+          "trialAdjCi": [
+            -1.292,
+            0.511
+          ],
+          "zAdj": 3.8
+        },
+        "top5Removed": {
+          "dropped": 53,
+          "remaining": 990,
+          "avgNetPct": -1.178,
+          "pctPF": 0.58
+        },
+        "concentration": {
+          "nCoins": 165,
+          "top5TradeSharePct": 9.2,
+          "hhi": 0.01,
+          "top10PosCoinSharePct": 34.11
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 550,
+        "skippedKill": 449,
+        "finalEq": 850.37,
+        "ddMtmPct": 15.34,
+        "kill15": true,
+        "dollarPF": 0.79,
+        "ex10FinalEq": 859.83,
+        "stress2xFinalEq": 850.19,
+        "stress2xKill15": true
+      },
+      "alphaVsCtrl": null,
+      "episodes": {
+        "totalEpisodes": 29778,
+        "captured": 147,
+        "recallPct": 0.49,
+        "precisionPct": 14.09,
+        "lagMinMedian": 135,
+        "pairedVsVanilla": 2,
+        "leadVsVanillaMedMin": 0
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 519,
+          "wrPct": 52.41,
+          "avgBasePct": -0.404
+        },
+        "DEV": {
+          "n": 234,
+          "wrPct": 48.72,
+          "avgBasePct": -0.799
+        },
+        "HOLDOUT_INT": {
+          "n": 290,
+          "wrPct": 53.79,
+          "avgBasePct": -0.037
+        }
+      },
+      "posMonths": "6/18"
+    },
+    {
+      "armId": "M2B_OI_ABSORP_EXHAUST",
+      "standalone": {
+        "emitted": 442,
+        "executed": 441,
+        "censored": 1,
+        "unverifiedFunding": 0,
+        "wrPct": 51.7,
+        "priceAvgPct": -0.454,
+        "fundingAvgPct": 0.019,
+        "netAvgPct": -0.834,
+        "pctPF": 0.77,
+        "stress2xAvgPct": -1.881,
+        "stress2xPF": 0.58,
+        "ci": {
+          "meanPct": -0.834,
+          "sePct": 0.379,
+          "nDays": 254,
+          "ci95": [
+            -1.632,
+            -0.181
+          ],
+          "trialAdjCi": [
+            -2.276,
+            0.607
+          ],
+          "zAdj": 3.8
+        },
+        "top5Removed": {
+          "dropped": 23,
+          "remaining": 418,
+          "avgNetPct": -1.729,
+          "pctPF": 0.54
+        },
+        "concentration": {
+          "nCoins": 130,
+          "top5TradeSharePct": 12.93,
+          "hhi": 0.012,
+          "top10PosCoinSharePct": 46.49
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 367,
+        "skippedKill": 69,
+        "finalEq": 847.19,
+        "ddMtmPct": 15.28,
+        "kill15": true,
+        "dollarPF": 0.76,
+        "ex10FinalEq": 845.84,
+        "stress2xFinalEq": 849.61,
+        "stress2xKill15": true
+      },
+      "alphaVsCtrl": {
+        "alphaPct": -0.564,
+        "ci95": [
+          -1.271,
+          0.148
+        ],
+        "pAlphaGt0Pct": 7,
+        "nDays": 254
+      },
+      "episodes": {
+        "totalEpisodes": 29778,
+        "captured": 196,
+        "recallPct": 0.66,
+        "precisionPct": 44.44,
+        "lagMinMedian": 90,
+        "pairedVsVanilla": 0,
+        "leadVsVanillaMedMin": null
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 245,
+          "wrPct": 56.73,
+          "avgBasePct": -0.397
+        },
+        "DEV": {
+          "n": 91,
+          "wrPct": 49.45,
+          "avgBasePct": -0.999
+        },
+        "HOLDOUT_INT": {
+          "n": 105,
+          "wrPct": 41.9,
+          "avgBasePct": -1.711
+        }
+      },
+      "posMonths": "7/18"
+    },
+    {
+      "armId": "C2B_OI_AVAIL_RAND",
+      "standalone": {
+        "emitted": 442,
+        "executed": 414,
+        "censored": 28,
+        "unverifiedFunding": 0,
+        "wrPct": 52.17,
+        "priceAvgPct": 0.158,
+        "fundingAvgPct": -0.028,
+        "netAvgPct": -0.27,
+        "pctPF": 0.9,
+        "stress2xAvgPct": -1.046,
+        "stress2xPF": 0.67,
+        "ci": {
+          "meanPct": -0.27,
+          "sePct": 0.365,
+          "nDays": 243,
+          "ci95": [
+            -0.995,
+            0.449
+          ],
+          "trialAdjCi": [
+            -1.657,
+            1.117
+          ],
+          "zAdj": 3.8
+        },
+        "top5Removed": {
+          "dropped": 21,
+          "remaining": 393,
+          "avgNetPct": -1.059,
+          "pctPF": 0.61
+        },
+        "concentration": {
+          "nCoins": 128,
+          "top5TradeSharePct": 11.84,
+          "hhi": 0.012,
+          "top10PosCoinSharePct": 40.66
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 387,
+        "skippedKill": 0,
+        "finalEq": 942.61,
+        "ddMtmPct": 13.04,
+        "kill15": false,
+        "dollarPF": 0.89,
+        "ex10FinalEq": 849.66,
+        "stress2xFinalEq": 853.84,
+        "stress2xKill15": true
+      },
+      "alphaVsCtrl": null,
+      "episodes": {
+        "totalEpisodes": 29778,
+        "captured": 75,
+        "recallPct": 0.25,
+        "precisionPct": 18.12,
+        "lagMinMedian": 105,
+        "pairedVsVanilla": 0,
+        "leadVsVanillaMedMin": null
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 231,
+          "wrPct": 59.74,
+          "avgBasePct": 0.328
+        },
+        "DEV": {
+          "n": 86,
+          "wrPct": 39.53,
+          "avgBasePct": -1.486
+        },
+        "HOLDOUT_INT": {
+          "n": 97,
+          "wrPct": 45.36,
+          "avgBasePct": -0.616
+        }
+      },
+      "posMonths": "6/18"
+    },
+    {
+      "armId": "C4_VANILLA_SS_PROXY",
+      "standalone": {
+        "emitted": 59,
+        "executed": 59,
+        "censored": 0,
+        "unverifiedFunding": 0,
+        "wrPct": 37.29,
+        "priceAvgPct": -1.416,
+        "fundingAvgPct": 0.032,
+        "netAvgPct": -1.784,
+        "pctPF": 0.71,
+        "stress2xAvgPct": -3.429,
+        "stress2xPF": 0.55,
+        "ci": {
+          "meanPct": -1.784,
+          "sePct": 1.465,
+          "nDays": 54,
+          "ci95": [
+            -4.484,
+            1.153
+          ],
+          "trialAdjCi": [
+            -7.352,
+            3.784
+          ],
+          "zAdj": 3.8
+        },
+        "top5Removed": {
+          "dropped": 3,
+          "remaining": 56,
+          "avgNetPct": -2.745,
+          "pctPF": 0.58
+        },
+        "concentration": {
+          "nCoins": 26,
+          "top5TradeSharePct": 38.98,
+          "hhi": 0.054,
+          "top10PosCoinSharePct": 98.12
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 59,
+        "skippedKill": 0,
+        "finalEq": 947.81,
+        "ddMtmPct": 7.79,
+        "kill15": false,
+        "dollarPF": 0.71,
+        "ex10FinalEq": 906.6,
+        "stress2xFinalEq": 902.7,
+        "stress2xKill15": false
+      },
+      "alphaVsCtrl": null,
+      "episodes": {
+        "totalEpisodes": 29778,
+        "captured": 39,
+        "recallPct": 0.13,
+        "precisionPct": 66.1,
+        "lagMinMedian": 105,
+        "pairedVsVanilla": 59,
+        "leadVsVanillaMedMin": 0
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 15,
+          "wrPct": 53.33,
+          "avgBasePct": 0.415
+        },
+        "DEV": {
+          "n": 14,
+          "wrPct": 35.71,
+          "avgBasePct": -1.588
+        },
+        "HOLDOUT_INT": {
+          "n": 30,
+          "wrPct": 30,
+          "avgBasePct": -2.975
+        }
+      },
+      "posMonths": "6/15"
+    }
+  ],
+  "E3": [
+    {
+      "armId": "M1_REL_REVERSAL_72H",
+      "standalone": {
+        "emitted": 1121,
+        "executed": 1118,
+        "censored": 3,
+        "unverifiedFunding": 0,
+        "wrPct": 50.18,
+        "priceAvgPct": -0.491,
+        "fundingAvgPct": 0.033,
+        "netAvgPct": -0.858,
+        "pctPF": 0.8,
+        "stress2xAvgPct": -1.672,
+        "stress2xPF": 0.67,
+        "ci": {
+          "meanPct": -0.858,
+          "sePct": 0.37,
+          "nDays": 447,
+          "ci95": [
+            -1.541,
+            -0.105
+          ],
+          "trialAdjCi": [
+            -2.265,
+            0.549
+          ],
+          "zAdj": 3.8
+        },
+        "top5Removed": {
+          "dropped": 56,
+          "remaining": 1062,
+          "avgNetPct": -2.128,
+          "pctPF": 0.54
+        },
+        "concentration": {
+          "nCoins": 171,
+          "top5TradeSharePct": 10.55,
+          "hhi": 0.01,
+          "top10PosCoinSharePct": 45.77
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 107,
+        "skippedKill": 995,
+        "finalEq": 853.26,
+        "ddMtmPct": 15.09,
+        "kill15": true,
+        "dollarPF": 0.41,
+        "ex10FinalEq": 855.83,
+        "stress2xFinalEq": 843.02,
+        "stress2xKill15": true
+      },
+      "alphaVsCtrl": {
+        "alphaPct": -0.798,
+        "ci95": [
+          -1.693,
+          0.024
+        ],
+        "pAlphaGt0Pct": 2.6,
+        "nDays": 449
+      },
+      "episodes": {
+        "totalEpisodes": 29778,
+        "captured": 203,
+        "recallPct": 0.68,
+        "precisionPct": 18.16,
+        "lagMinMedian": 90,
+        "pairedVsVanilla": 1,
+        "leadVsVanillaMedMin": 150
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 542,
+          "wrPct": 46.13,
+          "avgBasePct": -1.151
+        },
+        "DEV": {
+          "n": 260,
+          "wrPct": 55,
+          "avgBasePct": -0.439
+        },
+        "HOLDOUT_INT": {
+          "n": 316,
+          "wrPct": 53.16,
+          "avgBasePct": -0.701
+        }
+      },
+      "posMonths": "6/18"
+    },
+    {
+      "armId": "C1_RAW_CONTRARIAN_RANK",
+      "standalone": {
+        "emitted": 1104,
+        "executed": 1102,
+        "censored": 2,
+        "unverifiedFunding": 0,
+        "wrPct": 50,
+        "priceAvgPct": -0.607,
+        "fundingAvgPct": 0.034,
+        "netAvgPct": -0.973,
+        "pctPF": 0.78,
+        "stress2xAvgPct": -1.79,
+        "stress2xPF": 0.64,
+        "ci": {
+          "meanPct": -0.973,
+          "sePct": 0.381,
+          "nDays": 449,
+          "ci95": [
+            -1.694,
+            -0.215
+          ],
+          "trialAdjCi": [
+            -2.422,
+            0.476
+          ],
+          "zAdj": 3.8
+        },
+        "top5Removed": {
+          "dropped": 56,
+          "remaining": 1046,
+          "avgNetPct": -2.243,
+          "pctPF": 0.52
+        },
+        "concentration": {
+          "nCoins": 168,
+          "top5TradeSharePct": 10.62,
+          "hhi": 0.01,
+          "top10PosCoinSharePct": 45.99
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 101,
+        "skippedKill": 986,
+        "finalEq": 850.09,
+        "ddMtmPct": 15.26,
+        "kill15": true,
+        "dollarPF": 0.38,
+        "ex10FinalEq": 856.91,
+        "stress2xFinalEq": 850.76,
+        "stress2xKill15": true
+      },
+      "alphaVsCtrl": {
+        "alphaPct": -0.913,
+        "ci95": [
+          -1.79,
+          -0.146
+        ],
+        "pAlphaGt0Pct": 0.6,
+        "nDays": 462
+      },
+      "episodes": {
+        "totalEpisodes": 29778,
+        "captured": 204,
+        "recallPct": 0.69,
+        "precisionPct": 18.51,
+        "lagMinMedian": 97.5,
+        "pairedVsVanilla": 1,
+        "leadVsVanillaMedMin": 150
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 530,
+          "wrPct": 46.42,
+          "avgBasePct": -1.196
+        },
+        "DEV": {
+          "n": 255,
+          "wrPct": 51.76,
+          "avgBasePct": -0.969
+        },
+        "HOLDOUT_INT": {
+          "n": 317,
+          "wrPct": 54.57,
+          "avgBasePct": -0.604
+        }
+      },
+      "posMonths": "5/18"
+    },
+    {
+      "armId": "C1_REVERSAL_NO_CONFIRM",
+      "standalone": {
+        "emitted": 24752,
+        "executed": 24631,
+        "censored": 121,
+        "unverifiedFunding": 0,
+        "wrPct": 50.98,
+        "priceAvgPct": -0.465,
+        "fundingAvgPct": 0.022,
+        "netAvgPct": -0.844,
+        "pctPF": 0.81,
+        "stress2xAvgPct": -1.675,
+        "stress2xPF": 0.67,
+        "ci": {
+          "meanPct": -0.844,
+          "sePct": 0.194,
+          "nDays": 538,
+          "ci95": [
+            -1.234,
+            -0.453
+          ],
+          "trialAdjCi": [
+            -1.581,
+            -0.107
+          ],
+          "zAdj": 3.8
+        },
+        "top5Removed": {
+          "dropped": 1232,
+          "remaining": 23399,
+          "avgNetPct": -2.13,
+          "pctPF": 0.55
+        },
+        "concentration": {
+          "nCoins": 184,
+          "top5TradeSharePct": 8.71,
+          "hhi": 0.008,
+          "top10PosCoinSharePct": 34.27
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 94,
+        "skippedKill": 24210,
+        "finalEq": 772.88,
+        "ddMtmPct": 24.2,
+        "kill15": true,
+        "dollarPF": 0.16,
+        "ex10FinalEq": 790.5,
+        "stress2xFinalEq": 798.85,
+        "stress2xKill15": true
+      },
+      "alphaVsCtrl": {
+        "alphaPct": -0.784,
+        "ci95": [
+          -1.358,
+          -0.212
+        ],
+        "pAlphaGt0Pct": 0.6,
+        "nDays": 538
+      },
+      "episodes": {
+        "totalEpisodes": 29778,
+        "captured": 7254,
+        "recallPct": 24.36,
+        "precisionPct": 29.45,
+        "lagMinMedian": 150,
+        "pairedVsVanilla": 28,
+        "leadVsVanillaMedMin": -75
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 11765,
+          "wrPct": 51.1,
+          "avgBasePct": -0.64
+        },
+        "DEV": {
+          "n": 5189,
+          "wrPct": 50.36,
+          "avgBasePct": -0.996
+        },
+        "HOLDOUT_INT": {
+          "n": 7677,
+          "wrPct": 51.22,
+          "avgBasePct": -1.053
+        }
+      },
+      "posMonths": "6/18"
+    },
+    {
+      "armId": "M2B_OI_ABSORP_EXHAUST",
+      "standalone": {
+        "emitted": 442,
+        "executed": 441,
+        "censored": 1,
+        "unverifiedFunding": 0,
+        "wrPct": 53.74,
+        "priceAvgPct": -0.3,
+        "fundingAvgPct": 0.041,
+        "netAvgPct": -0.659,
+        "pctPF": 0.87,
+        "stress2xAvgPct": -1.612,
+        "stress2xPF": 0.72,
+        "ci": {
+          "meanPct": -0.659,
+          "sePct": 0.752,
+          "nDays": 254,
+          "ci95": [
+            -2.222,
+            0.902
+          ],
+          "trialAdjCi": [
+            -3.518,
+            2.2
+          ],
+          "zAdj": 3.8
+        },
+        "top5Removed": {
+          "dropped": 23,
+          "remaining": 418,
+          "avgNetPct": -1.95,
+          "pctPF": 0.63
+        },
+        "concentration": {
+          "nCoins": 130,
+          "top5TradeSharePct": 12.93,
+          "hhi": 0.012,
+          "top10PosCoinSharePct": 51.71
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 349,
+        "skippedKill": 80,
+        "finalEq": 925.92,
+        "ddMtmPct": 15.45,
+        "kill15": true,
+        "dollarPF": 0.91,
+        "ex10FinalEq": 842.78,
+        "stress2xFinalEq": 863.65,
+        "stress2xKill15": true
+      },
+      "alphaVsCtrl": {
+        "alphaPct": -0.721,
+        "ci95": [
+          -1.875,
+          0.36
+        ],
+        "pAlphaGt0Pct": 12.2,
+        "nDays": 254
+      },
+      "episodes": {
+        "totalEpisodes": 29778,
+        "captured": 196,
+        "recallPct": 0.66,
+        "precisionPct": 44.44,
+        "lagMinMedian": 90,
+        "pairedVsVanilla": 0,
+        "leadVsVanillaMedMin": null
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 245,
+          "wrPct": 57.96,
+          "avgBasePct": 0.735
+        },
+        "DEV": {
+          "n": 91,
+          "wrPct": 49.45,
+          "avgBasePct": -1.735
+        },
+        "HOLDOUT_INT": {
+          "n": 105,
+          "wrPct": 47.62,
+          "avgBasePct": -2.98
+        }
+      },
+      "posMonths": "8/18"
+    },
+    {
+      "armId": "C4_VANILLA_SS_PROXY",
+      "standalone": {
+        "emitted": 59,
+        "executed": 59,
+        "censored": 0,
+        "unverifiedFunding": 0,
+        "wrPct": 32.2,
+        "priceAvgPct": -5.935,
+        "fundingAvgPct": 0.148,
+        "netAvgPct": -6.186,
+        "pctPF": 0.47,
+        "stress2xAvgPct": -8.106,
+        "stress2xPF": 0.4,
+        "ci": {
+          "meanPct": -6.186,
+          "sePct": 2.475,
+          "nDays": 54,
+          "ci95": [
+            -10.81,
+            -1.453
+          ],
+          "trialAdjCi": [
+            -15.589,
+            3.217
+          ],
+          "zAdj": 3.8
+        },
+        "top5Removed": {
+          "dropped": 3,
+          "remaining": 56,
+          "avgNetPct": -9.33,
+          "pctPF": 0.25
+        },
+        "concentration": {
+          "nCoins": 26,
+          "top5TradeSharePct": 38.98,
+          "hhi": 0.054,
+          "top10PosCoinSharePct": 100
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 46,
+        "skippedKill": 13,
+        "finalEq": 891.68,
+        "ddMtmPct": 15.19,
+        "kill15": true,
+        "dollarPF": 0.57,
+        "ex10FinalEq": 850.98,
+        "stress2xFinalEq": 880.85,
+        "stress2xKill15": true
+      },
+      "alphaVsCtrl": null,
+      "episodes": {
+        "totalEpisodes": 29778,
+        "captured": 39,
+        "recallPct": 0.13,
+        "precisionPct": 66.1,
+        "lagMinMedian": 105,
+        "pairedVsVanilla": 59,
+        "leadVsVanillaMedMin": 0
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 15,
+          "wrPct": 53.33,
+          "avgBasePct": 4.506
+        },
+        "DEV": {
+          "n": 14,
+          "wrPct": 35.71,
+          "avgBasePct": -6.457
+        },
+        "HOLDOUT_INT": {
+          "n": 30,
+          "wrPct": 20,
+          "avgBasePct": -11.406
+        }
+      },
+      "posMonths": "5/15"
+    }
+  ]
+}

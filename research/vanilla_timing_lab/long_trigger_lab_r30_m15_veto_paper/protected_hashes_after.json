@@ -1,0 +1,19 @@
+{
+  "generatedAt": "2026-12-30T02:31:15.736Z",
+  "matched": 8,
+  "total": 9,
+  "changed": [
+    "src/engine/scanner.js"
+  ],
+  "hashes": {
+    "src/engine/stateMachine.js": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+    "src/engine/walletAMlMonitor.js": "040d42476331085cdccd302f1d256b66fa1df87719ed548d2c9e2431759e23be",
+    "src/engine/mathIndicators.js": "b8d49ce0170830ea674432b756d6c116a83399ab91eff93138f56fdc120aa664",
+    "src/exchanges/aggregator.js": "4a6e3d284310213b1fb2275387e001241511b33b81d6ed889b26ef7d87aad7ca",
+    "src/backtest/paperLogger.js": "8dce9762eeebe98e4b1f7adc87c747b9d1084f82633321c444bfecd9ca91a681",
+    "src/engine/liveTape.js": "fa3415d9bbb2497bfab6f3218e26944c0c309cac1706f0d760e6f11ecbb6b776",
+    "src/engine/scanner.js": "de4c86b3fba15ba14414001c5a1705391382801a5d931d24b462607021434aa9",
+    "src/config.js": "9501347f4e80053487b0f8a84d2c316b2099e457ff18d962a0154c377080cacf",
+    "models/wallet_a_monitor_v2.json": "59fb29b15070636198d1a769dca3d40787653dcf0db9f6e632c41dbc629376af"
+  }
+}

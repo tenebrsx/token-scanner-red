@@ -1,0 +1,212 @@
+{
+  "generatedAt": "2026-12-29T12:09:36.266Z",
+  "prospectiveStartUtc": "2026-12-29T12:02:00.000Z",
+  "cyclesProcessed": 22,
+  "cyclesBeforeStartSkipped": 0,
+  "lastObservedWallIso": "2026-12-29T12:09:29.852Z",
+  "truncatedTailsSeen": 0,
+  "badJsonLinesSeen": 0,
+  "unmappedVenueTelemetrySeen": {
+    "GATE:GATE_UNAVAILABLE_OR_UNWIRED": 66
+  },
+  "riskAndCosts": {
+    "baseEquityUsd": 1000,
+    "riskPerTradeUsd": 10,
+    "riskPerTradePct": 1,
+    "minStopDistFrac": 0.005,
+    "maxNotionalPerTradeUsd": 1000,
+    "primaryFeeRtPct": 0.4,
+    "secondaryFeeRtPct": 0.12,
+    "minClosedTradesForVerdict": 100
+  },
+  "longComparison": {
+    "arms": {
+      "CTRL_LIVE_VANILLA_SL": {
+        "signalEpisodes": 0,
+        "filledEntries": 0,
+        "noFillTimeout": 0,
+        "noFillStale": 0,
+        "staleSignalSkipped": 0,
+        "venueSwitchBlocked": 0,
+        "fillRate": null,
+        "openAtSnapshot": 0,
+        "closedClean": 0,
+        "censored": 0,
+        "missingSameVenueFollowup": 0,
+        "censorRate": null,
+        "missingFollowupRate": null,
+        "winRate040": null,
+        "avgNet040Pct": null,
+        "avgNet012Pct": null,
+        "avgNet040R": null,
+        "pfDollar040": null,
+        "pfPct040": null,
+        "medianMfePct": null,
+        "medianMaePct": null,
+        "totalNet040R": 0,
+        "maxRealizedDdR": 0,
+        "maxRealizedDdPctOfBase": 0,
+        "verdict": "INSUFFICIENT_SAMPLE (0/100)"
+      },
+      "C1_SL_SCORE72_EARLY": {
+        "signalEpisodes": 0,
+        "filledEntries": 0,
+        "noFillTimeout": 0,
+        "noFillStale": 0,
+        "staleSignalSkipped": 0,
+        "venueSwitchBlocked": 0,
+        "fillRate": null,
+        "openAtSnapshot": 0,
+        "closedClean": 0,
+        "censored": 0,
+        "missingSameVenueFollowup": 0,
+        "censorRate": null,
+        "missingFollowupRate": null,
+        "winRate040": null,
+        "avgNet040Pct": null,
+        "avgNet012Pct": null,
+        "avgNet040R": null,
+        "pfDollar040": null,
+        "pfPct040": null,
+        "medianMfePct": null,
+        "medianMaePct": null,
+        "totalNet040R": 0,
+        "maxRealizedDdR": 0,
+        "maxRealizedDdPctOfBase": 0,
+        "verdict": "INSUFFICIENT_SAMPLE (0/100)"
+      },
+      "C2_HOLD_PRE_BOS_68": {
+        "signalEpisodes": 1,
+        "filledEntries": 1,
+        "noFillTimeout": 0,
+        "noFillStale": 0,
+        "staleSignalSkipped": 0,
+        "venueSwitchBlocked": 0,
+        "fillRate": 1,
+        "openAtSnapshot": 1,
+        "closedClean": 0,
+        "censored": 0,
+        "missingSameVenueFollowup": 0,
+        "censorRate": null,
+        "missingFollowupRate": null,
+        "winRate040": null,
+        "avgNet040Pct": null,
+        "avgNet012Pct": null,
+        "avgNet040R": null,
+        "pfDollar040": null,
+        "pfPct040": null,
+        "medianMfePct": null,
+        "medianMaePct": null,
+        "totalNet040R": 0,
+        "maxRealizedDdR": 0,
+        "maxRealizedDdPctOfBase": 0,
+        "verdict": "INSUFFICIENT_SAMPLE (0/100)"
+      }
+    },
+    "pairwiseVsCtrl": {
+      "C1_SL_SCORE72_EARLY": {
+        "both": 0,
+        "ctrlOnly": 0,
+        "chalOnly": 0,
+        "recallVsCtrl": null,
+        "precisionVsCtrl": null,
+        "medianLeadMin": null,
+        "meanLeadMin": null,
+        "priceImprovement": {
+          "matchedFilledPairs": 0,
+          "medianPriceImprovementBps": null,
+          "meanPriceImprovementBps": null
+        }
+      },
+      "C2_HOLD_PRE_BOS_68": {
+        "both": 0,
+        "ctrlOnly": 0,
+        "chalOnly": 1,
+        "recallVsCtrl": null,
+        "precisionVsCtrl": 0,
+        "medianLeadMin": null,
+        "meanLeadMin": null,
+        "priceImprovement": {
+          "matchedFilledPairs": 0,
+          "medianPriceImprovementBps": null,
+          "meanPriceImprovementBps": null
+        }
+      }
+    }
+  },
+  "shortsDiagnostic": {
+    "note": "DIAGNOSTIC_ONLY_SEPARATE_FROM_LONG_NO_TUNING",
+    "arms": {
+      "CTRL_LIVE_VANILLA_SS": {
+        "signalEpisodes": 0,
+        "filledEntries": 0,
+        "noFillTimeout": 0,
+        "noFillStale": 0,
+        "staleSignalSkipped": 0,
+        "venueSwitchBlocked": 0,
+        "fillRate": null,
+        "openAtSnapshot": 0,
+        "closedClean": 0,
+        "censored": 0,
+        "missingSameVenueFollowup": 0,
+        "censorRate": null,
+        "missingFollowupRate": null,
+        "winRate040": null,
+        "avgNet040Pct": null,
+        "avgNet012Pct": null,
+        "avgNet040R": null,
+        "pfDollar040": null,
+        "pfPct040": null,
+        "medianMfePct": null,
+        "medianMaePct": null,
+        "totalNet040R": 0,
+        "maxRealizedDdR": 0,
+        "maxRealizedDdPctOfBase": 0,
+        "verdict": "INSUFFICIENT_SAMPLE (0/100)"
+      },
+      "S1_SS_SCORE72_EARLY": {
+        "signalEpisodes": 0,
+        "filledEntries": 0,
+        "noFillTimeout": 0,
+        "noFillStale": 0,
+        "staleSignalSkipped": 0,
+        "venueSwitchBlocked": 0,
+        "fillRate": null,
+        "openAtSnapshot": 0,
+        "closedClean": 0,
+        "censored": 0,
+        "missingSameVenueFollowup": 0,
+        "censorRate": null,
+        "missingFollowupRate": null,
+        "winRate040": null,
+        "avgNet040Pct": null,
+        "avgNet012Pct": null,
+        "avgNet040R": null,
+        "pfDollar040": null,
+        "pfPct040": null,
+        "medianMfePct": null,
+        "medianMaePct": null,
+        "totalNet040R": 0,
+        "maxRealizedDdR": 0,
+        "maxRealizedDdPctOfBase": 0,
+        "verdict": "INSUFFICIENT_SAMPLE (0/100)"
+      }
+    },
+    "pairwiseVsCtrl": {
+      "S1_SS_SCORE72_EARLY": {
+        "both": 0,
+        "ctrlOnly": 0,
+        "chalOnly": 0,
+        "recallVsCtrl": null,
+        "precisionVsCtrl": null,
+        "medianLeadMin": null,
+        "meanLeadMin": null,
+        "priceImprovement": {
+          "matchedFilledPairs": 0,
+          "medianPriceImprovementBps": null,
+          "meanPriceImprovementBps": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,738 @@
+{
+  "lab": "long_trigger_lab_r22_blind_q4_2026_and_scale",
+  "cycle": "R22_CYCLE1_SACRED_BLIND_Q4_2026_1M",
+  "span": [
+    "2026-09-28T00:00Z",
+    "2026-12-26T04:29Z"
+  ],
+  "audit": {
+    "coinsLoaded": 341,
+    "totalBarsA": 2217600,
+    "totalBarsB": 14262148,
+    "totalBars": 16479748,
+    "totalMissingMark": 0,
+    "elapsedSec": 29.77
+  },
+  "arms": {
+    "C6_12H_RAW": {
+      "raw": 550,
+      "ep": 488,
+      "cens": 1,
+      "overall": {
+        "n": 386,
+        "coins": 253,
+        "liqs": 0,
+        "wr": 49.22,
+        "mean": 0.012,
+        "dir": -0.068,
+        "fund": 0.08,
+        "med": -0.12,
+        "trm5": 0.136,
+        "dayT": -0.57
+      },
+      "vaultA_Sep28_Nov25": {
+        "n": 11,
+        "coins": 6,
+        "liqs": 0,
+        "wr": 63.64,
+        "mean": 0.085,
+        "dir": 0.108,
+        "fund": -0.023,
+        "med": 0.594,
+        "trm5": 0.085,
+        "dayT": -0.22
+      },
+      "vaultB_Nov26_Dec26_329c": {
+        "n": 375,
+        "coins": 251,
+        "liqs": 0,
+        "wr": 48.8,
+        "mean": 0.01,
+        "dir": -0.073,
+        "fund": 0.083,
+        "med": -0.142,
+        "trm5": 0.141,
+        "dayT": -0.69
+      },
+      "mean2x": -0.389,
+      "mean3x": -0.789,
+      "d1mMean": -0.379,
+      "invMean": -1.006,
+      "medQvEnUsd": 75775,
+      "exTop1": {
+        "n": 385,
+        "coins": 252,
+        "liqs": 0,
+        "wr": 49.09,
+        "mean": -0.184,
+        "dir": -0.265,
+        "fund": 0.081,
+        "med": -0.133,
+        "trm5": 0.086,
+        "dayT": -0.58
+      },
+      "exTop3": {
+        "n": 370,
+        "coins": 250,
+        "liqs": 0,
+        "wr": 48.38,
+        "mean": -0.533,
+        "dir": -0.618,
+        "fund": 0.086,
+        "med": -0.237,
+        "trm5": -0.198,
+        "dayT": -1.08
+      },
+      "exTop5": {
+        "n": 363,
+        "coins": 248,
+        "liqs": 0,
+        "wr": 47.66,
+        "mean": -0.812,
+        "dir": -0.901,
+        "fund": 0.09,
+        "med": -0.386,
+        "trm5": -0.379,
+        "dayT": -1.22
+      },
+      "pf2_close": {
+        "n": 186,
+        "finalEq": 962.05,
+        "retPct": -3.8,
+        "maxDdPct": 6.06,
+        "kill": false
+      },
+      "pf2_adv": {
+        "n": 186,
+        "finalEq": 962.05,
+        "retPct": -3.8,
+        "maxDdPct": 6.08,
+        "kill": false
+      },
+      "pf2_d3": {
+        "n": 174,
+        "finalEq": 936.8,
+        "retPct": -6.32,
+        "maxDdPct": 7.76,
+        "kill": false
+      },
+      "pf3_close": {
+        "n": 186,
+        "finalEq": 943.07,
+        "retPct": -5.69,
+        "maxDdPct": 9.05,
+        "kill": false
+      },
+      "top5Coins": [
+        [
+          "UAIUSDT",
+          75.52
+        ],
+        [
+          "SKYAIUSDT",
+          74.61
+        ],
+        [
+          "AGTUSDT",
+          51.59
+        ],
+        [
+          "POWERUSDT",
+          50.36
+        ],
+        [
+          "ZEREBROUSDT",
+          47.25
+        ]
+      ]
+    },
+    "C6_12H_FNG_LT40": {
+      "raw": 540,
+      "ep": 478,
+      "cens": 1,
+      "overall": {
+        "n": 378,
+        "coins": 251,
+        "liqs": 0,
+        "wr": 48.68,
+        "mean": -0.063,
+        "dir": -0.145,
+        "fund": 0.082,
+        "med": -0.159,
+        "trm5": 0.075,
+        "dayT": -1.23
+      },
+      "vaultA_Sep28_Nov25": {
+        "n": 3,
+        "coins": 2,
+        "liqs": 0,
+        "wr": 33.33,
+        "mean": -9.198,
+        "dir": -9.16,
+        "fund": -0.038,
+        "med": -3.48,
+        "trm5": -9.198,
+        "dayT": -1.17
+      },
+      "vaultB_Nov26_Dec26_329c": {
+        "n": 375,
+        "coins": 251,
+        "liqs": 0,
+        "wr": 48.8,
+        "mean": 0.01,
+        "dir": -0.073,
+        "fund": 0.083,
+        "med": -0.142,
+        "trm5": 0.141,
+        "dayT": -0.69
+      },
+      "mean2x": -0.464,
+      "mean3x": -0.864,
+      "d1mMean": -0.467,
+      "invMean": -0.935,
+      "medQvEnUsd": 74497,
+      "exTop1": {
+        "n": 377,
+        "coins": 250,
+        "liqs": 0,
+        "wr": 48.54,
+        "mean": -0.264,
+        "dir": -0.347,
+        "fund": 0.083,
+        "med": -0.176,
+        "trm5": 0.024,
+        "dayT": -1.24
+      },
+      "exTop3": {
+        "n": 362,
+        "coins": 248,
+        "liqs": 0,
+        "wr": 47.79,
+        "mean": -0.623,
+        "dir": -0.711,
+        "fund": 0.088,
+        "med": -0.34,
+        "trm5": -0.251,
+        "dayT": -2.03
+      },
+      "exTop5": {
+        "n": 355,
+        "coins": 246,
+        "liqs": 0,
+        "wr": 47.04,
+        "mean": -0.91,
+        "dir": -1.002,
+        "fund": 0.092,
+        "med": -0.53,
+        "trm5": -0.453,
+        "dayT": -2.23
+      },
+      "pf2_close": {
+        "n": 178,
+        "finalEq": 961.09,
+        "retPct": -3.89,
+        "maxDdPct": 5.62,
+        "kill": false
+      },
+      "pf2_adv": {
+        "n": 178,
+        "finalEq": 961.09,
+        "retPct": -3.89,
+        "maxDdPct": 5.64,
+        "kill": false
+      },
+      "pf2_d3": {
+        "n": 166,
+        "finalEq": 935.85,
+        "retPct": -6.41,
+        "maxDdPct": 7.33,
+        "kill": false
+      },
+      "pf3_close": {
+        "n": 178,
+        "finalEq": 941.64,
+        "retPct": -5.84,
+        "maxDdPct": 8.41,
+        "kill": false
+      },
+      "top5Coins": [
+        [
+          "UAIUSDT",
+          75.52
+        ],
+        [
+          "SKYAIUSDT",
+          74.61
+        ],
+        [
+          "AGTUSDT",
+          51.59
+        ],
+        [
+          "POWERUSDT",
+          50.36
+        ],
+        [
+          "ZEREBROUSDT",
+          47.25
+        ]
+      ]
+    },
+    "R20C_12H_RAW": {
+      "raw": 96,
+      "ep": 90,
+      "cens": 1,
+      "overall": {
+        "n": 66,
+        "coins": 54,
+        "liqs": 1,
+        "wr": 62.12,
+        "mean": -1.779,
+        "dir": -0.33,
+        "fund": -1.449,
+        "med": 6.008,
+        "trm5": 0.821,
+        "dayT": -0.57
+      },
+      "vaultA_Sep28_Nov25": {
+        "n": 5,
+        "coins": 3,
+        "liqs": 0,
+        "wr": 40,
+        "mean": -16.025,
+        "dir": -16.14,
+        "fund": 0.115,
+        "med": -9.794,
+        "trm5": -16.025,
+        "dayT": -1.21
+      },
+      "vaultB_Nov26_Dec26_329c": {
+        "n": 61,
+        "coins": 51,
+        "liqs": 1,
+        "wr": 63.93,
+        "mean": -0.612,
+        "dir": 0.966,
+        "fund": -1.577,
+        "med": 6.382,
+        "trm5": 2.197,
+        "dayT": 0.49
+      },
+      "mean2x": -2.17,
+      "mean3x": -2.561,
+      "d1mMean": -1.672,
+      "invMean": 0.866,
+      "medQvEnUsd": 512642.5,
+      "exTop1": {
+        "n": 63,
+        "coins": 53,
+        "liqs": 1,
+        "wr": 60.32,
+        "mean": -2.608,
+        "dir": -1.087,
+        "fund": -1.52,
+        "med": 5.613,
+        "trm5": 0.043,
+        "dayT": -0.75
+      },
+      "exTop3": {
+        "n": 60,
+        "coins": 51,
+        "liqs": 1,
+        "wr": 58.33,
+        "mean": -3.764,
+        "dir": -2.199,
+        "fund": -1.565,
+        "med": 4.86,
+        "trm5": -0.714,
+        "dayT": -1.07
+      },
+      "exTop5": {
+        "n": 57,
+        "coins": 49,
+        "liqs": 1,
+        "wr": 56.14,
+        "mean": -4.691,
+        "dir": -3.129,
+        "fund": -1.561,
+        "med": 4.434,
+        "trm5": -2.343,
+        "dayT": -1.25
+      },
+      "pf2_close": {
+        "n": 66,
+        "finalEq": 976.51,
+        "retPct": -2.35,
+        "maxDdPct": 4.83,
+        "kill": false
+      },
+      "pf2_adv": {
+        "n": 66,
+        "finalEq": 976.51,
+        "retPct": -2.35,
+        "maxDdPct": 4.9,
+        "kill": false
+      },
+      "pf2_d3": {
+        "n": 60,
+        "finalEq": 954.83,
+        "retPct": -4.52,
+        "maxDdPct": 6.33,
+        "kill": false
+      },
+      "pf3_close": {
+        "n": 66,
+        "finalEq": 964.77,
+        "retPct": -3.52,
+        "maxDdPct": 7.24,
+        "kill": false
+      },
+      "top5Coins": [
+        [
+          "TAKEUSDT",
+          46.84
+        ],
+        [
+          "AGTUSDT",
+          33.04
+        ],
+        [
+          "THEUSDT",
+          28.52
+        ],
+        [
+          "CFGUSDT",
+          21.64
+        ],
+        [
+          "GUSDT",
+          19.89
+        ]
+      ]
+    },
+    "R20C_12H_FV": {
+      "raw": 85,
+      "ep": 79,
+      "cens": 0,
+      "overall": {
+        "n": 59,
+        "coins": 48,
+        "liqs": 1,
+        "wr": 62.71,
+        "mean": -2.274,
+        "dir": -1.169,
+        "fund": -1.105,
+        "med": 6.382,
+        "trm5": -0.21,
+        "dayT": -0.75
+      },
+      "vaultA_Sep28_Nov25": {
+        "n": 5,
+        "coins": 3,
+        "liqs": 0,
+        "wr": 40,
+        "mean": -16.025,
+        "dir": -16.14,
+        "fund": 0.115,
+        "med": -9.794,
+        "trm5": -16.025,
+        "dayT": -1.21
+      },
+      "vaultB_Nov26_Dec26_329c": {
+        "n": 54,
+        "coins": 45,
+        "liqs": 1,
+        "wr": 64.81,
+        "mean": -1.001,
+        "dir": 0.217,
+        "fund": -1.218,
+        "med": 7.405,
+        "trm5": 1.372,
+        "dayT": 0.2
+      },
+      "mean2x": -2.665,
+      "mean3x": -3.057,
+      "d1mMean": -2.373,
+      "invMean": 1.344,
+      "medQvEnUsd": 394460,
+      "exTop1": {
+        "n": 56,
+        "coins": 47,
+        "liqs": 1,
+        "wr": 60.71,
+        "mean": -3.232,
+        "dir": -2.066,
+        "fund": -1.166,
+        "med": 5.291,
+        "trm5": -1.123,
+        "dayT": -0.93
+      },
+      "exTop3": {
+        "n": 53,
+        "coins": 45,
+        "liqs": 1,
+        "wr": 58.49,
+        "mean": -4.577,
+        "dir": -3.379,
+        "fund": -1.197,
+        "med": 4.751,
+        "trm5": -2.1,
+        "dayT": -1.27
+      },
+      "exTop5": {
+        "n": 50,
+        "coins": 43,
+        "liqs": 1,
+        "wr": 56,
+        "mean": -5.682,
+        "dir": -4.511,
+        "fund": -1.171,
+        "med": 4.291,
+        "trm5": -3.063,
+        "dayT": -1.54
+      },
+      "pf2_close": {
+        "n": 59,
+        "finalEq": 973.17,
+        "retPct": -2.68,
+        "maxDdPct": 4.95,
+        "kill": false
+      },
+      "pf2_adv": {
+        "n": 59,
+        "finalEq": 973.17,
+        "retPct": -2.68,
+        "maxDdPct": 5.02,
+        "kill": false
+      },
+      "pf2_d3": {
+        "n": 53,
+        "finalEq": 951.49,
+        "retPct": -4.85,
+        "maxDdPct": 6.07,
+        "kill": false
+      },
+      "pf3_close": {
+        "n": 59,
+        "finalEq": 959.75,
+        "retPct": -4.03,
+        "maxDdPct": 7.42,
+        "kill": false
+      },
+      "top5Coins": [
+        [
+          "TAKEUSDT",
+          46.84
+        ],
+        [
+          "AGTUSDT",
+          33.04
+        ],
+        [
+          "THEUSDT",
+          28.52
+        ],
+        [
+          "CFGUSDT",
+          21.64
+        ],
+        [
+          "GUSDT",
+          19.89
+        ]
+      ]
+    },
+    "R20C_24H_FV": {
+      "raw": 85,
+      "ep": 79,
+      "cens": 1,
+      "overall": {
+        "n": 58,
+        "coins": 47,
+        "liqs": 3,
+        "wr": 65.52,
+        "mean": -4.612,
+        "dir": -2.6,
+        "fund": -1.995,
+        "med": 6.952,
+        "trm5": -2.2,
+        "dayT": -0.66
+      },
+      "vaultA_Sep28_Nov25": {
+        "n": 5,
+        "coins": 3,
+        "liqs": 0,
+        "wr": 100,
+        "mean": 8.189,
+        "dir": 8.099,
+        "fund": 0.09,
+        "med": 8.231,
+        "trm5": 8.189,
+        "dayT": 2.88
+      },
+      "vaultB_Nov26_Dec26_329c": {
+        "n": 53,
+        "coins": 44,
+        "liqs": 3,
+        "wr": 62.26,
+        "mean": -5.819,
+        "dir": -3.609,
+        "fund": -2.192,
+        "med": 6.929,
+        "trm5": -3.26,
+        "dayT": -1.03
+      },
+      "mean2x": -4.985,
+      "mean3x": -5.359,
+      "d1mMean": -4.977,
+      "invMean": 1.144,
+      "medQvEnUsd": 379927,
+      "exTop1": {
+        "n": 55,
+        "coins": 46,
+        "liqs": 3,
+        "wr": 63.64,
+        "mean": -5.633,
+        "dir": -3.508,
+        "fund": -2.109,
+        "med": 6.929,
+        "trm5": -3.16,
+        "dayT": -0.75
+      },
+      "exTop3": {
+        "n": 52,
+        "coins": 44,
+        "liqs": 3,
+        "wr": 61.54,
+        "mean": -6.935,
+        "dir": -4.758,
+        "fund": -2.158,
+        "med": 5.729,
+        "trm5": -4.303,
+        "dayT": -1.07
+      },
+      "exTop5": {
+        "n": 49,
+        "coins": 42,
+        "liqs": 3,
+        "wr": 59.18,
+        "mean": -8.18,
+        "dir": -5.867,
+        "fund": -2.293,
+        "med": 2.884,
+        "trm5": -5.459,
+        "dayT": -1.49
+      },
+      "pf2_close": {
+        "n": 58,
+        "finalEq": 946.5,
+        "retPct": -5.35,
+        "maxDdPct": 7.58,
+        "kill": false
+      },
+      "pf2_adv": {
+        "n": 58,
+        "finalEq": 946.5,
+        "retPct": -5.35,
+        "maxDdPct": 7.64,
+        "kill": false
+      },
+      "pf2_d3": {
+        "n": 52,
+        "finalEq": 927.88,
+        "retPct": -7.21,
+        "maxDdPct": 8.97,
+        "kill": false
+      },
+      "pf3_close": {
+        "n": 58,
+        "finalEq": 919.76,
+        "retPct": -8.02,
+        "maxDdPct": 11.31,
+        "kill": false
+      },
+      "top5Coins": [
+        [
+          "TAKEUSDT",
+          42.36
+        ],
+        [
+          "TOWNSUSDT",
+          26.22
+        ],
+        [
+          "THEUSDT",
+          24.53
+        ],
+        [
+          "AGTUSDT",
+          21.03
+        ],
+        [
+          "LUNA2USDT",
+          19.17
+        ]
+      ]
+    }
+  },
+  "combo12_Q4": {
+    "pf2_C": {
+      "n": 231,
+      "finalEq": 938.83,
+      "retPct": -6.12,
+      "maxDdPct": 8.3,
+      "kill": false
+    },
+    "pf2_ADV": {
+      "n": 231,
+      "finalEq": 938.83,
+      "retPct": -6.12,
+      "maxDdPct": 8.32,
+      "kill": false
+    },
+    "pf2_d3": {
+      "n": 217,
+      "finalEq": 906.98,
+      "retPct": -9.3,
+      "maxDdPct": 10.53,
+      "kill": false
+    },
+    "pf3_C": {
+      "n": 231,
+      "finalEq": 908.25,
+      "retPct": -9.18,
+      "maxDdPct": 12.44,
+      "kill": false
+    }
+  },
+  "combo24_Q4": {
+    "pf2_C": {
+      "n": 225,
+      "finalEq": 906.38,
+      "retPct": -9.36,
+      "maxDdPct": 11.61,
+      "kill": false
+    },
+    "pf2_ADV": {
+      "n": 225,
+      "finalEq": 906.38,
+      "retPct": -9.36,
+      "maxDdPct": 11.62,
+      "kill": false
+    },
+    "pf2_d3": {
+      "n": 211,
+      "finalEq": 876.94,
+      "retPct": -12.31,
+      "maxDdPct": 14.1,
+      "kill": false
+    },
+    "pf3_C": {
+      "n": 151,
+      "finalEq": 863.28,
+      "retPct": -13.67,
+      "maxDdPct": 15.02,
+      "kill": true
+    }
+  }
+}

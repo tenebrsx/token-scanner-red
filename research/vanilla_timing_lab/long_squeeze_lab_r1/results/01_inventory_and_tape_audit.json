@@ -1,0 +1,431 @@
+{
+  "generatedAtUtc": "2026-12-29T13:40:14.760Z",
+  "hiresAudit": {
+    "coinCount": 26,
+    "totalConflicts": 0,
+    "rows": [
+      {
+        "sym": "AXSUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 9117,
+        "fundSpan": "2020-11-20..2026-11-30",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "BLESSUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 4187,
+        "fundSpan": "2025-09-23..2026-12-26",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "BNBUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 8411,
+        "fundSpan": "2020-02-10..2026-12-26",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "BTCUSDT",
+        "excluded": "BTC_REF",
+        "days": 30,
+        "span": "2026-11-26..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 8532,
+        "fundSpan": "2020-01-01..2026-12-26",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "BTWUSDT",
+        "excluded": "ALT_OK",
+        "days": 30,
+        "span": "2026-11-26..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 2181,
+        "fundSpan": "2026-06-04..2026-12-26",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "DOGEUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 7958,
+        "fundSpan": "2020-07-10..2026-12-26",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "DYDXUSDT",
+        "excluded": "ALT_OK",
+        "days": 194,
+        "span": "2026-06-15..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 4721,
+        "fundSpan": "2021-09-09..2026-11-30",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "EIGENUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 6634,
+        "fundSpan": "2024-10-01..2026-12-26",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "EPICUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "2/2/2 of 3",
+        "mergedFundCount": 3888,
+        "fundSpan": "2025-03-13..2026-10-20",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "ETHUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 8532,
+        "fundSpan": "2020-01-01..2026-12-26",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "HYPEUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 5010,
+        "fundSpan": "2025-06-29..2026-12-26",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "LABUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 3865,
+        "fundSpan": "2025-12-30..2026-12-26",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "LINKUSDT",
+        "excluded": "ALT_OK",
+        "days": 30,
+        "span": "2026-11-26..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 8483,
+        "fundSpan": "2020-01-17..2026-12-26",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "NEARUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 7669,
+        "fundSpan": "2020-10-14..2026-12-26",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "OPGUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "3/3/2 of 3",
+        "mergedFundCount": 1751,
+        "fundSpan": "2026-04-22..2026-11-30",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "PIPPINUSDT",
+        "excluded": "ALT_OK",
+        "days": 30,
+        "span": "2026-11-26..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 5389,
+        "fundSpan": "2025-01-24..2026-11-30",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "SIRENUSDT",
+        "excluded": "ALT_OK",
+        "days": 30,
+        "span": "2026-11-26..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 815,
+        "fundSpan": "2026-09-25..2026-12-26",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "SLXUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "2/2/2 of 3",
+        "mergedFundCount": 1790,
+        "fundSpan": "2026-06-01..2026-11-30",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "SOLUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 7837,
+        "fundSpan": "2020-09-13..2026-12-26",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "STGUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "2/2/2 of 3",
+        "mergedFundCount": 3634,
+        "fundSpan": "2022-08-25..2026-09-24",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "TACUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 3438,
+        "fundSpan": "2025-07-15..2026-11-30",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "TRBUSDT",
+        "excluded": "ALT_OK",
+        "days": 30,
+        "span": "2026-11-26..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 7534,
+        "fundSpan": "2020-09-03..2026-11-30",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "UBUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 3084,
+        "fundSpan": "2025-09-12..2026-11-30",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "WLDUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 4630,
+        "fundSpan": "2023-07-24..2026-12-26",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "XRPUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 8516,
+        "fundSpan": "2020-01-06..2026-12-26",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      },
+      {
+        "sym": "ZECUSDT",
+        "excluded": "ALT_OK",
+        "days": 225,
+        "span": "2026-05-15..2026-12-25",
+        "sampleFull3": "3/3/3 of 3",
+        "mergedFundCount": 8429,
+        "fundSpan": "2020-02-04..2026-12-26",
+        "fundConflicts": 0,
+        "maxConflictDiff": 0
+      }
+    ]
+  },
+  "cat18m": {
+    "total18mRaw": 186,
+    "keptAlts": 184,
+    "ambiguous": [],
+    "excluded": [
+      {
+        "sym": "BTCUSDT",
+        "reason": "BTC_REF"
+      },
+      {
+        "sym": "PAXGUSDT",
+        "reason": "NON_CRYPTO_OR_STABLE"
+      }
+    ]
+  },
+  "liveAudit": {
+    "files": [
+      "2026-12-27.jsonl.gz",
+      "2026-12-28.jsonl.gz",
+      "2026-12-29.jsonl.gz"
+    ],
+    "cutoffUtcIso": "2026-12-29T12:28:00.000Z",
+    "minIso": "2026-12-27T04:02:28.120Z",
+    "maxIso": "2026-12-29T12:27:14.768Z",
+    "spanHours": 56.41,
+    "totalCycles": 11080,
+    "skippedPostCutoff": 134,
+    "totalSnaps": 190543,
+    "nonMexcValidOiPosTakerOb": 11565,
+    "stockLeaksCaught": [
+      "GATE:GPROUSDT",
+      "GATE:MINIMAXHKDUSDT",
+      "GATE:MINIMAXUSDT",
+      "GATE:MSTUUSDT",
+      "GATE:SOXLUSDT",
+      "GATE:ZHIPUUSDT",
+      "MEXC:GPROSTOCKUSDT",
+      "MEXC:INTWUSDT",
+      "MEXC:MINIMAXSTOCKUSDT",
+      "MEXC:MSTUUSDT",
+      "MEXC:MUUUSDT",
+      "MEXC:OPENAIUSDT",
+      "MEXC:SNXXUSDT",
+      "MEXC:SOXLUSDT",
+      "MEXC:SOXSUSDT",
+      "MEXC:USARSTOCKUSDT",
+      "MEXC:UVXYUSDT",
+      "MEXC:ZHIPUSTOCKUSDT",
+      "OKX:GPROUSDT",
+      "OKX:MINIMAXUSDT",
+      "OKX:MSTUUSDT",
+      "OKX:USARUSDT",
+      "OKX:ZHIPUUSDT"
+    ],
+    "venueSummary": {
+      "BINANCE": {
+        "snaps": 4436,
+        "sharePct": 2.33,
+        "uniqueSyms": 35,
+        "hasObPct": 99.98,
+        "nonZeroObiPct": 99.86,
+        "hasOiPct": 99.98,
+        "topRatioNot1Pct": 99.98,
+        "retailNotDefaultPct": 100,
+        "hasSpotPct": 99.73,
+        "negFundPct": 43.42,
+        "hasBasisPct": 100
+      },
+      "MEXC": {
+        "snaps": 151601,
+        "sharePct": 79.56,
+        "uniqueSyms": 105,
+        "hasObPct": 61,
+        "nonZeroObiPct": 60.85,
+        "hasOiPct": 100,
+        "topRatioNot1Pct": 0,
+        "retailNotDefaultPct": 22.45,
+        "hasSpotPct": 86.11,
+        "negFundPct": 38.74,
+        "hasBasisPct": 96.18
+      },
+      "GATE": {
+        "snaps": 19159,
+        "sharePct": 10.05,
+        "uniqueSyms": 56,
+        "hasObPct": 99.99,
+        "nonZeroObiPct": 99.77,
+        "hasOiPct": 100,
+        "topRatioNot1Pct": 99.83,
+        "retailNotDefaultPct": 98.76,
+        "hasSpotPct": 37.55,
+        "negFundPct": 41.77,
+        "hasBasisPct": 92.54
+      },
+      "OKX": {
+        "snaps": 15325,
+        "sharePct": 8.04,
+        "uniqueSyms": 47,
+        "hasObPct": 99.95,
+        "nonZeroObiPct": 99.79,
+        "hasOiPct": 99.92,
+        "topRatioNot1Pct": 0,
+        "retailNotDefaultPct": 99.13,
+        "hasSpotPct": 4.52,
+        "negFundPct": 30.28,
+        "hasBasisPct": 2.05
+      },
+      "BITGET": {
+        "snaps": 1,
+        "sharePct": 0,
+        "uniqueSyms": 1,
+        "hasObPct": 0,
+        "nonZeroObiPct": 0,
+        "hasOiPct": 100,
+        "topRatioNot1Pct": 0,
+        "retailNotDefaultPct": 0,
+        "hasSpotPct": 0,
+        "negFundPct": 0,
+        "hasBasisPct": 100
+      },
+      "HYPERLIQUID": {
+        "snaps": 21,
+        "sharePct": 0.01,
+        "uniqueSyms": 10,
+        "hasObPct": 100,
+        "nonZeroObiPct": 100,
+        "hasOiPct": 100,
+        "topRatioNot1Pct": 0,
+        "retailNotDefaultPct": 9.52,
+        "hasSpotPct": 90.48,
+        "negFundPct": 14.29,
+        "hasBasisPct": 76.19
+      }
+    },
+    "verdict": "DATA_LIMITED_FOR_STATISTICAL_SQUEEZE_TEST (only ~56h, ~80% MEXC missing whale/size/real retail defaults; audited strictly for venue matching & schema completeness)"
+  }
+}

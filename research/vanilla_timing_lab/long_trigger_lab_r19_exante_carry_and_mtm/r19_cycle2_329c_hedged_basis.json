@@ -1,0 +1,163 @@
+{
+  "lab": "long_trigger_lab_r19_exante_carry_and_mtm",
+  "cycle": "R19_CYCLE2_329C_PAIRED_PERP_SPOT_BASIS_1M",
+  "span": [
+    "2026-11-26",
+    "2026-12-26"
+  ],
+  "disclosures": [
+    "30d diagnostic window only (NOT 15-month proof).",
+    "Low-cap alt spot margin borrow is frequently unavailable; 0% APR is theoretical upper bound.",
+    "2-leg fees = 80 bps RT baseline (40 bps perp + 40 bps spot incl. slip), 160 bps stress."
+  ],
+  "trialLedgerUpdate": {
+    "previousGlobal": 690,
+    "newMechanisms": 2,
+    "conservativeGlobal": 692,
+    "previousLong": 559,
+    "newLong": 561
+  },
+  "audit": {
+    "coinsTotal": 329,
+    "coinsWithSpot": 196,
+    "perpBars": 14262150,
+    "spotBars": 8448050,
+    "fundConflicts": 0,
+    "missingMarkAtSettle": 0
+  },
+  "elapsedSec": 34.77,
+  "tiers": {
+    "DN_CARRY_30BP": {
+      "raw": 207515,
+      "ep": 245,
+      "noSpotPair": 30,
+      "censored": 137,
+      "fills": 7,
+      "coins": 6,
+      "days": 7,
+      "avgEntryBasisPct": -1.142,
+      "avgExitBasisPct": -0.3,
+      "avgBasisPnlPct": 0.796,
+      "avgFundPct": 3.922,
+      "avgDnNet0AprPct": 3.981,
+      "avgDnNet0Apr_CapitalPct": 1.991,
+      "avgDnNet50Apr_CapitalPct": 1.854,
+      "avgDnStress2xPct": 3.244,
+      "avgBasisMaePct": -12.51,
+      "worstBasisMaePct": -31.16,
+      "dayT_Dn0": 1.79,
+      "byBorrowApr": {
+        "apr0": {
+          "meanPct": 3.981,
+          "wrPct": 71.43
+        },
+        "apr10": {
+          "meanPct": 3.926,
+          "wrPct": 71.43
+        },
+        "apr50": {
+          "meanPct": 3.707,
+          "wrPct": 71.43
+        },
+        "apr150": {
+          "meanPct": 3.159,
+          "wrPct": 71.43
+        }
+      },
+      "exTop3Dn0Pct": -0.086,
+      "exTop5Dn0Pct": -1.286,
+      "sameEntriesUnhedgedLong": {
+        "totPct": -8.118,
+        "dirPct": -12.04,
+        "slRatePct": 71.43,
+        "dayT": -1.7
+      },
+      "top5Coins": [
+        [
+          "VANAUSDT",
+          18.44
+        ],
+        [
+          "CKBUSDT",
+          6.42
+        ],
+        [
+          "EDENUSDT",
+          3.26
+        ],
+        [
+          "INITUSDT",
+          1.14
+        ],
+        [
+          "WLFIUSDT",
+          -0.11
+        ]
+      ]
+    },
+    "DN_CARRY_80BP": {
+      "raw": 95131,
+      "ep": 169,
+      "noSpotPair": 22,
+      "censored": 78,
+      "fills": 5,
+      "coins": 4,
+      "days": 5,
+      "avgEntryBasisPct": -1.021,
+      "avgExitBasisPct": -0.45,
+      "avgBasisPnlPct": 0.371,
+      "avgFundPct": 4.567,
+      "avgDnNet0AprPct": 4.229,
+      "avgDnNet0Apr_CapitalPct": 2.114,
+      "avgDnNet50Apr_CapitalPct": 1.977,
+      "avgDnStress2xPct": 3.519,
+      "avgBasisMaePct": -12.68,
+      "worstBasisMaePct": -31.16,
+      "dayT_Dn0": 1.37,
+      "byBorrowApr": {
+        "apr0": {
+          "meanPct": 4.229,
+          "wrPct": 60
+        },
+        "apr10": {
+          "meanPct": 4.174,
+          "wrPct": 60
+        },
+        "apr50": {
+          "meanPct": 3.955,
+          "wrPct": 60
+        },
+        "apr150": {
+          "meanPct": 3.407,
+          "wrPct": 60
+        }
+      },
+      "exTop3Dn0Pct": -1.286,
+      "exTop5Dn0Pct": null,
+      "sameEntriesUnhedgedLong": {
+        "totPct": -12.5,
+        "dirPct": -17.067,
+        "slRatePct": 100,
+        "dayT": -4.81
+      },
+      "top5Coins": [
+        [
+          "VANAUSDT",
+          19.27
+        ],
+        [
+          "EDENUSDT",
+          3.26
+        ],
+        [
+          "WLFIUSDT",
+          -0.11
+        ],
+        [
+          "1000CHEEMSUSDT",
+          -1.29
+        ]
+      ]
+    }
+  }
+}

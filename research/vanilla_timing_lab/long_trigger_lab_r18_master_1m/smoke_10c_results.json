@@ -1,0 +1,980 @@
+{
+  "lab": "long_trigger_lab_r18_master_1m",
+  "span": [
+    "2025-07-01T00:00Z",
+    "2026-09-27T18:14Z"
+  ],
+  "featureParity": {
+    "exact1m": [
+      "klines1m OHLC/baseVol/takerBuyBaseVol",
+      "dynamic 1/2/4/8h funding ts+rate"
+    ],
+    "coarseCausal": [
+      "oi1h (h:55 causal)",
+      "BTCUSDT klines15m (closed)",
+      "fng (1d lag)"
+    ],
+    "unavailableExposed": [
+      "book1m/L2",
+      "mark1m (1m close proxy at settlement min)",
+      "index1m",
+      "aggTrades(100)",
+      "spot1m (0.72*perp fallback inside V1M_LIVE_072 only)"
+    ]
+  },
+  "trialLedgerUpdate": {
+    "previousGlobal": 679,
+    "newMechanisms": 4,
+    "conservativeGlobal": 683,
+    "previousLong": 548,
+    "newLong": 552
+  },
+  "dataAudit": {
+    "coinsProcessed": 10,
+    "totalBars": 5267317,
+    "totalDeadBars": 9065,
+    "totalWick2x": 0,
+    "totalFundConflicts": 0
+  },
+  "elapsedSec": 13.88,
+  "arms": {
+    "V1M_LIVE_072_8H": {
+      "evalMins": 5179211,
+      "raw": 22,
+      "ep": 22,
+      "fills": 22,
+      "coins": 8,
+      "days": 18,
+      "fillsPer2Days": 0.1,
+      "wrPct": 31.82,
+      "slPct": 31.82,
+      "avgTotPct": -2.632,
+      "avgDirPct": -2.739,
+      "avgFundPct": 0.106,
+      "avg2xPct": -4.068,
+      "avgMaePct": -3.34,
+      "avgMfePct": 3,
+      "dayT_Tot": -2.14,
+      "dayT_Dir": -2.19,
+      "pf3pct": {
+        "n": 22,
+        "finalEq": 982.63,
+        "retPct": -1.74,
+        "maxDdPct": 1.74,
+        "kill": false,
+        "monthlyUsd": {
+          "2025-07": -0.43,
+          "2025-08": -0.26,
+          "2025-09": 0.29,
+          "2025-11": -1.28,
+          "2026-01": 0,
+          "2026-02": -0.23,
+          "2026-04": 0.85,
+          "2026-05": -2.67,
+          "2026-06": -7.84,
+          "2026-07": -1.96,
+          "2026-08": -2.55,
+          "2026-09": -1.29
+        }
+      },
+      "pf3pct_2x": {
+        "n": 22,
+        "finalEq": 973.15,
+        "retPct": -2.68,
+        "maxDdPct": 2.68,
+        "kill": false,
+        "monthlyUsd": {
+          "2025-07": -1.27,
+          "2025-08": -0.68,
+          "2025-09": -0.25,
+          "2025-11": -2.52,
+          "2026-01": -0.96,
+          "2026-02": -0.64,
+          "2026-04": 0.73,
+          "2026-05": -3.74,
+          "2026-06": -9.54,
+          "2026-07": -2.65,
+          "2026-08": -3.33,
+          "2026-09": -1.99
+        }
+      },
+      "pf3pct_exT10": {
+        "n": 0,
+        "finalEq": 1000,
+        "retPct": 0,
+        "maxDdPct": 0,
+        "kill": false,
+        "monthlyUsd": {}
+      },
+      "pf5pct": {
+        "n": 22,
+        "finalEq": 971.05,
+        "retPct": -2.9,
+        "maxDdPct": 2.9,
+        "kill": false,
+        "monthlyUsd": {
+          "2025-07": -0.72,
+          "2025-08": -0.44,
+          "2025-09": 0.48,
+          "2025-11": -2.14,
+          "2026-01": 0,
+          "2026-02": -0.38,
+          "2026-04": 1.42,
+          "2026-05": -4.45,
+          "2026-06": -13.07,
+          "2026-07": -3.27,
+          "2026-08": -4.25,
+          "2026-09": -2.15
+        }
+      },
+      "top10Coins": [
+        "1000BONKUSDT",
+        "AEVOUSDT",
+        "ADAUSDT",
+        "1000SHIBUSDT",
+        "AAVEUSDT",
+        "2ZUSDT",
+        "AEROUSDT",
+        "AIGENSYNUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 8,
+          "tot": -0.704,
+          "dir": -0.701,
+          "fund": -0.003
+        },
+        "H1_26": {
+          "n": 10,
+          "tot": -3.295,
+          "dir": -3.455,
+          "fund": 0.16
+        },
+        "Q3_26": {
+          "n": 4,
+          "tot": -4.831,
+          "dir": -5.022,
+          "fund": 0.191
+        }
+      },
+      "fngSplit40": {
+        "lt40": {
+          "n": 14,
+          "tot": -4.086,
+          "dir": -4.246
+        },
+        "ge40": {
+          "n": 8,
+          "tot": -0.087,
+          "dir": -0.101
+        }
+      },
+      "invertedShort": null,
+      "actualCliffDeferrals": {
+        "triggered": 0,
+        "missed": 0,
+        "avgOrig": null,
+        "avgDef": null,
+        "avgDelta": null
+      }
+    },
+    "V1M_LIVE_072_48H": {
+      "evalMins": 5179211,
+      "raw": 22,
+      "ep": 22,
+      "fills": 21,
+      "coins": 8,
+      "days": 18,
+      "fillsPer2Days": 0.09,
+      "wrPct": 42.86,
+      "slPct": 23.81,
+      "avgTotPct": -1.687,
+      "avgDirPct": -1.871,
+      "avgFundPct": 0.183,
+      "avg2xPct": -2.488,
+      "avgMaePct": -7.87,
+      "avgMfePct": 11.59,
+      "dayT_Tot": -0.93,
+      "dayT_Dir": -0.98,
+      "pf3pct": {
+        "n": 19,
+        "finalEq": 992.72,
+        "retPct": -0.73,
+        "maxDdPct": 2.46,
+        "kill": false,
+        "monthlyUsd": {
+          "2025-07": 0.98,
+          "2025-08": 2.29,
+          "2025-09": -2.27,
+          "2025-11": 1.25,
+          "2026-01": 12.88,
+          "2026-02": -3.35,
+          "2026-04": -0.72,
+          "2026-05": -4.95,
+          "2026-06": -4.94,
+          "2026-07": -6.15,
+          "2026-08": -1.38,
+          "2026-09": -0.91
+        }
+      },
+      "pf3pct_2x": {
+        "n": 19,
+        "finalEq": 988.42,
+        "retPct": -1.16,
+        "maxDdPct": 2.74,
+        "kill": false,
+        "monthlyUsd": {
+          "2025-07": 0.74,
+          "2025-08": 2.17,
+          "2025-09": -2.51,
+          "2025-11": 0.89,
+          "2026-01": 12.62,
+          "2026-02": -3.47,
+          "2026-04": -0.84,
+          "2026-05": -5.57,
+          "2026-06": -5.55,
+          "2026-07": -6.89,
+          "2026-08": -2.13,
+          "2026-09": -1.03
+        }
+      },
+      "pf3pct_exT10": {
+        "n": 0,
+        "finalEq": 1000,
+        "retPct": 0,
+        "maxDdPct": 0,
+        "kill": false,
+        "monthlyUsd": {}
+      },
+      "pf5pct": {
+        "n": 19,
+        "finalEq": 987.86,
+        "retPct": -1.21,
+        "maxDdPct": 4.06,
+        "kill": false,
+        "monthlyUsd": {
+          "2025-07": 1.64,
+          "2025-08": 3.82,
+          "2025-09": -3.79,
+          "2025-11": 2.08,
+          "2026-01": 21.47,
+          "2026-02": -5.59,
+          "2026-04": -1.21,
+          "2026-05": -8.26,
+          "2026-06": -8.23,
+          "2026-07": -10.25,
+          "2026-08": -2.31,
+          "2026-09": -1.52
+        }
+      },
+      "top10Coins": [
+        "1000BONKUSDT",
+        "AEROUSDT",
+        "AEVOUSDT",
+        "ADAUSDT",
+        "AAVEUSDT",
+        "1000SHIBUSDT",
+        "2ZUSDT",
+        "AIGENSYNUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 8,
+          "tot": 0.938,
+          "dir": 0.983,
+          "fund": -0.045
+        },
+        "H1_26": {
+          "n": 9,
+          "tot": -2.09,
+          "dir": -2.409,
+          "fund": 0.32
+        },
+        "Q3_26": {
+          "n": 4,
+          "tot": -6.034,
+          "dir": -6.364,
+          "fund": 0.33
+        }
+      },
+      "fngSplit40": {
+        "lt40": {
+          "n": 13,
+          "tot": -2.372,
+          "dir": -2.657
+        },
+        "ge40": {
+          "n": 8,
+          "tot": -0.575,
+          "dir": -0.593
+        }
+      },
+      "invertedShort": {
+        "n": 21,
+        "tot": -2.745,
+        "dir": -2.429,
+        "fund": -0.316
+      },
+      "actualCliffDeferrals": {
+        "triggered": 0,
+        "missed": 0,
+        "avgOrig": null,
+        "avgDef": null,
+        "avgDelta": null
+      }
+    },
+    "H1_VOL_COMP_RS_BREAK": {
+      "evalMins": 5179211,
+      "raw": 1,
+      "ep": 1,
+      "fills": 1,
+      "coins": 1,
+      "days": 1,
+      "fillsPer2Days": 0,
+      "wrPct": 0,
+      "slPct": 0,
+      "avgTotPct": -6.392,
+      "avgDirPct": -6.335,
+      "avgFundPct": -0.057,
+      "avg2xPct": -6.78,
+      "avgMaePct": -9.52,
+      "avgMfePct": 2.66,
+      "dayT_Tot": null,
+      "dayT_Dir": null,
+      "pf3pct": {
+        "n": 1,
+        "finalEq": 998.08,
+        "retPct": -0.19,
+        "maxDdPct": 0.19,
+        "kill": false,
+        "monthlyUsd": {
+          "2026-01": -1.92
+        }
+      },
+      "pf3pct_2x": {
+        "n": 1,
+        "finalEq": 997.97,
+        "retPct": -0.2,
+        "maxDdPct": 0.2,
+        "kill": false,
+        "monthlyUsd": {
+          "2026-01": -2.03
+        }
+      },
+      "pf3pct_exT10": {
+        "n": 0,
+        "finalEq": 1000,
+        "retPct": 0,
+        "maxDdPct": 0,
+        "kill": false,
+        "monthlyUsd": {}
+      },
+      "pf5pct": {
+        "n": 1,
+        "finalEq": 996.8,
+        "retPct": -0.32,
+        "maxDdPct": 0.32,
+        "kill": false,
+        "monthlyUsd": {
+          "2026-01": -3.2
+        }
+      },
+      "top10Coins": [
+        "AEVOUSDT"
+      ],
+      "eras": {
+        "H2_25": null,
+        "H1_26": {
+          "n": 1,
+          "tot": -6.392,
+          "dir": -6.335,
+          "fund": -0.057
+        },
+        "Q3_26": null
+      },
+      "fngSplit40": {
+        "lt40": {
+          "n": 1,
+          "tot": -6.392,
+          "dir": -6.335
+        },
+        "ge40": null
+      },
+      "invertedShort": {
+        "n": 1,
+        "tot": 5.616,
+        "dir": 5.559,
+        "fund": 0.057
+      },
+      "actualCliffDeferrals": {
+        "triggered": 0,
+        "missed": 0,
+        "avgOrig": null,
+        "avgDef": null,
+        "avgDelta": null
+      }
+    },
+    "H2_PULLBACK_RECLAIM": {
+      "evalMins": 5179211,
+      "raw": 391,
+      "ep": 391,
+      "fills": 390,
+      "coins": 10,
+      "days": 240,
+      "fillsPer2Days": 1.72,
+      "wrPct": 33.59,
+      "slPct": 18.72,
+      "avgTotPct": -2.257,
+      "avgDirPct": -2.282,
+      "avgFundPct": 0.025,
+      "avg2xPct": -2.97,
+      "avgMaePct": -8.48,
+      "avgMfePct": 10.38,
+      "dayT_Tot": -3.82,
+      "dayT_Dir": -3.83,
+      "pf3pct": {
+        "n": 209,
+        "finalEq": 859.42,
+        "retPct": -14.06,
+        "maxDdPct": 15.75,
+        "kill": true,
+        "monthlyUsd": {
+          "2025-07": 12.25,
+          "2025-08": -2.65,
+          "2025-09": 0.98,
+          "2025-10": -23.98,
+          "2025-11": -24.97,
+          "2025-12": -12.78,
+          "2026-01": -4.78,
+          "2026-02": -24.18,
+          "2026-03": -2.91,
+          "2026-04": -24.29,
+          "2026-05": -8.47,
+          "2026-06": -24.81
+        }
+      },
+      "pf3pct_2x": {
+        "n": 164,
+        "finalEq": 860.92,
+        "retPct": -13.91,
+        "maxDdPct": 15.35,
+        "kill": true,
+        "monthlyUsd": {
+          "2025-07": 9.56,
+          "2025-08": -4.36,
+          "2025-09": 0.14,
+          "2025-10": -28.75,
+          "2025-11": -29.98,
+          "2025-12": -15.3,
+          "2026-01": -9.42,
+          "2026-02": -27.82,
+          "2026-03": -5.1,
+          "2026-04": -28.04
+        }
+      },
+      "pf3pct_exT10": {
+        "n": 0,
+        "finalEq": 1000,
+        "retPct": 0,
+        "maxDdPct": 0,
+        "kill": false,
+        "monthlyUsd": {}
+      },
+      "pf5pct": {
+        "n": 133,
+        "finalEq": 877.4,
+        "retPct": -12.26,
+        "maxDdPct": 15.11,
+        "kill": true,
+        "monthlyUsd": {
+          "2025-07": 20.42,
+          "2025-08": -4.42,
+          "2025-09": 1.63,
+          "2025-10": -39.96,
+          "2025-11": -41.61,
+          "2025-12": -21.3,
+          "2026-01": -7.96,
+          "2026-02": -29.41
+        }
+      },
+      "top10Coins": [
+        "1000PEPEUSDT",
+        "AAVEUSDT",
+        "ADAUSDT",
+        "AEROUSDT",
+        "AIGENSYNUSDT",
+        "1000SHIBUSDT",
+        "1000BONKUSDT",
+        "AEVOUSDT",
+        "2ZUSDT",
+        "4USDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 139,
+          "tot": -3.331,
+          "dir": -3.345,
+          "fund": 0.014
+        },
+        "H1_26": {
+          "n": 168,
+          "tot": -2.592,
+          "dir": -2.663,
+          "fund": 0.071
+        },
+        "Q3_26": {
+          "n": 83,
+          "tot": 0.222,
+          "dir": 0.27,
+          "fund": -0.048
+        }
+      },
+      "fngSplit40": {
+        "lt40": {
+          "n": 262,
+          "tot": -4.113,
+          "dir": -4.175
+        },
+        "ge40": {
+          "n": 128,
+          "tot": 1.544,
+          "dir": 1.593
+        }
+      },
+      "invertedShort": {
+        "n": 390,
+        "tot": -0.46,
+        "dir": -0.454,
+        "fund": -0.006
+      },
+      "actualCliffDeferrals": {
+        "triggered": 0,
+        "missed": 0,
+        "avgOrig": null,
+        "avgDef": null,
+        "avgDelta": null
+      }
+    },
+    "H3_NEG_FUND_QUIET_IGNITION": {
+      "evalMins": 5179211,
+      "raw": 110,
+      "ep": 110,
+      "fills": 110,
+      "coins": 8,
+      "days": 86,
+      "fillsPer2Days": 0.48,
+      "wrPct": 46.36,
+      "slPct": 7.27,
+      "avgTotPct": -1.017,
+      "avgDirPct": -1.323,
+      "avgFundPct": 0.306,
+      "avg2xPct": -1.538,
+      "avgMaePct": -5.76,
+      "avgMfePct": 6.57,
+      "dayT_Tot": -1.32,
+      "dayT_Dir": -1.67,
+      "pf3pct": {
+        "n": 78,
+        "finalEq": 975.66,
+        "retPct": -2.43,
+        "maxDdPct": 2.77,
+        "kill": false,
+        "monthlyUsd": {
+          "2025-07": -1.97,
+          "2025-08": 0.37,
+          "2025-10": -4.47,
+          "2025-11": -5.78,
+          "2025-12": -6.91,
+          "2026-01": -1.14,
+          "2026-02": 6.46,
+          "2026-03": 1.83,
+          "2026-04": 8,
+          "2026-05": -4.09,
+          "2026-06": 2.39,
+          "2026-07": -19.6,
+          "2026-08": 0.59
+        }
+      },
+      "pf3pct_2x": {
+        "n": 78,
+        "finalEq": 963.3,
+        "retPct": -3.67,
+        "maxDdPct": 3.92,
+        "kill": false,
+        "monthlyUsd": {
+          "2025-07": -2.09,
+          "2025-08": 0.25,
+          "2025-10": -5.33,
+          "2025-11": -7,
+          "2025-12": -8.1,
+          "2026-01": -1.26,
+          "2026-02": 5.48,
+          "2026-03": 0.02,
+          "2026-04": 6.9,
+          "2026-05": -5.82,
+          "2026-06": 1.15,
+          "2026-07": -21.27,
+          "2026-08": 0.35
+        }
+      },
+      "pf3pct_exT10": {
+        "n": 0,
+        "finalEq": 1000,
+        "retPct": 0,
+        "maxDdPct": 0,
+        "kill": false,
+        "monthlyUsd": {}
+      },
+      "pf5pct": {
+        "n": 78,
+        "finalEq": 959.43,
+        "retPct": -4.06,
+        "maxDdPct": 4.61,
+        "kill": false,
+        "monthlyUsd": {
+          "2025-07": -3.29,
+          "2025-08": 0.61,
+          "2025-10": -7.44,
+          "2025-11": -9.64,
+          "2025-12": -11.52,
+          "2026-01": -1.9,
+          "2026-02": 10.76,
+          "2026-03": 3.05,
+          "2026-04": 13.33,
+          "2026-05": -6.82,
+          "2026-06": 3.98,
+          "2026-07": -32.66,
+          "2026-08": 0.98
+        }
+      },
+      "top10Coins": [
+        "AEROUSDT",
+        "1000SHIBUSDT",
+        "1000PEPEUSDT",
+        "AEVOUSDT",
+        "AAVEUSDT",
+        "AIGENSYNUSDT",
+        "2ZUSDT",
+        "1000BONKUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 28,
+          "tot": -2.571,
+          "dir": -2.796,
+          "fund": 0.225
+        },
+        "H1_26": {
+          "n": 63,
+          "tot": 1.37,
+          "dir": 1.162,
+          "fund": 0.208
+        },
+        "Q3_26": {
+          "n": 19,
+          "tot": -6.643,
+          "dir": -7.392,
+          "fund": 0.749
+        }
+      },
+      "fngSplit40": {
+        "lt40": {
+          "n": 104,
+          "tot": -1.224,
+          "dir": -1.526
+        },
+        "ge40": {
+          "n": 6,
+          "tot": 2.574,
+          "dir": 2.199
+        }
+      },
+      "invertedShort": {
+        "n": 110,
+        "tot": -0.778,
+        "dir": -0.473,
+        "fund": -0.305
+      },
+      "actualCliffDeferrals": {
+        "triggered": 0,
+        "missed": 0,
+        "avgOrig": null,
+        "avgDef": null,
+        "avgDelta": null
+      }
+    },
+    "H4_SFP_LOW_SWEEP": {
+      "evalMins": 5179211,
+      "raw": 800,
+      "ep": 800,
+      "fills": 796,
+      "coins": 10,
+      "days": 345,
+      "fillsPer2Days": 3.51,
+      "wrPct": 40.58,
+      "slPct": 6.28,
+      "avgTotPct": -1.107,
+      "avgDirPct": -1.122,
+      "avgFundPct": 0.014,
+      "avg2xPct": -1.612,
+      "avgMaePct": -5.48,
+      "avgMfePct": 5.63,
+      "dayT_Tot": -2.13,
+      "dayT_Dir": -2.15,
+      "pf3pct": {
+        "n": 277,
+        "finalEq": 848.39,
+        "retPct": -15.16,
+        "maxDdPct": 17.06,
+        "kill": true,
+        "monthlyUsd": {
+          "2025-07": 9.88,
+          "2025-08": -0.32,
+          "2025-09": -1.97,
+          "2025-10": -23.31,
+          "2025-11": -48.58,
+          "2025-12": -23.52,
+          "2026-01": -38.62,
+          "2026-02": -25.17
+        }
+      },
+      "pf3pct_2x": {
+        "n": 256,
+        "finalEq": 858.85,
+        "retPct": -14.12,
+        "maxDdPct": 15.49,
+        "kill": true,
+        "monthlyUsd": {
+          "2025-07": 6.1,
+          "2025-08": -4.05,
+          "2025-09": -6.42,
+          "2025-10": -29.14,
+          "2025-11": -58.22,
+          "2025-12": -29.75,
+          "2026-01": -19.68
+        }
+      },
+      "pf3pct_exT10": {
+        "n": 0,
+        "finalEq": 1000,
+        "retPct": 0,
+        "maxDdPct": 0,
+        "kill": false,
+        "monthlyUsd": {}
+      },
+      "pf5pct": {
+        "n": 198,
+        "finalEq": 860.92,
+        "retPct": -13.91,
+        "maxDdPct": 16.92,
+        "kill": true,
+        "monthlyUsd": {
+          "2025-07": 16.46,
+          "2025-08": -0.53,
+          "2025-09": -3.28,
+          "2025-10": -38.85,
+          "2025-11": -80.96,
+          "2025-12": -31.92
+        }
+      },
+      "top10Coins": [
+        "AEROUSDT",
+        "1000PEPEUSDT",
+        "AIGENSYNUSDT",
+        "1000SHIBUSDT",
+        "4USDT",
+        "AEVOUSDT",
+        "2ZUSDT",
+        "AAVEUSDT",
+        "ADAUSDT",
+        "1000BONKUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 303,
+          "tot": -1.295,
+          "dir": -1.307,
+          "fund": 0.011
+        },
+        "H1_26": {
+          "n": 367,
+          "tot": -1.361,
+          "dir": -1.373,
+          "fund": 0.012
+        },
+        "Q3_26": {
+          "n": 126,
+          "tot": 0.084,
+          "dir": 0.055,
+          "fund": 0.029
+        }
+      },
+      "fngSplit40": {
+        "lt40": {
+          "n": 550,
+          "tot": -1.577,
+          "dir": -1.614
+        },
+        "ge40": {
+          "n": 246,
+          "tot": -0.056,
+          "dir": -0.022
+        }
+      },
+      "invertedShort": {
+        "n": 796,
+        "tot": -0.318,
+        "dir": -0.306,
+        "fund": -0.012
+      },
+      "actualCliffDeferrals": {
+        "triggered": 0,
+        "missed": 0,
+        "avgOrig": null,
+        "avgDef": null,
+        "avgDelta": null
+      }
+    },
+    "H5_MOM_1M_CTRL": {
+      "evalMins": 5179211,
+      "raw": 1041,
+      "ep": 990,
+      "fills": 875,
+      "coins": 10,
+      "days": 296,
+      "fillsPer2Days": 3.85,
+      "wrPct": 38.29,
+      "slPct": 12.11,
+      "avgTotPct": -0.831,
+      "avgDirPct": -0.804,
+      "avgFundPct": -0.027,
+      "avg2xPct": -1.435,
+      "avgMaePct": -7.19,
+      "avgMfePct": 10.79,
+      "dayT_Tot": -3.76,
+      "dayT_Dir": -3.78,
+      "pf3pct": {
+        "n": 338,
+        "finalEq": 901.01,
+        "retPct": -9.9,
+        "maxDdPct": 15.2,
+        "kill": true,
+        "monthlyUsd": {
+          "2025-07": 21.54,
+          "2025-08": 2.78,
+          "2025-09": -13.99,
+          "2025-10": 20.31,
+          "2025-11": -27.89,
+          "2025-12": -14.18,
+          "2026-01": 1.89,
+          "2026-02": -31.64,
+          "2026-03": -14.57,
+          "2026-04": -33.9,
+          "2026-05": -2.67,
+          "2026-06": -6.69
+        }
+      },
+      "pf3pct_2x": {
+        "n": 283,
+        "finalEq": 900.99,
+        "retPct": -9.9,
+        "maxDdPct": 15.02,
+        "kill": true,
+        "monthlyUsd": {
+          "2025-07": 16.99,
+          "2025-08": -0.59,
+          "2025-09": -16.36,
+          "2025-10": 13.74,
+          "2025-11": -34.82,
+          "2025-12": -19.13,
+          "2026-01": -4.56,
+          "2026-02": -34.94,
+          "2026-03": -19.28,
+          "2026-04": -0.04
+        }
+      },
+      "pf3pct_exT10": {
+        "n": 0,
+        "finalEq": 1000,
+        "retPct": 0,
+        "maxDdPct": 0,
+        "kill": false,
+        "monthlyUsd": {}
+      },
+      "pf5pct": {
+        "n": 245,
+        "finalEq": 931.39,
+        "retPct": -6.86,
+        "maxDdPct": 15.65,
+        "kill": true,
+        "monthlyUsd": {
+          "2025-07": 35.89,
+          "2025-08": 4.64,
+          "2025-09": -23.31,
+          "2025-10": 33.86,
+          "2025-11": -46.48,
+          "2025-12": -23.63,
+          "2026-01": 3.16,
+          "2026-02": -52.73
+        }
+      },
+      "top10Coins": [
+        "1000PEPEUSDT",
+        "AEROUSDT",
+        "AAVEUSDT",
+        "1000BONKUSDT",
+        "ADAUSDT",
+        "1000SHIBUSDT",
+        "2ZUSDT",
+        "AEVOUSDT",
+        "AIGENSYNUSDT",
+        "4USDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 339,
+          "tot": -1.137,
+          "dir": -1.104,
+          "fund": -0.033
+        },
+        "H1_26": {
+          "n": 350,
+          "tot": -1.792,
+          "dir": -1.79,
+          "fund": -0.002
+        },
+        "Q3_26": {
+          "n": 186,
+          "tot": 1.536,
+          "dir": 1.598,
+          "fund": -0.062
+        }
+      },
+      "fngSplit40": {
+        "lt40": {
+          "n": 560,
+          "tot": -2.354,
+          "dir": -2.356
+        },
+        "ge40": {
+          "n": 315,
+          "tot": 1.877,
+          "dir": 1.954
+        }
+      },
+      "invertedShort": {
+        "n": 875,
+        "tot": -1.428,
+        "dir": -1.451,
+        "fund": 0.022
+      },
+      "actualCliffDeferrals": {
+        "triggered": 1,
+        "missed": 0,
+        "avgOrig": -5.52,
+        "avgDef": -5.604,
+        "avgDelta": -0.083
+      }
+    }
+  }
+}

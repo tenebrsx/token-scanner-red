@@ -1,0 +1,18 @@
+{
+  "preregId": "PREREG_LONG_LAB_R10_SYNTHESIS",
+  "status": "SYNTHETIC_MULTICYCLE_RESEARCH_NO_MARKET_PROOF",
+  "frozenAtUtc": "2026-12-30T00:01:00Z",
+  "trialLedger": {
+    "confirmedPriorGlobalBeforeR6b": 638,
+    "queuedLongR5ToR9Reserved": 18,
+    "r10NewEvaluatedMechanisms": 6,
+    "conservativeGlobalForCi": 662,
+    "longTrackTotalWithQueued": 531
+  },
+  "cycles": [
+    "Cycle 1: R8_CONTAM_CUSUM vs R9C_MULTISCALE_SR vs R10A_HYBRID_MAX_NW_SR_2BAR vs R10B_RANK_2BAR_SR vs R10C_RANK_NW_SR calibrated on IID null (seed 1001), tested OOS (seed 2002) across IID, AR(1) 0.75, Student-t(3), GARCH, AND composite CRYPTO_HELL_NULL (AR1 0.65 + GARCH + 3% jump outliers!), plus FAST/MED/SLOW/DEC8/1-BAR SPIKE signal worlds.",
+    "Cycle 2: Pathway A (TRAPPED_SHORT_V3), Pathway B (FLUSH_RECLAIM_V1), Pathway C V2 (24h non-crash high24h gate!) across 8 adversarial archetypes (adding WHIPSAW_FLUSH_NO_EXHAUST & FAKE_BTC_CHOP_CORR).",
+    "Cycle 3: T0_IMMEDIATE vs T1_BAYES_V2 vs T3A_SPLIT_NO_TIGHT_STOP vs T3B_SPLIT_COIL_STOP (40% scout + 60% confirm strictly into strength, exact per-tranche entry+exit fees!) across 7 path archetypes (adding FALSE_BREAK_STOP_HUNT_RECLAIM & DRIFT_BLEED_SLOW_SL!)."
+  ],
+  "constraints": { "noArchiveOrPilotReads": true, "noNetworkOrRestarts": true, "noProductionOrWalletChanges": true, "heapCapMB": 64, "rssCapMB": 128 }
+}

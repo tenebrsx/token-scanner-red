@@ -1,0 +1,71 @@
+{
+  "rulesId": "fresh_data_pilot_qc_admissibility_v1",
+  "purpose": "Offline engineering data-quality and experiment admissibility criteria ONLY. NO strategy scoring, NO PnL, NO signal evaluation, NO parameter tuning, NO new models.",
+  "sourceSpecs": [
+    "research/vanilla_timing_lab/long_trigger_lab_r5_forward/PROSPECTIVE_SCHEMA_V2_3.json",
+    "research/vanilla_timing_lab/long_trigger_lab_r5_forward/PREREG_LONG_LAB_R5_FORWARD.json",
+    "research/vanilla_timing_lab/short_lab_r6/PREREG_SHORT_LAB_R6.json",
+    "research/vanilla_timing_lab/short_lab_r6b_accounting/PREREG_FUNDING_CLOCK_V1.json",
+    "research/vanilla_timing_lab/dot_funding_clock_lab/PREREG.json"
+  ],
+  "limits": {
+    "maxTotalPilotBytes": 25000000,
+    "maxPilotElapsedMs": 86400000,
+    "maxQcHeapBytes": 64000000,
+    "maxQcRssBytes": 128000000,
+    "clockSkewToleranceFutureMs": 2000,
+    "ntpWarnAbsOffsetMs": 250,
+    "maxExpectedBinanceFundingGapMs": 36000000,
+    "minBand02Bps": 20,
+    "minBand1Bps": 100,
+    "minBand2Bps": 200,
+    "minBand5Bps": 500
+  },
+  "coreSymbols12": [
+    "BTCUSDT", "AXSUSDT", "BNBUSDT", "DOGEUSDT", "ETHUSDT", "HYPEUSDT",
+    "LINKUSDT", "NEARUSDT", "SOLUSDT", "WLDUSDT", "XRPUSDT", "ZECUSDT"
+  ],
+  "altSymbols11": [
+    "AXSUSDT", "BNBUSDT", "DOGEUSDT", "ETHUSDT", "HYPEUSDT",
+    "LINKUSDT", "NEARUSDT", "SOLUSDT", "WLDUSDT", "XRPUSDT", "ZECUSDT"
+  ],
+  "admissibilityExperiments": {
+    "LONG_R4_H3_E1": {
+      "label": "Frozen Long R4 H3 E1 (M3_BOOK_ABSORP_PERSIST_E1) — Data Admissibility Only",
+      "primaryVenue": "BINANCE_USDM",
+      "requiredStreams": ["KLINE_1M", "BOOK_BAND_1M", "OI_5M", "FUNDING_SETTLE"],
+      "bookWindowMinutes": 15,
+      "minCompleteBookMinutesPer15m": 14,
+      "requiredBandFlags": ["bookSynced", "band02Complete", "band1Complete"],
+      "requiredOiUnit": "BASE_TOKEN_AND_USDT",
+      "requireExactSettlementMark": false,
+      "requireVerifiedFundingRate": true,
+      "requireBtcMacroRef": true,
+      "requireZeroPostDeadlineViolations": true,
+      "requireZeroHashOrCorruptErrors": true,
+      "statisticalSampleRequirementNote": "Full promotion requires >=40 non-equity coins, 182.5 days, >=150 fresh independent episodes. A 12-symbol / 24h pilot can ONLY pass DATA_FEASIBILITY_ONLY, NEVER statistical promotion."
+    },
+    "SHORT_R6_H3_FEATURE_NOTE": {
+      "label": "Short R6 H3 Cost-Aware Net Expectancy — Feature-Family Data Readiness Note",
+      "primaryVenue": "BINANCE_USDM",
+      "requiredStreams": ["KLINE_1M", "MARK_INDEX_PREM_1M", "BOOK_BAND_1M", "OI_5M", "FUNDING_SETTLE"],
+      "bookWindowMinutes": 15,
+      "minCompleteBookMinutesPer15m": 12,
+      "requiredBandFlags": ["bookSynced", "band02Complete", "band1Complete"],
+      "requireBtcMacroRef": true,
+      "note": "Readiness note only; H3 walk-forward requires months of purged data, never trainable on a 24h pilot."
+    },
+    "FUNDING_CLOCK_V1": {
+      "label": "Prospective Funding-Clock V1 (PREREG_FUNDING_CLOCK_V1) — Per-Venue Data Admissibility Only",
+      "venues": ["BINANCE_USDM", "OKX_SWAP", "BYBIT_LINEAR", "GATE_USDT"],
+      "requireExactSettlementMark": true,
+      "requireExecutableBboWithSize": true,
+      "requireEventAndReceiptTs": true,
+      "maxAbsClockOffsetMs": 250,
+      "requireAnnouncedFundingRateAndDeadline": true,
+      "requireZeroPostDeadlineViolations": true,
+      "requireZeroHashOrCorruptErrors": true,
+      "noProxySubstitution": "Missing exact settlement mark, missing visible BBO size, missing exchange/receipt timestamp, missing announced rate/cadence provenance, or |clockOffset| > 250ms => BLOCKED_MISSING_REQUIRED_DATA."
+    }
+  }
+}

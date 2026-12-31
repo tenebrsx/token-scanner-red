@@ -1,0 +1,135 @@
+{
+  "pilotId": "fresh_data_pilot_24h_v1_1",
+  "schemaId": "fresh_data_pilot_24h_v1_1",
+  "supersedes": "PREREG_PILOT_24H.json",
+  "supersedesSha256": "31a1d14961c6893ca7982014f90102c446d507964757fa6ddbf7278deb835fec",
+  "amendmentSummary": [
+    "Strict absolute wall-clock and monotonic deadline captured at actual run start BEFORE initialization; every timer, sleep, and fetch timeout is clamped to remaining time.",
+    "All data, log, status, and block-flush writes are rejected at or after deadline (now >= deadlineWallMs or monoElapsed >= maxElapsedMs); only bounded final metadata (FINAL_MANIFEST.json + optional compact STOP_STATUS.json) is allowed from the reserved 500,000-byte pool.",
+    "Unified byte-cap pre-write checks cover blocks, .tmp transient duplicates (including status.json + status.json.tmp coexistence), logs, block_manifest.jsonl, pilot.lock, and reserved final metadata within 25,000,000 bytes total.",
+    "Crash/restart hardening: PilotStorage.init() refuses any non-empty runDir (blocks, manifests, non-empty logs, or leftover .tmp); write errors trip hard stop without retry.",
+    "Funding missing-vs-zero hardening: removed silent '?? 8' Binance interval fallback, separated OKX realizedRate from fundingRate, preserved exact null vs 0 semantics, and documented missing settlement mark price on OKX/Bybit and unverified Gate cadence/settlement."
+  ],
+  "derivedFromSpecs": [
+    "research/vanilla_timing_lab/long_trigger_lab_r5_forward/PROSPECTIVE_SCHEMA_V2_3.json",
+    "research/vanilla_timing_lab/short_lab_r6/MULTI_VENUE_LEAD_LAG_AND_LIQ_ACQ_SPEC.md"
+  ],
+  "purpose": "24-hour isolated read-only market data quality and acquisition feasibility pilot. NOT a strategy, NOT a paper wallet, NO signal evaluation or tuning on pilot sample.",
+  "writesEnabledByDefault": false,
+  "launchStatus": "BLOCKED_HOST_SWAP_LOW_DO_NOT_LAUNCH",
+  "ownerApproval": {
+    "approved": true,
+    "ownerChoiceVerbatim": "Yes, start the isolated data pilot",
+    "approvedAtLocal": "2026-12-29T18:26:00-04:00",
+    "approvedAtUtc": "2026-12-29T22:26:00Z",
+    "hardeningRequestedAtLocal": "2026-12-29T18:51:56-04:00"
+  },
+  "researchTargetNote": "2x in 30d sustained across 18 months remains the separate research target; this pilot evaluates data quality/feasibility only.",
+  "coreSymbols12": [
+    { "base": "BTC", "canonical": "BTCUSDT", "isMacroRef": true, "rosterEligible": false, "native": { "BINANCE_USDM": "BTCUSDT", "BINANCE_SPOT": "BTCUSDT", "OKX_SWAP": "BTC-USDT-SWAP", "OKX_INDEX": "BTC-USDT", "BYBIT_LINEAR": "BTCUSDT", "GATE_USDT": "BTC_USDT" } },
+    { "base": "AXS", "canonical": "AXSUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "AXSUSDT", "BINANCE_SPOT": "AXSUSDT", "OKX_SWAP": "AXS-USDT-SWAP", "OKX_INDEX": "AXS-USDT", "BYBIT_LINEAR": "AXSUSDT", "GATE_USDT": "AXS_USDT" } },
+    { "base": "BNB", "canonical": "BNBUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "BNBUSDT", "BINANCE_SPOT": "BNBUSDT", "OKX_SWAP": "BNB-USDT-SWAP", "OKX_INDEX": "BNB-USDT", "BYBIT_LINEAR": "BNBUSDT", "GATE_USDT": "BNB_USDT" } },
+    { "base": "DOGE", "canonical": "DOGEUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "DOGEUSDT", "BINANCE_SPOT": "DOGEUSDT", "OKX_SWAP": "DOGE-USDT-SWAP", "OKX_INDEX": "DOGE-USDT", "BYBIT_LINEAR": "DOGEUSDT", "GATE_USDT": "DOGE_USDT" } },
+    { "base": "ETH", "canonical": "ETHUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "ETHUSDT", "BINANCE_SPOT": "ETHUSDT", "OKX_SWAP": "ETH-USDT-SWAP", "OKX_INDEX": "ETH-USDT", "BYBIT_LINEAR": "ETHUSDT", "GATE_USDT": "ETH_USDT" } },
+    { "base": "HYPE", "canonical": "HYPEUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "HYPEUSDT", "BINANCE_SPOT": "HYPEUSDT", "OKX_SWAP": "HYPE-USDT-SWAP", "OKX_INDEX": "HYPE-USDT", "BYBIT_LINEAR": "HYPEUSDT", "GATE_USDT": "HYPE_USDT" } },
+    { "base": "LINK", "canonical": "LINKUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "LINKUSDT", "BINANCE_SPOT": "LINKUSDT", "OKX_SWAP": "LINK-USDT-SWAP", "OKX_INDEX": "LINK-USDT", "BYBIT_LINEAR": "LINKUSDT", "GATE_USDT": "LINK_USDT" } },
+    { "base": "NEAR", "canonical": "NEARUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "NEARUSDT", "BINANCE_SPOT": "NEARUSDT", "OKX_SWAP": "NEAR-USDT-SWAP", "OKX_INDEX": "NEAR-USDT", "BYBIT_LINEAR": "NEARUSDT", "GATE_USDT": "NEAR_USDT" } },
+    { "base": "SOL", "canonical": "SOLUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "SOLUSDT", "BINANCE_SPOT": "SOLUSDT", "OKX_SWAP": "SOL-USDT-SWAP", "OKX_INDEX": "SOL-USDT", "BYBIT_LINEAR": "SOLUSDT", "GATE_USDT": "SOL_USDT" } },
+    { "base": "WLD", "canonical": "WLDUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "WLDUSDT", "BINANCE_SPOT": "WLDUSDT", "OKX_SWAP": "WLD-USDT-SWAP", "OKX_INDEX": "WLD-USDT", "BYBIT_LINEAR": "WLDUSDT", "GATE_USDT": "WLD_USDT" } },
+    { "base": "XRP", "canonical": "XRPUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "XRPUSDT", "BINANCE_SPOT": "XRPUSDT", "OKX_SWAP": "XRP-USDT-SWAP", "OKX_INDEX": "XRP-USDT", "BYBIT_LINEAR": "XRPUSDT", "GATE_USDT": "XRP_USDT" } },
+    { "base": "ZEC", "canonical": "ZECUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "ZECUSDT", "BINANCE_SPOT": "ZECUSDT", "OKX_SWAP": "ZEC-USDT-SWAP", "OKX_INDEX": "ZEC-USDT", "BYBIT_LINEAR": "ZECUSDT", "GATE_USDT": "ZEC_USDT" } }
+  ],
+  "hardLimits": {
+    "maxElapsedMs": 86400000,
+    "maxTotalBytes": 25000000,
+    "reservedFinalManifestBytes": 500000,
+    "maxActiveBytes": 24500000,
+    "maxStatusBytes": 16384,
+    "maxStopStatusBytes": 4096,
+    "maxLogBytes": 200000,
+    "maxPendingRawBytes": 2000000,
+    "minFreeDiskGiB": 10.0,
+    "minAvailableMemPct": 30.0,
+    "minFreeSwapGiB": 1.0,
+    "maxHeapUsedBytes": 128000000,
+    "maxRssBytes": 220000000,
+    "binanceMaxUsedWeight1m": 1200,
+    "stopOnHttpStatuses": [418, 429],
+    "hostCheckIntervalMs": 30000,
+    "blockFlushIntervalMs": 900000,
+    "initialBlockFlushAfterMs": 120000,
+    "maxBlockRawBytes": 1000000,
+    "maxLiqEventsPerVenuePerMin": 200,
+    "maxBookLevelsPerSide": 2500,
+    "pruneOutsideBps": 700,
+    "clockSkewRejectFutureMs": 2000,
+    "ntpWarnAbsOffsetMs": 250,
+    "noRetryOrRestartOnGuardStop": true,
+    "noDataWritesAtOrAfterDeadline": true,
+    "noDeletion": true,
+    "noProxies": true,
+    "noLaunchdOrAutostart": true,
+    "noOrdersOrKeys": true
+  },
+  "fundingAndTimestampAuditMatrix": {
+    "BINANCE_USDM": {
+      "settledRate": "AVAILABLE (/fapi/v1/fundingRate: fundingRate, rateType)",
+      "exactSettlementMarkPrice": "AVAILABLE (/fapi/v1/fundingRate: markPrice)",
+      "settlementExchangeTs": "AVAILABLE (fundingTime ms) + receiptWallMs",
+      "announcedRate": "AVAILABLE (WS markPrice@1s: d.r, nextFundingTsMs=d.T, eventTsMs=d.E) + receiptWallMs",
+      "cadenceHours": "AVAILABLE (/fapi/v1/fundingInfo: fundingIntervalHours; null if absent, never defaulted to 8)",
+      "missingVsZero": "0 is valid real zero rate; empty/null/NaN -> null and rejected for settlement. Startup-only fundingInfo fetch misses rare mid-run cadence updates (proposal only)."
+    },
+    "BINANCE_SPOT": {
+      "settledRate": "N/A",
+      "exactSettlementMarkPrice": "N/A",
+      "settlementExchangeTs": "N/A",
+      "announcedRate": "N/A",
+      "cadenceHours": "N/A",
+      "note": "Spot bookTicker lacks exchange event timestamp (eventTsMs=null, receiptWallMs only)."
+    },
+    "OKX_SWAP": {
+      "settledRate": "AVAILABLE (/api/v5/public/funding-rate-history: realizedRate + fundingRate kept separate + rateSource)",
+      "exactSettlementMarkPrice": "MISSING (OKX funding-rate-history returns no markPrice field; emitted null with explicit status)",
+      "settlementExchangeTs": "AVAILABLE (fundingTime ms) + receiptWallMs",
+      "announcedRate": "AVAILABLE (WS funding-rate: fundingRate, nextFundingRate, fundingTime, fundingRateTsMs) + receiptWallMs",
+      "cadenceHours": "MISSING_UNVERIFIED (not emitted in planned fields; do not infer 8h; verify full WS payload nextFundingTime-fundingTime or history spacing in future amendment)",
+      "missingVsZero": "markPrice=null (never 0); fundingIntervalHours=null (never 8); markPriceTsMs, indexTsMs, and fundingRateTsMs stored separately."
+    },
+    "BYBIT_LINEAR": {
+      "settledRate": "AVAILABLE (/v5/market/funding/history: fundingRate)",
+      "exactSettlementMarkPrice": "MISSING (Bybit funding/history returns no markPrice field; emitted null with explicit status)",
+      "settlementExchangeTs": "AVAILABLE (fundingRateTimestamp ms) + receiptWallMs",
+      "announcedRate": "AVAILABLE (WS tickers delta-merged: fundingRate, nextFundingTime); note tickers.ts is last-delta ts, NOT necessarily funding-change ts",
+      "cadenceHours": "AVAILABLE (instruments-info fundingInterval/60 and WS tickers fundingIntervalHour; null if absent, never defaulted to 8)",
+      "missingVsZero": "markPrice=null (never 0); fundingIntervalHours=null when missing; 0 fundingRate preserved as valid zero."
+    },
+    "GATE_USDT": {
+      "settledRate": "N/A (api.gateio.ws resolves to :: / ECONNREFUSED locally; direct public only)",
+      "exactSettlementMarkPrice": "N/A",
+      "settlementExchangeTs": "N/A",
+      "announcedRate": "AVAILABLE (WS futures.tickers: funding_rate, funding_rate_indicative, funding_next_apply>0?s*1000:null, t>0?t:null)",
+      "cadenceHours": "AVAILABLE (WS futures.tickers: funding_interval>0?s/3600:null)",
+      "missingVsZero": "funding_interval=0 or missing -> null (never 0h); funding_next_apply=0 or missing -> null (never epoch 1970)."
+    }
+  },
+  "futureAmendmentProposalsNotApplied": [
+    "OKX/Bybit settlement mark reference: capture optional separate APPROX_NEAR_SETTLE_MARK_1S snapshot or mark-price-kline 1m bar (do NOT label as exact exchange settlement mark unless docs confirm).",
+    "OKX funding cadence: verify full WS funding-rate payload (nextFundingTime - fundingTime) and consecutive funding-rate-history intervals before enabling cadence derivation.",
+    "Binance fundingInfo: optional hourly refresh (weight=1/hr) to detect mid-run cadence overrides."
+  ],
+  "venueAvailability": {
+    "BINANCE_USDM": { "status": "AVAILABLE", "wsMarketUrl": "wss://fstream.binance.com/market/stream", "wsPublicUrl": "wss://fstream.binance.com/public/stream", "restBase": "https://fapi.binance.com", "streams": ["KLINE_1M", "BBO_1M", "BOOK_BAND_1M", "MARK_INDEX_PREM_1M", "OI_5M", "FUNDING_SETTLE", "LIQ_PRINT"] },
+    "BINANCE_SPOT": { "status": "AVAILABLE", "wsUrl": "wss://stream.binance.com:9443/stream", "restBase": "https://api.binance.com", "streams": ["KLINE_1M", "BBO_1M"] },
+    "OKX_SWAP": { "status": "AVAILABLE", "wsUrl": "wss://ws.okx.com/ws/v5/public", "restBase": "https://www.okx.com", "streams": ["INST_META", "FLOW_1M", "BBO_1M", "BOOK_BAND_1M", "MARK_INDEX_PREM_1M", "OI_1M", "FUNDING_SETTLE", "LIQ_PRINT"] },
+    "BYBIT_LINEAR": { "status": "AVAILABLE", "wsUrl": "wss://stream.bybit.com/v5/public/linear", "restBase": "https://api.bybit.com", "streams": ["INST_META", "KLINE_1M", "FLOW_1M", "BBO_1M", "BOOK_BAND_1M", "MARK_INDEX_PREM_1M", "OI_1M", "FUNDING_SETTLE", "LIQ_PRINT"] },
+    "GATE_USDT": { "status": "PARTIAL_WS_ONLY_REST_NA", "wsUrl": "wss://fx-ws.gateio.ws/v4/ws/usdt", "restBase": "N/A (api.gateio.ws resolved to :: / ECONNREFUSED locally)", "streams": ["CANDLE_1M", "FLOW_1M", "BBO_1M", "MARK_INDEX_PREM_1M", "LIQ_PRINT"], "unavailableStreams": ["INST_META", "BOOK_BAND_1M", "FUNDING_SETTLE"] }
+  },
+  "dataPolicies": {
+    "fundingSeparation": "Announced/indicative funding rates emitted inside MARK_INDEX_PREM_1M with isSettled=false; actual realized/settled rates emitted exclusively as FUNDING_SETTLE with isSettled=true from venue settlement history endpoints.",
+    "oiUnitPolicy": "Every OI record carries explicit oiUnit. Never sum raw contracts across venues.",
+    "dedupeAndConflict": "Minute/funding dedupe key=(recordType,venue,nativeSymbol,bucketMs); conflict (>1e-8 rate, >1e-10 relative price/vol/oi) emits GAP_EVENT(CONFLICT_QUARANTINED) and never overwrites.",
+    "gapPolicy": "Never forward-fill missing bars, book bands, OI, or funding. Emit explicit GAP_EVENT on disconnect, sequence gap, resync, partial band drop, clock skew, or burst truncation.",
+    "queueFillDisclaimer": "Cumulative %-band depth snapshots do NOT establish FIFO queue priority or passive maker fill probability."
+  }
+}

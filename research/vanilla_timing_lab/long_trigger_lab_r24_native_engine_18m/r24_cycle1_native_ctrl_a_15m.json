@@ -1,0 +1,443 @@
+{
+  "lab": "long_trigger_lab_r24_native_engine_18m",
+  "span": [
+    "2025-07-01",
+    "2026-09-27"
+  ],
+  "audit": {
+    "coins": 178,
+    "totalBars": 93520581,
+    "evalHotMins": 10859795,
+    "nativeCalls": 8774439,
+    "elapsedSec": 426.06
+  },
+  "trialLedgerUpdate": {
+    "previousGlobal": 706,
+    "newVariants": 3,
+    "conservativeGlobal": 709,
+    "previousLong": 575,
+    "newLong": 578
+  },
+  "arms": {
+    "A0_NATIVE_CTRL_A": {
+      "raw": 3994,
+      "cens": 4,
+      "fills": 3990,
+      "coins": 174,
+      "days": 449,
+      "tradesPer2Days": 17.58,
+      "paper12bp": {
+        "wr": 57.77,
+        "pf": 0.94,
+        "avgPct": -0.146,
+        "dayT": -1.22,
+        "pf3_kill15": {
+          "n": 2727,
+          "finalEq": 877.3,
+          "maxDdPct": 15.43,
+          "kill": true,
+          "posMonths": 3,
+          "nMonths": 11
+        }
+      },
+      "mid20bp_sl05": {
+        "wr": 57.02,
+        "pf": 0.82,
+        "avgPct": -0.469,
+        "pf3_kill15": {
+          "n": 1046,
+          "finalEq": 865.07,
+          "maxDdPct": 15.11,
+          "kill": true,
+          "posMonths": 1,
+          "nMonths": 5
+        }
+      },
+      "real40bp_sl2": {
+        "wr": 45.59,
+        "pf": 0.57,
+        "avgPct": -1.398,
+        "dirPct": -1.402,
+        "fundPct": 0.005,
+        "dayT": -10.28,
+        "pf3_kill15": {
+          "n": 450,
+          "finalEq": 848.62,
+          "maxDdPct": 15.18,
+          "kill": true,
+          "posMonths": 0,
+          "nMonths": 3
+        },
+        "pf3_exT10": {
+          "n": 442,
+          "finalEq": 847.5,
+          "maxDdPct": 15.29,
+          "kill": true,
+          "posMonths": 0,
+          "nMonths": 3
+        }
+      },
+      "byState": {
+        "FLIP_SHORT": {
+          "n": 2028,
+          "wr12": 60.65,
+          "avg12": -0.335,
+          "wr20": 59.52,
+          "avg20": -0.645,
+          "wr40": 46.2,
+          "avg40": -1.536,
+          "dir40": -1.53,
+          "fund40": -0.006
+        },
+        "STRONG_LONG": {
+          "n": 205,
+          "wr12": 66.34,
+          "avg12": -0.101,
+          "wr20": 64.88,
+          "avg20": -0.398,
+          "wr40": 41.46,
+          "avg40": -1.245,
+          "dir40": -1.291,
+          "fund40": 0.045
+        },
+        "CAPITULATION_FLIP": {
+          "n": 932,
+          "wr12": 47.75,
+          "avg12": 0.149,
+          "wr20": 47.75,
+          "avg20": -0.214,
+          "wr40": 43.24,
+          "avg40": -1.259,
+          "dir40": -1.294,
+          "fund40": 0.035
+        },
+        "STRONG_SHORT": {
+          "n": 825,
+          "wr12": 59.88,
+          "avg12": -0.024,
+          "wr20": 59.39,
+          "avg20": -0.341,
+          "wr40": 47.76,
+          "avg40": -1.251,
+          "dir40": -1.238,
+          "fund40": -0.013
+        }
+      }
+    },
+    "A1_NATIVE_WIDE_12H": {
+      "raw": 3268,
+      "cens": 5,
+      "fills": 3263,
+      "coins": 174,
+      "days": 448,
+      "tradesPer2Days": 14.37,
+      "paper12bp": {
+        "wr": 47.62,
+        "pf": 0.93,
+        "avgPct": -0.273,
+        "dayT": -0.58,
+        "pf3_kill15": {
+          "n": 2065,
+          "finalEq": 894.17,
+          "maxDdPct": 15.17,
+          "kill": true,
+          "posMonths": 4,
+          "nMonths": 11
+        }
+      },
+      "mid20bp_sl05": {
+        "wr": 47.1,
+        "pf": 0.89,
+        "avgPct": -0.444,
+        "pf3_kill15": {
+          "n": 537,
+          "finalEq": 870.1,
+          "maxDdPct": 15.22,
+          "kill": true,
+          "posMonths": 1,
+          "nMonths": 4
+        }
+      },
+      "real40bp_sl2": {
+        "wr": 45.79,
+        "pf": 0.79,
+        "avgPct": -0.918,
+        "dirPct": -0.93,
+        "fundPct": 0.012,
+        "dayT": -3.16,
+        "pf3_kill15": {
+          "n": 474,
+          "finalEq": 876.56,
+          "maxDdPct": 16.58,
+          "kill": true,
+          "posMonths": 1,
+          "nMonths": 4
+        },
+        "pf3_exT10": {
+          "n": 444,
+          "finalEq": 878.47,
+          "maxDdPct": 16.33,
+          "kill": true,
+          "posMonths": 1,
+          "nMonths": 4
+        }
+      },
+      "byState": {
+        "FLIP_SHORT": {
+          "n": 1760,
+          "wr12": 48.07,
+          "avg12": -0.746,
+          "wr20": 47.61,
+          "avg20": -0.925,
+          "wr40": 45.85,
+          "avg40": -1.421,
+          "dir40": -1.394,
+          "fund40": -0.028
+        },
+        "STRONG_LONG": {
+          "n": 191,
+          "wr12": 48.69,
+          "avg12": 2.459,
+          "wr20": 47.12,
+          "avg20": 2.34,
+          "wr40": 46.6,
+          "avg40": 2.025,
+          "dir40": 1.864,
+          "fund40": 0.161
+        },
+        "CAPITULATION_FLIP": {
+          "n": 662,
+          "wr12": 48.79,
+          "avg12": 0.571,
+          "wr20": 48.19,
+          "avg20": 0.425,
+          "wr40": 47.28,
+          "avg40": 0.027,
+          "dir40": -0.115,
+          "fund40": 0.142
+        },
+        "STRONG_SHORT": {
+          "n": 650,
+          "wr12": 44.92,
+          "avg12": -0.656,
+          "wr20": 44.62,
+          "avg20": -0.847,
+          "wr40": 43.85,
+          "avg40": -1.38,
+          "dir40": -1.324,
+          "fund40": -0.056
+        }
+      }
+    },
+    "A2_NATIVE_TAKER_CVD": {
+      "raw": 460,
+      "cens": 1,
+      "fills": 459,
+      "coins": 141,
+      "days": 201,
+      "tradesPer2Days": 2.02,
+      "paper12bp": {
+        "wr": 59.04,
+        "pf": 0.93,
+        "avgPct": -0.114,
+        "dayT": -0.19,
+        "pf3_kill15": {
+          "n": 458,
+          "finalEq": 983.91,
+          "maxDdPct": 3.62,
+          "kill": false,
+          "posMonths": 6,
+          "nMonths": 15
+        }
+      },
+      "mid20bp_sl05": {
+        "wr": 56.64,
+        "pf": 0.76,
+        "avgPct": -0.434,
+        "pf3_kill15": {
+          "n": 458,
+          "finalEq": 939.86,
+          "maxDdPct": 6.39,
+          "kill": false,
+          "posMonths": 4,
+          "nMonths": 15
+        }
+      },
+      "real40bp_sl2": {
+        "wr": 37.91,
+        "pf": 0.46,
+        "avgPct": -1.355,
+        "dirPct": -1.363,
+        "fundPct": 0.008,
+        "dayT": -5.13,
+        "pf3_kill15": {
+          "n": 393,
+          "finalEq": 848.45,
+          "maxDdPct": 15.18,
+          "kill": true,
+          "posMonths": 2,
+          "nMonths": 14
+        },
+        "pf3_exT10": {
+          "n": 258,
+          "finalEq": 847.71,
+          "maxDdPct": 15.25,
+          "kill": true,
+          "posMonths": 0,
+          "nMonths": 10
+        }
+      },
+      "byState": {
+        "STRONG_SHORT": {
+          "n": 94,
+          "wr12": 57.45,
+          "avg12": -0.878,
+          "wr20": 55.32,
+          "avg20": -1.225,
+          "wr40": 30.85,
+          "avg40": -2.226,
+          "dir40": -2.246,
+          "fund40": 0.02
+        },
+        "STRONG_LONG": {
+          "n": 10,
+          "wr12": 70,
+          "avg12": 0.243,
+          "wr20": 60,
+          "avg20": -0.083,
+          "wr40": 40,
+          "avg40": -1.02,
+          "dir40": -1.015,
+          "fund40": -0.005
+        },
+        "FLIP_SHORT": {
+          "n": 290,
+          "wr12": 64.83,
+          "avg12": 0.127,
+          "wr20": 62.07,
+          "avg20": -0.157,
+          "wr40": 42.07,
+          "avg40": -0.971,
+          "dir40": -0.976,
+          "fund40": 0.005
+        },
+        "CAPITULATION_FLIP": {
+          "n": 65,
+          "wr12": 33.85,
+          "avg12": -0.144,
+          "wr20": 33.85,
+          "avg20": -0.584,
+          "wr40": 29.23,
+          "avg40": -1.861,
+          "dir40": -1.863,
+          "fund40": 0.003
+        }
+      }
+    },
+    "A3_NATIVE_SQZ_SHIELD": {
+      "raw": 3631,
+      "cens": 3,
+      "fills": 3628,
+      "coins": 174,
+      "days": 443,
+      "tradesPer2Days": 15.98,
+      "paper12bp": {
+        "wr": 57.06,
+        "pf": 0.95,
+        "avgPct": -0.118,
+        "dayT": -0.9,
+        "pf3_kill15": {
+          "n": 2461,
+          "finalEq": 866.96,
+          "maxDdPct": 15.14,
+          "kill": true,
+          "posMonths": 4,
+          "nMonths": 11
+        }
+      },
+      "mid20bp_sl05": {
+        "wr": 56.34,
+        "pf": 0.83,
+        "avgPct": -0.442,
+        "pf3_kill15": {
+          "n": 983,
+          "finalEq": 860.52,
+          "maxDdPct": 15.02,
+          "kill": true,
+          "posMonths": 1,
+          "nMonths": 5
+        }
+      },
+      "real40bp_sl2": {
+        "wr": 45.37,
+        "pf": 0.58,
+        "avgPct": -1.372,
+        "dirPct": -1.394,
+        "fundPct": 0.022,
+        "dayT": -9.75,
+        "pf3_kill15": {
+          "n": 421,
+          "finalEq": 850.59,
+          "maxDdPct": 15.14,
+          "kill": true,
+          "posMonths": 0,
+          "nMonths": 3
+        },
+        "pf3_exT10": {
+          "n": 412,
+          "finalEq": 848.45,
+          "maxDdPct": 15.33,
+          "kill": true,
+          "posMonths": 0,
+          "nMonths": 3
+        }
+      },
+      "byState": {
+        "FLIP_SHORT": {
+          "n": 1791,
+          "wr12": 59.74,
+          "avg12": -0.352,
+          "wr20": 58.68,
+          "avg20": -0.663,
+          "wr40": 45.45,
+          "avg40": -1.558,
+          "dir40": -1.572,
+          "fund40": 0.014
+        },
+        "STRONG_LONG": {
+          "n": 206,
+          "wr12": 66.5,
+          "avg12": -0.096,
+          "wr20": 65.05,
+          "avg20": -0.392,
+          "wr40": 41.26,
+          "avg40": -1.24,
+          "dir40": -1.287,
+          "fund40": 0.046
+        },
+        "CAPITULATION_FLIP": {
+          "n": 944,
+          "wr12": 47.88,
+          "avg12": 0.187,
+          "wr20": 47.88,
+          "avg20": -0.175,
+          "wr40": 43.43,
+          "avg40": -1.219,
+          "dir40": -1.255,
+          "fund40": 0.036
+        },
+        "STRONG_SHORT": {
+          "n": 687,
+          "wr12": 59.83,
+          "avg12": 0.063,
+          "wr20": 59.24,
+          "avg20": -0.247,
+          "wr40": 49.05,
+          "avg40": -1.135,
+          "dir40": -1.151,
+          "fund40": 0.016
+        }
+      }
+    }
+  }
+}

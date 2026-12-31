@@ -1,0 +1,223 @@
+{
+  "lab": "long_trigger_lab_r19_exante_carry_and_mtm",
+  "cycle": "R19_CYCLE2B_329C_FIXED_ZEROVOL_SPOT_1M",
+  "span": [
+    "2026-11-26",
+    "2026-12-26"
+  ],
+  "trialDelta": "+0 (bugfix re-run of Cycle 2 2 preregistered arms -> stays 692 / 561 Long)",
+  "audit": {
+    "coinsTotal": 329,
+    "coinsWithSpot": 196,
+    "perpBars": 14262150,
+    "spotBars": 8448050,
+    "fundConflicts": 0,
+    "missingMarkAtSettle": 0,
+    "totalFfilledSpotMtmBars": 0
+  },
+  "elapsedSec": 23.88,
+  "tiers": {
+    "DN_CARRY_30BP": {
+      "raw": 207516,
+      "ep": 245,
+      "noSpotPair": 9,
+      "noExecVol": 21,
+      "censored": 11,
+      "fills": 133,
+      "coins": 70,
+      "days": 29,
+      "avgEntryBasisPct": -1.794,
+      "avgExitBasisPct": -0.411,
+      "avgBasisPnlPct": 1.198,
+      "avgFundPct": 3.415,
+      "avgFee2LegPct": 0.776,
+      "avgDnNet0AprPct": 3.837,
+      "medDnNet0AprPct": 1.007,
+      "avgDnNet0Apr_CapitalPct": 1.919,
+      "avgDnNet50Apr_CapitalPct": 1.782,
+      "avgDnNet150Apr_CapitalPct": 1.508,
+      "avgDnStress2xPct": 3.061,
+      "avgBasisMaeClosePct": -4.98,
+      "worstBasisMaeWickPct": -46.28,
+      "dayT_Dn0": 4.96,
+      "h1_h2": {
+        "H1": {
+          "n": 80,
+          "mean0": 4.112,
+          "wr": 78.75
+        },
+        "H2": {
+          "n": 53,
+          "mean0": 3.422,
+          "wr": 77.36
+        }
+      },
+      "exTop1": {
+        "n": 131,
+        "mean0": 3.355,
+        "meanCap50": 1.54,
+        "wr": 77.86
+      },
+      "exTop3": {
+        "n": 125,
+        "mean0": 2.655,
+        "meanCap50": 1.191,
+        "wr": 76.8
+      },
+      "exTop5": {
+        "n": 119,
+        "mean0": 2.123,
+        "meanCap50": 0.924,
+        "wr": 75.63
+      },
+      "byBorrowApr": {
+        "apr0": {
+          "meanPct": 3.837,
+          "wrPct": 78.2
+        },
+        "apr10": {
+          "meanPct": 3.782,
+          "wrPct": 73.68
+        },
+        "apr50": {
+          "meanPct": 3.563,
+          "wrPct": 65.41
+        },
+        "apr150": {
+          "meanPct": 3.015,
+          "wrPct": 53.38
+        }
+      },
+      "sameEntriesUnhedgedLong": {
+        "totPct": -1.747,
+        "dirPct": -5.162,
+        "slRatePct": 32.33,
+        "dayT": -1.15
+      },
+      "top5Coins": [
+        [
+          "ARKUSDT",
+          70.87
+        ],
+        [
+          "EULUSDT",
+          64.41
+        ],
+        [
+          "MEMEUSDT",
+          43.14
+        ],
+        [
+          "BARDUSDT",
+          41.85
+        ],
+        [
+          "IOTXUSDT",
+          37.44
+        ]
+      ],
+      "breakevenBorrowAprPct": 700.27
+    },
+    "DN_CARRY_80BP": {
+      "raw": 95131,
+      "ep": 169,
+      "noSpotPair": 5,
+      "noExecVol": 16,
+      "censored": 11,
+      "fills": 73,
+      "coins": 45,
+      "days": 24,
+      "avgEntryBasisPct": -3.025,
+      "avgExitBasisPct": -0.605,
+      "avgBasisPnlPct": 2.079,
+      "avgFundPct": 5.203,
+      "avgFee2LegPct": 0.759,
+      "avgDnNet0AprPct": 6.523,
+      "medDnNet0AprPct": 2.782,
+      "avgDnNet0Apr_CapitalPct": 3.261,
+      "avgDnNet50Apr_CapitalPct": 3.124,
+      "avgDnNet150Apr_CapitalPct": 2.85,
+      "avgDnStress2xPct": 5.763,
+      "avgBasisMaeClosePct": -6.16,
+      "worstBasisMaeWickPct": -46.28,
+      "dayT_Dn0": 4.79,
+      "h1_h2": {
+        "H1": {
+          "n": 46,
+          "mean0": 6.685,
+          "wr": 86.96
+        },
+        "H2": {
+          "n": 27,
+          "mean0": 6.247,
+          "wr": 88.89
+        }
+      },
+      "exTop1": {
+        "n": 71,
+        "mean0": 5.708,
+        "meanCap50": 2.717,
+        "wr": 87.32
+      },
+      "exTop3": {
+        "n": 67,
+        "mean0": 4.485,
+        "meanCap50": 2.106,
+        "wr": 86.57
+      },
+      "exTop5": {
+        "n": 61,
+        "mean0": 3.639,
+        "meanCap50": 1.683,
+        "wr": 85.25
+      },
+      "byBorrowApr": {
+        "apr0": {
+          "meanPct": 6.523,
+          "wrPct": 87.67
+        },
+        "apr10": {
+          "meanPct": 6.468,
+          "wrPct": 84.93
+        },
+        "apr50": {
+          "meanPct": 6.249,
+          "wrPct": 80.82
+        },
+        "apr150": {
+          "meanPct": 5.701,
+          "wrPct": 72.6
+        }
+      },
+      "sameEntriesUnhedgedLong": {
+        "totPct": -2.33,
+        "dirPct": -7.533,
+        "slRatePct": 43.84,
+        "dayT": -1.46
+      },
+      "top5Coins": [
+        [
+          "ARKUSDT",
+          70.87
+        ],
+        [
+          "EULUSDT",
+          59.65
+        ],
+        [
+          "MEMEUSDT",
+          45.13
+        ],
+        [
+          "BARDUSDT",
+          41.85
+        ],
+        [
+          "IOTXUSDT",
+          36.66
+        ]
+      ],
+      "breakevenBorrowAprPct": 1190.39
+    }
+  }
+}

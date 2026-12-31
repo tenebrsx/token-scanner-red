@@ -1,0 +1,1720 @@
+{
+  "generatedAt": "2026-12-29T11:13:46.221Z",
+  "priorMiningFlag": "PREVIOUSLY_MINED_18M_PH156_212",
+  "totalTrialsForDsr": 247,
+  "totalDn8Episodes": 16431,
+  "waterfallSS": {
+    "ss_all": 270,
+    "ss_cvd": 279857,
+    "ss_score": 737,
+    "ss_fr": 760362,
+    "ss_blockedBy": {
+      "FLIP_SHORT": 50,
+      "NEAR_EXHAUSTION": 177,
+      "CHOP_NO_TRADE": 43
+    },
+    "ss_fired": 378
+  },
+  "results": [
+    {
+      "armId": "R3_ALT_FLOW_SELL",
+      "emitted": 10433,
+      "executed": 10350,
+      "gap": 37,
+      "wrPct": 50.82,
+      "avgPct": -0.515,
+      "fundAvgPct": -0.039,
+      "btcAdj24h": -0.12,
+      "coinCluster": {
+        "mean": -0.515,
+        "ci95": [
+          -0.693,
+          -0.332
+        ],
+        "nCoins": 184,
+        "nEffCoins": 133.51
+      },
+      "ep5d": {
+        "nEps": 109,
+        "nEffEp": 106.98,
+        "epMean": -0.557,
+        "epPosPct": 44.04,
+        "tEp": -2.25
+      },
+      "mtm": {
+        "finalEq": 196.61,
+        "dPF": 0.81,
+        "pPF": 0.81,
+        "DDc": 80.62,
+        "DDw": 80.67,
+        "sr": -1.58,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 195.81,
+        "ex10Eq": 192.49
+      },
+      "bootVsRand": {
+        "pEqPct": 7.95,
+        "pSrPct": 34.6,
+        "annDiffCi95": [
+          -0.825,
+          0.226
+        ]
+      },
+      "epDN8": {
+        "captured": 974,
+        "recallPct": 5.93,
+        "lagP50": 255,
+        "bothSS": 8,
+        "lagDeltaSSMed": -22.5
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 5196,
+          "avg": -0.117
+        },
+        "DEV": {
+          "n": 2190,
+          "avg": -0.995
+        },
+        "HOLDOUT_INT": {
+          "n": 2894,
+          "avg": -0.891
+        }
+      },
+      "posMonths": "6/18"
+    },
+    {
+      "armId": "R3_ALT_FRPOS_ONLY",
+      "emitted": 1544,
+      "executed": 1530,
+      "gap": 1,
+      "wrPct": 45.69,
+      "avgPct": -2.137,
+      "fundAvgPct": 0.234,
+      "btcAdj24h": -0.816,
+      "coinCluster": {
+        "mean": -2.137,
+        "ci95": [
+          -3.241,
+          -1.216
+        ],
+        "nCoins": 75,
+        "nEffCoins": 30.53
+      },
+      "ep5d": {
+        "nEps": 109,
+        "nEffEp": 83.86,
+        "epMean": -1.981,
+        "epPosPct": 31.19,
+        "tEp": -4.11
+      },
+      "mtm": {
+        "finalEq": 298.77,
+        "dPF": 0.72,
+        "pPF": 0.71,
+        "DDc": 71.25,
+        "DDw": 71.41,
+        "sr": -3.48,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 197.69,
+        "ex10Eq": 254.31
+      },
+      "bootVsRand": {
+        "pEqPct": 32.35,
+        "pSrPct": 0.8,
+        "annDiffCi95": [
+          -0.863,
+          0.383
+        ]
+      },
+      "epDN8": {
+        "captured": 513,
+        "recallPct": 3.12,
+        "lagP50": 210,
+        "bothSS": 28,
+        "lagDeltaSSMed": 0
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 612,
+          "avg": -1.149
+        },
+        "DEV": {
+          "n": 394,
+          "avg": -3.372
+        },
+        "HOLDOUT_INT": {
+          "n": 516,
+          "avg": -2.475
+        }
+      },
+      "posMonths": "3/18"
+    },
+    {
+      "armId": "R3_ALT_PUMP_ONLY",
+      "emitted": 8907,
+      "executed": 8843,
+      "gap": 8,
+      "wrPct": 49.5,
+      "avgPct": -1.74,
+      "fundAvgPct": -0.226,
+      "btcAdj24h": -0.098,
+      "coinCluster": {
+        "mean": -1.74,
+        "ci95": [
+          -2.206,
+          -1.257
+        ],
+        "nCoins": 182,
+        "nEffCoins": 121.1
+      },
+      "ep5d": {
+        "nEps": 109,
+        "nEffEp": 89.77,
+        "epMean": -1.296,
+        "epPosPct": 38.53,
+        "tEp": -4.32
+      },
+      "mtm": {
+        "finalEq": 189.34,
+        "dPF": 0.78,
+        "pPF": 0.8,
+        "DDc": 82,
+        "DDw": 82.06,
+        "sr": -2.52,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 196.63,
+        "ex10Eq": 193.29
+      },
+      "bootVsRand": {
+        "pEqPct": 13.1,
+        "pSrPct": 7.95,
+        "annDiffCi95": [
+          -1.291,
+          0.28
+        ]
+      },
+      "epDN8": {
+        "captured": 2181,
+        "recallPct": 13.27,
+        "lagP50": 30,
+        "bothSS": 53,
+        "lagDeltaSSMed": 60
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 4001,
+          "avg": -0.918
+        },
+        "DEV": {
+          "n": 2086,
+          "avg": -1.884
+        },
+        "HOLDOUT_INT": {
+          "n": 2723,
+          "avg": -2.816
+        }
+      },
+      "posMonths": "3/18"
+    },
+    {
+      "armId": "R3_ALT_UPPER_WICK",
+      "emitted": 2424,
+      "executed": 2408,
+      "gap": 1,
+      "wrPct": 48.71,
+      "avgPct": -1.637,
+      "fundAvgPct": -0.371,
+      "btcAdj24h": -0.118,
+      "coinCluster": {
+        "mean": -1.637,
+        "ci95": [
+          -2.281,
+          -0.981
+        ],
+        "nCoins": 180,
+        "nEffCoins": 121.96
+      },
+      "ep5d": {
+        "nEps": 109,
+        "nEffEp": 87.95,
+        "epMean": -1.234,
+        "epPosPct": 37.61,
+        "tEp": -2.95
+      },
+      "mtm": {
+        "finalEq": 196.09,
+        "dPF": 0.81,
+        "pPF": 0.79,
+        "DDc": 81.72,
+        "DDw": 81.89,
+        "sr": -3.07,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 194.31,
+        "ex10Eq": 194.94
+      },
+      "bootVsRand": {
+        "pEqPct": 8.45,
+        "pSrPct": 2,
+        "annDiffCi95": [
+          -1.133,
+          0.174
+        ]
+      },
+      "epDN8": {
+        "captured": 795,
+        "recallPct": 4.84,
+        "lagP50": 30,
+        "bothSS": 15,
+        "lagDeltaSSMed": -45
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 1097,
+          "avg": -0.776
+        },
+        "DEV": {
+          "n": 529,
+          "avg": -2.354
+        },
+        "HOLDOUT_INT": {
+          "n": 774,
+          "avg": -2.352
+        }
+      },
+      "posMonths": "5/18"
+    },
+    {
+      "armId": "R3_CTRL_A15_FS",
+      "emitted": 982,
+      "executed": 973,
+      "gap": 0,
+      "wrPct": 45.73,
+      "avgPct": -1.163,
+      "fundAvgPct": -0.103,
+      "btcAdj24h": 0.124,
+      "coinCluster": {
+        "mean": -1.163,
+        "ci95": [
+          -2.184,
+          -0.075
+        ],
+        "nCoins": 166,
+        "nEffCoins": 85.41
+      },
+      "ep5d": {
+        "nEps": 109,
+        "nEffEp": 86.83,
+        "epMean": -0.973,
+        "epPosPct": 39.45,
+        "tEp": -1.56
+      },
+      "mtm": {
+        "finalEq": 553.09,
+        "dPF": 0.83,
+        "pPF": 0.83,
+        "DDc": 50.88,
+        "DDw": 51.21,
+        "sr": -1.62,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 325.71,
+        "ex10Eq": 385.81
+      },
+      "bootVsRand": {
+        "pEqPct": 80.2,
+        "pSrPct": 33.55,
+        "annDiffCi95": [
+          -0.449,
+          0.781
+        ]
+      },
+      "epDN8": {
+        "captured": 554,
+        "recallPct": 3.37,
+        "lagP50": 180,
+        "bothSS": 48,
+        "lagDeltaSSMed": -15
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 440,
+          "avg": -0.277
+        },
+        "DEV": {
+          "n": 244,
+          "avg": -1.278
+        },
+        "HOLDOUT_INT": {
+          "n": 288,
+          "avg": -2.551
+        }
+      },
+      "posMonths": "5/18"
+    },
+    {
+      "armId": "R3_CTRL_A15_SS",
+      "emitted": 255,
+      "executed": 251,
+      "gap": 0,
+      "wrPct": 31.47,
+      "avgPct": -4.953,
+      "fundAvgPct": 0.105,
+      "btcAdj24h": -3.268,
+      "coinCluster": {
+        "mean": -4.953,
+        "ci95": [
+          -6.987,
+          -2.499
+        ],
+        "nCoins": 83,
+        "nEffCoins": 38.91
+      },
+      "ep5d": {
+        "nEps": 89,
+        "nEffEp": 51.35,
+        "epMean": -4.077,
+        "epPosPct": 33.71,
+        "tEp": -2.96
+      },
+      "mtm": {
+        "finalEq": 528.69,
+        "dPF": 0.49,
+        "pPF": 0.47,
+        "DDc": 47.76,
+        "DDw": 48.02,
+        "sr": -3.69,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 442.68,
+        "ex10Eq": 461.67
+      },
+      "bootVsRand": {
+        "pEqPct": 74.75,
+        "pSrPct": 3.4,
+        "annDiffCi95": [
+          -0.557,
+          0.835
+        ]
+      },
+      "epDN8": {
+        "captured": 178,
+        "recallPct": 1.08,
+        "lagP50": 195,
+        "bothSS": 178,
+        "lagDeltaSSMed": 0
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 116,
+          "avg": -2.733
+        },
+        "DEV": {
+          "n": 63,
+          "avg": -3.519
+        },
+        "HOLDOUT_INT": {
+          "n": 72,
+          "avg": -9.786
+        }
+      },
+      "posMonths": "4/18"
+    },
+    {
+      "armId": "R3_CTRL_A15_SS_TOP18",
+      "emitted": 216,
+      "executed": 213,
+      "gap": 0,
+      "wrPct": 34.27,
+      "avgPct": -4.967,
+      "fundAvgPct": 0.115,
+      "btcAdj24h": -3.659,
+      "coinCluster": {
+        "mean": -4.967,
+        "ci95": [
+          -7.531,
+          -2.383
+        ],
+        "nCoins": 61,
+        "nEffCoins": 32.2
+      },
+      "ep5d": {
+        "nEps": 87,
+        "nEffEp": 60.73,
+        "epMean": -4.427,
+        "epPosPct": 35.63,
+        "tEp": -3.24
+      },
+      "mtm": {
+        "finalEq": 580.63,
+        "dPF": 0.52,
+        "pPF": 0.5,
+        "DDc": 42.22,
+        "DDw": 42.51,
+        "sr": -3.3,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 494.97,
+        "ex10Eq": 503.19
+      },
+      "bootVsRand": {
+        "pEqPct": 81.1,
+        "pSrPct": 4.4,
+        "annDiffCi95": [
+          -0.447,
+          0.871
+        ]
+      },
+      "epDN8": {
+        "captured": 156,
+        "recallPct": 0.95,
+        "lagP50": 180,
+        "bothSS": 156,
+        "lagDeltaSSMed": 0
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 86,
+          "avg": -1.734
+        },
+        "DEV": {
+          "n": 59,
+          "avg": -4.287
+        },
+        "HOLDOUT_INT": {
+          "n": 68,
+          "avg": -9.646
+        }
+      },
+      "posMonths": "4/18"
+    },
+    {
+      "armId": "R3_CTRL_EQ1H_SS_1H",
+      "emitted": 80,
+      "executed": 80,
+      "gap": 0,
+      "wrPct": 42.5,
+      "avgPct": -2.735,
+      "fundAvgPct": -0.049,
+      "btcAdj24h": -2.813,
+      "coinCluster": {
+        "mean": -2.735,
+        "ci95": [
+          -6.231,
+          0.984
+        ],
+        "nCoins": 46,
+        "nEffCoins": 33.33
+      },
+      "ep5d": {
+        "nEps": 49,
+        "nEffEp": 37.21,
+        "epMean": -3.501,
+        "epPosPct": 36.73,
+        "tEp": -1.51
+      },
+      "mtm": {
+        "finalEq": 893.25,
+        "dPF": 0.68,
+        "pPF": 0.68,
+        "DDc": 14.19,
+        "DDw": 14.39,
+        "sr": -1.16,
+        "dsrPct": 0,
+        "kill15": false,
+        "s2xEq": 847.61,
+        "ex10Eq": 794.82
+      },
+      "bootVsRand": {
+        "pEqPct": 96.65,
+        "pSrPct": 57.6,
+        "annDiffCi95": [
+          -0.151,
+          1.146
+        ]
+      },
+      "epDN8": {
+        "captured": 51,
+        "recallPct": 0.31,
+        "lagP50": 180,
+        "bothSS": 20,
+        "lagDeltaSSMed": 7.5
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 26,
+          "avg": -3.447
+        },
+        "DEV": {
+          "n": 18,
+          "avg": 1.876
+        },
+        "HOLDOUT_INT": {
+          "n": 36,
+          "avg": -4.526
+        }
+      },
+      "posMonths": "9/17"
+    },
+    {
+      "armId": "R3_CTRL_RAND_ELIG_S",
+      "emitted": 3829,
+      "executed": 3595,
+      "gap": 13,
+      "wrPct": 49.6,
+      "avgPct": -0.624,
+      "fundAvgPct": -0.07,
+      "btcAdj24h": -0.064,
+      "coinCluster": {
+        "mean": -0.624,
+        "ci95": [
+          -0.933,
+          -0.309
+        ],
+        "nCoins": 183,
+        "nEffCoins": 133.41
+      },
+      "ep5d": {
+        "nEps": 109,
+        "nEffEp": 104.73,
+        "epMean": -0.591,
+        "epPosPct": 41.28,
+        "tEp": -2.05
+      },
+      "mtm": {
+        "finalEq": 351.78,
+        "dPF": 0.83,
+        "pPF": 0.84,
+        "DDc": 69.58,
+        "DDw": 69.72,
+        "sr": -1.39,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 196.6,
+        "ex10Eq": 249.09
+      },
+      "bootVsRand": {
+        "pEqPct": 0,
+        "pSrPct": 0,
+        "annDiffCi95": [
+          0,
+          0
+        ]
+      },
+      "epDN8": {
+        "captured": 373,
+        "recallPct": 2.27,
+        "lagP50": 225,
+        "bothSS": 3,
+        "lagDeltaSSMed": 270
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 1861,
+          "avg": -0.301
+        },
+        "DEV": {
+          "n": 755,
+          "avg": -1.144
+        },
+        "HOLDOUT_INT": {
+          "n": 957,
+          "avg": -0.832
+        }
+      },
+      "posMonths": "6/18"
+    },
+    {
+      "armId": "R3_SA1_FAIL_CONT_BASE",
+      "emitted": 3085,
+      "executed": 3071,
+      "gap": 1,
+      "wrPct": 50.67,
+      "avgPct": -1.613,
+      "fundAvgPct": 0.06,
+      "btcAdj24h": -0.681,
+      "coinCluster": {
+        "mean": -1.613,
+        "ci95": [
+          -2.021,
+          -1.163
+        ],
+        "nCoins": 180,
+        "nEffCoins": 120.3
+      },
+      "ep5d": {
+        "nEps": 109,
+        "nEffEp": 69.91,
+        "epMean": -1.03,
+        "epPosPct": 41.28,
+        "tEp": -2.42
+      },
+      "mtm": {
+        "finalEq": 192.38,
+        "dPF": 0.73,
+        "pPF": 0.73,
+        "DDc": 82.1,
+        "DDw": 82.04,
+        "sr": -2.79,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 196.86,
+        "ex10Eq": 197.3
+      },
+      "bootVsRand": {
+        "pEqPct": 5,
+        "pSrPct": 1.65,
+        "annDiffCi95": [
+          -1.033,
+          0.067
+        ]
+      },
+      "epDN8": {
+        "captured": 478,
+        "recallPct": 2.91,
+        "lagP50": 90,
+        "bothSS": 10,
+        "lagDeltaSSMed": -15
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 1374,
+          "avg": -0.785
+        },
+        "DEV": {
+          "n": 673,
+          "avg": -1.191
+        },
+        "HOLDOUT_INT": {
+          "n": 1010,
+          "avg": -3.036
+        }
+      },
+      "posMonths": "5/18"
+    },
+    {
+      "armId": "R3_SA2_FAIL_CONT_FRPOS_OIB",
+      "emitted": 775,
+      "executed": 772,
+      "gap": 1,
+      "wrPct": 48.32,
+      "avgPct": -2.339,
+      "fundAvgPct": 0.11,
+      "btcAdj24h": -1.072,
+      "coinCluster": {
+        "mean": -2.339,
+        "ci95": [
+          -3.218,
+          -1.533
+        ],
+        "nCoins": 98,
+        "nEffCoins": 65.8
+      },
+      "ep5d": {
+        "nEps": 101,
+        "nEffEp": 46.04,
+        "epMean": -1.387,
+        "epPosPct": 39.6,
+        "tEp": -1.78
+      },
+      "mtm": {
+        "finalEq": 461.28,
+        "dPF": 0.65,
+        "pPF": 0.64,
+        "DDc": 56.57,
+        "DDw": 56.69,
+        "sr": -2.49,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 327.16,
+        "ex10Eq": 385.88
+      },
+      "bootVsRand": {
+        "pEqPct": 66.7,
+        "pSrPct": 8.2,
+        "annDiffCi95": [
+          -0.542,
+          0.612
+        ]
+      },
+      "epDN8": {
+        "captured": 125,
+        "recallPct": 0.76,
+        "lagP50": 60,
+        "bothSS": 6,
+        "lagDeltaSSMed": -45
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 318,
+          "avg": -1.119
+        },
+        "DEV": {
+          "n": 169,
+          "avg": -2.392
+        },
+        "HOLDOUT_INT": {
+          "n": 282,
+          "avg": -3.61
+        }
+      },
+      "posMonths": "6/18"
+    },
+    {
+      "armId": "R3_SA3_FAIL_CONT_BROAD_WEAK",
+      "emitted": 839,
+      "executed": 838,
+      "gap": 0,
+      "wrPct": 48.69,
+      "avgPct": -1.793,
+      "fundAvgPct": 0.084,
+      "btcAdj24h": -1.692,
+      "coinCluster": {
+        "mean": -1.793,
+        "ci95": [
+          -2.696,
+          -0.868
+        ],
+        "nCoins": 151,
+        "nEffCoins": 77.22
+      },
+      "ep5d": {
+        "nEps": 108,
+        "nEffEp": 75.45,
+        "epMean": -1.333,
+        "epPosPct": 38.89,
+        "tEp": -1.9
+      },
+      "mtm": {
+        "finalEq": 491.76,
+        "dPF": 0.7,
+        "pPF": 0.71,
+        "DDc": 52.22,
+        "DDw": 52.41,
+        "sr": -2.74,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 331.35,
+        "ex10Eq": 387.81
+      },
+      "bootVsRand": {
+        "pEqPct": 72.1,
+        "pSrPct": 8.8,
+        "annDiffCi95": [
+          -0.527,
+          0.733
+        ]
+      },
+      "epDN8": {
+        "captured": 214,
+        "recallPct": 1.3,
+        "lagP50": 135,
+        "bothSS": 7,
+        "lagDeltaSSMed": -30
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 310,
+          "avg": -2.438
+        },
+        "DEV": {
+          "n": 251,
+          "avg": -0.63
+        },
+        "HOLDOUT_INT": {
+          "n": 272,
+          "avg": -2.118
+        }
+      },
+      "posMonths": "5/18"
+    },
+    {
+      "armId": "R3_SA4_CONT_GE_3.0",
+      "emitted": 5567,
+      "executed": 5567,
+      "gap": 0,
+      "wrPct": 47.62,
+      "avgPct": -1.95,
+      "fundAvgPct": 0.088,
+      "btcAdj24h": 0,
+      "coinCluster": {
+        "mean": -1.95,
+        "ci95": [
+          -2.564,
+          -1.367
+        ],
+        "nCoins": 180,
+        "nEffCoins": 73.79
+      },
+      "ep5d": {
+        "nEps": 109,
+        "nEffEp": 94.48,
+        "epMean": -2.046,
+        "epPosPct": 28.44,
+        "tEp": -6.98
+      },
+      "mtm": {
+        "finalEq": 192.82,
+        "dPF": 0.74,
+        "pPF": 0.73,
+        "DDc": 80.78,
+        "DDw": 80.81,
+        "sr": -3.38,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 196.46,
+        "ex10Eq": 189.32
+      },
+      "bootVsRand": {
+        "pEqPct": 14.75,
+        "pSrPct": 1.4,
+        "annDiffCi95": [
+          -1.361,
+          0.294
+        ]
+      },
+      "epDN8": {
+        "captured": 1708,
+        "recallPct": 10.39,
+        "lagP50": 105,
+        "bothSS": 74,
+        "lagDeltaSSMed": -82.5
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 2306,
+          "avg": -1.607
+        },
+        "DEV": {
+          "n": 1495,
+          "avg": -2.323
+        },
+        "HOLDOUT_INT": {
+          "n": 1739,
+          "avg": -2.009
+        }
+      },
+      "posMonths": "1/18"
+    },
+    {
+      "armId": "R3_SA4_CONT_GE_3.5",
+      "emitted": 3215,
+      "executed": 3215,
+      "gap": 0,
+      "wrPct": 45.85,
+      "avgPct": -2.26,
+      "fundAvgPct": 0.115,
+      "btcAdj24h": 0,
+      "coinCluster": {
+        "mean": -2.26,
+        "ci95": [
+          -2.969,
+          -1.512
+        ],
+        "nCoins": 172,
+        "nEffCoins": 60.43
+      },
+      "ep5d": {
+        "nEps": 109,
+        "nEffEp": 91.41,
+        "epMean": -2.509,
+        "epPosPct": 22.94,
+        "tEp": -6.75
+      },
+      "mtm": {
+        "finalEq": 196.25,
+        "dPF": 0.65,
+        "pPF": 0.66,
+        "DDc": 80.55,
+        "DDw": 80.55,
+        "sr": -4.45,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 196.47,
+        "ex10Eq": 196.41
+      },
+      "bootVsRand": {
+        "pEqPct": 13.8,
+        "pSrPct": 0.25,
+        "annDiffCi95": [
+          -1.359,
+          0.257
+        ]
+      },
+      "epDN8": {
+        "captured": 1113,
+        "recallPct": 6.77,
+        "lagP50": 105,
+        "bothSS": 57,
+        "lagDeltaSSMed": -90
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 1402,
+          "avg": -1.857
+        },
+        "DEV": {
+          "n": 857,
+          "avg": -2.822
+        },
+        "HOLDOUT_INT": {
+          "n": 941,
+          "avg": -2.277
+        }
+      },
+      "posMonths": "1/18"
+    },
+    {
+      "armId": "R3_SA4_CONT_GE_4.0",
+      "emitted": 1608,
+      "executed": 1608,
+      "gap": 0,
+      "wrPct": 43.59,
+      "avgPct": -2.862,
+      "fundAvgPct": 0.165,
+      "btcAdj24h": 0,
+      "coinCluster": {
+        "mean": -2.862,
+        "ci95": [
+          -3.811,
+          -1.851
+        ],
+        "nCoins": 152,
+        "nEffCoins": 46.56
+      },
+      "ep5d": {
+        "nEps": 108,
+        "nEffEp": 84.36,
+        "epMean": -3.296,
+        "epPosPct": 19.44,
+        "tEp": -7.34
+      },
+      "mtm": {
+        "finalEq": 194.33,
+        "dPF": 0.68,
+        "pPF": 0.67,
+        "DDc": 80.66,
+        "DDw": 80.68,
+        "sr": -4.48,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 196.79,
+        "ex10Eq": 199.32
+      },
+      "bootVsRand": {
+        "pEqPct": 10.25,
+        "pSrPct": 0.15,
+        "annDiffCi95": [
+          -1.228,
+          0.174
+        ]
+      },
+      "epDN8": {
+        "captured": 622,
+        "recallPct": 3.79,
+        "lagP50": 105,
+        "bothSS": 44,
+        "lagDeltaSSMed": -90
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 770,
+          "avg": -1.872
+        },
+        "DEV": {
+          "n": 400,
+          "avg": -4.081
+        },
+        "HOLDOUT_INT": {
+          "n": 434,
+          "avg": -3.408
+        }
+      },
+      "posMonths": "1/18"
+    },
+    {
+      "armId": "R3_SA4_CONT_GE_4.5",
+      "emitted": 689,
+      "executed": 689,
+      "gap": 0,
+      "wrPct": 42.24,
+      "avgPct": -2.88,
+      "fundAvgPct": 0.221,
+      "btcAdj24h": 0,
+      "coinCluster": {
+        "mean": -2.88,
+        "ci95": [
+          -4.052,
+          -1.496
+        ],
+        "nCoins": 99,
+        "nEffCoins": 34.6
+      },
+      "ep5d": {
+        "nEps": 104,
+        "nEffEp": 71.7,
+        "epMean": -3.232,
+        "epPosPct": 27.88,
+        "tEp": -4.07
+      },
+      "mtm": {
+        "finalEq": 419.89,
+        "dPF": 0.67,
+        "pPF": 0.66,
+        "DDc": 58.31,
+        "DDw": 58.33,
+        "sr": -3.33,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 284.12,
+        "ex10Eq": 348.88
+      },
+      "bootVsRand": {
+        "pEqPct": 60.85,
+        "pSrPct": 2.5,
+        "annDiffCi95": [
+          -0.65,
+          0.652
+        ]
+      },
+      "epDN8": {
+        "captured": 281,
+        "recallPct": 1.71,
+        "lagP50": 135,
+        "bothSS": 29,
+        "lagDeltaSSMed": -75
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 347,
+          "avg": -1.387
+        },
+        "DEV": {
+          "n": 164,
+          "avg": -6.038
+        },
+        "HOLDOUT_INT": {
+          "n": 175,
+          "avg": -2.743
+        }
+      },
+      "posMonths": "4/18"
+    },
+    {
+      "armId": "R3_SB1_LH_ROLLOVER",
+      "emitted": 4546,
+      "executed": 4529,
+      "gap": 2,
+      "wrPct": 44.05,
+      "avgPct": -2.698,
+      "fundAvgPct": 0.082,
+      "btcAdj24h": -1.546,
+      "coinCluster": {
+        "mean": -2.698,
+        "ci95": [
+          -3.209,
+          -2.209
+        ],
+        "nCoins": 179,
+        "nEffCoins": 57.53
+      },
+      "ep5d": {
+        "nEps": 109,
+        "nEffEp": 77.24,
+        "epMean": -2.41,
+        "epPosPct": 20.18,
+        "tEp": -6.61
+      },
+      "mtm": {
+        "finalEq": 198.99,
+        "dPF": 0.69,
+        "pPF": 0.7,
+        "DDc": 81.17,
+        "DDw": 81.23,
+        "sr": -3.43,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 197.05,
+        "ex10Eq": 194.11
+      },
+      "bootVsRand": {
+        "pEqPct": 15.5,
+        "pSrPct": 1.75,
+        "annDiffCi95": [
+          -1.41,
+          0.336
+        ]
+      },
+      "epDN8": {
+        "captured": 2203,
+        "recallPct": 13.41,
+        "lagP50": 180,
+        "bothSS": 59,
+        "lagDeltaSSMed": 0
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 1879,
+          "avg": -2.578
+        },
+        "DEV": {
+          "n": 1100,
+          "avg": -1.909
+        },
+        "HOLDOUT_INT": {
+          "n": 1532,
+          "avg": -3.407
+        }
+      },
+      "posMonths": "0/18"
+    },
+    {
+      "armId": "R3_SB2_LH_ROLLOVER_FR_CROWD",
+      "emitted": 1736,
+      "executed": 1728,
+      "gap": 2,
+      "wrPct": 42.53,
+      "avgPct": -2.942,
+      "fundAvgPct": 0.164,
+      "btcAdj24h": -1.894,
+      "coinCluster": {
+        "mean": -2.942,
+        "ci95": [
+          -4.079,
+          -1.899
+        ],
+        "nCoins": 103,
+        "nEffCoins": 35
+      },
+      "ep5d": {
+        "nEps": 107,
+        "nEffEp": 70.91,
+        "epMean": -2.559,
+        "epPosPct": 30.84,
+        "tEp": -4.33
+      },
+      "mtm": {
+        "finalEq": 188.33,
+        "dPF": 0.64,
+        "pPF": 0.66,
+        "DDc": 81.36,
+        "DDw": 81.38,
+        "sr": -3.95,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 198.65,
+        "ex10Eq": 194.94
+      },
+      "bootVsRand": {
+        "pEqPct": 11.9,
+        "pSrPct": 1.05,
+        "annDiffCi95": [
+          -1.419,
+          0.277
+        ]
+      },
+      "epDN8": {
+        "captured": 975,
+        "recallPct": 5.93,
+        "lagP50": 180,
+        "bothSS": 49,
+        "lagDeltaSSMed": 0
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 681,
+          "avg": -2.465
+        },
+        "DEV": {
+          "n": 483,
+          "avg": -2.614
+        },
+        "HOLDOUT_INT": {
+          "n": 555,
+          "avg": -3.722
+        }
+      },
+      "posMonths": "4/18"
+    },
+    {
+      "armId": "R3_SB3_LH_ROLLOVER_BTC_BEAR",
+      "emitted": 1293,
+      "executed": 1293,
+      "gap": 0,
+      "wrPct": 39.6,
+      "avgPct": -3.332,
+      "fundAvgPct": 0.078,
+      "btcAdj24h": -2.365,
+      "coinCluster": {
+        "mean": -3.332,
+        "ci95": [
+          -4.155,
+          -2.469
+        ],
+        "nCoins": 150,
+        "nEffCoins": 55.31
+      },
+      "ep5d": {
+        "nEps": 95,
+        "nEffEp": 36.49,
+        "epMean": -3.699,
+        "epPosPct": 25.26,
+        "tEp": -5.84
+      },
+      "mtm": {
+        "finalEq": 265.41,
+        "dPF": 0.61,
+        "pPF": 0.63,
+        "DDc": 74.05,
+        "DDw": 74.19,
+        "sr": -3.1,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 190.9,
+        "ex10Eq": 217.7
+      },
+      "bootVsRand": {
+        "pEqPct": 28.75,
+        "pSrPct": 3.15,
+        "annDiffCi95": [
+          -1.033,
+          0.466
+        ]
+      },
+      "epDN8": {
+        "captured": 590,
+        "recallPct": 3.59,
+        "lagP50": 180,
+        "bothSS": 16,
+        "lagDeltaSSMed": 0
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 579,
+          "avg": -3.203
+        },
+        "DEV": {
+          "n": 270,
+          "avg": -2.189
+        },
+        "HOLDOUT_INT": {
+          "n": 436,
+          "avg": -4.194
+        }
+      },
+      "posMonths": "3/18"
+    },
+    {
+      "armId": "R3_SB4_LH_ROLLOVER_OI_BUILD",
+      "emitted": 2168,
+      "executed": 2161,
+      "gap": 1,
+      "wrPct": 45.67,
+      "avgPct": -2.371,
+      "fundAvgPct": 0.092,
+      "btcAdj24h": -1.468,
+      "coinCluster": {
+        "mean": -2.371,
+        "ci95": [
+          -3.124,
+          -1.589
+        ],
+        "nCoins": 159,
+        "nEffCoins": 55.25
+      },
+      "ep5d": {
+        "nEps": 109,
+        "nEffEp": 75.78,
+        "epMean": -2.266,
+        "epPosPct": 30.28,
+        "tEp": -5.07
+      },
+      "mtm": {
+        "finalEq": 197.24,
+        "dPF": 0.74,
+        "pPF": 0.73,
+        "DDc": 81.51,
+        "DDw": 81.51,
+        "sr": -3.4,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 197.81,
+        "ex10Eq": 190.08
+      },
+      "bootVsRand": {
+        "pEqPct": 12.6,
+        "pSrPct": 2.25,
+        "annDiffCi95": [
+          -1.28,
+          0.281
+        ]
+      },
+      "epDN8": {
+        "captured": 1143,
+        "recallPct": 6.96,
+        "lagP50": 120,
+        "bothSS": 32,
+        "lagDeltaSSMed": -52.5
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 909,
+          "avg": -1.605
+        },
+        "DEV": {
+          "n": 539,
+          "avg": -1.727
+        },
+        "HOLDOUT_INT": {
+          "n": 706,
+          "avg": -3.832
+        }
+      },
+      "posMonths": "3/18"
+    },
+    {
+      "armId": "R3_SC1_WATCH_FAIL_24H",
+      "emitted": 9091,
+      "executed": 9068,
+      "gap": 2,
+      "wrPct": 52.36,
+      "avgPct": -1.101,
+      "fundAvgPct": 0.023,
+      "btcAdj24h": -0.477,
+      "coinCluster": {
+        "mean": -1.101,
+        "ci95": [
+          -1.34,
+          -0.859
+        ],
+        "nCoins": 182,
+        "nEffCoins": 128.01
+      },
+      "ep5d": {
+        "nEps": 109,
+        "nEffEp": 81.67,
+        "epMean": -0.747,
+        "epPosPct": 41.28,
+        "tEp": -3.94
+      },
+      "mtm": {
+        "finalEq": 199.09,
+        "dPF": 0.75,
+        "pPF": 0.76,
+        "DDc": 80.22,
+        "DDw": 80.29,
+        "sr": -2.96,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 198.15,
+        "ex10Eq": 195.3
+      },
+      "bootVsRand": {
+        "pEqPct": 12.25,
+        "pSrPct": 3.3,
+        "annDiffCi95": [
+          -1.174,
+          0.259
+        ]
+      },
+      "epDN8": {
+        "captured": 2225,
+        "recallPct": 13.54,
+        "lagP50": 90,
+        "bothSS": 35,
+        "lagDeltaSSMed": -60
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 4306,
+          "avg": -0.654
+        },
+        "DEV": {
+          "n": 1893,
+          "avg": -0.959
+        },
+        "HOLDOUT_INT": {
+          "n": 2833,
+          "avg": -1.84
+        }
+      },
+      "posMonths": "3/18"
+    },
+    {
+      "armId": "R3_SC1_WATCH_FAIL_48H",
+      "emitted": 9091,
+      "executed": 9030,
+      "gap": 10,
+      "wrPct": 51.47,
+      "avgPct": -1.36,
+      "fundAvgPct": 0.04,
+      "btcAdj24h": -0.493,
+      "coinCluster": {
+        "mean": -1.36,
+        "ci95": [
+          -1.668,
+          -1.016
+        ],
+        "nCoins": 182,
+        "nEffCoins": 127.95
+      },
+      "ep5d": {
+        "nEps": 109,
+        "nEffEp": 81.39,
+        "epMean": -0.759,
+        "epPosPct": 44.04,
+        "tEp": -2.52
+      },
+      "mtm": {
+        "finalEq": 198.83,
+        "dPF": 0.78,
+        "pPF": 0.79,
+        "DDc": 81.15,
+        "DDw": 81.28,
+        "sr": -2.28,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 196.65,
+        "ex10Eq": 193.48
+      },
+      "bootVsRand": {
+        "pEqPct": 10.65,
+        "pSrPct": 9.3,
+        "annDiffCi95": [
+          -1.125,
+          0.244
+        ]
+      },
+      "epDN8": {
+        "captured": 2225,
+        "recallPct": 13.54,
+        "lagP50": 90,
+        "bothSS": 35,
+        "lagDeltaSSMed": -60
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 4306,
+          "avg": -0.693
+        },
+        "DEV": {
+          "n": 1890,
+          "avg": -1.107
+        },
+        "HOLDOUT_INT": {
+          "n": 2798,
+          "avg": -2.517
+        }
+      },
+      "posMonths": "4/18"
+    },
+    {
+      "armId": "R3_SC1_WATCH_FAIL_72H",
+      "emitted": 9091,
+      "executed": 9013,
+      "gap": 12,
+      "wrPct": 50.33,
+      "avgPct": -1.538,
+      "fundAvgPct": 0.052,
+      "btcAdj24h": -0.496,
+      "coinCluster": {
+        "mean": -1.538,
+        "ci95": [
+          -1.911,
+          -1.157
+        ],
+        "nCoins": 182,
+        "nEffCoins": 127.92
+      },
+      "ep5d": {
+        "nEps": 109,
+        "nEffEp": 81.21,
+        "epMean": -0.963,
+        "epPosPct": 44.95,
+        "tEp": -2.46
+      },
+      "mtm": {
+        "finalEq": 195.38,
+        "dPF": 0.77,
+        "pPF": 0.8,
+        "DDc": 81.61,
+        "DDw": 81.67,
+        "sr": -2.02,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 192.22,
+        "ex10Eq": 197.51
+      },
+      "bootVsRand": {
+        "pEqPct": 10.15,
+        "pSrPct": 15.8,
+        "annDiffCi95": [
+          -1.079,
+          0.233
+        ]
+      },
+      "epDN8": {
+        "captured": 2225,
+        "recallPct": 13.54,
+        "lagP50": 90,
+        "bothSS": 35,
+        "lagDeltaSSMed": -60
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 4298,
+          "avg": -0.77
+        },
+        "DEV": {
+          "n": 1883,
+          "avg": -1.335
+        },
+        "HOLDOUT_INT": {
+          "n": 2781,
+          "avg": -2.828
+        }
+      },
+      "posMonths": "4/18"
+    },
+    {
+      "armId": "R3_SC2_OVRXT_CROWD_ROLL",
+      "emitted": 596,
+      "executed": 595,
+      "gap": 1,
+      "wrPct": 45.88,
+      "avgPct": -2.139,
+      "fundAvgPct": 0.192,
+      "btcAdj24h": -1.007,
+      "coinCluster": {
+        "mean": -2.139,
+        "ci95": [
+          -3.318,
+          -0.837
+        ],
+        "nCoins": 51,
+        "nEffCoins": 27.22
+      },
+      "ep5d": {
+        "nEps": 101,
+        "nEffEp": 58.72,
+        "epMean": -1.685,
+        "epPosPct": 40.59,
+        "tEp": -1.64
+      },
+      "mtm": {
+        "finalEq": 592.05,
+        "dPF": 0.76,
+        "pPF": 0.75,
+        "DDc": 44.57,
+        "DDw": 44.64,
+        "sr": -2.22,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 426.16,
+        "ex10Eq": 489.7
+      },
+      "bootVsRand": {
+        "pEqPct": 84.45,
+        "pSrPct": 24.05,
+        "annDiffCi95": [
+          -0.452,
+          0.892
+        ]
+      },
+      "epDN8": {
+        "captured": 318,
+        "recallPct": 1.94,
+        "lagP50": 135,
+        "bothSS": 20,
+        "lagDeltaSSMed": -37.5
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 225,
+          "avg": -0.583
+        },
+        "DEV": {
+          "n": 210,
+          "avg": -2.437
+        },
+        "HOLDOUT_INT": {
+          "n": 157,
+          "avg": -3.676
+        }
+      },
+      "posMonths": "4/18"
+    },
+    {
+      "armId": "R3_SC3_BEAR_RELWEAK_BRK",
+      "emitted": 7430,
+      "executed": 7413,
+      "gap": 13,
+      "wrPct": 46.82,
+      "avgPct": -0.63,
+      "fundAvgPct": 0.022,
+      "btcAdj24h": -0.407,
+      "coinCluster": {
+        "mean": -0.63,
+        "ci95": [
+          -0.856,
+          -0.426
+        ],
+        "nCoins": 182,
+        "nEffCoins": 120.69
+      },
+      "ep5d": {
+        "nEps": 98,
+        "nEffEp": 60.41,
+        "epMean": -2.075,
+        "epPosPct": 28.57,
+        "tEp": -4.91
+      },
+      "mtm": {
+        "finalEq": 321.29,
+        "dPF": 0.73,
+        "pPF": 0.75,
+        "DDc": 73.41,
+        "DDw": 73.48,
+        "sr": -1.29,
+        "dsrPct": 0,
+        "kill15": true,
+        "s2xEq": 190.57,
+        "ex10Eq": 281.09
+      },
+      "bootVsRand": {
+        "pEqPct": 40.4,
+        "pSrPct": 52.35,
+        "annDiffCi95": [
+          -0.654,
+          0.519
+        ]
+      },
+      "epDN8": {
+        "captured": 1663,
+        "recallPct": 10.12,
+        "lagP50": 330,
+        "bothSS": 6,
+        "lagDeltaSSMed": -52.5
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 3869,
+          "avg": -0.55
+        },
+        "DEV": {
+          "n": 1312,
+          "avg": -0.214
+        },
+        "HOLDOUT_INT": {
+          "n": 2222,
+          "avg": -1.029
+        }
+      },
+      "posMonths": "4/18"
+    }
+  ]
+}

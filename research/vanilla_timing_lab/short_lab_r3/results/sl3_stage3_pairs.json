@@ -1,0 +1,1106 @@
+{
+  "arms": [
+    {
+      "armId": "M2_RV_BETA_PAIR",
+      "standalone": {
+        "emitted": 1614,
+        "executed": 1608,
+        "censored": 6,
+        "censorPct": 0.37,
+        "unverifiedFunding": 1,
+        "tradesPerDay": 2.96,
+        "wrPct": 33.64,
+        "priceOnlyAvgPct": -0.615,
+        "fundingAvgPct": 0.088,
+        "longPriceAvgPct": -0.938,
+        "shortPriceAvgPct": -0.291,
+        "netAvgPct": -0.927,
+        "netMedianPct": -4.527,
+        "dateBlockCi95": [
+          -1.637,
+          -0.244
+        ],
+        "pctPF": 0.81,
+        "stressAvgPct": -1.968,
+        "stressPF": 0.65,
+        "top5Removed": {
+          "dropped": 81,
+          "remaining": 1527,
+          "avgNetPct": -3.134,
+          "pctPF": 0.38
+        },
+        "concentration": {
+          "nCoins": 171,
+          "top5TradeSharePct": 13.25,
+          "hhi": 0.012,
+          "top10PosCoinSharePct": 45.97
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 339,
+        "skippedKill": 1269,
+        "skippedCap": 0,
+        "skippedSym": 0,
+        "finalEq": 908.27,
+        "ddMtmPct": 15.62,
+        "kill15": true,
+        "killAtIso": "2025-10-23T12:00:00.000Z",
+        "dollarPF": 0.85,
+        "ex10FinalEq": 865.39,
+        "ex10DD": 15.26,
+        "stressFinalEq": 884.76,
+        "stressDD": 15.01,
+        "stressKill15": true
+      },
+      "alphaVsCtrl": {
+        "alphaPct": -0.28,
+        "ci95": [
+          -0.942,
+          0.376
+        ],
+        "pAlphaGt0Pct": 24.2,
+        "nDays": 537
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 723,
+          "wrPct": 36.24,
+          "avgBasePct": -0.659,
+          "avgStressPct": -1.562
+        },
+        "DEV": {
+          "n": 360,
+          "wrPct": 30.56,
+          "avgBasePct": -1.737,
+          "avgStressPct": -2.789
+        },
+        "HOLDOUT_INT": {
+          "n": 525,
+          "wrPct": 32.19,
+          "avgBasePct": -0.739,
+          "avgStressPct": -1.965
+        }
+      },
+      "byMonthRegime": {
+        "BEAR": {
+          "n": 706,
+          "avgPct": -1.244
+        },
+        "RANGE": {
+          "n": 366,
+          "avgPct": -0.936
+        },
+        "BULL": {
+          "n": 536,
+          "avgPct": -0.501
+        }
+      },
+      "posMonths": "7/18",
+      "byMonth": {
+        "2025-07": {
+          "reg": "BULL",
+          "n": 87,
+          "avgPct": 0.15
+        },
+        "2025-08": {
+          "reg": "BEAR",
+          "n": 93,
+          "avgPct": 0.086
+        },
+        "2025-09": {
+          "reg": "BULL",
+          "n": 90,
+          "avgPct": -0.521
+        },
+        "2025-10": {
+          "reg": "RANGE",
+          "n": 93,
+          "avgPct": -1.371
+        },
+        "2025-11": {
+          "reg": "BEAR",
+          "n": 90,
+          "avgPct": -2.198
+        },
+        "2025-12": {
+          "reg": "RANGE",
+          "n": 93,
+          "avgPct": -1.197
+        },
+        "2026-01": {
+          "reg": "BEAR",
+          "n": 93,
+          "avgPct": 0.243
+        },
+        "2026-02": {
+          "reg": "BEAR",
+          "n": 84,
+          "avgPct": -0.437
+        },
+        "2026-03": {
+          "reg": "RANGE",
+          "n": 87,
+          "avgPct": -2.834
+        },
+        "2026-04": {
+          "reg": "BULL",
+          "n": 90,
+          "avgPct": -2.649
+        },
+        "2026-05": {
+          "reg": "RANGE",
+          "n": 93,
+          "avgPct": 1.534
+        },
+        "2026-06": {
+          "reg": "BEAR",
+          "n": 90,
+          "avgPct": -3.145
+        },
+        "2026-07": {
+          "reg": "BULL",
+          "n": 87,
+          "avgPct": 0.434
+        },
+        "2026-08": {
+          "reg": "BULL",
+          "n": 93,
+          "avgPct": -1.326
+        },
+        "2026-09": {
+          "reg": "BULL",
+          "n": 89,
+          "avgPct": 1.002
+        },
+        "2026-10": {
+          "reg": "BEAR",
+          "n": 93,
+          "avgPct": -1.642
+        },
+        "2026-11": {
+          "reg": "BEAR",
+          "n": 90,
+          "avgPct": 0.323
+        },
+        "2026-12": {
+          "reg": "BEAR",
+          "n": 73,
+          "avgPct": -3.671
+        }
+      }
+    },
+    {
+      "armId": "C2_RV_RAW_RANK_PAIR",
+      "standalone": {
+        "emitted": 1614,
+        "executed": 1605,
+        "censored": 9,
+        "censorPct": 0.56,
+        "unverifiedFunding": 1,
+        "tradesPerDay": 2.96,
+        "wrPct": 34.7,
+        "priceOnlyAvgPct": -0.666,
+        "fundingAvgPct": 0.078,
+        "longPriceAvgPct": -1.134,
+        "shortPriceAvgPct": -0.197,
+        "netAvgPct": -0.988,
+        "netMedianPct": -4.525,
+        "dateBlockCi95": [
+          -1.663,
+          -0.328
+        ],
+        "pctPF": 0.79,
+        "stressAvgPct": -2.03,
+        "stressPF": 0.64,
+        "top5Removed": {
+          "dropped": 81,
+          "remaining": 1524,
+          "avgNetPct": -3.087,
+          "pctPF": 0.38
+        },
+        "concentration": {
+          "nCoins": 171,
+          "top5TradeSharePct": 13.24,
+          "hhi": 0.012,
+          "top10PosCoinSharePct": 48.49
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 338,
+        "skippedKill": 1267,
+        "skippedCap": 0,
+        "skippedSym": 0,
+        "finalEq": 895,
+        "ddMtmPct": 16.32,
+        "kill15": true,
+        "killAtIso": "2025-10-23T04:00:00.000Z",
+        "dollarPF": 0.82,
+        "ex10FinalEq": 874.73,
+        "ex10DD": 15.27,
+        "stressFinalEq": 883.16,
+        "stressDD": 15.45,
+        "stressKill15": true
+      },
+      "alphaVsCtrl": {
+        "alphaPct": -0.342,
+        "ci95": [
+          -0.965,
+          0.357
+        ],
+        "pAlphaGt0Pct": 17,
+        "nDays": 537
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 722,
+          "wrPct": 37.81,
+          "avgBasePct": -0.841,
+          "avgStressPct": -1.745
+        },
+        "DEV": {
+          "n": 359,
+          "wrPct": 30.36,
+          "avgBasePct": -1.854,
+          "avgStressPct": -2.997
+        },
+        "HOLDOUT_INT": {
+          "n": 524,
+          "wrPct": 33.4,
+          "avgBasePct": -0.598,
+          "avgStressPct": -1.761
+        }
+      },
+      "byMonthRegime": {
+        "BEAR": {
+          "n": 704,
+          "avgPct": -1.105
+        },
+        "RANGE": {
+          "n": 366,
+          "avgPct": -1.277
+        },
+        "BULL": {
+          "n": 535,
+          "avgPct": -0.636
+        }
+      },
+      "posMonths": "6/18",
+      "byMonth": {
+        "2025-07": {
+          "reg": "BULL",
+          "n": 87,
+          "avgPct": 0.459
+        },
+        "2025-08": {
+          "reg": "BEAR",
+          "n": 92,
+          "avgPct": -0.063
+        },
+        "2025-09": {
+          "reg": "BULL",
+          "n": 90,
+          "avgPct": -0.895
+        },
+        "2025-10": {
+          "reg": "RANGE",
+          "n": 93,
+          "avgPct": -1.46
+        },
+        "2025-11": {
+          "reg": "BEAR",
+          "n": 90,
+          "avgPct": -2.141
+        },
+        "2025-12": {
+          "reg": "RANGE",
+          "n": 93,
+          "avgPct": -1.321
+        },
+        "2026-01": {
+          "reg": "BEAR",
+          "n": 93,
+          "avgPct": 0.133
+        },
+        "2026-02": {
+          "reg": "BEAR",
+          "n": 84,
+          "avgPct": -1.451
+        },
+        "2026-03": {
+          "reg": "RANGE",
+          "n": 87,
+          "avgPct": -3.135
+        },
+        "2026-04": {
+          "reg": "BULL",
+          "n": 90,
+          "avgPct": -2.642
+        },
+        "2026-05": {
+          "reg": "RANGE",
+          "n": 93,
+          "avgPct": 0.688
+        },
+        "2026-06": {
+          "reg": "BEAR",
+          "n": 89,
+          "avgPct": -2.46
+        },
+        "2026-07": {
+          "reg": "BULL",
+          "n": 87,
+          "avgPct": 0.219
+        },
+        "2026-08": {
+          "reg": "BULL",
+          "n": 93,
+          "avgPct": -1.2
+        },
+        "2026-09": {
+          "reg": "BULL",
+          "n": 88,
+          "avgPct": 0.346
+        },
+        "2026-10": {
+          "reg": "BEAR",
+          "n": 93,
+          "avgPct": -1.217
+        },
+        "2026-11": {
+          "reg": "BEAR",
+          "n": 90,
+          "avgPct": 0.535
+        },
+        "2026-12": {
+          "reg": "BEAR",
+          "n": 73,
+          "avgPct": -2.548
+        }
+      }
+    },
+    {
+      "armId": "C2_RV_RAND_PAIR",
+      "standalone": {
+        "emitted": 1614,
+        "executed": 1383,
+        "censored": 231,
+        "censorPct": 14.31,
+        "unverifiedFunding": 6,
+        "tradesPerDay": 2.55,
+        "wrPct": 41.65,
+        "priceOnlyAvgPct": -0.261,
+        "fundingAvgPct": 0.015,
+        "longPriceAvgPct": -0.153,
+        "shortPriceAvgPct": -0.37,
+        "netAvgPct": -0.646,
+        "netMedianPct": -0.653,
+        "dateBlockCi95": [
+          -0.938,
+          -0.299
+        ],
+        "pctPF": 0.72,
+        "stressAvgPct": -1.273,
+        "stressPF": 0.54,
+        "top5Removed": {
+          "dropped": 70,
+          "remaining": 1313,
+          "avgNetPct": -1.52,
+          "pctPF": 0.38
+        },
+        "concentration": {
+          "nCoins": 173,
+          "top5TradeSharePct": 8.32,
+          "hhi": 0.01,
+          "top10PosCoinSharePct": 50.24
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 607,
+        "skippedKill": 776,
+        "skippedCap": 0,
+        "skippedSym": 0,
+        "finalEq": 853.25,
+        "ddMtmPct": 15.03,
+        "kill15": true,
+        "killAtIso": "2026-02-19T04:00:00.000Z",
+        "dollarPF": 0.74,
+        "ex10FinalEq": 852.5,
+        "ex10DD": 15.05,
+        "stressFinalEq": 845.48,
+        "stressDD": 15.73,
+        "stressKill15": true
+      },
+      "alphaVsCtrl": null,
+      "bySplit": {
+        "TRAIN": {
+          "n": 634,
+          "wrPct": 42.11,
+          "avgBasePct": -0.548,
+          "avgStressPct": -1.111
+        },
+        "DEV": {
+          "n": 304,
+          "wrPct": 41.45,
+          "avgBasePct": -0.657,
+          "avgStressPct": -1.349
+        },
+        "HOLDOUT_INT": {
+          "n": 445,
+          "wrPct": 41.12,
+          "avgBasePct": -0.779,
+          "avgStressPct": -1.453
+        }
+      },
+      "byMonthRegime": {
+        "BEAR": {
+          "n": 591,
+          "avgPct": -0.542
+        },
+        "RANGE": {
+          "n": 305,
+          "avgPct": -0.456
+        },
+        "BULL": {
+          "n": 487,
+          "avgPct": -0.892
+        }
+      },
+      "posMonths": "2/18",
+      "byMonth": {
+        "2025-07": {
+          "reg": "BULL",
+          "n": 87,
+          "avgPct": -1.214
+        },
+        "2025-08": {
+          "reg": "BEAR",
+          "n": 83,
+          "avgPct": 0.37
+        },
+        "2025-09": {
+          "reg": "BULL",
+          "n": 83,
+          "avgPct": -0.452
+        },
+        "2025-10": {
+          "reg": "RANGE",
+          "n": 74,
+          "avgPct": -0.631
+        },
+        "2025-11": {
+          "reg": "BEAR",
+          "n": 72,
+          "avgPct": -0.565
+        },
+        "2025-12": {
+          "reg": "RANGE",
+          "n": 75,
+          "avgPct": -0.279
+        },
+        "2026-01": {
+          "reg": "BEAR",
+          "n": 76,
+          "avgPct": -0.039
+        },
+        "2026-02": {
+          "reg": "BEAR",
+          "n": 84,
+          "avgPct": -1.471
+        },
+        "2026-03": {
+          "reg": "RANGE",
+          "n": 79,
+          "avgPct": -0.731
+        },
+        "2026-04": {
+          "reg": "BULL",
+          "n": 76,
+          "avgPct": -0.509
+        },
+        "2026-05": {
+          "reg": "RANGE",
+          "n": 77,
+          "avgPct": -0.177
+        },
+        "2026-06": {
+          "reg": "BEAR",
+          "n": 72,
+          "avgPct": -1.245
+        },
+        "2026-07": {
+          "reg": "BULL",
+          "n": 75,
+          "avgPct": -0.611
+        },
+        "2026-08": {
+          "reg": "BULL",
+          "n": 82,
+          "avgPct": -0.464
+        },
+        "2026-09": {
+          "reg": "BULL",
+          "n": 84,
+          "avgPct": -2.009
+        },
+        "2026-10": {
+          "reg": "BEAR",
+          "n": 79,
+          "avgPct": 0.181
+        },
+        "2026-11": {
+          "reg": "BEAR",
+          "n": 70,
+          "avgPct": -0.43
+        },
+        "2026-12": {
+          "reg": "BEAR",
+          "n": 55,
+          "avgPct": -1.423
+        }
+      }
+    },
+    {
+      "armId": "C2_RV_UNHEDGED_SHORT",
+      "standalone": {
+        "emitted": 1614,
+        "executed": 1608,
+        "censored": 6,
+        "censorPct": 0.37,
+        "unverifiedFunding": 0,
+        "tradesPerDay": 2.96,
+        "wrPct": 47.08,
+        "priceOnlyAvgPct": -0.682,
+        "fundingAvgPct": -0.365,
+        "longPriceAvgPct": null,
+        "shortPriceAvgPct": null,
+        "netAvgPct": -1.447,
+        "netMedianPct": -0.918,
+        "dateBlockCi95": [
+          -2.244,
+          -0.722
+        ],
+        "pctPF": 0.78,
+        "stressAvgPct": -2.571,
+        "stressPF": 0.66,
+        "top5Removed": {
+          "dropped": 81,
+          "remaining": 1527,
+          "avgNetPct": -3.503,
+          "pctPF": 0.49
+        },
+        "concentration": {
+          "nCoins": 151,
+          "top5TradeSharePct": 13.99,
+          "hhi": 0.013,
+          "top10PosCoinSharePct": 64.12
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 246,
+        "skippedKill": 1278,
+        "skippedCap": 0,
+        "skippedSym": 84,
+        "finalEq": 856.77,
+        "ddMtmPct": 15.85,
+        "kill15": true,
+        "killAtIso": "2025-10-20T08:00:00.000Z",
+        "dollarPF": 0.76,
+        "ex10FinalEq": 874.68,
+        "ex10DD": 15.36,
+        "stressFinalEq": 895.08,
+        "stressDD": 15.25,
+        "stressKill15": true
+      },
+      "alphaVsCtrl": null,
+      "bySplit": {
+        "TRAIN": {
+          "n": 723,
+          "wrPct": 47.58,
+          "avgBasePct": -1.179,
+          "avgStressPct": -2.241
+        },
+        "DEV": {
+          "n": 360,
+          "wrPct": 41.94,
+          "avgBasePct": -3.072,
+          "avgStressPct": -4.213
+        },
+        "HOLDOUT_INT": {
+          "n": 525,
+          "wrPct": 49.9,
+          "avgBasePct": -0.701,
+          "avgStressPct": -1.899
+        }
+      },
+      "byMonthRegime": {
+        "BEAR": {
+          "n": 706,
+          "avgPct": -1.127
+        },
+        "RANGE": {
+          "n": 366,
+          "avgPct": -2.406
+        },
+        "BULL": {
+          "n": 536,
+          "avgPct": -1.213
+        }
+      },
+      "posMonths": "4/18",
+      "byMonth": {
+        "2025-07": {
+          "reg": "BULL",
+          "n": 87,
+          "avgPct": 0.058
+        },
+        "2025-08": {
+          "reg": "BEAR",
+          "n": 93,
+          "avgPct": -0.652
+        },
+        "2025-09": {
+          "reg": "BULL",
+          "n": 90,
+          "avgPct": -2.327
+        },
+        "2025-10": {
+          "reg": "RANGE",
+          "n": 93,
+          "avgPct": -1.284
+        },
+        "2025-11": {
+          "reg": "BEAR",
+          "n": 90,
+          "avgPct": -2.779
+        },
+        "2025-12": {
+          "reg": "RANGE",
+          "n": 93,
+          "avgPct": -4.118
+        },
+        "2026-01": {
+          "reg": "BEAR",
+          "n": 93,
+          "avgPct": 1.842
+        },
+        "2026-02": {
+          "reg": "BEAR",
+          "n": 84,
+          "avgPct": -0.073
+        },
+        "2026-03": {
+          "reg": "RANGE",
+          "n": 87,
+          "avgPct": -2.598
+        },
+        "2026-04": {
+          "reg": "BULL",
+          "n": 90,
+          "avgPct": -2.2
+        },
+        "2026-05": {
+          "reg": "RANGE",
+          "n": 93,
+          "avgPct": -1.636
+        },
+        "2026-06": {
+          "reg": "BEAR",
+          "n": 90,
+          "avgPct": -5.886
+        },
+        "2026-07": {
+          "reg": "BULL",
+          "n": 87,
+          "avgPct": 1.513
+        },
+        "2026-08": {
+          "reg": "BULL",
+          "n": 93,
+          "avgPct": -1.284
+        },
+        "2026-09": {
+          "reg": "BULL",
+          "n": 89,
+          "avgPct": -2.92
+        },
+        "2026-10": {
+          "reg": "BEAR",
+          "n": 93,
+          "avgPct": -1.043
+        },
+        "2026-11": {
+          "reg": "BEAR",
+          "n": 90,
+          "avgPct": 2.091
+        },
+        "2026-12": {
+          "reg": "BEAR",
+          "n": 73,
+          "avgPct": -2.902
+        }
+      }
+    },
+    {
+      "armId": "M3_A2_BTC_HEDGED_15M",
+      "standalone": {
+        "emitted": 465,
+        "executed": 463,
+        "censored": 2,
+        "censorPct": 0.43,
+        "unverifiedFunding": 0,
+        "tradesPerDay": 0.85,
+        "wrPct": 45.14,
+        "priceOnlyAvgPct": -0.435,
+        "fundingAvgPct": -0.058,
+        "longPriceAvgPct": -2.151,
+        "shortPriceAvgPct": 1.281,
+        "netAvgPct": -0.893,
+        "netMedianPct": -0.407,
+        "dateBlockCi95": [
+          -1.627,
+          -0.084
+        ],
+        "pctPF": 0.58,
+        "stressAvgPct": -1.266,
+        "stressPF": 0.49,
+        "top5Removed": {
+          "dropped": 24,
+          "remaining": 439,
+          "avgNetPct": -1.403,
+          "pctPF": 0.38
+        },
+        "concentration": {
+          "nCoins": 163,
+          "top5TradeSharePct": 9.07,
+          "hhi": 0.009,
+          "top10PosCoinSharePct": 45.08
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 315,
+        "skippedKill": 104,
+        "skippedCap": 34,
+        "skippedSym": 10,
+        "finalEq": 880.44,
+        "ddMtmPct": 15.03,
+        "kill15": true,
+        "killAtIso": "2026-10-30T16:30:00.000Z",
+        "dollarPF": 0.62,
+        "ex10FinalEq": 862.14,
+        "ex10DD": 15.59,
+        "stressFinalEq": 890.95,
+        "stressDD": 15.75,
+        "stressKill15": true
+      },
+      "alphaVsCtrl": null,
+      "bySplit": {
+        "TRAIN": {
+          "n": 220,
+          "wrPct": 47.27,
+          "avgBasePct": -0.519,
+          "avgStressPct": -0.823
+        },
+        "DEV": {
+          "n": 119,
+          "wrPct": 46.22,
+          "avgBasePct": -0.97,
+          "avgStressPct": -1.304
+        },
+        "HOLDOUT_INT": {
+          "n": 124,
+          "wrPct": 40.32,
+          "avgBasePct": -1.483,
+          "avgStressPct": -2.016
+        }
+      },
+      "byMonthRegime": {
+        "BEAR": {
+          "n": 346,
+          "avgPct": -1.051
+        },
+        "RANGE": {
+          "n": 91,
+          "avgPct": 0.298
+        },
+        "BULL": {
+          "n": 26,
+          "avgPct": -2.954
+        }
+      },
+      "posMonths": "4/16",
+      "byMonth": {
+        "2025-07": {
+          "reg": "BULL",
+          "n": 0,
+          "avgPct": null
+        },
+        "2025-08": {
+          "reg": "BEAR",
+          "n": 21,
+          "avgPct": -0.569
+        },
+        "2025-09": {
+          "reg": "BULL",
+          "n": 0,
+          "avgPct": null
+        },
+        "2025-10": {
+          "reg": "RANGE",
+          "n": 44,
+          "avgPct": 1.303
+        },
+        "2025-11": {
+          "reg": "BEAR",
+          "n": 35,
+          "avgPct": -1.895
+        },
+        "2025-12": {
+          "reg": "RANGE",
+          "n": 15,
+          "avgPct": -2.039
+        },
+        "2026-01": {
+          "reg": "BEAR",
+          "n": 36,
+          "avgPct": 2.293
+        },
+        "2026-02": {
+          "reg": "BEAR",
+          "n": 69,
+          "avgPct": -2.104
+        },
+        "2026-03": {
+          "reg": "RANGE",
+          "n": 30,
+          "avgPct": -0.161
+        },
+        "2026-04": {
+          "reg": "BULL",
+          "n": 8,
+          "avgPct": -4.053
+        },
+        "2026-05": {
+          "reg": "RANGE",
+          "n": 2,
+          "avgPct": 2.569
+        },
+        "2026-06": {
+          "reg": "BEAR",
+          "n": 79,
+          "avgPct": -1.054
+        },
+        "2026-07": {
+          "reg": "BULL",
+          "n": 10,
+          "avgPct": -0.502
+        },
+        "2026-08": {
+          "reg": "BULL",
+          "n": 1,
+          "avgPct": -8.809
+        },
+        "2026-09": {
+          "reg": "BULL",
+          "n": 7,
+          "avgPct": -4.365
+        },
+        "2026-10": {
+          "reg": "BEAR",
+          "n": 2,
+          "avgPct": -4.362
+        },
+        "2026-11": {
+          "reg": "BEAR",
+          "n": 39,
+          "avgPct": 0.029
+        },
+        "2026-12": {
+          "reg": "BEAR",
+          "n": 65,
+          "avgPct": -2.03
+        }
+      }
+    },
+    {
+      "armId": "M3_RV_SHORT_BTC_HEDGED_15M",
+      "standalone": {
+        "emitted": 1614,
+        "executed": 1608,
+        "censored": 6,
+        "censorPct": 0.37,
+        "unverifiedFunding": 0,
+        "tradesPerDay": 2.96,
+        "wrPct": 44.9,
+        "priceOnlyAvgPct": -0.497,
+        "fundingAvgPct": -0.191,
+        "longPriceAvgPct": -0.27,
+        "shortPriceAvgPct": -0.724,
+        "netAvgPct": -1.088,
+        "netMedianPct": -0.583,
+        "dateBlockCi95": [
+          -1.454,
+          -0.74
+        ],
+        "pctPF": 0.68,
+        "stressAvgPct": -1.81,
+        "stressPF": 0.54,
+        "top5Removed": {
+          "dropped": 81,
+          "remaining": 1527,
+          "avgNetPct": -2.069,
+          "pctPF": 0.41
+        },
+        "concentration": {
+          "nCoins": 151,
+          "top5TradeSharePct": 13.99,
+          "hhi": 0.013,
+          "top10PosCoinSharePct": 66.97
+        }
+      },
+      "portfolio": {
+        "executedBeforeKill": 330,
+        "skippedKill": 1278,
+        "skippedCap": 0,
+        "skippedSym": 0,
+        "finalEq": 855.75,
+        "ddMtmPct": 15.23,
+        "kill15": true,
+        "killAtIso": "2025-10-20T08:00:00.000Z",
+        "dollarPF": 0.64,
+        "ex10FinalEq": 856.56,
+        "ex10DD": 15.15,
+        "stressFinalEq": 849.18,
+        "stressDD": 15.71,
+        "stressKill15": true
+      },
+      "alphaVsCtrl": null,
+      "bySplit": {
+        "TRAIN": {
+          "n": 723,
+          "wrPct": 45.23,
+          "avgBasePct": -1.032,
+          "avgStressPct": -1.67
+        },
+        "DEV": {
+          "n": 360,
+          "wrPct": 39.72,
+          "avgBasePct": -1.849,
+          "avgStressPct": -2.621
+        },
+        "HOLDOUT_INT": {
+          "n": 525,
+          "wrPct": 48,
+          "avgBasePct": -0.643,
+          "avgStressPct": -1.447
+        }
+      },
+      "byMonthRegime": {
+        "BEAR": {
+          "n": 706,
+          "avgPct": -1.211
+        },
+        "RANGE": {
+          "n": 366,
+          "avgPct": -1.577
+        },
+        "BULL": {
+          "n": 536,
+          "avgPct": -0.592
+        }
+      },
+      "posMonths": "3/18",
+      "byMonth": {
+        "2025-07": {
+          "reg": "BULL",
+          "n": 87,
+          "avgPct": -0.127
+        },
+        "2025-08": {
+          "reg": "BEAR",
+          "n": 93,
+          "avgPct": -0.707
+        },
+        "2025-09": {
+          "reg": "BULL",
+          "n": 90,
+          "avgPct": -1.227
+        },
+        "2025-10": {
+          "reg": "RANGE",
+          "n": 93,
+          "avgPct": -1.354
+        },
+        "2025-11": {
+          "reg": "BEAR",
+          "n": 90,
+          "avgPct": -2.052
+        },
+        "2025-12": {
+          "reg": "RANGE",
+          "n": 93,
+          "avgPct": -2.193
+        },
+        "2026-01": {
+          "reg": "BEAR",
+          "n": 93,
+          "avgPct": 0.305
+        },
+        "2026-02": {
+          "reg": "BEAR",
+          "n": 84,
+          "avgPct": -0.862
+        },
+        "2026-03": {
+          "reg": "RANGE",
+          "n": 87,
+          "avgPct": -1.533
+        },
+        "2026-04": {
+          "reg": "BULL",
+          "n": 90,
+          "avgPct": -0.954
+        },
+        "2026-05": {
+          "reg": "RANGE",
+          "n": 93,
+          "avgPct": -1.225
+        },
+        "2026-06": {
+          "reg": "BEAR",
+          "n": 90,
+          "avgPct": -3.693
+        },
+        "2026-07": {
+          "reg": "BULL",
+          "n": 87,
+          "avgPct": 0.436
+        },
+        "2026-08": {
+          "reg": "BULL",
+          "n": 93,
+          "avgPct": -0.279
+        },
+        "2026-09": {
+          "reg": "BULL",
+          "n": 89,
+          "avgPct": -1.37
+        },
+        "2026-10": {
+          "reg": "BEAR",
+          "n": 93,
+          "avgPct": -0.94
+        },
+        "2026-11": {
+          "reg": "BEAR",
+          "n": 90,
+          "avgPct": 0.294
+        },
+        "2026-12": {
+          "reg": "BEAR",
+          "n": 73,
+          "avgPct": -2.287
+        }
+      }
+    }
+  ]
+}

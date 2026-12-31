@@ -1,0 +1,354 @@
+{
+  "cycle": "R18_CYCLE2_AUTOPSY_AND_REBUILD",
+  "trialLedgerUpdate": {
+    "previousGlobal": 683,
+    "newCombo": "CONFLUENCE_2OF3_60M (+1)",
+    "conservativeGlobal": 684,
+    "previousLong": 552,
+    "newLong": 553
+  },
+  "exitAutopsy": {
+    "H5_MOM_1M_CTRL": {
+      "TIME": {
+        "n": 13566,
+        "pct": 82.12,
+        "tot": 3.35,
+        "dir": 3.134,
+        "mae": -6.34,
+        "mfe": 14.44
+      },
+      "SL": {
+        "n": 2953,
+        "pct": 17.88,
+        "tot": -16.76,
+        "dir": -17.067,
+        "mae": -16.05,
+        "mfe": 9.06
+      }
+    },
+    "H2_PULLBACK_RECLAIM": {
+      "TIME": {
+        "n": 7008,
+        "pct": 78.24,
+        "tot": 4.051,
+        "dir": 3.693,
+        "mae": -6.78,
+        "mfe": 16.33
+      },
+      "SL": {
+        "n": 1949,
+        "pct": 21.76,
+        "tot": -16.635,
+        "dir": -17.067,
+        "mae": -16,
+        "mfe": 7.51
+      }
+    },
+    "H4_SFP_LOW_SWEEP": {
+      "TIME": {
+        "n": 13649,
+        "pct": 93.46,
+        "tot": 0.726,
+        "dir": 0.669,
+        "mae": -4.71,
+        "mfe": 6.92
+      },
+      "SL": {
+        "n": 955,
+        "pct": 6.54,
+        "tot": -17.029,
+        "dir": -17.067,
+        "mae": -16.32,
+        "mfe": 3.57
+      }
+    },
+    "V1M_LIVE_072_8H": {
+      "TP2": {
+        "n": 264,
+        "pct": 27.7,
+        "tot": 6.819,
+        "dir": 6.455,
+        "mae": -2.44,
+        "mfe": 10.33
+      },
+      "BE": {
+        "n": 286,
+        "pct": 30.01,
+        "tot": 1.324,
+        "dir": 0.841,
+        "mae": -2.64,
+        "mfe": 6.58
+      },
+      "SL": {
+        "n": 281,
+        "pct": 29.49,
+        "tot": -10.05,
+        "dir": -10.614,
+        "mae": -9.09,
+        "mfe": 1.77
+      },
+      "TIME": {
+        "n": 122,
+        "pct": 12.8,
+        "tot": -2.17,
+        "dir": -3.409,
+        "mae": -7.04,
+        "mfe": 3.44
+      }
+    },
+    "V1M_LIVE_072_48H": {
+      "TIME": {
+        "n": 396,
+        "pct": 65.67,
+        "tot": 9.07,
+        "dir": 5.519,
+        "mae": -7.25,
+        "mfe": 23.21
+      },
+      "SL": {
+        "n": 207,
+        "pct": 34.33,
+        "tot": -14.564,
+        "dir": -17.067,
+        "mae": -15.72,
+        "mfe": 8.86
+      }
+    },
+    "H3_NEG_FUND_QUIET_IGNITION": {
+      "TIME": {
+        "n": 2229,
+        "pct": 85.8,
+        "tot": 2.644,
+        "dir": 1.546,
+        "mae": -5.88,
+        "mfe": 11
+      },
+      "SL": {
+        "n": 369,
+        "pct": 14.2,
+        "tot": -15.685,
+        "dir": -17.067,
+        "mae": -15.75,
+        "mfe": 5.33
+      }
+    },
+    "H1_VOL_COMP_RS_BREAK": {
+      "TIME": {
+        "n": 25,
+        "pct": 86.21,
+        "tot": 2.22,
+        "dir": 2.26,
+        "mae": -5.06,
+        "mfe": 12.29
+      },
+      "SL": {
+        "n": 4,
+        "pct": 13.79,
+        "tot": -17.101,
+        "dir": -17.067,
+        "mae": -17.69,
+        "mfe": 3.97
+      }
+    }
+  },
+  "fundAutopsy": {
+    "V1M_LIVE_072_48H": {
+      "medFundPct": 1.463,
+      "p90FundPct": 7.917,
+      "p99FundPct": 27.267,
+      "maxFundPct": 50.909,
+      "top10PctFundMean": 15.706,
+      "buckets": {
+        "fund<=0": {
+          "n": 117,
+          "tot": -1.322,
+          "dir": -1.273,
+          "fund": -0.049
+        },
+        "0<fund<=0.5": {
+          "n": 86,
+          "tot": -7.711,
+          "dir": -7.96,
+          "fund": 0.248
+        },
+        "0.5<fund<=2": {
+          "n": 145,
+          "tot": -8.436,
+          "dir": -9.6,
+          "fund": 1.164
+        },
+        "fund>2%": {
+          "n": 255,
+          "tot": 10.268,
+          "dir": 3.445,
+          "fund": 6.823
+        }
+      }
+    },
+    "H2_PULLBACK_RECLAIM": {
+      "medFundPct": -0.037,
+      "p90FundPct": 0.795,
+      "p99FundPct": 8.079,
+      "maxFundPct": 58.593,
+      "top10PctFundMean": 3.952,
+      "buckets": {
+        "fund<=0": {
+          "n": 6013,
+          "tot": -0.75,
+          "dir": -0.653,
+          "fund": -0.097
+        },
+        "0<fund<=0.5": {
+          "n": 1832,
+          "tot": -2.814,
+          "dir": -2.954,
+          "fund": 0.141
+        },
+        "0.5<fund<=2": {
+          "n": 620,
+          "tot": -0.624,
+          "dir": -1.695,
+          "fund": 1.071
+        },
+        "fund>2%": {
+          "n": 492,
+          "tot": 12.23,
+          "dir": 6.108,
+          "fund": 6.122
+        }
+      }
+    },
+    "H3_NEG_FUND_QUIET_IGNITION": {
+      "medFundPct": 0.334,
+      "p90FundPct": 2.806,
+      "p99FundPct": 13.235,
+      "maxFundPct": 34.266,
+      "top10PctFundMean": 6.775,
+      "buckets": {
+        "fund<=0": {
+          "n": 194,
+          "tot": -0.387,
+          "dir": -0.343,
+          "fund": -0.045
+        },
+        "0<fund<=0.5": {
+          "n": 1374,
+          "tot": -2.152,
+          "dir": -2.352,
+          "fund": 0.199
+        },
+        "0.5<fund<=2": {
+          "n": 656,
+          "tot": -0.618,
+          "dir": -1.628,
+          "fund": 1.01
+        },
+        "fund>2%": {
+          "n": 374,
+          "tot": 9.474,
+          "dir": 4.048,
+          "fund": 5.426
+        }
+      }
+    },
+    "H4_SFP_LOW_SWEEP": {
+      "medFundPct": -0.033,
+      "p90FundPct": 0.136,
+      "p99FundPct": 1.783,
+      "maxFundPct": 32.234,
+      "top10PctFundMean": 0.874,
+      "buckets": {
+        "fund<=0": {
+          "n": 10163,
+          "tot": -0.319,
+          "dir": -0.26,
+          "fund": -0.059
+        },
+        "0<fund<=0.5": {
+          "n": 3934,
+          "tot": -1.698,
+          "dir": -1.794,
+          "fund": 0.096
+        },
+        "0.5<fund<=2": {
+          "n": 375,
+          "tot": 2.806,
+          "dir": 1.864,
+          "fund": 0.942
+        },
+        "fund>2%": {
+          "n": 132,
+          "tot": 19.04,
+          "dir": 13.884,
+          "fund": 5.156
+        }
+      }
+    }
+  },
+  "confSummary": {
+    "n": 202,
+    "coins": 82,
+    "wrPct": 36.14,
+    "tot": -0.807,
+    "dir": -2.781,
+    "fund": 1.974,
+    "dayT": -0.83,
+    "pf3": {
+      "n": 183,
+      "eq": 949.14,
+      "dd": 8.04,
+      "kill": false
+    },
+    "pf3_exT10": {
+      "n": 108,
+      "eq": 846.18,
+      "dd": 15.38,
+      "kill": true
+    },
+    "H2_25": -0.071,
+    "H1_26": -0.763,
+    "Q3_26": -3.973
+  },
+  "v48Top10": [
+    [
+      "TNSRUSDT",
+      118.71
+    ],
+    [
+      "DIAUSDT",
+      62.81
+    ],
+    [
+      "SYNUSDT",
+      60.43
+    ],
+    [
+      "LABUSDT",
+      50.04
+    ],
+    [
+      "AXSUSDT",
+      46.29
+    ],
+    [
+      "VVVUSDT",
+      43.5
+    ],
+    [
+      "POWERUSDT",
+      43.25
+    ],
+    [
+      "RIVERUSDT",
+      39.31
+    ],
+    [
+      "AIOTUSDT",
+      35.08
+    ],
+    [
+      "CHIPUSDT",
+      32.59
+    ]
+  ]
+}

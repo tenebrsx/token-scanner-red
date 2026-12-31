@@ -1,0 +1,187 @@
+{
+  "lab": "long_trigger_lab_r23_dyn_exit_and_alpha",
+  "cycle": "R23_CYCLE2_ORTHOGONAL_15M_178C",
+  "totalBars": 93520581,
+  "mtmScratchMB": 37.71,
+  "elapsedSec": 87.85,
+  "trialLedgerUpdate": {
+    "previousGlobal": 703,
+    "newMechanisms": 3,
+    "conservativeGlobal": 706,
+    "previousLong": 572,
+    "newLong": 575
+  },
+  "arms": {
+    "R23_Z4_VOL_SHOCK_LONG": {
+      "raw": 4245,
+      "ep": 3682,
+      "cens": 14,
+      "fills": 2686,
+      "coins": 176,
+      "liqs": 0,
+      "fundExits": 0,
+      "wr": 50.71,
+      "pf": 1.04,
+      "mean": 0.079,
+      "dir": 0.042,
+      "fund": 0.037,
+      "med": 0.073,
+      "trm5": 0.155,
+      "mean2x": -0.322,
+      "invMean": -0.967,
+      "dayT": 0.02,
+      "exTop5": -0.065,
+      "exTop10": -0.167,
+      "pf2_close": {
+        "n": 1004,
+        "finalEq": 955.91,
+        "maxDdPct": 10.76,
+        "kill": false
+      },
+      "pf2_adv": {
+        "n": 1004,
+        "finalEq": 955.91,
+        "maxDdPct": 10.8,
+        "kill": false
+      },
+      "pf2_d5": {
+        "n": 981,
+        "finalEq": 909.08,
+        "maxDdPct": 13.86,
+        "kill": false
+      },
+      "eras": {
+        "H2_25": {
+          "n": 919,
+          "mean": -1.412
+        },
+        "H1_26": {
+          "n": 1243,
+          "mean": 0.862
+        },
+        "Q3_26": {
+          "n": 524,
+          "mean": 0.837
+        }
+      },
+      "fng": {
+        "lt40": 0.756,
+        "ge40": -0.996
+      }
+    },
+    "R23_BASE_ABSORP_LONG": {
+      "raw": 646,
+      "ep": 529,
+      "cens": 1,
+      "fills": 282,
+      "coins": 116,
+      "liqs": 0,
+      "fundExits": 0,
+      "wr": 43.62,
+      "pf": 0.9,
+      "mean": -0.277,
+      "dir": -0.311,
+      "fund": 0.034,
+      "med": -1.213,
+      "trm5": -0.52,
+      "mean2x": -0.677,
+      "invMean": -0.523,
+      "dayT": -0.25,
+      "exTop5": -0.883,
+      "exTop10": -1.282,
+      "pf2_close": {
+        "n": 244,
+        "finalEq": 985.4,
+        "maxDdPct": 4.05,
+        "kill": false
+      },
+      "pf2_adv": {
+        "n": 244,
+        "finalEq": 985.4,
+        "maxDdPct": 4.11,
+        "kill": false
+      },
+      "pf2_d5": {
+        "n": 224,
+        "finalEq": 957.65,
+        "maxDdPct": 5.57,
+        "kill": false
+      },
+      "eras": {
+        "H2_25": {
+          "n": 145,
+          "mean": -0.353
+        },
+        "H1_26": {
+          "n": 104,
+          "mean": -0.417
+        },
+        "Q3_26": {
+          "n": 33,
+          "mean": 0.498
+        }
+      },
+      "fng": {
+        "lt40": 0.69,
+        "ge40": -1.344
+      }
+    },
+    "R23_POS_FUND_BRKDN_SH": {
+      "raw": 6351,
+      "ep": 5551,
+      "cens": 8,
+      "fills": 1661,
+      "coins": 73,
+      "liqs": 5,
+      "fundExits": 16,
+      "wr": 46.18,
+      "pf": 0.73,
+      "mean": -1.215,
+      "dir": -1.348,
+      "fund": 0.134,
+      "med": -0.468,
+      "trm5": -0.61,
+      "mean2x": -1.615,
+      "invMean": 0.4,
+      "dayT": -3.73,
+      "exTop5": -1.606,
+      "exTop10": -1.885,
+      "pf2_close": {
+        "n": 812,
+        "finalEq": 884.7,
+        "maxDdPct": 15.03,
+        "kill": true
+      },
+      "pf2_adv": {
+        "n": 812,
+        "finalEq": 884.7,
+        "maxDdPct": 15.05,
+        "kill": true
+      },
+      "pf2_d5": {
+        "n": 576,
+        "finalEq": 878.07,
+        "maxDdPct": 15.01,
+        "kill": true
+      },
+      "eras": {
+        "H2_25": {
+          "n": 520,
+          "mean": -0.477
+        },
+        "H1_26": {
+          "n": 657,
+          "mean": -1.342
+        },
+        "Q3_26": {
+          "n": 484,
+          "mean": -1.838
+        }
+      },
+      "fng": {
+        "lt40": -1.238,
+        "ge40": -1.173
+      }
+    }
+  }
+}

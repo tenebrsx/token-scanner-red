@@ -1,0 +1,307 @@
+{
+  "lab": "phase214_01_30d_deep_crack_autopsy",
+  "exitOut": {
+    "T48_NOFLIP": {
+      "n": 163,
+      "coins": 60,
+      "avg": 1.882,
+      "wr": 74.85,
+      "dayT": 6.65,
+      "basis": 0.724,
+      "fund": 1.835,
+      "holdD": 2,
+      "reasons": {
+        "TIME": 163
+      }
+    },
+    "T96_FF10": {
+      "n": 165,
+      "coins": 61,
+      "avg": 2.208,
+      "wr": 78.18,
+      "dayT": 6.95,
+      "basis": 0.855,
+      "fund": 2.016,
+      "holdD": 1.89,
+      "reasons": {
+        "FUND_FLIP": 137,
+        "TIME": 28
+      }
+    },
+    "T168_FF10": {
+      "n": 165,
+      "coins": 61,
+      "avg": 2.334,
+      "wr": 77.58,
+      "dayT": 6.61,
+      "basis": 0.894,
+      "fund": 2.162,
+      "holdD": 2.32,
+      "reasons": {
+        "FUND_FLIP": 143,
+        "TIME": 22
+      }
+    },
+    "NOCAP_FF10": {
+      "n": 144,
+      "coins": 60,
+      "avg": 1.606,
+      "wr": 76.39,
+      "dayT": 7.25,
+      "basis": 0.795,
+      "fund": 1.461,
+      "holdD": 1.8,
+      "reasons": {
+        "FUND_FLIP": 143,
+        "TIME": 1
+      }
+    },
+    "T96_FF20": {
+      "n": 166,
+      "coins": 61,
+      "avg": 1.981,
+      "wr": 73.49,
+      "dayT": 6.25,
+      "basis": 0.839,
+      "fund": 1.725,
+      "holdD": 1.32,
+      "reasons": {
+        "FUND_FLIP": 150,
+        "TIME": 16
+      }
+    },
+    "T96_FF00": {
+      "n": 159,
+      "coins": 59,
+      "avg": 2.425,
+      "wr": 76.73,
+      "dayT": 6.63,
+      "basis": 0.84,
+      "fund": 2.43,
+      "holdD": 3.21,
+      "reasons": {
+        "FUND_FLIP": 72,
+        "TIME": 87
+      }
+    },
+    "T96_FF10_BTP02": {
+      "n": 166,
+      "coins": 61,
+      "avg": 2.159,
+      "wr": 77.11,
+      "dayT": 6.9,
+      "basis": 0.869,
+      "fund": 1.931,
+      "holdD": 1.73,
+      "reasons": {
+        "BASIS_TP": 40,
+        "TIME": 27,
+        "FUND_FLIP": 99
+      }
+    },
+    "T96_FF10_BSL08": {
+      "n": 165,
+      "coins": 61,
+      "avg": 1.122,
+      "wr": 72.12,
+      "dayT": 3.35,
+      "basis": 0.212,
+      "fund": 1.644,
+      "holdD": 1.75,
+      "reasons": {
+        "FUND_FLIP": 133,
+        "BASIS_SL": 10,
+        "TIME": 22
+      }
+    }
+  },
+  "bOut": {
+    "< -4%": {
+      "n": 17,
+      "coins": 16,
+      "avg": 9.442,
+      "wr": 100,
+      "dayT": 6.55,
+      "basis": 3.764,
+      "fund": 6.497,
+      "holdD": 2.95,
+      "sq25Pct": 35.29,
+      "worstCloseBasis": -14.36
+    },
+    "-4..-2%": {
+      "n": 31,
+      "coins": 24,
+      "avg": 2.448,
+      "wr": 100,
+      "dayT": 8.19,
+      "basis": 1.31,
+      "fund": 1.847,
+      "holdD": 2.23,
+      "sq25Pct": 0,
+      "worstCloseBasis": -13.21
+    },
+    "-2..-1%": {
+      "n": 52,
+      "coins": 37,
+      "avg": 2.151,
+      "wr": 96.15,
+      "dayT": 6.47,
+      "basis": 0.478,
+      "fund": 2.366,
+      "holdD": 2.12,
+      "sq25Pct": 26.92,
+      "worstCloseBasis": -17.76
+    },
+    "-1..0%": {
+      "n": 62,
+      "coins": 41,
+      "avg": 0.279,
+      "wr": 50,
+      "dayT": 1.77,
+      "basis": 0.194,
+      "fund": 0.664,
+      "holdD": 1.3,
+      "sq25Pct": 8.06,
+      "worstCloseBasis": -5.88
+    },
+    ">= 0%": {
+      "n": 3,
+      "coins": 2,
+      "avg": -0.382,
+      "wr": 0,
+      "dayT": -2.78,
+      "basis": -0.145,
+      "fund": 0.231,
+      "holdD": 0.5,
+      "sq25Pct": 0,
+      "worstCloseBasis": -0.84
+    }
+  },
+  "ivOut": {
+    "1h": {
+      "n": 45,
+      "coins": 11,
+      "avg": 3.702,
+      "wr": 91.11,
+      "dayT": 4.07,
+      "basis": 1.075,
+      "fund": 3.397,
+      "holdD": 2.66
+    },
+    "2h": {
+      "n": 0
+    },
+    "4h": {
+      "n": 106,
+      "coins": 53,
+      "avg": 1.676,
+      "wr": 71.7,
+      "dayT": 4.48,
+      "basis": 0.802,
+      "fund": 1.479,
+      "holdD": 1.48
+    },
+    "8h": {
+      "n": 14,
+      "coins": 6,
+      "avg": 1.436,
+      "wr": 85.71,
+      "dayT": 3.9,
+      "basis": 0.544,
+      "fund": 1.637,
+      "holdD": 2.5
+    }
+  },
+  "liqOut": {
+    "B=0.5x (1.5x cap)": {
+      "spotLiq": 11,
+      "perpLiq": 3,
+      "anyLiq": 14,
+      "rocPerTrade": 1.472,
+      "who": [
+        "ACEUSDT(sp+52.93%,p-5.94%)",
+        "ACEUSDT(sp+57.75%,p-2.53%)",
+        "BARDUSDT(sp+40.14%,p-8.76%)",
+        "BLURUSDT(sp+4.76%,p-56.44%)",
+        "CFGUSDT(sp+59.39%,p-1.34%)",
+        "CKBUSDT(sp+118.24%,p-12.29%)",
+        "CKBUSDT(sp+124.92%,p-9.96%)",
+        "CKBUSDT(sp+46.69%,p-7.55%)",
+        "EDENUSDT(sp+1.78%,p-67.98%)",
+        "EGLDUSDT(sp+41.05%,p-2.92%)",
+        "EULUSDT(sp+69.35%,p-15.43%)",
+        "EULUSDT(sp+38.7%,p-39.75%)",
+        "EULUSDT(sp+2.91%,p-48.76%)",
+        "MEUSDT(sp+38.71%,p-10.6%)"
+      ]
+    },
+    "B=1.0x (2.0x cap)": {
+      "spotLiq": 2,
+      "perpLiq": 0,
+      "anyLiq": 2,
+      "rocPerTrade": 1.104,
+      "who": [
+        "CKBUSDT(sp+118.24%,p-12.29%)",
+        "CKBUSDT(sp+124.92%,p-9.96%)"
+      ]
+    },
+    "B=1.5x (2.5x cap)": {
+      "spotLiq": 0,
+      "perpLiq": 0,
+      "anyLiq": 0,
+      "rocPerTrade": 0.883,
+      "who": []
+    },
+    "B=2.0x (3.0x cap)": {
+      "spotLiq": 0,
+      "perpLiq": 0,
+      "anyLiq": 0,
+      "rocPerTrade": 0.736,
+      "who": []
+    }
+  },
+  "twapOut": {
+    "$1k/leg": {
+      "avgImpPct": 0.054,
+      "avgNetPct": 2.355,
+      "avgThinSlicesOf24": 1.19,
+      "loserPct": 13.33
+    },
+    "$5k/leg": {
+      "avgImpPct": 0.083,
+      "avgNetPct": 2.326,
+      "avgThinSlicesOf24": 3.08,
+      "loserPct": 13.94
+    },
+    "$25k/leg": {
+      "avgImpPct": 0.148,
+      "avgNetPct": 2.261,
+      "avgThinSlicesOf24": 9.73,
+      "loserPct": 18.79
+    }
+  },
+  "preSq": {
+    "nSqueeze": 25,
+    "nClean": 140,
+    "basis0Pct": {
+      "sqMed": -1.215,
+      "clMed": -1.208
+    },
+    "sRet24": {
+      "sqMed": 9.78,
+      "clMed": 5.88
+    },
+    "sVolRatio": {
+      "sqMed": 1.62,
+      "clMed": 1.42
+    },
+    "spToPerpQv": {
+      "sqMed": 0.1,
+      "clMed": 0.128
+    },
+    "sQv24M": {
+      "sqMed": 7.94,
+      "clMed": 7.57
+    }
+  }
+}

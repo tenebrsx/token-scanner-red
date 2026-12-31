@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-29T20:41:14.855Z",
+  "resources": {
+    "rssMb": 299,
+    "freeGiB": 11.66
+  },
+  "macroOnBars": 1282,
+  "m2BetaPairCount": 1614,
+  "c2RawPairCount": 1614,
+  "c2RandPairCount": 1614,
+  "btcOverlap": {
+    "checks": 518,
+    "maxDiffPct": 0
+  }
+}

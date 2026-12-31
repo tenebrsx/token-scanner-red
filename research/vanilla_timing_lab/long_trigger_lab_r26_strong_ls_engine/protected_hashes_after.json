@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-12-30T02:13:14.138Z",
+  "total": 10,
+  "matched": 9,
+  "mismatches": [
+    {
+      "rel": "data/OWNER_QUANT_RESEARCH_JOURNAL.md",
+      "h0": "c4ebbf2a5d7470d93e107fe845f9ae9c49204ea2f8fc2577a95fe20383eefe34",
+      "h1": "9d9f5d3041d06e1436ec63f7de778f69efd929ca526342d20fb3c81ae5afd308"
+    }
+  ],
+  "hashes": {
+    "src/engine/stateMachine.js": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+    "src/engine/walletAMlMonitor.js": "040d42476331085cdccd302f1d256b66fa1df87719ed548d2c9e2431759e23be",
+    "src/backtest/paperLogger.js": "8dce9762eeebe98e4b1f7adc87c747b9d1084f82633321c444bfecd9ca91a681",
+    "src/backtest/shadowVanillaMl.js": "e0bc08b4cf8c40ba0201114a32f41fd43edc876ba7e05c04acb216c7343cc6bc",
+    "src/config.js": "9501347f4e80053487b0f8a84d2c316b2099e457ff18d962a0154c377080cacf",
+    "models/wallet_a_monitor_v2.json": "59fb29b15070636198d1a769dca3d40787653dcf0db9f6e632c41dbc629376af",
+    "src/engine/indicators.js": "d4aac7041f8ce9c76c73da7cef2bbe5c2cd789f4c0f9d27c1bcf82c5fcb23052",
+    "src/engine/microstructure.js": "99b8e198c434c1a0bc81399d43d01a5429d26626e85aeafc5940f21d5244194c",
+    "data/OWNER_QUANT_RESEARCH_JOURNAL.md": "9d9f5d3041d06e1436ec63f7de778f69efd929ca526342d20fb3c81ae5afd308",
+    "research/vanilla_timing_lab/long_trigger_lab_r25_wallet_a_ml_1m/LONG_TRIGGER_LAB_R25_REPORT.md": "37ea5c056117c296ac0eea39e9ef629e1cb09d5a54f28f1f776906043de75724"
+  }
+}

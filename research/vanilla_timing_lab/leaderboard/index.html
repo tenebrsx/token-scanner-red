@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper Trial Leaderboard — Vanilla vs C1 / C2</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-raised: #171d2b;
+      --line: #232c3f;
+      --ink: #e6edf7;
+      --ink-muted: #8b9bb4;
+      --sky: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px 40px;
+    }
+
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .masthead h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .masthead .sub {
+      margin: 4px 0 0;
+      color: var(--ink-muted);
+      font-size: 13px;
+      max-width: 68ch;
+    }
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+    }
+    .pill.live { border-color: rgba(16, 185, 129, 0.45); color: var(--emerald); }
+    .pill.live .dot { background: var(--emerald); }
+    .pill.stale { border-color: rgba(245, 158, 11, 0.45); color: var(--amber); }
+    .pill.stale .dot { background: var(--amber); }
+    .pill.offline, .pill.missing { border-color: rgba(244, 63, 94, 0.45); color: var(--rose); }
+    .pill.offline .dot, .pill.missing .dot { background: var(--rose); }
+
+    .banner {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.08);
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .banner.critical {
+      border-color: rgba(244, 63, 94, 0.5);
+      background: rgba(244, 63, 94, 0.09);
+    }
+    .banner ul { margin: 4px 0 0 18px; padding: 0; }
+    .banner li { margin: 2px 0; }
+    .hidden { display: none !important; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin: 24px 0 12px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .section-head p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .acct {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .acct.secondary {
+      background: #0f141e;
+      padding: 14px;
+      gap: 10px;
+    }
+    .acct.acct-c1 { border-top: 2px solid var(--sky); }
+    .acct.acct-c2 { border-top: 2px solid var(--amber); }
+    .acct.acct-ctrl { border-top: 2px solid var(--ink-muted); }
+    .acct.killed { border-color: rgba(244, 63, 94, 0.55); }
+
+    .acct-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .acct-title h3 { margin: 0; font-size: 15px; font-weight: 600; }
+    .acct-title .desc { margin: 2px 0 0; font-size: 12px; color: var(--ink-muted); }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--surface-raised);
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .tag.kill { border-color: rgba(244, 63, 94, 0.5); color: var(--rose); }
+    .tag.ready { border-color: rgba(16, 185, 129, 0.5); color: var(--emerald); }
+
+    .eq-block {
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--surface-raised);
+      border: 1px solid var(--line);
+    }
+    .eq-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .eq-value { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+    .eq-basis { font-size: 11.5px; color: var(--ink-muted); }
+    .pnl-split {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .pnl-split .k { color: var(--ink-muted); display: block; font-size: 11.5px; }
+    .pnl-split .v { font-weight: 600; }
+
+    .pos { color: var(--emerald); }
+    .neg { color: var(--rose); }
+    .muted { color: var(--ink-muted); }
+    .warn-text { color: var(--amber); }
+
+    .progress-wrap { display: flex; flex-direction: column; gap: 5px; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-muted); }
+    .progress-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--sky);
+      transition: width 0.25s ease;
+    }
+
+    dl.metrics {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 12px;
+      font-size: 12.5px;
+    }
+    dl.metrics dt { color: var(--ink-muted); }
+    dl.metrics dd { margin: 0; text-align: right; font-weight: 500; }
+    .divider { border-top: 1px solid var(--line); padding-top: 10px; }
+
+    .health-strip {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      font-size: 12.5px;
+    }
+    .health-strip .cell .k { color: var(--ink-muted); margin-right: 6px; }
+    .health-strip .cell .v { font-weight: 600; }
+
+    .footnote {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      max-width: 78ch;
+    }
+
+    .refresh-btn {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .refresh-btn:hover { border-color: var(--sky); }
+    .refresh-btn:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+
+    @media (max-width: 860px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .shell { padding: 12px 14px 32px; }
+      .eq-value { font-size: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .progress-fill { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <h1>Strong-signal paper trial</h1>
+        <p class="sub" id="trial-sub">Read-only view of competing $1,000 paper accounts from the isolated v4.3 run. Bound to 127.0.0.1:3043.</p>
+      </div>
+      <div class="status-group">
+        <span id="health-pill" class="pill missing"><span class="dot"></span><span id="health-label">Loading</span></span>
+        <span id="last-update">Last update: N/A</span>
+        <button id="refresh-btn" class="refresh-btn" type="button">Refresh now</button>
+      </div>
+    </header>
+
+    <section id="warning-banner" class="banner hidden" role="alert" aria-live="polite"></section>
+
+    <section aria-labelledby="long-heading">
+      <div class="section-head">
+        <h2 id="long-heading">Long accounts</h2>
+        <p>Start $1,000 each. No verdict until 100 strict full-bar verified closed trades per account.</p>
+      </div>
+      <div id="long-grid" class="grid-3"></div>
+    </section>
+
+    <section class="health-strip" aria-label="Run health and coverage">
+      <div class="cell"><span class="k">Trial start</span><span class="v" id="st-start">N/A</span></div>
+      <div class="cell"><span class="k">Cycles processed</span><span class="v" id="st-cycles">N/A</span></div>
+      <div class="cell"><span class="k">Pre-start skipped</span><span class="v" id="st-skipped">N/A</span></div>
+      <div class="cell"><span class="k">Unmapped venue rows</span><span class="v" id="st-unmapped">N/A</span></div>
+      <div class="cell"><span class="k">API req/60s</span><span class="v" id="st-reqs">N/A</span></div>
+      <div class="cell"><span class="k">Runner RSS</span><span class="v" id="st-rss">N/A</span></div>
+      <div class="cell"><span class="k">Last cycle</span><span class="v" id="st-hb">N/A</span></div>
+    </section>
+
+    <section aria-labelledby="short-heading">
+      <div class="section-head">
+        <h2 id="short-heading">Shorts diagnostic</h2>
+        <p>Tracked separately from the long comparison; no tuning active.</p>
+      </div>
+      <div id="short-grid" class="grid-2"></div>
+    </section>
+
+    <p class="footnote">
+      Shows 0 when files loaded cleanly with zero signals or closed trades; shows N/A when data is missing or a ratio has zero denominator. Verified P&amp;L includes reconciled funding and settlement marks. Price-only P&amp;L reflects strict full-bar exits after 0.40% round-trip cost, excluding unverified funding. Auto-refreshes every 15s.
+    </p>
+  </main>
+
+  <script>
+    const REFRESH_MS = 15000;
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmtNum = (v, d = 0) => (typeof v === 'number' && Number.isFinite(v) ? v.toFixed(d) : 'N/A');
+    const fmtUsd = (v) => (typeof v === 'number' && Number.isFinite(v) ? '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : 'N/A');
+    const fmtSignedUsd = (v) => {
+      if (typeof v !== 'number' || !Number.isFinite(v)) return 'N/A';
+      const sign = v > 0 ? '+' : (v < 0 ? '-' : '');
+      return `${sign}$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    };
+    const fmtSignedPct = (v, d = 2) => {
+      if (typeof v !== 'number' || !Number.isFinite(v)) return 'N/A';
+      return `${v > 0 ? '+' : ''}${v.toFixed(d)}%`;
+    };
+    const tone = (v) => (typeof v === 'number' && Number.isFinite(v) ? (v > 0 ? 'pos' : (v < 0 ? 'neg' : '')) : 'muted');
+
+    function renderAccountCard(a, isSecondary) {
+      const roleClass = a.id.includes('C1') ? 'acct-c1' : (a.id.includes('C2') ? 'acct-c2' : 'acct-ctrl');
+      const pct = typeof a.tradesClosedStrict === 'number' ? Math.min(100, (a.tradesClosedStrict / a.minTradesForVerdict) * 100) : 0;
+      const badgeClass = a.riskKillTriggered ? 'tag kill' : (a.verdict?.startsWith('Sample reached') ? 'tag ready' : 'tag');
+      const badgeText = a.riskKillTriggered ? '15% kill hit' : a.verdict;
+      const basisLabel = a.equityBasis === 'verified' ? 'verified incl. funding' : (a.equityBasis === 'initial' ? 'initial equity' : (a.equityBasis === 'price-only' ? 'price-only, funding unverified' : 'missing data'));
+      const winText = a.winRatePct === null ? 'N/A' : `${a.winRatePct.toFixed(1)}%`;
+      const pfText = a.profitFactor === null ? 'N/A' : `${a.profitFactor.toFixed(2)}${a.pfBasis === 'price-only' ? ' (price-only)' : ''}`;
+      const ddText = (a.maxDdClosePct === null && a.maxDdWorstPct === null)
+        ? 'N/A'
+        : `${fmtNum(a.maxDdClosePct, 2)}% close / ${fmtNum(a.maxDdWorstPct, 2)}% worst`;
+      const matchText = a.matching
+        ? `${a.matching.matched} matched / ${a.matching.chalOnly} only`
+        : (a.id.startsWith('CTRL_') ? 'Control baseline' : 'N/A');
+      const leadText = a.matching
+        ? (a.matching.medianLeadMin === null ? 'N/A' : `${a.matching.medianLeadMin > 0 ? '+' : ''}${a.matching.medianLeadMin.toFixed(2)} min`)
+        : (a.id.startsWith('CTRL_') ? '0.00 min' : 'N/A');
+      const closedDisplay = a.tradesClosedStrict === null
+        ? 'N/A'
+        : `${a.tradesClosedStrict} (${a.tradesVerifiedFunding ?? 'N/A'} verified funding)`;
+
+      return `
+        <article class="acct ${isSecondary ? 'secondary' : ''} ${roleClass} ${a.riskKillTriggered ? 'killed' : ''}">
+          <div class="acct-title">
+            <div>
+              <h3>${esc(a.label)}</h3>
+              <p class="desc">${esc(a.subtitle)}</p>
+            </div>
+            <span class="${badgeClass}">${esc(badgeText)}</span>
+          </div>
+
+          <div class="eq-block">
+            <div class="eq-main">
+              <span class="eq-value">${fmtUsd(a.equityUsd)}</span>
+              <span class="eq-basis">${esc(basisLabel)}</span>
+            </div>
+            <div class="pnl-split">
+              <div>
+                <span class="k">Verified P&amp;L</span>
+                <span class="v ${tone(a.pnlVerifiedUsd)}">${fmtSignedUsd(a.pnlVerifiedUsd)} <span class="muted">(${fmtSignedPct(a.pnlVerifiedPct)})</span></span>
+              </div>
+              <div>
+                <span class="k">Price-only (unverified)</span>
+                <span class="v ${tone(a.pnlPriceOnlyUsd)}">${fmtSignedUsd(a.pnlPriceOnlyUsd)} <span class="muted">(${fmtSignedPct(a.pnlPriceOnlyPct)})</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Verified closed progress</span>
+              <span>${a.tradesClosedStrict === null ? 'N/A' : `${a.tradesClosedStrict} / ${a.minTradesForVerdict}`}</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${a.minTradesForVerdict}" aria-valuenow="${a.tradesClosedStrict ?? 0}">
+              <div class="progress-fill" style="width: ${pct.toFixed(1)}%"></div>
+            </div>
+          </div>
+
+          <dl class="metrics divider">
+            <dt>Signals observed</dt><dd>${a.signalsCount === null ? 'N/A' : a.signalsCount}</dd>
+            <dt>Strict closed trades</dt><dd>${esc(closedDisplay)}</dd>
+            <dt>Open / censored</dt><dd>${a.tradesOpen === null ? 'N/A' : a.tradesOpen} / ${a.tradesCensored === null ? 'N/A' : a.tradesCensored}</dd>
+            <dt>Mid-bar diag (separate)</dt><dd>${a.depthMidBarDiagCount === null ? 'N/A' : a.depthMidBarDiagCount}</dd>
+            <dt>Win rate</dt><dd>${esc(winText)}</dd>
+            <dt>Profit factor</dt><dd>${esc(pfText)}</dd>
+            <dt>Max MTM DD</dt><dd>${esc(ddText)}</dd>
+            <dt>Matches vs Vanilla</dt><dd>${esc(matchText)}</dd>
+            <dt>Median lead vs Vanilla</dt><dd>${esc(leadText)}</dd>
+          </dl>
+        </article>
+      `;
+    }
+
+    function applyPayload(data) {
+      const h = data.health || {};
+      const t = data.trial || {};
+      const pill = document.getElementById('health-pill');
+      const hLabel = document.getElementById('health-label');
+      pill.className = 'pill ' + (h.state === 'LIVE' ? 'live' : (h.state === 'STALE' ? 'stale' : (h.state === 'OFFLINE' ? 'offline' : 'missing')));
+      hLabel.textContent = h.state === 'LIVE' ? 'Live' : (h.state === 'STALE' ? 'Stale' : (h.state === 'OFFLINE' ? 'Offline' : 'Missing data'));
+
+      document.getElementById('last-update').textContent = `Last update: ${data.generatedAtAst || 'N/A'}`;
+      const banner = document.getElementById('warning-banner');
+      const warns = [...(h.warnings || [])];
+      if (typeof t.totalUnmappedVenueRows === 'number' && t.totalUnmappedVenueRows > 0) {
+        warns.push(`Unmapped venue telemetry recorded (${t.totalUnmappedVenueRows} Gate/OKX rows excluded, never proxied to Binance).`);
+      }
+      if (warns.length) {
+        banner.className = 'banner' + ((h.state === 'OFFLINE' || h.state === 'MISSING_DATA') ? ' critical' : '');
+        banner.innerHTML = `<strong>Status notes</strong><ul>${warns.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>`;
+      } else {
+        banner.className = 'banner hidden';
+        banner.innerHTML = '';
+      }
+
+      document.getElementById('long-grid').innerHTML = (data.longAccounts || []).map((a) => renderAccountCard(a, false)).join('');
+      document.getElementById('short-grid').innerHTML = (data.shortAccounts || []).map((a) => renderAccountCard(a, true)).join('');
+
+      document.getElementById('st-start').textContent = t.startAst || 'N/A';
+      document.getElementById('st-cycles').textContent = t.cyclesProcessed === null ? 'N/A' : String(t.cyclesProcessed);
+      document.getElementById('st-skipped').textContent = t.cyclesBeforeStartSkipped === null ? 'N/A' : String(t.cyclesBeforeStartSkipped);
+      document.getElementById('st-unmapped').textContent = t.totalUnmappedVenueRows === null ? 'N/A' : String(t.totalUnmappedVenueRows);
+      document.getElementById('st-reqs').textContent = h.rollingUsed60s === null ? 'N/A' : `${h.rollingUsed60s} / 32`;
+      document.getElementById('st-rss').textContent = h.rssMiB === null ? 'N/A' : `${h.rssMiB.toFixed(1)} MiB`;
+      document.getElementById('st-hb').textContent = h.lastCycleOkAst ? `${h.lastCycleOkAst} (${h.heartbeatAgeSec ?? 'N/A'}s ago)` : 'N/A';
+    }
+
+    async function load() {
+      try {
+        const res = await fetch('/api/leaderboard', { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        applyPayload(await res.json());
+      } catch (err) {
+        const pill = document.getElementById('health-pill');
+        pill.className = 'pill offline';
+        document.getElementById('health-label').textContent = 'Offline';
+        const banner = document.getElementById('warning-banner');
+        banner.className = 'banner critical';
+        banner.innerHTML = `<strong>Unable to reach local leaderboard API</strong><ul><li>${esc(err?.message || 'Request failed')}. Retrying automatically every 15s.</li></ul>`;
+      }
+    }
+
+    document.getElementById('refresh-btn').addEventListener('click', load);
+    load();
+    setInterval(load, REFRESH_MS);
+  </script>
+</body>
+</html>

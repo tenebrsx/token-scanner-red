@@ -1,0 +1,198 @@
+{
+  "labId": "short_lab_r6",
+  "title": "Strong Short R6 — Real Single-Venue book1m Supply Absorption & Economic Edge Lab",
+  "frozenAtUtc": "2026-12-29T22:07:30Z",
+  "status": "FROZEN_BEFORE_OUTCOME_EVAL",
+  "strictCutoffUtcIso": "2026-12-29T12:28:00Z",
+  "strictCutoffUtcMs": 1798547280000,
+  "dataLabel": "DIAGNOSTIC_ONLY_PREVIOUSLY_MINED_NOT_FRESH",
+  "promotionPolicy": "NO_LIVE_PROMOTION_FROM_MINED_BACKTEST_ALONE",
+  "multiplicityRegistry": {
+    "sharedRound3Prior": 247,
+    "shortLabsR1ToR5New": 104,
+    "shortTrackPriorSubtotal": 351,
+    "shortLabR5bParityNewModels": 0,
+    "longLabsR1ToR4New": 259,
+    "longTrackPriorSubtotal": 506,
+    "globalPriorNoDoubleCount": 610,
+    "shortLabR6NewEvaluations": {
+      "H1_arms_x_exits": 8,
+      "H2_arms_x_exits": 6,
+      "H3_arms_x_exits": 14,
+      "totalNew": 28
+    },
+    "cumulativeShortTrials": 379,
+    "cumulativeGlobalTrials": 638,
+    "disclosure": "R5B was a parity/1m execution audit (0 new models). Prior Short=351 and Long=506 share the 247 Round 1-3/v2.1 baseline; global=610 avoids double-counting 247."
+  },
+  "dataProvenance": {
+    "hires_s3": {
+      "path": "~/token_scanner_cache/hires_s3",
+      "symbolDirs": 26,
+      "coinDayFiles": 4649,
+      "preCutoffFiles": 4649,
+      "postCutoffFiles": 0,
+      "totalMb": 2293.7,
+      "dateSpan": ["2026-05-15", "2026-12-25"],
+      "universeNote": "25 non-BTC Binance USD-M alts (18 core x 225d, DYDXUSDT x 194d, 5 extra x 30d [BTW, LINK, PIPPIN, SIREN, TRB]); ETHUSDT included; BTCUSDT loaded separately (30d hires_s3 + 18M 15m vaults).",
+      "verifiedCounts": {
+        "klines1m": 6669630,
+        "mark1m": 6668232,
+        "index1m": 6647183,
+        "premium1m": 6443376,
+        "metrics5m": 1288265,
+        "book1m": 6360342,
+        "book1mBadMod60s": 0,
+        "book1mDupTs": 0,
+        "book1mBadObiOrEmpty": 86
+      },
+      "book1mSchema": "[minuteOpen, b02, a02, b1, a1, b5, a5, obi02, obi1, obi2, obi5]",
+      "book1mSemantics": "Binance single-venue last-in-minute 30s cumulative %-band USD depth snapshots; NOT resting quotes, order queue, individual order cancellations, or trades. No explicit receipt timestamp stored in hires_s3; enforce strict closed-minute indexing mTs <= execTs - 60000ms (zero same-minute lookahead).",
+      "fundingCoverage": {
+        "sources": ["mega_7y/funding", "hires_s3/_funding_monthly", "token_scanner_2025_h2/funding", "token_scanner_2026_h1/funding", "token_scanner_90d_oos/funding", "token_scanner_90d/funding"],
+        "conflictsAbove1e8": 0,
+        "internalGapsAbove10hInWindow": 0,
+        "dynamicCadencesObserved": "1h / 2h / 4h / 8h",
+        "truncatedTailSymbols": {
+          "STGUSDT": "2026-09-24T08:00Z",
+          "EPICUSDT": "2026-10-20T08:00Z",
+          "AXSUSDT_DYDXUSDT_OPGUSDT_PIPPINUSDT_SLXUSDT_TACUSDT_TRBUSDT_UBUSDT": "2026-11-30T16:00/20:00Z"
+        },
+        "gapPolicy": "Strict continuous verification across (execTs, exitTs] with maxGapMs=10h (also check local cadence consistency); missing or truncated tail -> BLOCKED_UNVERIFIED_FUNDING (never 0)."
+      },
+      "corruptBookPolicy": "Reject tuple if length < 11, ts >= CUTOFF_MS, b02+a02 <= 0, b1+a1 <= 0, non-finite obi02/obi1, or |obi02 - (b02-a02)/(b02+a02)| > 0.002 or |obi1 - (b1-a1)/(b1+a1)| > 0.002."
+    }
+  },
+  "executionAndCosts": {
+    "entryRule": "Exact next 1m open execTs = lastCompleted15mBar.ts + 900000ms; no lookahead; 12h cooldown per coin; qv24 >= $5M.",
+    "exits": {
+      "E1_48H_SL15_NOTP": { "maxHoldMin": 2880, "slFrac": 0.15, "tpFrac": null },
+      "E2_24H_SL8_TP16": { "maxHoldMin": 1440, "slFrac": 0.08, "tpFrac": 0.16 }
+    },
+    "shortIntrabarRules": "Contiguous 1m OHLC (gap => CENSORED_GAP_1M). Gap-up open o >= stopPx => SL_GAP at o*(1+overshoot); intrabar h >= stopPx checked STRICTLY BEFORE TP => SL at stopPx*(1+overshoot); TP gap-down o <= tpPx => TP_GAP at tpPx (conservative); intrabar l <= tpPx => TP at tpPx. Never assume passive limit entry fill.",
+    "shortFundingSign": "SHORT receives +rate when rate > 0, pays -|rate| when rate < 0 -> fundingPct = +sum(rate)*100. Separated cleanly from pure directional return dirNetPct.",
+    "costAssumptions": {
+      "primary": { "rtFeePct": 0.40, "slOvershootFrac": 0.02, "label": "0.40% RT (20bps/side) + 2.0% SL overshoot" },
+      "stress2x": { "rtFeePct": 0.80, "slOvershootFrac": 0.04, "label": "Doubled 0.80% RT (40bps/side) + 4.0% SL overshoot" },
+      "binanceVip0Sensitivity": { "rtFeePct": 0.10, "slOvershootFrac": 0.02, "label": "Sensitivity diagnostic only (5bps/side)" }
+    },
+    "portfolioPrimary": {
+      "startEquityUsd": 1000,
+      "slotFrac": 0.05,
+      "slotNotionalUsd": 50,
+      "maxConcurrent": 20,
+      "maxGrossLeverage": 1.0,
+      "permanentKillPct": 15.0,
+      "killMetric": "Synchronized 15m adverse-HIGH MTM for SHORT vs $850 initial and trailing close-MTM peak DD >= 15%."
+    },
+    "portfolioFixedRiskComparator": {
+      "startEquityUsd": 1000,
+      "targetStopRiskUsd": 5.0,
+      "notionalFormula": "min(100, 5.0 / slFrac) => $33.33 on E1 (15% SL), $62.50 on E2 (8% SL)",
+      "maxGrossLeverage": 1.0,
+      "permanentKillPct": 15.0
+    }
+  },
+  "hypotheses": [
+    {
+      "id": "H1_MIRROR_ASK_ABSORP",
+      "description": "Exact directional mirror of frozen Long R4 H3_BOOK_ABSORP_PERSISTENCE (no threshold optimization).",
+      "rule": {
+        "flatCoil": "|ret15m| <= 1.0% AND |ret1h| <= 2.5%",
+        "aggressiveBuying": "takerImb15m = ((2*tbv15 - v15)/v15)*100 >= +5.0%",
+        "oiNonShrinking": "oiAsOf(execTs) >= oiAsOf(execTs - 15m) (closed 5m snapshots <= ts - 5m)",
+        "bookCoverage": ">= 14/15 valid closed book1m minutes in [execTs-15m .. execTs-1m], and >= 6 finite a1/b1 ratios",
+        "persistentAskObi": "obi02 <= -0.10 AND obi1 <= -0.10 on >= 12/15 valid minutes",
+        "risingAskBidRatio": "mean(last3 of a1/b1) > mean(first3 of a1/b1)",
+        "cooldownHours": 12
+      },
+      "controls": [
+        "C1_NO_BOOK_PRICE_OI_ONLY (identical flat-coil + takerImb15m >= +5% + oiNow >= oiPrev15, without book1m)",
+        "C1_RAW_ABSORP_NO_BOOK (flat-coil + takerImb15m >= +5%, without OI or book1m)",
+        "C1_EXACT_TS_LIQ_VOL_REG_RAND (exact [gi, liqTier, volTier, btcReg] book-valid random pool, 200-draw MC null)"
+      ],
+      "exits": ["E1_48H_SL15_NOTP", "E2_24H_SL8_TP16"]
+    },
+    {
+      "id": "H2_AGG_ASK_RECOVERY_REV",
+      "label": "AGGREGATE_SUPPLY_RECOVERY_PROXY_NOT_INDIVIDUAL_ORDERS_NOT_MANIPULATION",
+      "description": "Distinct dynamic consume -> aggregate ask-band recovery -> BTC-relative stall -> confirmed adverse momentum reversal sequence (disjoint from H1 at bar t because H2 requires takerImb15m <= 0% + red/weak BTC-relative reversal bar rather than persistent obi <= -0.10 + takerImb15m >= +5%).",
+      "windows": {
+        "W1_setup": "[execTs-60m .. execTs-16m] (45 closed minutes; >= 40 valid book1m minutes)",
+        "W1_early": "[execTs-60m .. execTs-46m] (first 15m of W1; baseline a1Early = median(a1Usd))",
+        "W2_trigger": "[execTs-15m .. execTs-1m] (15 closed minutes; >= 14 valid book1m minutes)"
+      },
+      "rule": {
+        "setupAggressiveBuying": "takerImb_W1 = ((2*sumTbv_W1 - sumV_W1)/sumV_W1)*100 >= +5.0%",
+        "askDepletion": "min(a1Usd in W1) <= 0.85 * a1Early (at least 15% aggregate ±1% ask-band contraction)",
+        "askRecoveryPersistence": "a1Rec = median(a1Usd in W2) >= 1.00 * a1Early AND a1Rec >= 1.20 * min(a1Usd in W1) (does NOT require negative OBI)",
+        "btcRelativeStall": "ret_W1_alt - ret_W1_btc <= +0.50% (failed to outperform BTC despite >=+5% aggressive buying)",
+        "adverseMomentumReversal": "ret15m < 0% AND (ret15m - btcRet15m) < 0% AND clv15m <= 0.35 (with h15 > l15) AND takerImb15m <= 0.0%",
+        "oiBaseNotCollapsing": "oiAsOf(execTs) >= 0.99 * oiAsOf(execTs - 60m)",
+        "cooldownHours": 12
+      },
+      "separationAudit": "Report exact bar overlap and ±60m episode Jaccard overlap with H1. By construction bar-level overlap is 0% (takerImb15m >= +5% vs <= 0%).",
+      "controls": [
+        "C2_NO_BOOK_FLOW_STALL_REV (identical flow + BTC-relative stall + OI + adverse reversal WITHOUT book1m depletion/recovery)",
+        "C2_EXACT_TS_LIQ_VOL_REG_RAND (exact [gi, liqTier, volTier, btcReg] book-valid random pool, 200-draw MC null)"
+      ],
+      "exits": ["E1_48H_SL15_NOTP", "E2_24H_SL8_TP16"]
+    },
+    {
+      "id": "H3_COST_AWARE_NET_EXPECTANCY",
+      "description": "Strictly chronological expanding walk-forward Huber-Ridge regression (48h purge covering E1 max hold, zero tuning) on short-side realized after-cost labels using causal OHLC/OI/funding/premium/book1m features.",
+      "modelHyperparams": { "topK": 6, "lambda": 25.0, "delta": 4.0, "lr": 0.05, "iters": 300, "zClip": [-4, 4] },
+      "features13": [
+        "res72s4", "ret4h", "chg24", "distEma16Pct", "atr15mPct", "bbPct7d",
+        "takerImb15m", "oiBaseChg4h", "frBps", "premClosePct",
+        "logDepth02Ratio", "obi02Prev15", "obi1Slope15"
+      ],
+      "candidatePool": "1 candidate/coin/12h, qv24 >= $5M, |chg24| >= 2% || atr15mPct >= 0.8%, ALL 13 features strictly valid & closed (prev closed-min book1m/premium1m, >=12/15 book mins for obi02Prev15 and >=6 for obi1Slope15, verified funding — missing = BLOCKED, zero imputation).",
+      "foldsPurged48h": [
+        { "name": "F1", "train": ["2026-05-15", "2026-08-16"], "purgeHours": 48, "test": ["2026-08-18", "2026-10-16"] },
+        { "name": "F2", "train": ["2026-05-15", "2026-10-16"], "purgeHours": 48, "test": ["2026-10-18", "2026-12-26"] }
+      ],
+      "targets": {
+        "M3A_HUBER_RIDGE_DIRNET": "Realized pure directional short net return dirNetPct (NO funding)",
+        "M3B_HUBER_RIDGE_TOTNET": "Realized total short net return netPct (dirNetPct + verifiedFunding)"
+      },
+      "fixedFrequency": {
+        "primary": "Train-frozen top 10% (90th percentile) across M3A, M3B, C3_BARRIER_SHORT_LOGREG, C3_SIMPLE_SHORT_SCORE.",
+        "h1Matched": "M3A_H1FREQ_DIRNET uses train-only empirical H1 fire rate q_H1 = n_H1_train / n_H3_train clamped to [0.05, 0.25] (prevents tiny-sample filtering)."
+      },
+      "comparators": [
+        "C3_BARRIER_SHORT_LOGREG (L2 LogReg predicting short -12% TP before +6% SL in 24h, top 10% train-frozen)",
+        "C3_SIMPLE_SHORT_SCORE (zero-fit economic score: -0.5*z(obi02Prev15) + 0.5*z(logDepth02) - 0.5*z(atr15mPct) + 0.5*z(takerImb15m) + 0.4*z(frBps) - 0.3*z(|premClosePct|))",
+        "C3_NAIVE_SHORT_MOM (ret4h < 0 && chg24 < 0 && takerImb15m < 0, 12h cooldown)",
+        "C3_EXACT_TS_LIQ_VOL_REG_RAND (exact [gi, liqTier, volTier, btcReg] book-valid random pool, 200-draw MC null)"
+      ],
+      "exits": ["E1_48H_SL15_NOTP", "E2_24H_SL8_TP16"]
+    }
+  ],
+  "passGates": {
+    "minExecutedTrades": 30,
+    "minUniqueCoins": 10,
+    "emptyOrTinyIsNotPass": true,
+    "requirePositiveBaseDirAndNet": true,
+    "requirePositiveStress2xDirAndNet": true,
+    "requireExBest5PctPositive": true,
+    "requireExTop10CoinsEqAbove1000NonEmpty": true,
+    "requireNoKill15": true,
+    "requireBeatsMatchedRandom95Pct": true,
+    "requireBeatsNoBookControl": true,
+    "requireDayBlockBonferroniClear": true,
+    "evenIfPassedNote": "DIAGNOSTIC_ONLY_PREVIOUSLY_MINED_NOT_FRESH — requires fresh forward multi-venue data before any promotion."
+  },
+  "hostGuards": {
+    "heapLimitMb": 512,
+    "rssAbortMb": 740,
+    "niceLevel": 15,
+    "minFreeDiskGiB": 10.0,
+    "minFreeDiskAbortGiB": 9.5,
+    "minAvailableMemPct": 30,
+    "minFreeSwapGiB": 1.0,
+    "requireHealthyPorts": [3040, 3043],
+    "noHeavyCheckpoints": true,
+    "noConcurrentHeavyJobs": true
+  }
+}

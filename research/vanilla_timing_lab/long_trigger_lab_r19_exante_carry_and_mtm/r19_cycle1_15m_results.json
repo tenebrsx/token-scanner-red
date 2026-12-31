@@ -1,0 +1,1859 @@
+{
+  "lab": "long_trigger_lab_r19_exante_carry_and_mtm",
+  "cycle": "R19_CYCLE1_EXANTE_CARRY_AND_FLUSH_15M_EXACT_1M",
+  "span": [
+    "2025-07-01T00:00Z",
+    "2026-09-27T18:14Z"
+  ],
+  "qaFixesApplied": [
+    "raw/ep counted BEFORE cooldown & occupancy",
+    "missing future sim locks CD/occ and increments censoredMissingOutcome",
+    "sim2x returns null (no silent fallback to 1x return)",
+    "causal inferred next settlement estNextFt = prevFt + prevIntervalHrs (no future nextFt peek)",
+    "exact 1-MINUTE synchronized portfolio MTM kill (both mtmClose1m and mtmWorstLow1m)",
+    "deterministic FNV-1a tie-breaking (never alphabetical)"
+  ],
+  "trialLedgerUpdate": {
+    "previousGlobal": 684,
+    "newMechanisms": 6,
+    "conservativeGlobal": 690,
+    "previousLong": 553,
+    "newLong": 559
+  },
+  "dataAudit": {
+    "coinsProcessed": 178,
+    "totalBars": 93520581,
+    "totalDeadBars": 439077,
+    "totalWick2x": 20,
+    "totalFundConflicts": 0
+  },
+  "mtmScratchMB": 74.72,
+  "elapsedSec": 142.64,
+  "arms": {
+    "C1_EXANTE_RAW_30BP": {
+      "funnel": {
+        "evalMins": 92167438,
+        "rawSignalsPreGate": 1303073,
+        "epPreGate": 1815,
+        "occBlocked": 1092613,
+        "cdBlocked": 209329,
+        "censoredMissingOutcome": 3,
+        "censored2x": 0,
+        "fills": 1128,
+        "fillsPer2Days": 4.97
+      },
+      "coins": 118,
+      "days": 389,
+      "wrPct": 35.28,
+      "slPct": 29.08,
+      "avgTotPct": -0.788,
+      "avgDirPct": -3.191,
+      "avgFundPct": 2.403,
+      "medTotPct": -4.125,
+      "avg2xPct": -1.675,
+      "avgMaePct": -9.71,
+      "avgMfePct": 13.27,
+      "medQv24M": 38.66,
+      "dayT_Tot": -1.32,
+      "dayT_Dir": -4.31,
+      "pf3_mtmClose1m": {
+        "n": 368,
+        "skippedNoMtm": 0,
+        "finalEq": 1047.65,
+        "retPct": 4.76,
+        "maxDdPct": 15.01,
+        "kill": true,
+        "killTs": "2025-12-31T04:34:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 4.24,
+          "2025-08": 6.32,
+          "2025-09": -47.48,
+          "2025-10": -19.17,
+          "2025-11": 172.13,
+          "2025-12": -68.39
+        }
+      },
+      "pf3_mtmWorstLow1m": {
+        "n": 368,
+        "skippedNoMtm": 0,
+        "finalEq": 1047.82,
+        "retPct": 4.78,
+        "maxDdPct": 15.01,
+        "kill": true,
+        "killTs": "2025-12-31T04:32:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 4.24,
+          "2025-08": 6.32,
+          "2025-09": -47.48,
+          "2025-10": -19.17,
+          "2025-11": 172.13,
+          "2025-12": -68.23
+        }
+      },
+      "pf5_mtmClose1m": {
+        "n": 107,
+        "skippedNoMtm": 0,
+        "finalEq": 904.32,
+        "retPct": -9.57,
+        "maxDdPct": 15.05,
+        "kill": true,
+        "killTs": "2025-10-10T22:27:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 7.07,
+          "2025-08": 10.53,
+          "2025-09": -79.13,
+          "2025-10": -34.15
+        }
+      },
+      "pf3_2xClosed": {
+        "n": 193,
+        "finalEq": 863.79,
+        "maxDdPct": 15.78,
+        "kill": true
+      },
+      "pf3_drop1": {
+        "n": 211,
+        "skippedNoMtm": 0,
+        "finalEq": 882.37,
+        "retPct": -11.76,
+        "maxDdPct": 15.04,
+        "kill": true,
+        "killTs": "2025-11-21T16:12:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 4.24,
+          "2025-08": 6.32,
+          "2025-09": -47.48,
+          "2025-10": -19.17,
+          "2025-11": -61.54
+        }
+      },
+      "pf3_drop3": {
+        "n": 209,
+        "skippedNoMtm": 0,
+        "finalEq": 882.52,
+        "retPct": -11.75,
+        "maxDdPct": 15.03,
+        "kill": true,
+        "killTs": "2025-11-21T16:13:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 4.24,
+          "2025-08": 8.64,
+          "2025-09": -47.48,
+          "2025-10": -19.17,
+          "2025-11": -63.72
+        }
+      },
+      "pf3_drop5": {
+        "n": 92,
+        "skippedNoMtm": 0,
+        "finalEq": 865.32,
+        "retPct": -13.47,
+        "maxDdPct": 15.22,
+        "kill": true,
+        "killTs": "2025-10-11T21:06:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -27.25,
+          "2025-08": -24.57,
+          "2025-09": -39.55,
+          "2025-10": -43.31
+        }
+      },
+      "pf3_drop10": {
+        "n": 92,
+        "skippedNoMtm": 0,
+        "finalEq": 865.32,
+        "retPct": -13.47,
+        "maxDdPct": 15.22,
+        "kill": true,
+        "killTs": "2025-10-11T21:06:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -27.25,
+          "2025-08": -24.57,
+          "2025-09": -39.55,
+          "2025-10": -43.31
+        }
+      },
+      "top10CoinsUsd30": [
+        [
+          "TNSRUSDT",
+          219.26
+        ],
+        [
+          "SYNUSDT",
+          81.76
+        ],
+        [
+          "POWERUSDT",
+          43.03
+        ],
+        [
+          "AIOTUSDT",
+          34.73
+        ],
+        [
+          "DIAUSDT",
+          26.74
+        ],
+        [
+          "PIXELUSDT",
+          26.2
+        ],
+        [
+          "AXSUSDT",
+          25.66
+        ],
+        [
+          "MONUSDT",
+          22.3
+        ],
+        [
+          "PLAYUSDT",
+          19.8
+        ],
+        [
+          "FILUSDT",
+          17.07
+        ]
+      ],
+      "monthly30dStats": {
+        "nMonths": 6,
+        "posMonths": 3,
+        "minPct": -6.84,
+        "medPct": -0.75,
+        "maxPct": 17.21
+      },
+      "eras": {
+        "H2_25": {
+          "n": 370,
+          "tot": 0.656,
+          "dir": -1.261,
+          "fund": 1.917
+        },
+        "H1_26": {
+          "n": 576,
+          "tot": -0.891,
+          "dir": -3.679,
+          "fund": 2.787
+        },
+        "Q3_26": {
+          "n": 182,
+          "tot": -3.396,
+          "dir": -5.574,
+          "fund": 2.178
+        }
+      },
+      "byPrevInterval": {
+        "iv1h": {
+          "n": 196,
+          "tot": -0.683,
+          "dir": -4.784,
+          "fund": 4.101
+        },
+        "iv2h": null,
+        "iv4h": {
+          "n": 886,
+          "tot": -0.877,
+          "dir": -2.896,
+          "fund": 2.019
+        },
+        "iv8h": {
+          "n": 46,
+          "tot": 0.471,
+          "dir": -2.096,
+          "fund": 2.567
+        }
+      },
+      "fngSplit40": {
+        "lt40": {
+          "n": 894,
+          "tot": -0.933,
+          "dir": -3.501
+        },
+        "ge40": {
+          "n": 234,
+          "tot": -0.233,
+          "dir": -2.009
+        }
+      },
+      "invertedSide": {
+        "n": 1128,
+        "tot": -0.343,
+        "dir": 1.525,
+        "fund": -1.867
+      },
+      "causalCliffAudit": {
+        "triggered": 0,
+        "missed": 0,
+        "scheduleSwitchMisses": 0,
+        "avgDelta": null
+      }
+    },
+    "C2_EXANTE_RAW_80BP": {
+      "funnel": {
+        "evalMins": 92167438,
+        "rawSignalsPreGate": 518906,
+        "epPreGate": 926,
+        "occBlocked": 421162,
+        "cdBlocked": 97178,
+        "censoredMissingOutcome": 0,
+        "censored2x": 0,
+        "fills": 566,
+        "fillsPer2Days": 2.49
+      },
+      "coins": 93,
+      "days": 289,
+      "wrPct": 33.92,
+      "slPct": 39.05,
+      "avgTotPct": 0.364,
+      "avgDirPct": -3.558,
+      "avgFundPct": 3.922,
+      "medTotPct": -5.625,
+      "avg2xPct": -0.69,
+      "avgMaePct": -10.96,
+      "avgMfePct": 15.87,
+      "medQv24M": 56.91,
+      "dayT_Tot": 0.83,
+      "dayT_Dir": -0.59,
+      "pf3_mtmClose1m": {
+        "n": 504,
+        "skippedNoMtm": 0,
+        "finalEq": 1095.98,
+        "retPct": 9.6,
+        "maxDdPct": 15,
+        "kill": true,
+        "killTs": "2026-07-19T16:01:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 24.92,
+          "2025-08": 23.13,
+          "2025-09": -20.33,
+          "2025-10": -35.47,
+          "2025-11": 194.02,
+          "2025-12": -48.69,
+          "2026-01": 37.91,
+          "2026-02": 7.57,
+          "2026-03": -12.72,
+          "2026-04": -24.25,
+          "2026-05": -20.34,
+          "2026-06": 13.72,
+          "2026-07": -43.51
+        }
+      },
+      "pf3_mtmWorstLow1m": {
+        "n": 504,
+        "skippedNoMtm": 0,
+        "finalEq": 1096.12,
+        "retPct": 9.61,
+        "maxDdPct": 15,
+        "kill": true,
+        "killTs": "2026-07-19T16:00:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 24.92,
+          "2025-08": 23.13,
+          "2025-09": -20.33,
+          "2025-10": -35.47,
+          "2025-11": 194.02,
+          "2025-12": -48.69,
+          "2026-01": 37.91,
+          "2026-02": 7.57,
+          "2026-03": -12.72,
+          "2026-04": -24.25,
+          "2026-05": -20.34,
+          "2026-06": 13.72,
+          "2026-07": -43.36
+        }
+      },
+      "pf5_mtmClose1m": {
+        "n": 92,
+        "skippedNoMtm": 0,
+        "finalEq": 1259.61,
+        "retPct": 25.96,
+        "maxDdPct": 15.01,
+        "kill": true,
+        "killTs": "2025-11-22T04:49:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 41.53,
+          "2025-08": 38.56,
+          "2025-09": -33.88,
+          "2025-10": -59.11,
+          "2025-11": 272.51
+        }
+      },
+      "pf3_2xClosed": {
+        "n": 426,
+        "finalEq": 995.65,
+        "maxDdPct": 15,
+        "kill": true
+      },
+      "pf3_drop1": {
+        "n": 178,
+        "skippedNoMtm": 0,
+        "finalEq": 896.36,
+        "retPct": -10.36,
+        "maxDdPct": 15.03,
+        "kill": true,
+        "killTs": "2026-01-16T09:07:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 24.92,
+          "2025-08": 23.13,
+          "2025-09": -20.33,
+          "2025-10": -35.47,
+          "2025-11": -50.29,
+          "2025-12": -40.71,
+          "2026-01": -4.9
+        }
+      },
+      "pf3_drop3": {
+        "n": 178,
+        "skippedNoMtm": 0,
+        "finalEq": 896.36,
+        "retPct": -10.36,
+        "maxDdPct": 15.03,
+        "kill": true,
+        "killTs": "2026-01-16T09:07:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 24.92,
+          "2025-08": 23.13,
+          "2025-09": -20.33,
+          "2025-10": -35.47,
+          "2025-11": -50.29,
+          "2025-12": -40.71,
+          "2026-01": -4.9
+        }
+      },
+      "pf3_drop5": {
+        "n": 175,
+        "skippedNoMtm": 0,
+        "finalEq": 868.25,
+        "retPct": -13.18,
+        "maxDdPct": 15.03,
+        "kill": true,
+        "killTs": "2026-01-16T09:05:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -8.25,
+          "2025-08": 23.04,
+          "2025-09": -20.33,
+          "2025-10": -30.73,
+          "2025-11": -50.29,
+          "2025-12": -40.71,
+          "2026-01": -4.49
+        }
+      },
+      "pf3_drop10": {
+        "n": 88,
+        "skippedNoMtm": 0,
+        "finalEq": 863.21,
+        "retPct": -13.68,
+        "maxDdPct": 15.01,
+        "kill": true,
+        "killTs": "2025-12-01T06:53:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -7.79,
+          "2025-08": 3.65,
+          "2025-09": -19.59,
+          "2025-10": -30.73,
+          "2025-11": -73.45,
+          "2025-12": -8.87
+        }
+      },
+      "top10CoinsUsd30": [
+        [
+          "TNSRUSDT",
+          226.44
+        ],
+        [
+          "SYNUSDT",
+          55.75
+        ],
+        [
+          "POWERUSDT",
+          36.28
+        ],
+        [
+          "DIAUSDT",
+          28.52
+        ],
+        [
+          "LABUSDT",
+          24.68
+        ],
+        [
+          "MONUSDT",
+          22.62
+        ],
+        [
+          "FRAXUSDT",
+          22.54
+        ],
+        [
+          "AIOTUSDT",
+          18.74
+        ],
+        [
+          "CHIPUSDT",
+          17.99
+        ],
+        [
+          "AXSUSDT",
+          15.94
+        ]
+      ],
+      "monthly30dStats": {
+        "nMonths": 13,
+        "posMonths": 6,
+        "minPct": -4.87,
+        "medPct": -1.27,
+        "maxPct": 19.4
+      },
+      "eras": {
+        "H2_25": {
+          "n": 159,
+          "tot": 3.518,
+          "dir": 0.213,
+          "fund": 3.305
+        },
+        "H1_26": {
+          "n": 319,
+          "tot": -0.323,
+          "dir": -4.711,
+          "fund": 4.388
+        },
+        "Q3_26": {
+          "n": 88,
+          "tot": -2.841,
+          "dir": -6.19,
+          "fund": 3.349
+        }
+      },
+      "byPrevInterval": {
+        "iv1h": {
+          "n": 127,
+          "tot": -0.546,
+          "dir": -5.924,
+          "fund": 5.378
+        },
+        "iv2h": null,
+        "iv4h": {
+          "n": 419,
+          "tot": 0.79,
+          "dir": -2.652,
+          "fund": 3.442
+        },
+        "iv8h": {
+          "n": 20,
+          "tot": -2.781,
+          "dir": -7.516,
+          "fund": 4.735
+        }
+      },
+      "fngSplit40": {
+        "lt40": {
+          "n": 465,
+          "tot": -0.09,
+          "dir": -4.152
+        },
+        "ge40": {
+          "n": 101,
+          "tot": 2.455,
+          "dir": -0.823
+        }
+      },
+      "invertedSide": {
+        "n": 566,
+        "tot": -0.054,
+        "dir": 2.994,
+        "fund": -3.048
+      },
+      "causalCliffAudit": {
+        "triggered": 0,
+        "missed": 0,
+        "scheduleSwitchMisses": 0,
+        "avgDelta": null
+      }
+    },
+    "C3_EXANTE_SQUEEZE_FLOW": {
+      "funnel": {
+        "evalMins": 92167438,
+        "rawSignalsPreGate": 29817,
+        "epPreGate": 25213,
+        "occBlocked": 28416,
+        "cdBlocked": 392,
+        "censoredMissingOutcome": 3,
+        "censored2x": 0,
+        "fills": 1006,
+        "fillsPer2Days": 4.43
+      },
+      "coins": 106,
+      "days": 373,
+      "wrPct": 36.58,
+      "slPct": 31.51,
+      "avgTotPct": -0.535,
+      "avgDirPct": -3.279,
+      "avgFundPct": 2.744,
+      "medTotPct": -3.795,
+      "avg2xPct": -1.463,
+      "avgMaePct": -9.94,
+      "avgMfePct": 14.06,
+      "medQv24M": 52.15,
+      "dayT_Tot": 0.28,
+      "dayT_Dir": -2.81,
+      "pf3_mtmClose1m": {
+        "n": 448,
+        "skippedNoMtm": 0,
+        "finalEq": 1039.35,
+        "retPct": 3.93,
+        "maxDdPct": 15.1,
+        "kill": true,
+        "killTs": "2026-02-05T20:25:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 18.91,
+          "2025-08": 38.49,
+          "2025-09": -38.13,
+          "2025-10": -35.27,
+          "2025-11": 151.41,
+          "2025-12": -58.24,
+          "2026-01": 37.19,
+          "2026-02": -75.01
+        }
+      },
+      "pf3_mtmWorstLow1m": {
+        "n": 448,
+        "skippedNoMtm": 0,
+        "finalEq": 1041.42,
+        "retPct": 4.14,
+        "maxDdPct": 15.01,
+        "kill": true,
+        "killTs": "2026-02-05T20:24:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 18.91,
+          "2025-08": 38.49,
+          "2025-09": -38.13,
+          "2025-10": -35.27,
+          "2025-11": 151.41,
+          "2025-12": -58.24,
+          "2026-01": 37.19,
+          "2026-02": -72.93
+        }
+      },
+      "pf5_mtmClose1m": {
+        "n": 102,
+        "skippedNoMtm": 0,
+        "finalEq": 941.65,
+        "retPct": -5.84,
+        "maxDdPct": 15.1,
+        "kill": true,
+        "killTs": "2025-10-11T21:05:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 31.52,
+          "2025-08": 64.15,
+          "2025-09": -63.55,
+          "2025-10": -90.48
+        }
+      },
+      "pf3_2xClosed": {
+        "n": 448,
+        "finalEq": 912.05,
+        "maxDdPct": 17.68,
+        "kill": true
+      },
+      "pf3_drop1": {
+        "n": 426,
+        "skippedNoMtm": 0,
+        "finalEq": 905.89,
+        "retPct": -9.41,
+        "maxDdPct": 15,
+        "kill": true,
+        "killTs": "2026-02-04T18:16:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 18.91,
+          "2025-08": 38.49,
+          "2025-09": -38.13,
+          "2025-10": -35.27,
+          "2025-11": -24.62,
+          "2025-12": -46.71,
+          "2026-01": 37.19,
+          "2026-02": -43.96
+        }
+      },
+      "pf3_drop3": {
+        "n": 308,
+        "skippedNoMtm": 0,
+        "finalEq": 908.83,
+        "retPct": -9.12,
+        "maxDdPct": 15,
+        "kill": true,
+        "killTs": "2026-01-16T09:27:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 18.91,
+          "2025-08": 41.93,
+          "2025-09": -38.13,
+          "2025-10": -30.09,
+          "2025-11": -17.16,
+          "2025-12": -43.83,
+          "2026-01": -22.81
+        }
+      },
+      "pf3_drop5": {
+        "n": 142,
+        "skippedNoMtm": 0,
+        "finalEq": 863.18,
+        "retPct": -13.68,
+        "maxDdPct": 15,
+        "kill": true,
+        "killTs": "2025-11-22T08:39:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -16.84,
+          "2025-08": -6.66,
+          "2025-09": -33.83,
+          "2025-10": -31.12,
+          "2025-11": -48.37
+        }
+      },
+      "pf3_drop10": {
+        "n": 131,
+        "skippedNoMtm": 0,
+        "finalEq": 862.82,
+        "retPct": -13.72,
+        "maxDdPct": 15.06,
+        "kill": true,
+        "killTs": "2025-11-21T11:15:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -16.4,
+          "2025-08": -12.1,
+          "2025-09": -34.21,
+          "2025-10": -31.12,
+          "2025-11": -43.34
+        }
+      },
+      "top10CoinsUsd30": [
+        [
+          "TNSRUSDT",
+          136.56
+        ],
+        [
+          "SYNUSDT",
+          75.43
+        ],
+        [
+          "RIVERUSDT",
+          49.73
+        ],
+        [
+          "AIOTUSDT",
+          44.7
+        ],
+        [
+          "DIAUSDT",
+          33.61
+        ],
+        [
+          "ORCAUSDT",
+          27.93
+        ],
+        [
+          "MONUSDT",
+          20.41
+        ],
+        [
+          "BERAUSDT",
+          20.05
+        ],
+        [
+          "AXSUSDT",
+          19.95
+        ],
+        [
+          "PIXELUSDT",
+          17.73
+        ]
+      ],
+      "monthly30dStats": {
+        "nMonths": 8,
+        "posMonths": 4,
+        "minPct": -7.5,
+        "medPct": -0.82,
+        "maxPct": 15.14
+      },
+      "eras": {
+        "H2_25": {
+          "n": 297,
+          "tot": 1.491,
+          "dir": -0.59,
+          "fund": 2.081
+        },
+        "H1_26": {
+          "n": 541,
+          "tot": -0.725,
+          "dir": -3.916,
+          "fund": 3.19
+        },
+        "Q3_26": {
+          "n": 168,
+          "tot": -3.505,
+          "dir": -5.982,
+          "fund": 2.477
+        }
+      },
+      "byPrevInterval": {
+        "iv1h": {
+          "n": 212,
+          "tot": -0.655,
+          "dir": -5.611,
+          "fund": 4.956
+        },
+        "iv2h": null,
+        "iv4h": {
+          "n": 764,
+          "tot": -0.584,
+          "dir": -2.732,
+          "fund": 2.148
+        },
+        "iv8h": {
+          "n": 30,
+          "tot": 1.565,
+          "dir": -0.724,
+          "fund": 2.289
+        }
+      },
+      "fngSplit40": {
+        "lt40": {
+          "n": 799,
+          "tot": -0.827,
+          "dir": -3.778
+        },
+        "ge40": {
+          "n": 207,
+          "tot": 0.59,
+          "dir": -1.352
+        }
+      },
+      "invertedSide": {
+        "n": 1006,
+        "tot": -0.531,
+        "dir": 1.499,
+        "fund": -2.03
+      },
+      "causalCliffAudit": {
+        "triggered": 3,
+        "missed": 0,
+        "scheduleSwitchMisses": 0,
+        "avgDelta": 0.478
+      }
+    },
+    "C4_EXANTE_PERSIST2_40BP": {
+      "funnel": {
+        "evalMins": 92167438,
+        "rawSignalsPreGate": 590852,
+        "epPreGate": 1305,
+        "occBlocked": 472962,
+        "cdBlocked": 117330,
+        "censoredMissingOutcome": 2,
+        "censored2x": 0,
+        "fills": 558,
+        "fillsPer2Days": 2.46
+      },
+      "coins": 81,
+      "days": 306,
+      "wrPct": 35.84,
+      "slPct": 36.74,
+      "avgTotPct": -1.793,
+      "avgDirPct": -5.153,
+      "avgFundPct": 3.36,
+      "medTotPct": -4.831,
+      "avg2xPct": -2.806,
+      "avgMaePct": -10.5,
+      "avgMfePct": 11.73,
+      "medQv24M": 72.55,
+      "dayT_Tot": -2.68,
+      "dayT_Dir": -7.58,
+      "pf3_mtmClose1m": {
+        "n": 148,
+        "skippedNoMtm": 0,
+        "finalEq": 878.17,
+        "retPct": -12.18,
+        "maxDdPct": 15.01,
+        "kill": true,
+        "killTs": "2025-12-16T05:03:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 22.64,
+          "2025-08": -4.18,
+          "2025-09": -25.77,
+          "2025-10": -45.29,
+          "2025-11": -42.77,
+          "2025-12": -26.46
+        }
+      },
+      "pf3_mtmWorstLow1m": {
+        "n": 147,
+        "skippedNoMtm": 0,
+        "finalEq": 878.38,
+        "retPct": -12.16,
+        "maxDdPct": 15.02,
+        "kill": true,
+        "killTs": "2025-12-16T04:49:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 22.64,
+          "2025-08": -4.18,
+          "2025-09": -25.77,
+          "2025-10": -45.29,
+          "2025-11": -42.77,
+          "2025-12": -26.26
+        }
+      },
+      "pf5_mtmClose1m": {
+        "n": 73,
+        "skippedNoMtm": 0,
+        "finalEq": 896.78,
+        "retPct": -10.32,
+        "maxDdPct": 15.05,
+        "kill": true,
+        "killTs": "2025-11-06T14:58:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 37.74,
+          "2025-08": -6.97,
+          "2025-09": -42.95,
+          "2025-10": -75.48,
+          "2025-11": -15.56
+        }
+      },
+      "pf3_2xClosed": {
+        "n": 93,
+        "finalEq": 888.88,
+        "maxDdPct": 15.24,
+        "kill": true
+      },
+      "pf3_drop1": {
+        "n": 146,
+        "skippedNoMtm": 0,
+        "finalEq": 877.77,
+        "retPct": -12.22,
+        "maxDdPct": 15.04,
+        "kill": true,
+        "killTs": "2025-12-15T15:34:00.000Z",
+        "monthlyUsd": {
+          "2025-07": 22.64,
+          "2025-08": -4.18,
+          "2025-09": -29.22,
+          "2025-10": -45.29,
+          "2025-11": -42.77,
+          "2025-12": -23.41
+        }
+      },
+      "pf3_drop3": {
+        "n": 143,
+        "skippedNoMtm": 0,
+        "finalEq": 857.55,
+        "retPct": -14.24,
+        "maxDdPct": 15.13,
+        "kill": true,
+        "killTs": "2025-12-15T14:56:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -3.84,
+          "2025-08": -5.27,
+          "2025-09": -29.22,
+          "2025-10": -40.55,
+          "2025-11": -42.77,
+          "2025-12": -20.8
+        }
+      },
+      "pf3_drop5": {
+        "n": 143,
+        "skippedNoMtm": 0,
+        "finalEq": 857.55,
+        "retPct": -14.24,
+        "maxDdPct": 15.13,
+        "kill": true,
+        "killTs": "2025-12-15T14:56:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -3.84,
+          "2025-08": -5.27,
+          "2025-09": -29.22,
+          "2025-10": -40.55,
+          "2025-11": -42.77,
+          "2025-12": -20.8
+        }
+      },
+      "pf3_drop10": {
+        "n": 142,
+        "skippedNoMtm": 0,
+        "finalEq": 856.06,
+        "retPct": -14.39,
+        "maxDdPct": 15.15,
+        "kill": true,
+        "killTs": "2025-12-15T14:56:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -5.33,
+          "2025-08": -5.27,
+          "2025-09": -29.22,
+          "2025-10": -40.55,
+          "2025-11": -42.77,
+          "2025-12": -20.8
+        }
+      },
+      "top10CoinsUsd30": [
+        [
+          "BARDUSDT",
+          23.43
+        ],
+        [
+          "DIAUSDT",
+          22.83
+        ],
+        [
+          "POWERUSDT",
+          21.81
+        ],
+        [
+          "FRAXUSDT",
+          20.84
+        ],
+        [
+          "VVVUSDT",
+          19.02
+        ],
+        [
+          "SYNUSDT",
+          15.8
+        ],
+        [
+          "INITUSDT",
+          15.76
+        ],
+        [
+          "SENTUSDT",
+          14.74
+        ],
+        [
+          "EDENUSDT",
+          11.31
+        ],
+        [
+          "SAHARAUSDT",
+          9.85
+        ]
+      ],
+      "monthly30dStats": {
+        "nMonths": 6,
+        "posMonths": 1,
+        "minPct": -4.53,
+        "medPct": -2.61,
+        "maxPct": 2.26
+      },
+      "eras": {
+        "H2_25": {
+          "n": 172,
+          "tot": -2.799,
+          "dir": -5.153,
+          "fund": 2.354
+        },
+        "H1_26": {
+          "n": 292,
+          "tot": -0.346,
+          "dir": -4.494,
+          "fund": 4.148
+        },
+        "Q3_26": {
+          "n": 94,
+          "tot": -4.45,
+          "dir": -7.2,
+          "fund": 2.75
+        }
+      },
+      "byPrevInterval": {
+        "iv1h": {
+          "n": 167,
+          "tot": -1.011,
+          "dir": -5.656,
+          "fund": 4.645
+        },
+        "iv2h": null,
+        "iv4h": {
+          "n": 376,
+          "tot": -2.09,
+          "dir": -4.892,
+          "fund": 2.801
+        },
+        "iv8h": {
+          "n": 15,
+          "tot": -3.056,
+          "dir": -6.114,
+          "fund": 3.058
+        }
+      },
+      "fngSplit40": {
+        "lt40": {
+          "n": 453,
+          "tot": -1.868,
+          "dir": -5.399
+        },
+        "ge40": {
+          "n": 105,
+          "tot": -1.47,
+          "dir": -4.093
+        }
+      },
+      "invertedSide": {
+        "n": 558,
+        "tot": -0.391,
+        "dir": 2.729,
+        "fund": -3.12
+      },
+      "causalCliffAudit": {
+        "triggered": 0,
+        "missed": 0,
+        "scheduleSwitchMisses": 0,
+        "avgDelta": null
+      }
+    },
+    "C5_EXANTE_FADE_SHORT_40BP": {
+      "funnel": {
+        "evalMins": 92167438,
+        "rawSignalsPreGate": 11417,
+        "epPreGate": 8923,
+        "occBlocked": 8568,
+        "cdBlocked": 2342,
+        "censoredMissingOutcome": 1,
+        "censored2x": 0,
+        "fills": 506,
+        "fillsPer2Days": 2.23
+      },
+      "coins": 95,
+      "days": 270,
+      "wrPct": 48.42,
+      "slPct": 42.89,
+      "avgTotPct": -1.465,
+      "avgDirPct": 0.855,
+      "avgFundPct": -2.32,
+      "medTotPct": -1.243,
+      "avg2xPct": -2.853,
+      "avgMaePct": -10.03,
+      "avgMfePct": 14.64,
+      "medQv24M": 88.11,
+      "dayT_Tot": -0.96,
+      "dayT_Dir": 1.5,
+      "pf3_mtmClose1m": {
+        "n": 272,
+        "skippedNoMtm": 0,
+        "finalEq": 852.66,
+        "retPct": -14.73,
+        "maxDdPct": 15.01,
+        "kill": true,
+        "killTs": "2026-02-27T03:00:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -40.87,
+          "2025-08": -8.92,
+          "2025-09": 4.89,
+          "2025-10": -12.86,
+          "2025-11": -0.84,
+          "2025-12": 6.74,
+          "2026-01": -81.62,
+          "2026-02": -13.85
+        }
+      },
+      "pf3_mtmWorstLow1m": {
+        "n": 272,
+        "skippedNoMtm": 0,
+        "finalEq": 852.88,
+        "retPct": -14.71,
+        "maxDdPct": 15.02,
+        "kill": true,
+        "killTs": "2026-02-27T02:59:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -40.87,
+          "2025-08": -8.92,
+          "2025-09": 4.89,
+          "2025-10": -12.86,
+          "2025-11": -0.84,
+          "2025-12": 6.74,
+          "2026-01": -81.62,
+          "2026-02": -13.64
+        }
+      },
+      "pf5_mtmClose1m": {
+        "n": 171,
+        "skippedNoMtm": 0,
+        "finalEq": 852.55,
+        "retPct": -14.74,
+        "maxDdPct": 15.18,
+        "kill": true,
+        "killTs": "2026-01-14T09:30:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -68.11,
+          "2025-08": -14.87,
+          "2025-09": 8.14,
+          "2025-10": -21.44,
+          "2025-11": -1.41,
+          "2025-12": 11.23,
+          "2026-01": -61
+        }
+      },
+      "pf3_2xClosed": {
+        "n": 171,
+        "finalEq": 828.85,
+        "maxDdPct": 17.3,
+        "kill": true
+      },
+      "pf3_drop1": {
+        "n": 272,
+        "skippedNoMtm": 0,
+        "finalEq": 852.66,
+        "retPct": -14.73,
+        "maxDdPct": 15.01,
+        "kill": true,
+        "killTs": "2026-02-27T03:00:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -40.87,
+          "2025-08": -8.92,
+          "2025-09": 4.89,
+          "2025-10": -12.86,
+          "2025-11": -0.84,
+          "2025-12": 6.74,
+          "2026-01": -81.62,
+          "2026-02": -13.85
+        }
+      },
+      "pf3_drop3": {
+        "n": 190,
+        "skippedNoMtm": 0,
+        "finalEq": 852.76,
+        "retPct": -14.72,
+        "maxDdPct": 15,
+        "kill": true,
+        "killTs": "2026-01-23T00:33:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -40.87,
+          "2025-08": -8.92,
+          "2025-09": 4.89,
+          "2025-10": -23.8,
+          "2025-11": -12.32,
+          "2025-12": 6.74,
+          "2026-01": -72.96
+        }
+      },
+      "pf3_drop5": {
+        "n": 184,
+        "skippedNoMtm": 0,
+        "finalEq": 852.52,
+        "retPct": -14.75,
+        "maxDdPct": 15.03,
+        "kill": true,
+        "killTs": "2026-01-23T00:33:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -40.87,
+          "2025-08": -8.92,
+          "2025-09": 4.89,
+          "2025-10": -23.56,
+          "2025-11": -12.81,
+          "2025-12": 6.74,
+          "2026-01": -72.96
+        }
+      },
+      "pf3_drop10": {
+        "n": 168,
+        "skippedNoMtm": 0,
+        "finalEq": 849.79,
+        "retPct": -15.02,
+        "maxDdPct": 15,
+        "kill": true,
+        "killTs": "2026-01-21T19:42:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -39.16,
+          "2025-08": -8.92,
+          "2025-09": 4.89,
+          "2025-10": -30.16,
+          "2025-11": -14.74,
+          "2025-12": -3.52,
+          "2026-01": -58.59
+        }
+      },
+      "top10CoinsUsd30": [
+        [
+          "GWEIUSDT",
+          29.25
+        ],
+        [
+          "CLOUSDT",
+          23.53
+        ],
+        [
+          "EVAAUSDT",
+          22.41
+        ],
+        [
+          "MMTUSDT",
+          21.51
+        ],
+        [
+          "INUSDT",
+          21.18
+        ],
+        [
+          "BANKUSDT",
+          18.94
+        ],
+        [
+          "COWUSDT",
+          18.85
+        ],
+        [
+          "DYMUSDT",
+          16.38
+        ],
+        [
+          "GUNUSDT",
+          16.01
+        ],
+        [
+          "PIEVERSEUSDT",
+          14.2
+        ]
+      ],
+      "monthly30dStats": {
+        "nMonths": 8,
+        "posMonths": 2,
+        "minPct": -8.16,
+        "medPct": -1.09,
+        "maxPct": 0.67
+      },
+      "eras": {
+        "H2_25": {
+          "n": 153,
+          "tot": -1.228,
+          "dir": 0.537,
+          "fund": -1.766
+        },
+        "H1_26": {
+          "n": 281,
+          "tot": -2.11,
+          "dir": 0.422,
+          "fund": -2.532
+        },
+        "Q3_26": {
+          "n": 72,
+          "tot": 0.547,
+          "dir": 3.219,
+          "fund": -2.672
+        }
+      },
+      "byPrevInterval": {
+        "iv1h": {
+          "n": 105,
+          "tot": -2.31,
+          "dir": 2.21,
+          "fund": -4.52
+        },
+        "iv2h": null,
+        "iv4h": {
+          "n": 384,
+          "tot": -1.223,
+          "dir": 0.538,
+          "fund": -1.761
+        },
+        "iv8h": {
+          "n": 17,
+          "tot": -1.717,
+          "dir": -0.356,
+          "fund": -1.361
+        }
+      },
+      "fngSplit40": {
+        "lt40": {
+          "n": 408,
+          "tot": -1.032,
+          "dir": 1.43
+        },
+        "ge40": {
+          "n": 98,
+          "tot": -3.268,
+          "dir": -1.541
+        }
+      },
+      "invertedSide": {
+        "n": 506,
+        "tot": -0.18,
+        "dir": -3.952,
+        "fund": 3.772
+      },
+      "causalCliffAudit": {
+        "triggered": 0,
+        "missed": 0,
+        "scheduleSwitchMisses": 0,
+        "avgDelta": null
+      }
+    },
+    "C6_LIQ_FLUSH_RECLAIM_LONG": {
+      "funnel": {
+        "evalMins": 92167438,
+        "rawSignalsPreGate": 1839,
+        "epPreGate": 1643,
+        "occBlocked": 379,
+        "cdBlocked": 62,
+        "censoredMissingOutcome": 2,
+        "censored2x": 0,
+        "fills": 1396,
+        "fillsPer2Days": 6.15
+      },
+      "coins": 174,
+      "days": 343,
+      "wrPct": 50.64,
+      "slPct": 27.01,
+      "avgTotPct": 0.541,
+      "avgDirPct": 0.469,
+      "avgFundPct": 0.072,
+      "medTotPct": 0.142,
+      "avg2xPct": -0.345,
+      "avgMaePct": -5.72,
+      "avgMfePct": 9.97,
+      "medQv24M": 41.75,
+      "dayT_Tot": -0.49,
+      "dayT_Dir": -0.7,
+      "pf3_mtmClose1m": {
+        "n": 1000,
+        "skippedNoMtm": 0,
+        "finalEq": 1055.25,
+        "retPct": 5.52,
+        "maxDdPct": 14.51,
+        "kill": false,
+        "killTs": null,
+        "monthlyUsd": {
+          "2025-07": -8.34,
+          "2025-08": -10.8,
+          "2025-09": 4.97,
+          "2025-10": 37.77,
+          "2025-11": 40.25,
+          "2025-12": -27.14,
+          "2026-01": 2.97,
+          "2026-02": 36.37,
+          "2026-03": -23.85,
+          "2026-04": -22.66,
+          "2026-05": -51.3,
+          "2026-06": 23.57,
+          "2026-07": 15.7,
+          "2026-08": 41.31,
+          "2026-09": -3.59
+        }
+      },
+      "pf3_mtmWorstLow1m": {
+        "n": 149,
+        "skippedNoMtm": 0,
+        "finalEq": 864.65,
+        "retPct": -13.54,
+        "maxDdPct": 15.21,
+        "kill": true,
+        "killTs": "2025-10-10T21:31:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -8.34,
+          "2025-08": -10.8,
+          "2025-09": 4.97,
+          "2025-10": -121.19
+        }
+      },
+      "pf5_mtmClose1m": {
+        "n": 139,
+        "skippedNoMtm": 0,
+        "finalEq": 856.64,
+        "retPct": -14.34,
+        "maxDdPct": 15.56,
+        "kill": true,
+        "killTs": "2025-10-10T21:13:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -13.9,
+          "2025-08": -18,
+          "2025-09": 8.29,
+          "2025-10": -119.75
+        }
+      },
+      "pf3_2xClosed": {
+        "n": 145,
+        "finalEq": 831.2,
+        "maxDdPct": 17.43,
+        "kill": true
+      },
+      "pf3_drop1": {
+        "n": 218,
+        "skippedNoMtm": 0,
+        "finalEq": 856.69,
+        "retPct": -14.33,
+        "maxDdPct": 15.07,
+        "kill": true,
+        "killTs": "2025-11-03T21:17:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -8.34,
+          "2025-08": -10.8,
+          "2025-09": 12.29,
+          "2025-10": -117.83,
+          "2025-11": -18.63
+        }
+      },
+      "pf3_drop3": {
+        "n": 181,
+        "skippedNoMtm": 0,
+        "finalEq": 857.56,
+        "retPct": -14.24,
+        "maxDdPct": 15.08,
+        "kill": true,
+        "killTs": "2025-10-25T06:16:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -8.34,
+          "2025-08": -14.4,
+          "2025-09": 8.37,
+          "2025-10": -128.07
+        }
+      },
+      "pf3_drop5": {
+        "n": 181,
+        "skippedNoMtm": 0,
+        "finalEq": 857.56,
+        "retPct": -14.24,
+        "maxDdPct": 15.08,
+        "kill": true,
+        "killTs": "2025-10-25T06:16:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -8.34,
+          "2025-08": -14.4,
+          "2025-09": 8.37,
+          "2025-10": -128.07
+        }
+      },
+      "pf3_drop10": {
+        "n": 167,
+        "skippedNoMtm": 0,
+        "finalEq": 856.95,
+        "retPct": -14.31,
+        "maxDdPct": 15.05,
+        "kill": true,
+        "killTs": "2025-10-25T06:16:00.000Z",
+        "monthlyUsd": {
+          "2025-07": -4.86,
+          "2025-08": -15.76,
+          "2025-09": 7.7,
+          "2025-10": -130.13
+        }
+      },
+      "top10CoinsUsd30": [
+        [
+          "BLESSUSDT",
+          138.86
+        ],
+        [
+          "RIVERUSDT",
+          36.77
+        ],
+        [
+          "ESPORTSUSDT",
+          35.79
+        ],
+        [
+          "MMTUSDT",
+          33.3
+        ],
+        [
+          "龙虾USDT",
+          30.68
+        ],
+        [
+          "4USDT",
+          18.82
+        ],
+        [
+          "AKEUSDT",
+          17.97
+        ],
+        [
+          "TNSRUSDT",
+          16.45
+        ],
+        [
+          "SKYAIUSDT",
+          14.14
+        ],
+        [
+          "PUMPUSDT",
+          13.45
+        ]
+      ],
+      "monthly30dStats": {
+        "nMonths": 15,
+        "posMonths": 8,
+        "minPct": -5.13,
+        "medPct": 0.3,
+        "maxPct": 4.13
+      },
+      "eras": {
+        "H2_25": {
+          "n": 501,
+          "tot": -0.423,
+          "dir": -0.445,
+          "fund": 0.022
+        },
+        "H1_26": {
+          "n": 550,
+          "tot": 1.348,
+          "dir": 1.22,
+          "fund": 0.128
+        },
+        "Q3_26": {
+          "n": 345,
+          "tot": 0.654,
+          "dir": 0.599,
+          "fund": 0.056
+        }
+      },
+      "byPrevInterval": {
+        "iv1h": {
+          "n": 49,
+          "tot": 1.954,
+          "dir": 0.615,
+          "fund": 1.339
+        },
+        "iv2h": null,
+        "iv4h": {
+          "n": 1149,
+          "tot": 0.378,
+          "dir": 0.349,
+          "fund": 0.029
+        },
+        "iv8h": {
+          "n": 198,
+          "tot": 1.14,
+          "dir": 1.132,
+          "fund": 0.007
+        }
+      },
+      "fngSplit40": {
+        "lt40": {
+          "n": 776,
+          "tot": 2.06,
+          "dir": 1.965
+        },
+        "ge40": {
+          "n": 620,
+          "tot": -1.36,
+          "dir": -1.403
+        }
+      },
+      "invertedSide": {
+        "n": 1390,
+        "tot": -2.769,
+        "dir": -2.717,
+        "fund": -0.052
+      },
+      "causalCliffAudit": {
+        "triggered": 2,
+        "missed": 0,
+        "scheduleSwitchMisses": 0,
+        "avgDelta": 0.742
+      }
+    },
+    "CTRL_NEUTRAL_FLOW_1M": {
+      "funnel": {
+        "evalMins": 92167438,
+        "rawSignalsPreGate": 3166404,
+        "epPreGate": 2662952,
+        "occBlocked": 3122516,
+        "cdBlocked": 13562,
+        "censoredMissingOutcome": 241,
+        "censored2x": 0,
+        "fills": 30085,
+        "fillsPer2Days": 132.53
+      },
+      "coins": 178,
+      "days": 451,
+      "wrPct": 43.58,
+      "slPct": 7.02,
+      "avgTotPct": -0.33,
+      "avgDirPct": -0.341,
+      "avgFundPct": 0.012,
+      "medTotPct": -0.88,
+      "avg2xPct": -0.849,
+      "avgMaePct": -5.63,
+      "avgMfePct": 7.43,
+      "medQv24M": 14.33,
+      "dayT_Tot": -1.6,
+      "dayT_Dir": -1.67,
+      "pf3_mtmClose1m": {
+        "n": 0,
+        "skippedNoMtm": 30085,
+        "finalEq": 1000,
+        "retPct": 0,
+        "maxDdPct": 0,
+        "kill": false,
+        "killTs": null,
+        "monthlyUsd": {}
+      },
+      "pf3_mtmWorstLow1m": {
+        "n": 0,
+        "skippedNoMtm": 30085,
+        "finalEq": 1000,
+        "retPct": 0,
+        "maxDdPct": 0,
+        "kill": false,
+        "killTs": null,
+        "monthlyUsd": {}
+      },
+      "pf5_mtmClose1m": {
+        "n": 0,
+        "skippedNoMtm": 30085,
+        "finalEq": 1000,
+        "retPct": 0,
+        "maxDdPct": 0,
+        "kill": false,
+        "killTs": null,
+        "monthlyUsd": {}
+      },
+      "pf3_2xClosed": {
+        "n": 563,
+        "finalEq": 1011.77,
+        "maxDdPct": 15.46,
+        "kill": true
+      },
+      "pf3_drop1": {
+        "n": 0,
+        "skippedNoMtm": 29901,
+        "finalEq": 1000,
+        "retPct": 0,
+        "maxDdPct": 0,
+        "kill": false,
+        "killTs": null,
+        "monthlyUsd": {}
+      },
+      "pf3_drop3": {
+        "n": 0,
+        "skippedNoMtm": 29520,
+        "finalEq": 1000,
+        "retPct": 0,
+        "maxDdPct": 0,
+        "kill": false,
+        "killTs": null,
+        "monthlyUsd": {}
+      },
+      "pf3_drop5": {
+        "n": 0,
+        "skippedNoMtm": 29146,
+        "finalEq": 1000,
+        "retPct": 0,
+        "maxDdPct": 0,
+        "kill": false,
+        "killTs": null,
+        "monthlyUsd": {}
+      },
+      "pf3_drop10": {
+        "n": 0,
+        "skippedNoMtm": 28323,
+        "finalEq": 1000,
+        "retPct": 0,
+        "maxDdPct": 0,
+        "kill": false,
+        "killTs": null,
+        "monthlyUsd": {}
+      },
+      "top10CoinsUsd30": [
+        [
+          "BLESSUSDT",
+          200.25
+        ],
+        [
+          "AKEUSDT",
+          161.72
+        ],
+        [
+          "ZECUSDT",
+          115.33
+        ],
+        [
+          "SKYAIUSDT",
+          113.01
+        ],
+        [
+          "JELLYJELLYUSDT",
+          95.36
+        ],
+        [
+          "龙虾USDT",
+          89.18
+        ],
+        [
+          "DASHUSDT",
+          82.35
+        ],
+        [
+          "VVVUSDT",
+          78.05
+        ],
+        [
+          "BANKUSDT",
+          72.35
+        ],
+        [
+          "POWERUSDT",
+          70.76
+        ]
+      ],
+      "monthly30dStats": null,
+      "eras": {
+        "H2_25": {
+          "n": 11218,
+          "tot": -0.641,
+          "dir": -0.648,
+          "fund": 0.007
+        },
+        "H1_26": {
+          "n": 12640,
+          "tot": -0.609,
+          "dir": -0.641,
+          "fund": 0.032
+        },
+        "Q3_26": {
+          "n": 6227,
+          "tot": 0.797,
+          "dir": 0.819,
+          "fund": -0.022
+        }
+      },
+      "byPrevInterval": {
+        "iv1h": {
+          "n": 204,
+          "tot": -0.353,
+          "dir": -1.33,
+          "fund": 0.977
+        },
+        "iv2h": null,
+        "iv4h": {
+          "n": 20479,
+          "tot": -0.312,
+          "dir": -0.32,
+          "fund": 0.009
+        },
+        "iv8h": {
+          "n": 9402,
+          "tot": -0.369,
+          "dir": -0.366,
+          "fund": -0.003
+        }
+      },
+      "fngSplit40": {
+        "lt40": {
+          "n": 19739,
+          "tot": -0.593,
+          "dir": -0.621
+        },
+        "ge40": {
+          "n": 10346,
+          "tot": 0.172,
+          "dir": 0.193
+        }
+      },
+      "invertedSide": {
+        "n": 30076,
+        "tot": -0.925,
+        "dir": -0.939,
+        "fund": 0.014
+      },
+      "causalCliffAudit": {
+        "triggered": 0,
+        "missed": 0,
+        "scheduleSwitchMisses": 0,
+        "avgDelta": null
+      }
+    }
+  }
+}

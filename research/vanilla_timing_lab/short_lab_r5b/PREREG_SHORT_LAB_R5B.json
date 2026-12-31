@@ -1,0 +1,42 @@
+{
+  "id": "PREREG_SHORT_LAB_R5B",
+  "lockedAt": "2026-12-29T21:55:00.000Z",
+  "strictCutoffMs": 1798547280000,
+  "parentFrozenLab": "research/vanilla_timing_lab/short_lab_r5/",
+  "label": "R5B_PARITY_AND_1M_EXECUTION_AUDIT_NO_RETUNING_NO_LIVE_CANDIDATE",
+  "cumulativeMultiplicity": {
+    "priorThroughR5": 351,
+    "newR5bSelectionArms": 0,
+    "note": "Zero new signal selection or parameter sweep. Exact replay of frozen R5 H2 12 signals on true Binance 1m OHLC + latency/funding/cost audit + cross-venue lead/lag feasibility audit."
+  },
+  "step1Parity": {
+    "target": "Reproduce exact 12 H2_MV_FLOW_DIV_1D raw signals (sym, decisionTs, entryTs, triggerBranch), 11 executed, 1 censored (AXSUSDT 2026-11-29), priceOnlyPct=+4.721%, fundingPct=+0.083%, netPct=+4.405%, wrPct=81.82%, using frozen R5 sl5_harness.mjs read-only."
+  },
+  "step2OneMinReplay": {
+    "holdMinutes": 7200,
+    "slFrac": 0.15,
+    "stopOrdering": "STOP_FIRST_ON_1M_HIGH_OR_GAP_OPEN",
+    "gapRule": "Any missing 1m bar inside [entryTs, exitTs) => CENSORED_GAP (zero interpolation, zero invented AXSUSDT daily bars).",
+    "latencyModes": [
+      { "id": "LAT_0M", "entryOffsetMs": 0, "desc": "Exact next 1m open at UTC 00:00 boundary" },
+      { "id": "LAT_1M", "entryOffsetMs": 60000, "desc": "Conservative +1m publication/scan/routing delay" },
+      { "id": "LAT_5M", "entryOffsetMs": 300000, "desc": "Extra-conservative +5m delay diagnostic" }
+    ],
+    "costs": {
+      "base": { "feeRtPct": 0.40, "slOvershootPct": 2.0 },
+      "stress2x": { "feeRtPct": 0.80, "slOvershootPct": 4.0 }
+    },
+    "funding": "Exact mega_7y/funding settlements in (entryTs, exitTs], marked at floor(f.ts/60000)*60000 1m bar open (or hires_s3 mark1m when available, compared explicitly); SHORT receives +rate.",
+    "portfolio": { "startEquity": 1000, "slotFrac": 0.05, "maxConcurrent": 20, "maxGrossLeverage": 1.0, "permanentKillDDPct": 15.0 },
+    "matchedControls": "200-draw seeded same-day (liqTier, volTier, btcReg) random control restricted strictly to mv69 peers that ALSO have full contiguous 1m data over the exact 5d hold.",
+    "cohorts": [
+      "PARITY_1M_INTERSECT_DAILY (ZROUSDT 2026-09-22, LINKUSDT 2026-11-13)",
+      "ALL_REAL_1M_INCL_HIRES_AXS (adds AXSUSDT 2026-11-29 from true hires_s3 1m; daily remains CENSORED_GAP)",
+      "NO_LOCAL_1M_CACHE (9 signals honestly marked CENSORED_NO_1M_CACHE)"
+    ]
+  },
+  "step3CrossVenueLeadLagFeasibility": {
+    "question": "Do timestamped sub-daily (1m/5m/15m/1h/tick) cross-exchange flow/book archives exist locally before 2026-12-29T12:28:00.000Z?",
+    "rule": "Daily aggregated multivenue_1d cannot prove minute-level lead/lag. If absent, mark BLOCKED and write forward capture prereg plan (NO collectors launched, NO network calls)."
+  }
+}

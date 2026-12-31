@@ -1,0 +1,967 @@
+{
+  "generatedAt": "2026-12-29T10:13:11.487Z",
+  "paperTrades": {
+    "startedAt": "2026-12-26T19:09:03.669Z",
+    "openCount": 11,
+    "closedCount": 91,
+    "vetoesCount": 131,
+    "minuteIn15mBar": {
+      "p10": 1.03,
+      "p25": 2.67,
+      "p50": 5.97,
+      "p75": 10.04,
+      "p90": 12.4,
+      "pctMidBar_1to14m": 85.7
+    },
+    "byState": {
+      "STRONG_LONG": {
+        "n": 49,
+        "wrPct": 67.3,
+        "pf": 1.29,
+        "avgPct": 0.591,
+        "sumPct": 28.96,
+        "medPct": 1.569,
+        "avgMfe": 0.98,
+        "avgMae": -0.66,
+        "obiZeroPct": 16.3,
+        "venues": {
+          "MEXC": 36,
+          "GATE": 7,
+          "BINANCE": 6,
+          "OKX": 0
+        },
+        "slCapped": 0,
+        "reasons": {
+          "TP2_HIT": 18,
+          "HARD_SL": 11,
+          "TIME_EXIT": 4,
+          "BE_STOP": 14,
+          "ML_MON_V2_CUT": 2
+        }
+      },
+      "CAPITULATION_FLIP": {
+        "n": 18,
+        "wrPct": 55.6,
+        "pf": 1.42,
+        "avgPct": 0.7,
+        "sumPct": 12.6,
+        "medPct": 0.83,
+        "avgMfe": 3.03,
+        "avgMae": -1.08,
+        "obiZeroPct": 16.7,
+        "venues": {
+          "MEXC": 13,
+          "GATE": 3,
+          "BINANCE": 2,
+          "OKX": 0
+        },
+        "slCapped": 0,
+        "reasons": {
+          "HARD_SL": 7,
+          "BE_STOP": 7,
+          "TP2_HIT": 3,
+          "ML_MON_V2_CUT": 1
+        }
+      },
+      "FLIP_SHORT": {
+        "n": 11,
+        "wrPct": 54.5,
+        "pf": 1.22,
+        "avgPct": 0.401,
+        "sumPct": 4.41,
+        "medPct": 0.433,
+        "avgMfe": 0.17,
+        "avgMae": -0.19,
+        "obiZeroPct": 45.5,
+        "venues": {
+          "MEXC": 8,
+          "GATE": 1,
+          "BINANCE": 1,
+          "OKX": 1
+        },
+        "slCapped": 0,
+        "reasons": {
+          "TP2_HIT": 4,
+          "HARD_SL": 4,
+          "BE_STOP": 2,
+          "ML_MON_V2_CUT": 1
+        }
+      },
+      "STRONG_SHORT": {
+        "n": 13,
+        "wrPct": 61.5,
+        "pf": 0.82,
+        "avgPct": -0.715,
+        "sumPct": -9.3,
+        "medPct": 1.264,
+        "avgMfe": 1.51,
+        "avgMae": 0.72,
+        "obiZeroPct": 7.7,
+        "venues": {
+          "MEXC": 9,
+          "GATE": 3,
+          "BINANCE": 1,
+          "OKX": 0
+        },
+        "slCapped": 0,
+        "reasons": {
+          "TIME_EXIT": 4,
+          "HARD_SL": 3,
+          "TP2_HIT": 4,
+          "BE_STOP": 2
+        }
+      }
+    },
+    "byStateExchange": {
+      "STRONG_LONG:BINANCE": {
+        "n": 6,
+        "wrPct": 50,
+        "avgPct": 0.802,
+        "sumPct": 4.81
+      },
+      "CAPITULATION_FLIP:BINANCE": {
+        "n": 2,
+        "wrPct": 50,
+        "avgPct": 0.075,
+        "sumPct": 0.15
+      },
+      "FLIP_SHORT:BINANCE": {
+        "n": 1,
+        "wrPct": 100,
+        "avgPct": 3.175,
+        "sumPct": 3.17
+      },
+      "STRONG_LONG:MEXC": {
+        "n": 36,
+        "wrPct": 66.7,
+        "avgPct": 0.002,
+        "sumPct": 0.06
+      },
+      "STRONG_SHORT:BINANCE": {
+        "n": 1,
+        "wrPct": 100,
+        "avgPct": 5.245,
+        "sumPct": 5.25
+      },
+      "CAPITULATION_FLIP:MEXC": {
+        "n": 13,
+        "wrPct": 53.8,
+        "avgPct": 0.287,
+        "sumPct": 3.73
+      },
+      "STRONG_SHORT:MEXC": {
+        "n": 9,
+        "wrPct": 55.6,
+        "avgPct": -2.884,
+        "sumPct": -25.96
+      },
+      "STRONG_LONG:GATE": {
+        "n": 7,
+        "wrPct": 85.7,
+        "avgPct": 3.441,
+        "sumPct": 24.09
+      },
+      "FLIP_SHORT:MEXC": {
+        "n": 8,
+        "wrPct": 50,
+        "avgPct": 0.254,
+        "sumPct": 2.03
+      },
+      "STRONG_SHORT:GATE": {
+        "n": 3,
+        "wrPct": 66.7,
+        "avgPct": 3.805,
+        "sumPct": 11.41
+      },
+      "FLIP_SHORT:GATE": {
+        "n": 1,
+        "wrPct": 0,
+        "avgPct": -4.664,
+        "sumPct": -4.66
+      },
+      "CAPITULATION_FLIP:GATE": {
+        "n": 3,
+        "wrPct": 66.7,
+        "avgPct": 2.907,
+        "sumPct": 8.72
+      },
+      "FLIP_SHORT:OKX": {
+        "n": 1,
+        "wrPct": 100,
+        "avgPct": 3.869,
+        "sumPct": 3.87
+      }
+    },
+    "slDistPct": {
+      "STRONG_LONG": {
+        "p25": 4.63,
+        "p50": 5.91,
+        "p75": 8.79,
+        "max": 17.28
+      },
+      "STRONG_SHORT": {
+        "p25": 5.03,
+        "p50": 6.98,
+        "p75": 12.86,
+        "max": 35.22
+      },
+      "CAPITULATION_FLIP": {
+        "p25": 1.57,
+        "p50": 4.24,
+        "p75": 5.47,
+        "max": 21.87
+      },
+      "FLIP_SHORT": {
+        "p25": 3.43,
+        "p50": 4.34,
+        "p75": 4.75,
+        "max": 13.18
+      }
+    },
+    "tp1DistPct": {
+      "STRONG_LONG": {
+        "p50": 3.16
+      },
+      "STRONG_SHORT": {
+        "p50": 3.75
+      },
+      "CAPITULATION_FLIP": {
+        "p50": 5.52
+      },
+      "FLIP_SHORT": {
+        "p50": 2.32
+      }
+    },
+    "tp2DistPct": {
+      "STRONG_LONG": {
+        "p50": 6.75
+      },
+      "STRONG_SHORT": {
+        "p50": 8
+      },
+      "CAPITULATION_FLIP": {
+        "p50": 11.77
+      },
+      "FLIP_SHORT": {
+        "p50": 4.96
+      }
+    },
+    "holdHoursMed": {
+      "STRONG_LONG": 1.67,
+      "CAPITULATION_FLIP": 1.47,
+      "FLIP_SHORT": 2.75,
+      "STRONG_SHORT": 2.88
+    }
+  },
+  "vanillaMlMirror": {
+    "VANILLA_MIRROR_BLIND": {
+      "open": 9,
+      "closed": 19,
+      "equity": 978.54,
+      "maxDD": 4.41,
+      "avgNetRetPct": -1.102,
+      "byState": {
+        "STRONG_SHORT": {
+          "n": 1,
+          "sum": 13.998,
+          "wins": 1
+        },
+        "CAPITULATION_FLIP": {
+          "n": 8,
+          "sum": -5.605,
+          "wins": 4
+        },
+        "STRONG_LONG": {
+          "n": 9,
+          "sum": -17.774,
+          "wins": 4
+        },
+        "FLIP_SHORT": {
+          "n": 1,
+          "sum": -11.561,
+          "wins": 0
+        }
+      }
+    },
+    "VANILLA_ML_MONITOR": {
+      "open": 10,
+      "closed": 20,
+      "equity": 1002.64,
+      "maxDD": 2.87,
+      "avgNetRetPct": 0.146,
+      "byState": {
+        "STRONG_SHORT": {
+          "n": 1,
+          "sum": 13.998,
+          "wins": 1
+        },
+        "CAPITULATION_FLIP": {
+          "n": 8,
+          "sum": -10.204,
+          "wins": 3
+        },
+        "STRONG_LONG": {
+          "n": 10,
+          "sum": 1.7439999999999989,
+          "wins": 5
+        },
+        "FLIP_SHORT": {
+          "n": 1,
+          "sum": -2.616,
+          "wins": 0
+        }
+      }
+    },
+    "VANILLA_ML_24H_SURG": {
+      "open": 10,
+      "closed": 21,
+      "equity": 1028.53,
+      "maxDD": 2.57,
+      "avgNetRetPct": 1.363,
+      "byState": {
+        "STRONG_SHORT": {
+          "n": 1,
+          "sum": 19.211,
+          "wins": 1
+        },
+        "CAPITULATION_FLIP": {
+          "n": 8,
+          "sum": -7.040999999999999,
+          "wins": 3
+        },
+        "STRONG_LONG": {
+          "n": 11,
+          "sum": 18.409999999999993,
+          "wins": 6
+        },
+        "FLIP_SHORT": {
+          "n": 1,
+          "sum": -1.955,
+          "wins": 0
+        }
+      }
+    }
+  },
+  "liveTape": {
+    "files": [
+      "2026-12-27.jsonl.gz",
+      "2026-12-28.jsonl.gz",
+      "2026-12-29.jsonl.gz"
+    ],
+    "totalScans": 10895,
+    "totalCoinSnapshots": 187213,
+    "scanGapSec": {
+      "p10": 3.4,
+      "p50": 14.1,
+      "p90": 20.3,
+      "mean": 13.3
+    },
+    "stateDist": {
+      "HOLD_TRAIL": 14422,
+      "SQUEEZE_TRAP": 5258,
+      "CHOP_NO_TRADE": 162186,
+      "NEAR_EXHAUSTION": 4818,
+      "STRONG_LONG": 165,
+      "CAPITULATION_FLIP": 152,
+      "STRONG_SHORT": 47,
+      "FLIP_SHORT": 165
+    },
+    "obiZeroRateByVenue": {
+      "MEXC": 39.2,
+      "GATE": 0.2,
+      "BINANCE": 0.1
+    },
+    "unique2hEvents": {
+      "STRONG_LONG": 54,
+      "CAPITULATION_FLIP": 18,
+      "STRONG_SHORT": 16,
+      "FLIP_SHORT": 14
+    },
+    "slssEventsSample": [
+      {
+        "iso": "2026-12-27T05:18:27.325Z",
+        "ts": 1798348707325,
+        "sym": "BEATUSDT",
+        "ex": "MEXC",
+        "code": "STRONG_LONG",
+        "price": 0.04965,
+        "chg24": 13.61,
+        "qv24": 1259669.82697,
+        "frBps": 0.62,
+        "oiChg": 5.15,
+        "spotCvd": 25.1,
+        "perpCvd": 11.3,
+        "obiPct": 0.1,
+        "bidNotional2Pct": 7797,
+        "askNotional2Pct": 7778,
+        "retailPct": 52,
+        "topRatio": 1,
+        "hasSpot": true,
+        "hasOi": true,
+        "minIn15m": 3.46,
+        "minsSinceEnteredTop18": 50.2
+      },
+      {
+        "iso": "2026-12-27T05:24:28.241Z",
+        "ts": 1798349068241,
+        "sym": "ATUSDT",
+        "ex": "MEXC",
+        "code": "STRONG_LONG",
+        "price": 0.05601,
+        "chg24": 8.459999999999999,
+        "qv24": 3036954.27931,
+        "frBps": -1.57,
+        "oiChg": 6.75,
+        "spotCvd": 50.1,
+        "perpCvd": 31.5,
+        "obiPct": 0,
+        "bidNotional2Pct": 0,
+        "askNotional2Pct": 0,
+        "retailPct": 52,
+        "topRatio": 1,
+        "hasSpot": true,
+        "hasOi": true,
+        "minIn15m": 9.47,
+        "minsSinceEnteredTop18": 56.2
+      },
+      {
+        "iso": "2026-12-27T06:35:59.780Z",
+        "ts": 1798353359780,
+        "sym": "STRKUSDT",
+        "ex": "MEXC",
+        "code": "STRONG_LONG",
+        "price": 0.06692,
+        "chg24": 10.68,
+        "qv24": 14974428.77944,
+        "frBps": 0.09,
+        "oiChg": 2.36,
+        "spotCvd": 18.4,
+        "perpCvd": 12.7,
+        "obiPct": 3.9,
+        "bidNotional2Pct": 308982,
+        "askNotional2Pct": 286044,
+        "retailPct": 52,
+        "topRatio": 1,
+        "hasSpot": true,
+        "hasOi": true,
+        "minIn15m": 6,
+        "minsSinceEnteredTop18": 50.9
+      },
+      {
+        "iso": "2026-12-27T07:40:22.806Z",
+        "ts": 1798357222806,
+        "sym": "BLESSUSDT",
+        "ex": "MEXC",
+        "code": "STRONG_LONG",
+        "price": 0.011155,
+        "chg24": 8.34,
+        "qv24": 7228612.53687,
+        "frBps": 0.5,
+        "oiChg": 2.77,
+        "spotCvd": 17.8,
+        "perpCvd": 6.7,
+        "obiPct": 25.7,
+        "bidNotional2Pct": 28617,
+        "askNotional2Pct": 16925,
+        "retailPct": 52,
+        "topRatio": 1,
+        "hasSpot": true,
+        "hasOi": true,
+        "minIn15m": 10.38,
+        "minsSinceEnteredTop18": 150.7
+      },
+      {
+        "iso": "2026-12-27T10:17:25.632Z",
+        "ts": 1798366645632,
+        "sym": "AIOTUSDT",
+        "ex": "BINANCE",
+        "code": "STRONG_LONG",
+        "price": 0.04486,
+        "chg24": 14.206,
+        "qv24": 5535956.22794,
+        "frBps": 0.5,
+        "oiChg": 12.11,
+        "spotCvd": 10.2,
+        "perpCvd": 14.2,
+        "obiPct": 25.7,
+        "bidNotional2Pct": 8350,
+        "askNotional2Pct": 4933,
+        "retailPct": 56.6,
+        "topRatio": 1.2354,
+        "hasSpot": true,
+        "hasOi": true,
+        "minIn15m": 2.43,
+        "minsSinceEnteredTop18": 9.3
+      },
+      {
+        "iso": "2026-12-27T10:25:08.894Z",
+        "ts": 1798367108894,
+        "sym": "XAIUSDT",
+        "ex": "BINANCE",
+        "code": "STRONG_LONG",
+        "price": 0.004871,
+        "chg24": 10.629,
+        "qv24": 6712444.789625,
+        "frBps": -5.9,
+        "oiChg": 25.91,
+        "spotCvd": 19.6,
+        "perpCvd": 14.7,
+        "obiPct": 1.7,
+        "bidNotional2Pct": 5021,
+        "askNotional2Pct": 4858,
+        "retailPct": 67.5,
+        "topRatio": 1.2209,
+        "hasSpot": true,
+        "hasOi": true,
+        "minIn15m": 10.15,
+        "minsSinceEnteredTop18": 0
+      },
+      {
+        "iso": "2026-12-27T23:14:26.079Z",
+        "ts": 1798413266079,
+        "sym": "FIGHTUSDT",
+        "ex": "MEXC",
+        "code": "STRONG_LONG",
+        "price": 0.018631,
+        "chg24": -10.16,
+        "qv24": 975256.32918,
+        "frBps": 0.5,
+        "oiChg": 11.37,
+        "spotCvd": 27,
+        "perpCvd": 24.3,
+        "obiPct": 44.6,
+        "bidNotional2Pct": 3409,
+        "askNotional2Pct": 1305,
+        "retailPct": 52,
+        "topRatio": 1,
+        "hasSpot": true,
+        "hasOi": true,
+        "minIn15m": 14.43,
+        "minsSinceEnteredTop18": 254.4
+      },
+      {
+        "iso": "2026-12-27T23:42:59.406Z",
+        "ts": 1798414979406,
+        "sym": "ICNTUSDT",
+        "ex": "MEXC",
+        "code": "STRONG_LONG",
+        "price": 0.2249,
+        "chg24": 6.99,
+        "qv24": 1543113.7508,
+        "frBps": -0.76,
+        "oiChg": 3.08,
+        "spotCvd": 21.6,
+        "perpCvd": 30.9,
+        "obiPct": 18.7,
+        "bidNotional2Pct": 73799,
+        "askNotional2Pct": 50549,
+        "retailPct": 52,
+        "topRatio": 1,
+        "hasSpot": true,
+        "hasOi": true,
+        "minIn15m": 12.99,
+        "minsSinceEnteredTop18": 266.2
+      },
+      {
+        "iso": "2026-12-28T00:11:19.833Z",
+        "ts": 1798416679833,
+        "sym": "ICNTUSDT",
+        "ex": "MEXC",
+        "code": "STRONG_LONG",
+        "price": 0.2269,
+        "chg24": 7.9399999999999995,
+        "qv24": 1717303.5994,
+        "frBps": -0.72,
+        "oiChg": 4.68,
+        "spotCvd": 28.1,
+        "perpCvd": 40.2,
+        "obiPct": -4.1,
+        "bidNotional2Pct": 60098,
+        "askNotional2Pct": 65183,
+        "retailPct": 52,
+        "topRatio": 1,
+        "hasSpot": true,
+        "hasOi": true,
+        "minIn15m": 11.33,
+        "minsSinceEnteredTop18": 294.5
+      },
+      {
+        "iso": "2026-12-28T00:31:00.081Z",
+        "ts": 1798417860081,
+        "sym": "MAGMAUSDT",
+        "ex": "MEXC",
+        "code": "STRONG_SHORT",
+        "price": 0.43734,
+        "chg24": -5.16,
+        "qv24": 5615333.1781,
+        "frBps": 5.9,
+        "oiChg": 0.11,
+        "spotCvd": -9.3,
+        "perpCvd": -34.1,
+        "obiPct": 0,
+        "bidNotional2Pct": 0,
+        "askNotional2Pct": 0,
+        "retailPct": 68,
+        "topRatio": 1,
+        "hasSpot": true,
+        "hasOi": true,
+        "minIn15m": 1,
+        "minsSinceEnteredTop18": 343.1
+      },
+      {
+        "iso": "2026-12-28T01:16:36.968Z",
+        "ts": 1798420596968,
+        "sym": "PIPPINUSDT",
+        "ex": "MEXC",
+        "code": "STRONG_SHORT",
+        "price": 0.01031,
+        "chg24": -18.62,
+        "qv24": 1361543.1822,
+        "frBps": 0.5,
+        "oiChg": -0.74,
+        "spotCvd": -26,
+        "perpCvd": -39.1,
+        "obiPct": -34.4,
+        "bidNotional2Pct": 37700,
+        "askNotional2Pct": 77231,
+        "retailPct": 52,
+        "topRatio": 1,
+        "hasSpot": true,
+        "hasOi": true,
+        "minIn15m": 1.62,
+        "minsSinceEnteredTop18": 388.7
+      },
+      {
+        "iso": "2026-12-28T02:09:48.526Z",
+        "ts": 1798423788526,
+        "sym": "HOMEUSDT",
+        "ex": "GATE",
+        "code": "STRONG_LONG",
+        "price": 0.009537,
+        "chg24": 29.39,
+        "qv24": 36185761,
+        "frBps": 0.43,
+        "oiChg": 4.86,
+        "spotCvd": 29.3,
+        "perpCvd": 20.2,
+        "obiPct": 32.1,
+        "bidNotional2Pct": 5245,
+        "askNotional2Pct": 2695,
+        "retailPct": 32.8,
+        "topRatio": 1.2168230659194017,
+        "hasSpot": true,
+        "hasOi": true,
+        "minIn15m": 9.81,
+        "minsSinceEnteredTop18": 441.9
+      },
+      {
+        "iso": "2026-12-28T02:10:00.394Z",
+        "ts": 1798423800394,
+        "sym": "VTHOUSDT",
+        "ex": "MEXC",
+        "code": "STRONG_LONG",
+        "price": 0.0004229,
+        "chg24": 10.56,
+        "qv24": 942188.8252,
+        "frBps": -89.31,
+        "oiChg": 4.05,
+        "spotCvd": 60.3,
+        "perpCvd": 24.1,
+        "obiPct": -25.8,
+        "bidNotional2Pct": 23952,
+        "askNotional2Pct": 40620,
+        "retailPct": 35,
+        "topRatio": 1,
+        "hasSpot": true,
+        "hasOi": true,
+        "minIn15m": 10.01,
+        "minsSinceEnteredTop18": 87.7
+      },
+      {
+        "iso": "2026-12-28T02:41:48.645Z",
+        "ts": 1798425708645,
+        "sym": "AIOTUSDT",
+        "ex": "GATE",
+        "code": "STRONG_LONG",
+        "price": 0.05631,
+        "chg24": 40.81,
+        "qv24": 2191019,
+        "frBps": -2.57,
+        "oiChg": 4.03,
+        "spotCvd": 22.4,
+        "perpCvd": 31.1,
+        "obiPct": 10.2,
+        "bidNotional2Pct": 7201,
+        "askNotional2Pct": 5868,
+        "retailPct": 46.7,
+        "topRatio": 0.973611582005938,
+        "hasSpot": true,
+        "hasOi": true,
+        "minIn15m": 11.81,
+        "minsSinceEnteredTop18": 459.4
+      },
+      {
+        "iso": "2026-12-28T03:24:48.506Z",
+        "ts": 1798428288506,
+        "sym": "AXISUSDT",
+        "ex": "GATE",
+        "code": "STRONG_LONG",
+        "price": 0.0768,
+        "chg24": 16.36,
+        "qv24": 26703,
+        "frBps": -0.69,
+        "oiChg": 5.69,
+        "spotCvd": 44.6,
+        "perpCvd": 61.9,
+        "obiPct": 32.8,
+        "bidNotional2Pct": 1954,
+        "askNotional2Pct": 989,
+        "retailPct": 48.3,
+        "topRatio": 0.9731544175650803,
+        "hasSpot": false,
+        "hasOi": true,
+        "minIn15m": 9.81,
+        "minsSinceEnteredTop18": 42.3
+      },
+      {
+        "iso": "2026-12-28T03:33:53.785Z",
+        "ts": 1798428833785,
+        "sym": "ZILUSDT",
+        "ex": "MEXC",
+        "code": "STRONG_SHORT",
+        "price": 0.0010838,
+        "chg24": 4.95,
+        "qv24": 528966.581401,
+        "frBps": -18.2,
+        "oiChg": -3.37,
+        "spotCvd": -21.4,
+        "perpCvd": -0.7,
+        "obiPct": 56.3,
+        "bidNotional2Pct": 5666,
+        "askNotional2Pct": 1585,
+        "retailPct": 60.4,
+        "topRatio": 1,
+        "hasSpot": true,
+        "hasOi": true,
+        "minIn15m": 3.9,
+        "minsSinceEnteredTop18": 280.8
+      },
+      {
+        "iso": "2026-12-28T03:36:55.970Z",
+        "ts": 1798429015970,
+        "sym": "SKYAIUSDT",
+        "ex": "GATE",
+        "code": "STRONG_SHORT",
+        "price": 0.09612,
+        "chg24": -11.75,
+        "qv24": 41630846,
+        "frBps": 0.5,
+        "oiChg": 4.25,
+        "spotCvd": -14.9,
+        "perpCvd": -20.7,
+        "obiPct": -46.7,
+        "bidNotional2Pct": 4311,
+        "askNotional2Pct": 11854,
+        "retailPct": 33.8,
+        "topRatio": 1.1360655373727324,
+        "hasSpot": false,
+        "hasOi": true,
+        "minIn15m": 6.93,
+        "minsSinceEnteredTop18": 95
+      },
+      {
+        "iso": "2026-12-28T04:13:05.654Z",
+        "ts": 1798431185654,
+        "sym": "SKYAIUSDT",
+        "ex": "GATE",
+        "code": "STRONG_SHORT",
+        "price": 0.0873,
+        "chg24": -20.85,
+        "qv24": 41426645,
+        "frBps": -0.01,
+        "oiChg": -4.72,
+        "spotCvd": -20.9,
+        "perpCvd": -29,
+        "obiPct": -23.6,
+        "bidNotional2Pct": 4235,
+        "askNotional2Pct": 6852,
+        "retailPct": 35.3,
+        "topRatio": 1.0448446912861398,
+        "hasSpot": false,
+        "hasOi": true,
+        "minIn15m": 13.09,
+        "minsSinceEnteredTop18": 131.1
+      },
+      {
+        "iso": "2026-12-28T04:19:24.059Z",
+        "ts": 1798431564059,
+        "sym": "BANUSDT",
+        "ex": "GATE",
+        "code": "STRONG_LONG",
+        "price": 0.05566,
+        "chg24": 22.36,
+        "qv24": 170160,
+        "frBps": 1,
+        "oiChg": 3.08,
+        "spotCvd": 30.3,
+        "perpCvd": 42.1,
+        "obiPct": 21.5,
+        "bidNotional2Pct": 2103,
+        "askNotional2Pct": 1359,
+        "retailPct": 46.9,
+        "topRatio": 0.9995859001268464,
+        "hasSpot": false,
+        "hasOi": true,
+        "minIn15m": 4.4,
+        "minsSinceEnteredTop18": 42.5
+      },
+      {
+        "iso": "2026-12-28T06:17:39.364Z",
+        "ts": 1798438659364,
+        "sym": "PIPPINUSDT",
+        "ex": "MEXC",
+        "code": "STRONG_SHORT",
+        "price": 0.01041,
+        "chg24": -17.83,
+        "qv24": 1467581.9857,
+        "frBps": 0.5,
+        "oiChg": -5.18,
+        "spotCvd": -8.3,
+        "perpCvd": -25.4,
+        "obiPct": 12.2,
+        "bidNotional2Pct": 85590,
+        "askNotional2Pct": 66974,
+        "retailPct": 52,
+        "topRatio": 1,
+        "hasSpot": true,
+        "hasOi": true,
+        "minIn15m": 2.66,
+        "minsSinceEnteredTop18": 689.7
+      },
+      {
+        "iso": "2026-12-28T06:36:39.737Z",
+        "ts": 1798439799737,
+        "sym": "ZHIPUSTOCKUSDT",
+        "ex": "MEXC",
+        "code": "STRONG_SHORT",
+        "price": 50.91,
+        "chg24": -13.819999999999999,
+        "qv24": 1260036.8521,
+        "frBps": 5.21,
+        "oiChg": -2.39,
+        "spotCvd": -8.8,
+        "perpCvd": -12.5,
+        "obiPct": -30.4,
+        "bidNotional2Pct": 63900,
+        "askNotional2Pct": 119600,
+        "retailPct": 68,
+        "topRatio": 1,
+        "hasSpot": false,
+        "hasOi": true,
+        "minIn15m": 6.66,
+        "minsSinceEnteredTop18": 295.4
+      },
+      {
+        "iso": "2026-12-28T07:24:19.869Z",
+        "ts": 1798442659869,
+        "sym": "ICNTUSDT",
+        "ex": "MEXC",
+        "code": "STRONG_LONG",
+        "price": 0.2441,
+        "chg24": 16.12,
+        "qv24": 2510337.6644,
+        "frBps": 0,
+        "oiChg": 3.42,
+        "spotCvd": 27,
+        "perpCvd": 38.6,
+        "obiPct": 40.3,
+        "bidNotional2Pct": 76993,
+        "askNotional2Pct": 32753,
+        "retailPct": 52,
+        "topRatio": 1,
+        "hasSpot": false,
+        "hasOi": true,
+        "minIn15m": 9.33,
+        "minsSinceEnteredTop18": 727.5
+      },
+      {
+        "iso": "2026-12-28T07:44:24.851Z",
+        "ts": 1798443864851,
+        "sym": "OUSDT",
+        "ex": "GATE",
+        "code": "STRONG_SHORT",
+        "price": 0.1566,
+        "chg24": -14.43,
+        "qv24": 2670753,
+        "frBps": -18.5,
+        "oiChg": -3.66,
+        "spotCvd": -22.4,
+        "perpCvd": -31.1,
+        "obiPct": 1.3,
+        "bidNotional2Pct": 19147,
+        "askNotional2Pct": 18664,
+        "retailPct": 67.4,
+        "topRatio": 0.8749288935288208,
+        "hasSpot": false,
+        "hasOi": true,
+        "minIn15m": 14.41,
+        "minsSinceEnteredTop18": 459.7
+      },
+      {
+        "iso": "2026-12-28T07:53:24.104Z",
+        "ts": 1798444404104,
+        "sym": "AIOTUSDT",
+        "ex": "GATE",
+        "code": "STRONG_LONG",
+        "price": 0.06265,
+        "chg24": 49.31,
+        "qv24": 3198460,
+        "frBps": 0.09,
+        "oiChg": 11.47,
+        "spotCvd": 17.3,
+        "perpCvd": 24,
+        "obiPct": 60.9,
+        "bidNotional2Pct": 6986,
+        "askNotional2Pct": 1697,
+        "retailPct": 48.7,
+        "topRatio": 1.0379155017086052,
+        "hasSpot": false,
+        "hasOi": true,
+        "minIn15m": 8.4,
+        "minsSinceEnteredTop18": 771
+      },
+      {
+        "iso": "2026-12-28T08:32:19.772Z",
+        "ts": 1798446739772,
+        "sym": "MAGMAUSDT",
+        "ex": "MEXC",
+        "code": "STRONG_LONG",
+        "price": 0.6085,
+        "chg24": 31.94,
+        "qv24": 5673075.2232,
+        "frBps": 1.83,
+        "oiChg": 3.38,
+        "spotCvd": 28.6,
+        "perpCvd": 22.2,
+        "obiPct": 61.4,
+        "bidNotional2Pct": 3468,
+        "askNotional2Pct": 829,
+        "retailPct": 52,
+        "topRatio": 1,
+        "hasSpot": true,
+        "hasOi": true,
+        "minIn15m": 2.33,
+        "minsSinceEnteredTop18": 824.4
+      }
+    ],
+    "all2hEventsCount": 102,
+    "slssByVenue": {
+      "STRONG_LONG:MEXC": 41,
+      "STRONG_LONG:BINANCE": 2,
+      "STRONG_SHORT:MEXC": 11,
+      "STRONG_LONG:GATE": 10,
+      "STRONG_SHORT:GATE": 5,
+      "STRONG_LONG:OKX": 1
+    }
+  }
+}

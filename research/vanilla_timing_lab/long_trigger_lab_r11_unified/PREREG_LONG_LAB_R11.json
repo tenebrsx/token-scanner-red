@@ -1,0 +1,19 @@
+{
+  "preregId": "PREREG_LONG_LAB_R11_UNIFIED",
+  "status": "SYNTHETIC_UNIFIED_COMPLETE_NO_MARKET_PROOF",
+  "frozenAtUtc": "2026-12-30T00:04:00Z",
+  "trialLedger": {
+    "confirmedPriorGlobalBeforeR6b": 638,
+    "queuedLongR5ToR10Reserved": 24,
+    "r11NewEvaluatedMechanisms": 4,
+    "conservativeGlobalForCi": 666,
+    "longTrackTotalWithQueued": 535
+  },
+  "goals": [
+    "1) Changepoint: test R11A (2-scale CUSUM + location-invariant MAD GARCH ratio + 2-bar confirm) and R11B (parametric+rank IUT consensus) against R8, R10A, R10C across IID, AR1(0.75), t(3), GARCH, CRYPTO_HELL, FAST/MED/SLOW/DEC8/1-BAR SPIKE.",
+    "2) Pathways: stress-break A/B/C2/C3 with 6 nasty traps (gap, spoof prem -80bps, 1-bar +6% OLS leverage attack, stale OI, cross-venue MIX, noisy RS leader).",
+    "3) Entry Triggers: test T0, T1, T3B, and T4_ADAPTIVE_MICRO_SCOUT_V1 under BOTH 0.20% AND harsh 2.0% SL overshoot across all 7 archetypes.",
+    "4) Unified E2E single-account smoke test verifying every boundary handoff from raw bar -> pathway -> decoupled position lock -> exact funding/fee -> 15% MTM kill -> accountingErrUsd < 1e-9."
+  ],
+  "constraints": { "noArchiveOrPilotReads": true, "noNetworkOrRestarts": true, "noProductionOrWalletChanges": true, "heapCapMB": 64, "rssCapMB": 128 }
+}

@@ -1,0 +1,82 @@
+{
+  "version": "v4.3",
+  "status": "OWNER_APPROVED_SCHEDULED_LAUNCH_1400_AST",
+  "lockedAtUtc": "2026-12-29T12:25:00.000Z",
+  "lockedAtAst": "2026-12-29T08:25:00-04:00",
+  "prospectiveStartUtc": "2026-12-29T18:00:00.000Z",
+  "prospectiveStartAst": "2026-12-29T14:00:00-04:00",
+  "prospectiveStartMs": 1798567200000,
+  "launchAuthorization": "OWNER_APPROVED_MAX_32_REQ_PER_60S_DOT_LAUNCH_ONLY_NO_LIVE_PORTFOLIO_CHANGES",
+  "priorVersionsImmutable": [
+    "research/vanilla_timing_lab/v4/",
+    "research/vanilla_timing_lab/v4_1/",
+    "research/vanilla_timing_lab/v4_2/"
+  ],
+  "codeAndReferenceHashes": {
+    "research/vanilla_timing_lab/v4_3/funding_reconciler_v4_3.mjs": "4fdf3cd516b23e05b561a1c96be1a948b2d5168e8b5128b995cb7983874bc21b",
+    "research/vanilla_timing_lab/v4_3/followup_runner_v4_3.mjs": "9d9b4742dfbe0eec754382116d505218fdfd9efe74d578823cb85336ee22754c",
+    "research/vanilla_timing_lab/v4_3/observer_v4_3.mjs": "58ad94c4c27c1d9d15cf2c0762f8ee892551f6ff00dadf7bb754973fc1e171e6",
+    "research/vanilla_timing_lab/v4_3/coordinator_v4_3.mjs": "a24b464074c23d29a7314fe4729641d846daeec7952fb75b3fc5a3a138b62bfa",
+    "research/vanilla_timing_lab/v4_2/PREREG_LOCK_v4_2.json": "aef3db367ab0ab212ff4756e371a3d33daeb3f87f8451ff29465ddeee7bd531e",
+    "src/engine/stateMachine.js": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8"
+  },
+  "frozenArms": {
+    "primaryLong": [
+      "CTRL_LIVE_VANILLA_SL",
+      "C1_SL_SCORE72_EARLY",
+      "C2_HOLD_PRE_BOS_68"
+    ],
+    "shortDiagnostic": [
+      "CTRL_LIVE_VANILLA_SS",
+      "S1_SS_SCORE72_EARLY"
+    ]
+  },
+  "blockedHighStates": [
+    "SQUEEZE_TRAP",
+    "CAPITULATION_FLIP",
+    "STRONG_SHORT",
+    "FLIP_SHORT",
+    "NEAR_EXHAUSTION"
+  ],
+  "shortVetoCodes": [
+    "VETO_SQUEEZE_TRAP",
+    "VETO_FUNDING_CLOCK"
+  ],
+  "matchingAndExecutionRules": {
+    "bookFreshnessSource": "EXPLICIT_RECORDED_BOOK_ACQUISITION_PROVENANCE_ONLY_NEVER_CANDLE_AGE",
+    "maxBookFreshnessMs": 60000,
+    "depthFallback": "PRECOMMITTED_NEXT_FULL_1M_OPEN_SLIP_WITH_FULL_FILL_BAR_STOP_FIRST",
+    "primaryCohort": "STRICT_FULL_BAR_VERIFIED_ONLY",
+    "depthMidBarDiagnostics": "SEPARATE_COHORT_UNOBSERVABLE_MID_BAR_REMAINDER",
+    "next1mOpenAdverseSlipBps": 5,
+    "signalEpisodeDebounceMs": 900000,
+    "maxCandleStalenessMs": 1200000,
+    "maxObsGapCensorMs": 900000,
+    "maxHoldMs": 28800000,
+    "crossVenueSubstitutionAllowed": false
+  },
+  "coordinatorLimits": {
+    "loopOrder": "observer -> followup_tick -> observer",
+    "minLaunchSpacingMs": 60000,
+    "rollingMaxReqPer60s": 32,
+    "minDiskFreeBytes": 5368709120,
+    "maxTapeStaleMs": 900000,
+    "maxRssBytes": 536870912,
+    "maxConsecutiveErrors": 5,
+    "dashboardHealthUrl": "http://127.0.0.1:3040/api/health"
+  },
+  "riskAndCostAssumptions": {
+    "baseEquityUsd": 1000,
+    "riskPerTradeUsd": 10,
+    "riskPerTradePct": 1,
+    "minStopDistFrac": 0.005,
+    "maxNotionalPerTradeUsd": 1000,
+    "maxGrossExposureUsd": 1000,
+    "maxConcurrentPositions": 10,
+    "killDdPct": 15,
+    "killSwitchPermanentUnreset": true,
+    "primaryFeeRtPct": 0.4,
+    "secondaryFeeRtPct": 0.12,
+    "minClosedCleanPerArm": 100
+  }
+}

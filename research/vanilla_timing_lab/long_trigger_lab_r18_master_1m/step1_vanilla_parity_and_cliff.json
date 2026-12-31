@@ -1,0 +1,125 @@
+{
+  "step": "R18_STEP1_VANILLA_1M_PARITY_AND_ACTUAL_CLIFF",
+  "missingLiveFieldsExposed": [
+    "aggTrades(limit=100) raw tick tape",
+    "spot 15m/1m klines (only FB072 fallback tested)",
+    "MEXC/Gate/other venues",
+    "onChain flows (live also false: 30/30/30/0/10)",
+    "BTCUSDT pre-2026-11-26 in hires_s3"
+  ],
+  "layers": {
+    "V_LEG_15M_48H_CD12": {
+      "evalSteps": 420604,
+      "rawHits": 79,
+      "dedupedEpisodes": 53,
+      "fills": 34,
+      "fillsPer2Days": 0.3,
+      "avgTotPct": -2.376,
+      "avgDirPct": -5.191,
+      "avgFundPct": 2.815,
+      "wrPct": 38.24,
+      "dayT": -1.06,
+      "portfolio": {
+        "taken": 34,
+        "finalEq": 959.61,
+        "maxDdPct": 5.35,
+        "kill": false
+      },
+      "topBlockStages": {
+        "HOT_CHG8": 358365,
+        "SCORE_LT75": 7026,
+        "SPOT_CVD_LT10": 40320,
+        "NO_BOS_SQ_MOM": 3351,
+        "HOT_QV5M": 10116,
+        "FUND_GT_2.5BP": 1347
+      },
+      "actualCliffDeferrals": {
+        "triggered": 0
+      }
+    },
+    "V_1M_STRICT_8H_CD0": {
+      "evalSteps": 6318101,
+      "rawHits": 0,
+      "dedupedEpisodes": 0,
+      "fills": 0,
+      "fillsPer2Days": 0,
+      "avgTotPct": null,
+      "avgDirPct": null,
+      "avgFundPct": null,
+      "wrPct": null,
+      "dayT": null,
+      "portfolio": {
+        "taken": 0,
+        "finalEq": 1000,
+        "maxDdPct": 0,
+        "kill": false
+      },
+      "topBlockStages": {
+        "HOT_CHG8": 5383529,
+        "SPOT_CVD_LT10": 782755,
+        "HOT_QV5M": 151817
+      },
+      "actualCliffDeferrals": {
+        "triggered": 0
+      }
+    },
+    "V_1M_FB072_8H_CD0": {
+      "evalSteps": 6318101,
+      "rawHits": 1191,
+      "dedupedEpisodes": 413,
+      "fills": 153,
+      "fillsPer2Days": 1.36,
+      "avgTotPct": -1.446,
+      "avgDirPct": -1.849,
+      "avgFundPct": 0.403,
+      "wrPct": 38.56,
+      "dayT": -3.23,
+      "portfolio": {
+        "taken": 153,
+        "finalEq": 889.38,
+        "maxDdPct": 12.09,
+        "kill": false
+      },
+      "topBlockStages": {
+        "HOT_CHG8": 5383529,
+        "SCORE_LT75": 102336,
+        "SPOT_CVD_LT10": 613537,
+        "NO_BOS_SQ_MOM": 48042,
+        "HOT_QV5M": 151817,
+        "FUND_GT_2.5BP": 17649
+      },
+      "actualCliffDeferrals": {
+        "triggered": 0
+      }
+    },
+    "V_1M_AGGPROXY_8H_CD0": {
+      "evalSteps": 6318101,
+      "rawHits": 530,
+      "dedupedEpisodes": 313,
+      "fills": 124,
+      "fillsPer2Days": 1.1,
+      "avgTotPct": -1.405,
+      "avgDirPct": -1.805,
+      "avgFundPct": 0.4,
+      "wrPct": 38.71,
+      "dayT": -2.93,
+      "portfolio": {
+        "taken": 124,
+        "finalEq": 912.88,
+        "maxDdPct": 9.57,
+        "kill": false
+      },
+      "topBlockStages": {
+        "HOT_CHG8": 5383529,
+        "SPOT_CVD_LT10": 602685,
+        "SCORE_LT75": 96737,
+        "NO_BOS_SQ_MOM": 64714,
+        "HOT_QV5M": 151817,
+        "FUND_GT_2.5BP": 18089
+      },
+      "actualCliffDeferrals": {
+        "triggered": 0
+      }
+    }
+  }
+}

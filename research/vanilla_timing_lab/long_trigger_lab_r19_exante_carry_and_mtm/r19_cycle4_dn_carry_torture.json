@@ -1,0 +1,574 @@
+{
+  "cycle": "R19_CYCLE4_DN_CARRY_TORTURE_TEST",
+  "elapsedSec": 20.28,
+  "DN_CARRY_30BP": {
+    "name": "DN_CARRY_30BP",
+    "fills": 133,
+    "coins": 70,
+    "days": 29,
+    "eqCoinQty_overall": {
+      "n": 133,
+      "wr": 54.89,
+      "capNetPct": 1.658,
+      "medCapPct": 0.144,
+      "capFundPct": 1.643,
+      "capBasisPct": 0.791
+    },
+    "dayT_capNet": 3.62,
+    "liqAudit": {
+      "medSpotQvEnUsd": 8454,
+      "pctSpotQvEnLt1000": 12.78,
+      "medSpotQv24M": 3.61,
+      "liquidOnly_sQv24Ge1M_sQvEnGe1k": {
+        "n": 50,
+        "wr": 56,
+        "capNetPct": 3.148,
+        "medCapPct": 0.48,
+        "capFundPct": 2.329,
+        "capBasisPct": 1.588
+      },
+      "illiquid_sQvEnLt1k": {
+        "n": 82,
+        "wr": 53.66,
+        "capNetPct": 0.739,
+        "medCapPct": 0.107,
+        "capFundPct": 1.213,
+        "capBasisPct": 0.305
+      }
+    },
+    "entryBasisSplit": {
+      "deepDiscount_lt_m1pct": {
+        "n": 52,
+        "wr": 94.23,
+        "capNetPct": 4.299,
+        "medCapPct": 1.934,
+        "capFundPct": 3.027,
+        "capBasisPct": 2.023
+      },
+      "nearParity_ge_m1pct": {
+        "n": 81,
+        "wr": 29.63,
+        "capNetPct": -0.037,
+        "medCapPct": -0.326,
+        "capFundPct": 0.754,
+        "capBasisPct": 0
+      }
+    },
+    "costStress_capPct": {
+      "rt80bp_base": 1.658,
+      "rt160bp_2x": 0.883,
+      "rt300bp_slip": -0.566,
+      "rt500bp_brutal": -2.566
+    },
+    "borrowAprStress_capPct": {
+      "apr0": 1.658,
+      "apr50": 1.521,
+      "apr100": 1.384,
+      "apr300": 0.837,
+      "apr500": 0.289,
+      "apr1000": -1.081
+    },
+    "breakevenAprOnSpotLegPct": 605.32,
+    "exTop1": {
+      "n": 131,
+      "wr": 54.2,
+      "capNetPct": 1.358,
+      "medCapPct": 0.122,
+      "capFundPct": 1.61,
+      "capBasisPct": 0.525
+    },
+    "exTop3": {
+      "n": 125,
+      "wr": 52,
+      "capNetPct": 0.98,
+      "medCapPct": 0.072,
+      "capFundPct": 1.321,
+      "capBasisPct": 0.436
+    },
+    "exTop5": {
+      "n": 119,
+      "wr": 49.58,
+      "capNetPct": 0.712,
+      "medCapPct": -0.027,
+      "capFundPct": 1.152,
+      "capBasisPct": 0.337
+    },
+    "byPrevInterval": {
+      "iv1h": {
+        "n": 18,
+        "wr": 88.89,
+        "capNetPct": 1.735,
+        "medCapPct": 1.923,
+        "capFundPct": 2.309,
+        "capBasisPct": 0.196
+      },
+      "iv4h": {
+        "n": 99,
+        "wr": 50.51,
+        "capNetPct": 1.753,
+        "medCapPct": 0.058,
+        "capFundPct": 1.564,
+        "capBasisPct": 0.964
+      },
+      "iv8h": {
+        "n": 16,
+        "wr": 43.75,
+        "capNetPct": 0.986,
+        "medCapPct": -0.217,
+        "capFundPct": 1.385,
+        "capBasisPct": 0.388
+      }
+    },
+    "pf10pctCash_close1m": {
+      "n": 132,
+      "finalEq": 1218.7,
+      "retPct": 21.87,
+      "maxDdPct": 1.66,
+      "kill": false,
+      "killTs": null
+    },
+    "pf10pctCash_wick1m": {
+      "n": 132,
+      "finalEq": 1218.7,
+      "retPct": 21.87,
+      "maxDdPct": 2.11,
+      "kill": false,
+      "killTs": null
+    },
+    "pf10pctCash_drop3": {
+      "n": 125,
+      "finalEq": 1122.5,
+      "retPct": 12.25,
+      "maxDdPct": 1.74,
+      "kill": false,
+      "killTs": null
+    },
+    "delay1mDelta_capPct": 0.215,
+    "worst5BasisBlowouts": [
+      {
+        "sym": "CFGUSDT",
+        "t": "2026-12-15T04:00:00.000Z",
+        "minBasisWickPct": -46.28,
+        "worstMinIso": "2026-12-15T18:20:00.000Z",
+        "entryBasisPct": -1.158,
+        "capNetPct": 4.378,
+        "sQvEn": 21671,
+        "sQv24M": 5.29
+      },
+      {
+        "sym": "BIGTIMEUSDT",
+        "t": "2026-12-03T04:00:00.000Z",
+        "minBasisWickPct": -35.96,
+        "worstMinIso": "2026-12-04T05:48:00.000Z",
+        "entryBasisPct": -0.206,
+        "capNetPct": 2.83,
+        "sQvEn": 269,
+        "sQv24M": 0.73
+      },
+      {
+        "sym": "EULUSDT",
+        "t": "2026-11-30T04:00:00.000Z",
+        "minBasisWickPct": -32.11,
+        "worstMinIso": "2026-12-01T00:08:00.000Z",
+        "entryBasisPct": -5.679,
+        "capNetPct": 24.105,
+        "sQvEn": 57897,
+        "sQv24M": 6.29
+      },
+      {
+        "sym": "EDENUSDT",
+        "t": "2026-12-15T08:00:00.000Z",
+        "minBasisWickPct": -31.16,
+        "worstMinIso": "2026-12-15T10:27:00.000Z",
+        "entryBasisPct": -1.662,
+        "capNetPct": 1.875,
+        "sQvEn": 39739,
+        "sQv24M": 68.8
+      },
+      {
+        "sym": "MEUSDT",
+        "t": "2026-11-26T04:00:00.000Z",
+        "minBasisWickPct": -28.46,
+        "worstMinIso": "2026-11-26T10:30:00.000Z",
+        "entryBasisPct": -1.197,
+        "capNetPct": 5.121,
+        "sQvEn": 1485,
+        "sQv24M": 0.19
+      }
+    ],
+    "worst5NetTrades": [
+      {
+        "sym": "CKBUSDT",
+        "t": "2026-12-03",
+        "capNetPct": -1.952,
+        "capFundPct": 1.557,
+        "capBasisPct": -2.532,
+        "minBasisWickPct": -15.09,
+        "sQvEn": 18338
+      },
+      {
+        "sym": "TREEUSDT",
+        "t": "2026-12-09",
+        "capNetPct": -1.04,
+        "capFundPct": -0.019,
+        "capBasisPct": -0.231,
+        "minBasisWickPct": -4,
+        "sQvEn": 9654
+      },
+      {
+        "sym": "1000CHEEMSUSDT",
+        "t": "2026-12-09",
+        "capNetPct": -1.032,
+        "capFundPct": 0.663,
+        "capBasisPct": -0.89,
+        "minBasisWickPct": -7.1,
+        "sQvEn": 20356
+      },
+      {
+        "sym": "ONEUSDT",
+        "t": "2026-12-04",
+        "capNetPct": -0.892,
+        "capFundPct": 0.02,
+        "capBasisPct": -0.141,
+        "minBasisWickPct": -7.39,
+        "sQvEn": 8678
+      },
+      {
+        "sym": "ONEUSDT",
+        "t": "2026-12-07",
+        "capNetPct": -0.885,
+        "capFundPct": -0.002,
+        "capBasisPct": -0.068,
+        "minBasisWickPct": -1.38,
+        "sQvEn": 2429
+      }
+    ],
+    "top5NetTrades": [
+      {
+        "sym": "ARKUSDT",
+        "t": "2026-12-15",
+        "capNetPct": 42.549,
+        "capFundPct": 6.691,
+        "capBasisPct": 36.494,
+        "sQvEn": 8261
+      },
+      {
+        "sym": "EULUSDT",
+        "t": "2026-11-30",
+        "capNetPct": 24.105,
+        "capFundPct": 23.926,
+        "capBasisPct": 1.123,
+        "sQvEn": 57897
+      },
+      {
+        "sym": "MEMEUSDT",
+        "t": "2026-12-02",
+        "capNetPct": 20.402,
+        "capFundPct": 7.475,
+        "capBasisPct": 13.535,
+        "sQvEn": 70486
+      },
+      {
+        "sym": "BARDUSDT",
+        "t": "2026-12-11",
+        "capNetPct": 16.252,
+        "capFundPct": 8.985,
+        "capBasisPct": 8.052,
+        "sQvEn": 94604
+      },
+      {
+        "sym": "IOTXUSDT",
+        "t": "2026-12-09",
+        "capNetPct": 14.916,
+        "capFundPct": 11.149,
+        "capBasisPct": 4.458,
+        "sQvEn": 22248
+      }
+    ]
+  },
+  "DN_CARRY_80BP": {
+    "name": "DN_CARRY_80BP",
+    "fills": 73,
+    "coins": 45,
+    "days": 24,
+    "eqCoinQty_overall": {
+      "n": 73,
+      "wr": 75.34,
+      "capNetPct": 3.118,
+      "medCapPct": 1.213,
+      "capFundPct": 2.482,
+      "capBasisPct": 1.395
+    },
+    "dayT_capNet": 4.12,
+    "liqAudit": {
+      "medSpotQvEnUsd": 16673,
+      "pctSpotQvEnLt1000": 4.11,
+      "medSpotQv24M": 4.97,
+      "liquidOnly_sQv24Ge1M_sQvEnGe1k": {
+        "n": 36,
+        "wr": 80.56,
+        "capNetPct": 4.85,
+        "medCapPct": 1.886,
+        "capFundPct": 3.321,
+        "capBasisPct": 2.279
+      },
+      "illiquid_sQvEnLt1k": {
+        "n": 35,
+        "wr": 68.57,
+        "capNetPct": 1.429,
+        "medCapPct": 0.285,
+        "capFundPct": 1.62,
+        "capBasisPct": 0.574
+      }
+    },
+    "entryBasisSplit": {
+      "deepDiscount_lt_m1pct": {
+        "n": 47,
+        "wr": 97.87,
+        "capNetPct": 4.867,
+        "medCapPct": 2.16,
+        "capFundPct": 3.4,
+        "capBasisPct": 2.211
+      },
+      "nearParity_ge_m1pct": {
+        "n": 26,
+        "wr": 34.62,
+        "capNetPct": -0.042,
+        "medCapPct": -0.329,
+        "capFundPct": 0.822,
+        "capBasisPct": -0.079
+      }
+    },
+    "costStress_capPct": {
+      "rt80bp_base": 3.118,
+      "rt160bp_2x": 2.36,
+      "rt300bp_slip": 0.877,
+      "rt500bp_brutal": -1.123
+    },
+    "borrowAprStress_capPct": {
+      "apr0": 3.118,
+      "apr50": 2.981,
+      "apr100": 2.844,
+      "apr300": 2.296,
+      "apr500": 1.749,
+      "apr1000": 0.379
+    },
+    "breakevenAprOnSpotLegPct": 1138.21,
+    "exTop1": {
+      "n": 71,
+      "wr": 74.65,
+      "capNetPct": 2.605,
+      "medCapPct": 1.213,
+      "capFundPct": 2.444,
+      "capBasisPct": 0.921
+    },
+    "exTop3": {
+      "n": 67,
+      "wr": 73.13,
+      "capNetPct": 1.94,
+      "medCapPct": 0.985,
+      "capFundPct": 1.997,
+      "capBasisPct": 0.704
+    },
+    "exTop5": {
+      "n": 61,
+      "wr": 72.13,
+      "capNetPct": 1.518,
+      "medCapPct": 0.742,
+      "capFundPct": 1.735,
+      "capBasisPct": 0.544
+    },
+    "byPrevInterval": {
+      "iv1h": {
+        "n": 14,
+        "wr": 92.86,
+        "capNetPct": 2.387,
+        "medCapPct": 2.034,
+        "capFundPct": 2.527,
+        "capBasisPct": 0.621
+      },
+      "iv4h": {
+        "n": 54,
+        "wr": 72.22,
+        "capNetPct": 3.337,
+        "medCapPct": 1.002,
+        "capFundPct": 2.407,
+        "capBasisPct": 1.682
+      },
+      "iv8h": {
+        "n": 5,
+        "wr": 60,
+        "capNetPct": 2.809,
+        "medCapPct": 0.108,
+        "capFundPct": 3.16,
+        "capBasisPct": 0.467
+      }
+    },
+    "pf10pctCash_close1m": {
+      "n": 73,
+      "finalEq": 1227.64,
+      "retPct": 22.76,
+      "maxDdPct": 1.45,
+      "kill": false,
+      "killTs": null
+    },
+    "pf10pctCash_wick1m": {
+      "n": 73,
+      "finalEq": 1227.64,
+      "retPct": 22.76,
+      "maxDdPct": 1.99,
+      "kill": false,
+      "killTs": null
+    },
+    "pf10pctCash_drop3": {
+      "n": 67,
+      "finalEq": 1130.01,
+      "retPct": 13,
+      "maxDdPct": 1.53,
+      "kill": false,
+      "killTs": null
+    },
+    "delay1mDelta_capPct": 0.339,
+    "worst5BasisBlowouts": [
+      {
+        "sym": "CFGUSDT",
+        "t": "2026-12-15T04:00:00.000Z",
+        "minBasisWickPct": -46.28,
+        "worstMinIso": "2026-12-15T18:20:00.000Z",
+        "entryBasisPct": -1.158,
+        "capNetPct": 4.378,
+        "sQvEn": 21671,
+        "sQv24M": 5.29
+      },
+      {
+        "sym": "EULUSDT",
+        "t": "2026-11-30T04:00:00.000Z",
+        "minBasisWickPct": -32.11,
+        "worstMinIso": "2026-12-01T00:08:00.000Z",
+        "entryBasisPct": -5.679,
+        "capNetPct": 24.105,
+        "sQvEn": 57897,
+        "sQv24M": 6.29
+      },
+      {
+        "sym": "EDENUSDT",
+        "t": "2026-12-15T08:00:00.000Z",
+        "minBasisWickPct": -31.16,
+        "worstMinIso": "2026-12-15T10:27:00.000Z",
+        "entryBasisPct": -1.662,
+        "capNetPct": 1.875,
+        "sQvEn": 39739,
+        "sQv24M": 68.8
+      },
+      {
+        "sym": "MEUSDT",
+        "t": "2026-11-26T04:00:00.000Z",
+        "minBasisWickPct": -28.46,
+        "worstMinIso": "2026-11-26T10:30:00.000Z",
+        "entryBasisPct": -1.197,
+        "capNetPct": 5.121,
+        "sQvEn": 1485,
+        "sQv24M": 0.19
+      },
+      {
+        "sym": "ACEUSDT",
+        "t": "2026-11-26T09:00:00.000Z",
+        "minBasisWickPct": -24.93,
+        "worstMinIso": "2026-11-27T23:11:00.000Z",
+        "entryBasisPct": -2.653,
+        "capNetPct": 0.411,
+        "sQvEn": 2053,
+        "sQv24M": 0.25
+      }
+    ],
+    "worst5NetTrades": [
+      {
+        "sym": "CKBUSDT",
+        "t": "2026-12-03",
+        "capNetPct": -1.952,
+        "capFundPct": 1.557,
+        "capBasisPct": -2.532,
+        "minBasisWickPct": -15.09,
+        "sQvEn": 18338
+      },
+      {
+        "sym": "1000CHEEMSUSDT",
+        "t": "2026-12-09",
+        "capNetPct": -1.032,
+        "capFundPct": 0.663,
+        "capBasisPct": -0.89,
+        "minBasisWickPct": -7.1,
+        "sQvEn": 20356
+      },
+      {
+        "sym": "PHAUSDT",
+        "t": "2026-12-21",
+        "capNetPct": -0.653,
+        "capFundPct": 0.415,
+        "capBasisPct": -0.259,
+        "minBasisWickPct": -3.48,
+        "sQvEn": 13713
+      },
+      {
+        "sym": "RAREUSDT",
+        "t": "2026-12-16",
+        "capNetPct": -0.65,
+        "capFundPct": 0.359,
+        "capBasisPct": -0.212,
+        "minBasisWickPct": -9.54,
+        "sQvEn": 3704
+      },
+      {
+        "sym": "TLMUSDT",
+        "t": "2026-11-28",
+        "capNetPct": -0.641,
+        "capFundPct": 0.263,
+        "capBasisPct": -0.15,
+        "minBasisWickPct": -11.6,
+        "sQvEn": 17003
+      }
+    ],
+    "top5NetTrades": [
+      {
+        "sym": "ARKUSDT",
+        "t": "2026-12-15",
+        "capNetPct": 42.549,
+        "capFundPct": 6.691,
+        "capBasisPct": 36.494,
+        "sQvEn": 8261
+      },
+      {
+        "sym": "EULUSDT",
+        "t": "2026-11-30",
+        "capNetPct": 24.105,
+        "capFundPct": 23.926,
+        "capBasisPct": 1.123,
+        "sQvEn": 57897
+      },
+      {
+        "sym": "MEMEUSDT",
+        "t": "2026-12-02",
+        "capNetPct": 20.402,
+        "capFundPct": 7.475,
+        "capBasisPct": 13.535,
+        "sQvEn": 70486
+      },
+      {
+        "sym": "BARDUSDT",
+        "t": "2026-12-11",
+        "capNetPct": 16.252,
+        "capFundPct": 8.985,
+        "capBasisPct": 8.052,
+        "sQvEn": 94604
+      },
+      {
+        "sym": "IOTXUSDT",
+        "t": "2026-12-09",
+        "capNetPct": 14.916,
+        "capFundPct": 11.149,
+        "capBasisPct": 4.458,
+        "sQvEn": 22248
+      }
+    ]
+  }
+}

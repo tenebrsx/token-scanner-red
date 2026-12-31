@@ -1,0 +1,359 @@
+{
+  "lab": "long_trigger_lab_r24_native_engine_18m",
+  "span": [
+    "2025-07-01",
+    "2026-09-27"
+  ],
+  "audit": {
+    "coins": 10,
+    "totalBars": 5267317,
+    "evalHotMins": 569485,
+    "nativeCalls": 483774,
+    "elapsedSec": 37.19
+  },
+  "trialLedgerUpdate": {
+    "previousGlobal": 706,
+    "newVariants": 3,
+    "conservativeGlobal": 709,
+    "previousLong": 575,
+    "newLong": 578
+  },
+  "arms": {
+    "A0_NATIVE_CTRL_A": {
+      "raw": 200,
+      "cens": 0,
+      "fills": 200,
+      "coins": 10,
+      "days": 127,
+      "tradesPer2Days": 0.88,
+      "paper12bp": {
+        "wr": 63,
+        "pf": 1.1,
+        "avgPct": 0.175,
+        "dayT": -0.25,
+        "pf3_kill15": {
+          "n": 200,
+          "finalEq": 1010.53,
+          "maxDdPct": 1.39,
+          "kill": false,
+          "posMonths": 10,
+          "nMonths": 15
+        }
+      },
+      "real40bp_sl2": {
+        "wr": 43.5,
+        "pf": 0.59,
+        "avgPct": -1.031,
+        "dirPct": -1.026,
+        "fundPct": -0.005,
+        "dayT": -3.45,
+        "pf3_kill15": {
+          "n": 200,
+          "finalEq": 938.14,
+          "maxDdPct": 6.19,
+          "kill": false,
+          "posMonths": 4,
+          "nMonths": 15
+        },
+        "pf3_exT10": {
+          "n": 0,
+          "finalEq": 1000,
+          "maxDdPct": 0,
+          "kill": false,
+          "posMonths": 0,
+          "nMonths": 0
+        }
+      },
+      "byState": {
+        "FLIP_SHORT": {
+          "n": 89,
+          "wr12": 67.42,
+          "avg12": 0.044,
+          "wr40": 48.31,
+          "avg40": -1.111,
+          "dir40": -1.118,
+          "fund40": 0.007
+        },
+        "STRONG_LONG": {
+          "n": 13,
+          "wr12": 76.92,
+          "avg12": -0.498,
+          "wr40": 30.77,
+          "avg40": -1.674,
+          "dir40": -1.672,
+          "fund40": -0.002
+        },
+        "CAPITULATION_FLIP": {
+          "n": 45,
+          "wr12": 48.89,
+          "avg12": 0.506,
+          "wr40": 42.22,
+          "avg40": -0.983,
+          "dir40": -0.966,
+          "fund40": -0.016
+        },
+        "STRONG_SHORT": {
+          "n": 53,
+          "wr12": 64.15,
+          "avg12": 0.282,
+          "wr40": 39.62,
+          "avg40": -0.78,
+          "dir40": -0.765,
+          "fund40": -0.015
+        }
+      }
+    },
+    "A1_NATIVE_WIDE_12H": {
+      "raw": 174,
+      "cens": 0,
+      "fills": 174,
+      "coins": 10,
+      "days": 126,
+      "tradesPer2Days": 0.77,
+      "paper12bp": {
+        "wr": 47.7,
+        "pf": 0.65,
+        "avgPct": -1.208,
+        "dayT": -1.86,
+        "pf3_kill15": {
+          "n": 174,
+          "finalEq": 936.96,
+          "maxDdPct": 7.69,
+          "kill": false,
+          "posMonths": 5,
+          "nMonths": 15
+        }
+      },
+      "real40bp_sl2": {
+        "wr": 44.83,
+        "pf": 0.54,
+        "avgPct": -1.787,
+        "dirPct": -1.784,
+        "fundPct": -0.004,
+        "dayT": -2.55,
+        "pf3_kill15": {
+          "n": 174,
+          "finalEq": 906.7,
+          "maxDdPct": 10.37,
+          "kill": false,
+          "posMonths": 4,
+          "nMonths": 15
+        },
+        "pf3_exT10": {
+          "n": 0,
+          "finalEq": 1000,
+          "maxDdPct": 0,
+          "kill": false,
+          "posMonths": 0,
+          "nMonths": 0
+        }
+      },
+      "byState": {
+        "FLIP_SHORT": {
+          "n": 84,
+          "wr12": 48.81,
+          "avg12": -1.527,
+          "wr40": 47.62,
+          "avg40": -2.221,
+          "dir40": -2.242,
+          "fund40": 0.021
+        },
+        "STRONG_LONG": {
+          "n": 13,
+          "wr12": 69.23,
+          "avg12": 2.657,
+          "wr40": 69.23,
+          "avg40": 2.242,
+          "dir40": 2.253,
+          "fund40": -0.011
+        },
+        "CAPITULATION_FLIP": {
+          "n": 34,
+          "wr12": 38.24,
+          "avg12": -3.819,
+          "wr40": 29.41,
+          "avg40": -4.493,
+          "dir40": -4.471,
+          "fund40": -0.022
+        },
+        "STRONG_SHORT": {
+          "n": 43,
+          "wr12": 46.51,
+          "avg12": 0.313,
+          "wr40": 44.19,
+          "avg40": -0.02,
+          "dir40": 0.015,
+          "fund40": -0.035
+        }
+      }
+    },
+    "A2_NATIVE_TAKER_CVD": {
+      "raw": 25,
+      "cens": 0,
+      "fills": 25,
+      "coins": 8,
+      "days": 17,
+      "tradesPer2Days": 0.11,
+      "paper12bp": {
+        "wr": 60,
+        "pf": 0.62,
+        "avgPct": -0.688,
+        "dayT": -0.75,
+        "pf3_kill15": {
+          "n": 25,
+          "finalEq": 994.84,
+          "maxDdPct": 0.84,
+          "kill": false,
+          "posMonths": 6,
+          "nMonths": 11
+        }
+      },
+      "real40bp_sl2": {
+        "wr": 44,
+        "pf": 0.27,
+        "avgPct": -1.997,
+        "dirPct": -2.004,
+        "fundPct": 0.006,
+        "dayT": -2.3,
+        "pf3_kill15": {
+          "n": 25,
+          "finalEq": 985.02,
+          "maxDdPct": 1.65,
+          "kill": false,
+          "posMonths": 4,
+          "nMonths": 11
+        },
+        "pf3_exT10": {
+          "n": 0,
+          "finalEq": 1000,
+          "maxDdPct": 0,
+          "kill": false,
+          "posMonths": 0,
+          "nMonths": 0
+        }
+      },
+      "byState": {
+        "STRONG_SHORT": {
+          "n": 7,
+          "wr12": 57.14,
+          "avg12": -0.046,
+          "wr40": 28.57,
+          "avg40": -1.339,
+          "dir40": -1.336,
+          "fund40": -0.003
+        },
+        "STRONG_LONG": {
+          "n": 2,
+          "wr12": 50,
+          "avg12": -0.001,
+          "wr40": 50,
+          "avg40": -1.259,
+          "dir40": -1.256,
+          "fund40": -0.003
+        },
+        "FLIP_SHORT": {
+          "n": 13,
+          "wr12": 69.23,
+          "avg12": -1.172,
+          "wr40": 61.54,
+          "avg40": -2.354,
+          "dir40": -2.369,
+          "fund40": 0.015
+        },
+        "CAPITULATION_FLIP": {
+          "n": 3,
+          "wr12": 33.33,
+          "avg12": -0.548,
+          "wr40": 0,
+          "avg40": -2.477,
+          "dir40": -2.477,
+          "fund40": 0
+        }
+      }
+    },
+    "A3_NATIVE_SQZ_SHIELD": {
+      "raw": 188,
+      "cens": 0,
+      "fills": 188,
+      "coins": 10,
+      "days": 119,
+      "tradesPer2Days": 0.83,
+      "paper12bp": {
+        "wr": 62.23,
+        "pf": 1.05,
+        "avgPct": 0.082,
+        "dayT": -0.62,
+        "pf3_kill15": {
+          "n": 188,
+          "finalEq": 1004.63,
+          "maxDdPct": 1.71,
+          "kill": false,
+          "posMonths": 10,
+          "nMonths": 15
+        }
+      },
+      "real40bp_sl2": {
+        "wr": 43.62,
+        "pf": 0.56,
+        "avgPct": -1.129,
+        "dirPct": -1.128,
+        "fundPct": -0.001,
+        "dayT": -3.69,
+        "pf3_kill15": {
+          "n": 188,
+          "finalEq": 936.31,
+          "maxDdPct": 6.38,
+          "kill": false,
+          "posMonths": 5,
+          "nMonths": 15
+        },
+        "pf3_exT10": {
+          "n": 0,
+          "finalEq": 1000,
+          "maxDdPct": 0,
+          "kill": false,
+          "posMonths": 0,
+          "nMonths": 0
+        }
+      },
+      "byState": {
+        "FLIP_SHORT": {
+          "n": 85,
+          "wr12": 67.06,
+          "avg12": -0.065,
+          "wr40": 47.06,
+          "avg40": -1.224,
+          "dir40": -1.235,
+          "fund40": 0.011
+        },
+        "STRONG_LONG": {
+          "n": 13,
+          "wr12": 76.92,
+          "avg12": -0.498,
+          "wr40": 30.77,
+          "avg40": -1.674,
+          "dir40": -1.672,
+          "fund40": -0.002
+        },
+        "CAPITULATION_FLIP": {
+          "n": 46,
+          "wr12": 50,
+          "avg12": 0.531,
+          "wr40": 43.48,
+          "avg40": -0.953,
+          "dir40": -0.939,
+          "fund40": -0.014
+        },
+        "STRONG_SHORT": {
+          "n": 44,
+          "wr12": 61.36,
+          "avg12": 0.068,
+          "wr40": 40.91,
+          "avg40": -0.97,
+          "dir40": -0.96,
+          "fund40": -0.01
+        }
+      }
+    }
+  }
+}

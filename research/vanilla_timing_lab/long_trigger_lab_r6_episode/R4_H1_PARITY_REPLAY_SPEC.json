@@ -1,0 +1,15 @@
+{
+  "specId": "R4_H1_PARITY_REPLAY_SPEC",
+  "status": "PREPARED_ONLY_NOT_EXECUTED",
+  "blockedBy": "PILOT_PID_55030_RUNNING_AND_NO_HEAVY_REPLAY_WHILE_LIVE",
+  "defectLocation": "research/vanilla_timing_lab/long_trigger_lab_r4/run_long_lab_r4.mjs:539-545",
+  "exactDefectCode": "if (br.status !== 'OK' || e2B.status !== 'EXECUTED' || e1B.status !== 'EXECUTED') { audit.h1Censored++; continue; } // BEFORE cdH1 = execTs;",
+  "exactFix": [
+    "1. Evaluate causal feature eligibility ONLY (qv24, book1m t-1m, oiBase t-5m/t-4h05m, prem1m t-1m, funding as-of t, beta/res72s4, bbPct7d, takerImb15m, atr15).",
+    "2. Lock cdH1 = execTs and append candidate to full causal candidate pool BEFORE computing br/e2B/e1B.",
+    "3. Attach per-horizon outcomes independently (br, e2, e1) — never drop an E2 24h candidate because E1 48h hits a 1m/funding gap.",
+    "4. Fit Huber-Ridge / LogReg / trainTop10Cut strictly on non-censored outcomes for THAT horizon only, and report censored share separately on the frozen causal candidate denominator.",
+    "5. Use simulateExactLongR6 (fixed-qty settlementMarkPx funding where available, actual exit-notional fees, dynamic 1/2/4/8h gaps, ±15s & intrabar-stop ambiguity bounds)."
+  ],
+  "requiresBeforeRunning": "Explicit owner approval, pilot safely idle/headroom verified (>=12GiB disk, <1GB heap), exact same-fill parity diff table vs R4 original (184..370 trades) plus explicit rate-only mark limitation flag."
+}

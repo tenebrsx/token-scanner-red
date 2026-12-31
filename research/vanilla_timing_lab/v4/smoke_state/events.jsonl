@@ -1,0 +1,3 @@
+{"eventId":"92acb3971b746bbf19c4","kind":"SIGNAL_EPISODE","arm":"C2_HOLD_PRE_BOS_68","cycleId":"auto:1798546162178","venue":"MEXC","sym":"CLOUSDT","dir":1,"sigTs":1798546162421,"sigPx":0.07841,"decisionId":"423aa89b70f9a5fa"}
+{"eventId":"730a63cfb75612768a81","kind":"SIGNAL_PENDING_FILL","arm":"C2_HOLD_PRE_BOS_68","cycleId":"auto:1798546162178","venue":"MEXC","sym":"CLOUSDT","sigTs":1798546162421,"sigPx":0.07841}
+{"eventId":"0f08a076553f74242fed","kind":"EXEC_FILL","arm":"C2_HOLD_PRE_BOS_68","cycleId":"auto:1798546169320","venue":"MEXC","sym":"CLOUSDT","sigTs":1798546162421,"entryTs":1798546169852,"fillLagMs":7431,"entryFillPx":0.0784}

@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';import {fundingCashUsd,exitFeeUsd,fundingClockDecision} from './funding_clock.mjs';
+let n=0;const test=(name,fn)=>{fn();n++;console.log('PASS',name)};
+test('short pays negative rate on settlement mark not entry notional',()=>assert.equal(fundingCashUsd({side:'SHORT',qty:1,rate:-.01,settlementMark:80}),-.8));
+test('short receives positive rate, long pays',()=>{assert.equal(fundingCashUsd({side:'SHORT',qty:1,rate:.01,settlementMark:120}),1.2);assert.equal(fundingCashUsd({side:'LONG',qty:1,rate:.01,settlementMark:120}),-1.2)});
+test('missing mark must not become zero funding',()=>assert.equal(fundingCashUsd({side:'SHORT',qty:1,rate:-.01,settlementMark:null}),null));
+test('fee based on executed notional',()=>assert.equal(exitFeeUsd({qty:1,fillPrice:80,feeRate:.002}),.16));
+const t=1_800_000, base={nowMs:t,nextFundingMs:t+600000,announcedAtMs:t-2000,receivedAtMs:t-1000,forecastAtMs:t-1000,quoteAtMs:t-1000,qty:1,exitAsk:100,feeRate:.002,estimatedExitAskUpper:99.8,fundingRateLower:-.01,settlementMarkUpper:101,settlementMarkLower:99,expectedSlipUsd:.03,immediateSlipUsd:.03};
+test('negative carry dominates small price edge',()=>assert.equal(fundingClockDecision(base).decision,'EXIT_RESEARCH'));
+test('strong lower-bound continuation can justify holding',()=>assert.equal(fundingClockDecision({...base,estimatedExitAskUpper:97}).decision,'HOLD'));
+test('no future funding announcement',()=>assert.equal(fundingClockDecision({...base,announcedAtMs:t+1,receivedAtMs:t+2}).reason,'FUTURE_INFORMATION'));
+test('no stale forecast',()=>assert.equal(fundingClockDecision({...base,forecastAtMs:t-61000}).reason,'STALE'));
+test('too late to assume a pre-settlement fill',()=>assert.equal(fundingClockDecision({...base,nextFundingMs:t+1000}).reason,'INSUFFICIENT_EXECUTION_MARGIN'));
+test('outside the funding window no action',()=>assert.equal(fundingClockDecision({...base,nextFundingMs:t+1000000}).decision,'NOT_DUE'));
+test('no missing risk forecast',()=>assert.equal(fundingClockDecision({...base,estimatedExitAskUpper:null}).reason,'MISSING_OR_NONFINITE'));
+console.log(`${n}/11 synthetic fixtures passed; no P&L claim.`);

@@ -1,0 +1,1650 @@
+{
+  "generatedAt": "2026-12-29T10:58:18.286Z",
+  "note": "Recomputed with C-LAB-05 fixed (partial entry/exit hours clamped to exact 1m maePct).",
+  "totalTrialsForDsr": 212,
+  "fixedPriorArms": {
+    "R2_CTRL_A15_SL": {
+      "finalEq": 1026.62,
+      "dPF": 1.12,
+      "DDc": 8.96,
+      "DDwFixed": 8.99,
+      "sr": 0.25,
+      "dsrPct": 0.48,
+      "kill15": false,
+      "kill15Eq": 1026.62,
+      "kill15At": null,
+      "exOct10Eq": 1026.62
+    },
+    "R2_CTRL_EQ1H_SL_1H": {
+      "finalEq": 1121.33,
+      "dPF": 1.35,
+      "DDc": 13.57,
+      "DDwFixed": 13.81,
+      "sr": 0.62,
+      "dsrPct": 1.48,
+      "kill15": false,
+      "kill15Eq": 1121.33,
+      "kill15At": null,
+      "exOct10Eq": 1121.33
+    },
+    "R2_A1_DIP_FRNEG_BASE": {
+      "finalEq": 1117.24,
+      "dPF": 1.25,
+      "DDc": 18.7,
+      "DDwFixed": 18.8,
+      "sr": 0.62,
+      "dsrPct": 1.57,
+      "kill15": true,
+      "kill15Eq": 1004.55,
+      "kill15At": "2026-01-31T19:00:00.000Z",
+      "exOct10Eq": 1030.04
+    },
+    "R2_A2_DIP_FRNEG_FL25_OIF": {
+      "finalEq": 1118.79,
+      "dPF": 2.7,
+      "DDc": 6.41,
+      "DDwFixed": 8.6,
+      "sr": 0.99,
+      "dsrPct": 4.63,
+      "kill15": false,
+      "kill15Eq": 1118.79,
+      "kill15At": null,
+      "exOct10Eq": 1031.47
+    },
+    "R2_A4_DIP_SOFT_OIF_SCALE": {
+      "finalEq": 1116.25,
+      "dPF": 1.28,
+      "DDc": 12.84,
+      "DDwFixed": 16.31,
+      "sr": 0.64,
+      "dsrPct": 1.8,
+      "kill15": true,
+      "kill15Eq": 1024.77,
+      "kill15At": "2026-01-31T19:00:00.000Z",
+      "exOct10Eq": 1005.01
+    },
+    "R2_B1_EQ1H_BASE": {
+      "finalEq": 1161.38,
+      "dPF": 1.22,
+      "DDc": 20.66,
+      "DDwFixed": 20.9,
+      "sr": 0.57,
+      "dsrPct": 1.27,
+      "kill15": true,
+      "kill15Eq": 906.6,
+      "kill15At": "2025-12-04T08:00:00.000Z",
+      "exOct10Eq": 1161.38
+    },
+    "R2_B2_EQ1H_UNMASK": {
+      "finalEq": 1056.28,
+      "dPF": 1.01,
+      "DDc": 55.18,
+      "DDwFixed": 55.43,
+      "sr": 0.33,
+      "dsrPct": 0.59,
+      "kill15": true,
+      "kill15Eq": 1084.06,
+      "kill15At": "2025-10-17T18:00:00.000Z",
+      "exOct10Eq": 1072.41
+    },
+    "R2_EX_CAP_1H_EQ15": {
+      "finalEq": 1930.6,
+      "dPF": 1.2,
+      "DDc": 29.24,
+      "DDwFixed": 29.7,
+      "sr": 1.08,
+      "dsrPct": 4.34,
+      "kill15": true,
+      "kill15Eq": 973.96,
+      "kill15At": "2025-09-30T15:00:00.000Z",
+      "exOct10Eq": 1843.39
+    }
+  },
+  "plateauAndAblations": [
+    {
+      "id": "R2B_CONT_4.0",
+      "raw": 961,
+      "exec": 957,
+      "gap": 4,
+      "portN": 475,
+      "avgPct": 1.444,
+      "wrPct": 56.53,
+      "btcAdj24h": 0.779,
+      "btcAdj48h": 0.594,
+      "epCluster5d": {
+        "nEps": 94,
+        "nEffEp": 27.91,
+        "epMean": 0.47,
+        "epPosPct": 57.45,
+        "tEp": 0.69
+      },
+      "coinCluster": {
+        "mean": 1.444,
+        "ci95": [
+          0.747,
+          2.158
+        ],
+        "nCoins": 160,
+        "nEffCoins": 109.77
+      },
+      "mtm": {
+        "finalEq": 1215.43,
+        "dollarPF": 1.1,
+        "pctPF": 1.16,
+        "DDc": 29.54,
+        "DDwFix": 31.26,
+        "sr": 0.56,
+        "dsrPct": 1.36,
+        "turn": 112.94,
+        "recDiff": 0
+      },
+      "kill15": {
+        "killed": true,
+        "finalEq": 1104.97,
+        "killedAt": "2025-10-10T23:00:00.000Z",
+        "maxDDw": 16.21
+      },
+      "stress": {
+        "s2xEq": 874.29,
+        "ex5UsdEq": 650.65,
+        "ex5DayEq": 696.21,
+        "ex10Eq": 839.09,
+        "ex10Avg": -0.25
+      },
+      "bootstrap": {
+        "vsRand": {
+          "pEqPct": 99.88,
+          "pSrPct": 99.18,
+          "annDiffCi95": [
+            0.373,
+            2.395
+          ]
+        },
+        "vsA15": {
+          "pEqPct": 66.32,
+          "pSrPct": 58.92,
+          "annDiffCi95": [
+            -0.41,
+            0.707
+          ]
+        },
+        "vsA1": {
+          "pEqPct": 62.7,
+          "pSrPct": 50.7,
+          "annDiffCi95": [
+            -0.309,
+            0.541
+          ]
+        }
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 570,
+          "wr": 51.75,
+          "avg": 0.935
+        },
+        "DEV": {
+          "n": 147,
+          "wr": 54.42,
+          "avg": 1.354
+        },
+        "HOLDOUT_INT": {
+          "n": 237,
+          "wr": 69.2,
+          "avg": 2.756
+        }
+      },
+      "posMonths": "13/18",
+      "epUP8": {
+        "captured": 139,
+        "recallPct": 0.77,
+        "lagP50": 15,
+        "bothA15": 0,
+        "bothA1": 9,
+        "lagDeltaA1Med": 0
+      }
+    },
+    {
+      "id": "R2B_CONT_4.5",
+      "raw": 529,
+      "exec": 528,
+      "gap": 1,
+      "portN": 293,
+      "avgPct": 1.903,
+      "wrPct": 57.95,
+      "btcAdj24h": 1.348,
+      "btcAdj48h": 1.297,
+      "epCluster5d": {
+        "nEps": 75,
+        "nEffEp": 21.08,
+        "epMean": 3.963,
+        "epPosPct": 60,
+        "tEp": 1.61
+      },
+      "coinCluster": {
+        "mean": 1.903,
+        "ci95": [
+          1.041,
+          2.931
+        ],
+        "nCoins": 138,
+        "nEffCoins": 99.07
+      },
+      "mtm": {
+        "finalEq": 1924.85,
+        "dollarPF": 1.8,
+        "pctPF": 1.9,
+        "DDc": 23.81,
+        "DDwFix": 28.54,
+        "sr": 1.58,
+        "dsrPct": 14.01,
+        "turn": 83.34,
+        "recDiff": 0
+      },
+      "kill15": {
+        "killed": true,
+        "finalEq": 1093.72,
+        "killedAt": "2025-10-10T22:00:00.000Z",
+        "maxDDw": 15.2
+      },
+      "stress": {
+        "s2xEq": 1627.85,
+        "ex5UsdEq": 1229.62,
+        "ex5DayEq": 1064.01,
+        "ex10Eq": 1326.92,
+        "ex10Avg": 1.204
+      },
+      "bootstrap": {
+        "vsRand": {
+          "pEqPct": 99.96,
+          "pSrPct": 99.94,
+          "annDiffCi95": [
+            0.628,
+            2.733
+          ]
+        },
+        "vsA15": {
+          "pEqPct": 97.52,
+          "pSrPct": 90.92,
+          "annDiffCi95": [
+            0.036,
+            0.932
+          ]
+        },
+        "vsA1": {
+          "pEqPct": 96.58,
+          "pSrPct": 88.5,
+          "annDiffCi95": [
+            -0.009,
+            0.83
+          ]
+        }
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 326,
+          "wr": 50.61,
+          "avg": 0.82
+        },
+        "DEV": {
+          "n": 59,
+          "wr": 64.41,
+          "avg": 5.381
+        },
+        "HOLDOUT_INT": {
+          "n": 141,
+          "wr": 72.34,
+          "avg": 3.043
+        }
+      },
+      "posMonths": "15/18",
+      "epUP8": {
+        "captured": 76,
+        "recallPct": 0.42,
+        "lagP50": 15,
+        "bothA15": 0,
+        "bothA1": 5,
+        "lagDeltaA1Med": 0
+      }
+    },
+    {
+      "id": "R2B_CONT_4.8",
+      "raw": 327,
+      "exec": 326,
+      "gap": 1,
+      "portN": 203,
+      "avgPct": 2.342,
+      "wrPct": 57.98,
+      "btcAdj24h": 1.711,
+      "btcAdj48h": 1.763,
+      "epCluster5d": {
+        "nEps": 53,
+        "nEffEp": 15.42,
+        "epMean": 4.802,
+        "epPosPct": 62.26,
+        "tEp": 1.41
+      },
+      "coinCluster": {
+        "mean": 2.342,
+        "ci95": [
+          1.012,
+          3.934
+        ],
+        "nCoins": 126,
+        "nEffCoins": 91.62
+      },
+      "mtm": {
+        "finalEq": 1948.88,
+        "dollarPF": 2.43,
+        "pctPF": 2.44,
+        "DDc": 20.31,
+        "DDwFix": 22.54,
+        "sr": 1.65,
+        "dsrPct": 14.85,
+        "turn": 55.15,
+        "recDiff": 0
+      },
+      "kill15": {
+        "killed": true,
+        "finalEq": 1129.11,
+        "killedAt": "2025-10-10T23:00:00.000Z",
+        "maxDDw": 17.11
+      },
+      "stress": {
+        "s2xEq": 1746.77,
+        "ex5UsdEq": 1330.7,
+        "ex5DayEq": 1129.06,
+        "ex10Eq": 1345.34,
+        "ex10Avg": 1.666
+      },
+      "bootstrap": {
+        "vsRand": {
+          "pEqPct": 99.96,
+          "pSrPct": 99.94,
+          "annDiffCi95": [
+            0.619,
+            2.78
+          ]
+        },
+        "vsA15": {
+          "pEqPct": 97.68,
+          "pSrPct": 92.12,
+          "annDiffCi95": [
+            0.034,
+            0.966
+          ]
+        },
+        "vsA1": {
+          "pEqPct": 97.32,
+          "pSrPct": 90.76,
+          "annDiffCi95": [
+            0.009,
+            0.856
+          ]
+        }
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 213,
+          "wr": 49.77,
+          "avg": 0.844
+        },
+        "DEV": {
+          "n": 25,
+          "wr": 72,
+          "avg": 10.804
+        },
+        "HOLDOUT_INT": {
+          "n": 88,
+          "wr": 73.86,
+          "avg": 3.563
+        }
+      },
+      "posMonths": "12/17",
+      "epUP8": {
+        "captured": 52,
+        "recallPct": 0.29,
+        "lagP50": 15,
+        "bothA15": 0,
+        "bothA1": 5,
+        "lagDeltaA1Med": 0
+      }
+    },
+    {
+      "id": "R2B_CONT_4.5_S5PCT",
+      "raw": 529,
+      "exec": 528,
+      "gap": 1,
+      "portN": 411,
+      "avgPct": 1.903,
+      "wrPct": 57.95,
+      "btcAdj24h": 1.348,
+      "btcAdj48h": 1.297,
+      "epCluster5d": {
+        "nEps": 75,
+        "nEffEp": 21.08,
+        "epMean": 3.963,
+        "epPosPct": 60,
+        "tEp": 1.61
+      },
+      "coinCluster": {
+        "mean": 1.903,
+        "ci95": [
+          1.041,
+          2.931
+        ],
+        "nCoins": 138,
+        "nEffCoins": 99.07
+      },
+      "mtm": {
+        "finalEq": 1598.48,
+        "dollarPF": 1.92,
+        "pctPF": 1.95,
+        "DDc": 19.14,
+        "DDwFix": 23.24,
+        "sr": 1.58,
+        "dsrPct": 15.04,
+        "turn": 51.01,
+        "recDiff": 0
+      },
+      "kill15": {
+        "killed": true,
+        "finalEq": 1073.88,
+        "killedAt": "2026-01-31T15:00:00.000Z",
+        "maxDDw": 16.95
+      },
+      "stress": {
+        "s2xEq": 1423.22,
+        "ex5UsdEq": 1164.84,
+        "ex5DayEq": 1052.7,
+        "ex10Eq": 1286.67,
+        "ex10Avg": 1.424
+      },
+      "bootstrap": {
+        "vsRand": {
+          "pEqPct": 99.96,
+          "pSrPct": 99.94,
+          "annDiffCi95": [
+            0.535,
+            2.538
+          ]
+        },
+        "vsA15": {
+          "pEqPct": 96.82,
+          "pSrPct": 90.2,
+          "annDiffCi95": [
+            0.001,
+            0.642
+          ]
+        },
+        "vsA1": {
+          "pEqPct": 94.56,
+          "pSrPct": 89.18,
+          "annDiffCi95": [
+            -0.052,
+            0.568
+          ]
+        }
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 326,
+          "wr": 50.61,
+          "avg": 0.82
+        },
+        "DEV": {
+          "n": 59,
+          "wr": 64.41,
+          "avg": 5.381
+        },
+        "HOLDOUT_INT": {
+          "n": 141,
+          "wr": 72.34,
+          "avg": 3.043
+        }
+      },
+      "posMonths": "15/18",
+      "epUP8": {
+        "captured": 76,
+        "recallPct": 0.42,
+        "lagP50": 15,
+        "bothA15": 0,
+        "bothA1": 5,
+        "lagDeltaA1Med": 0
+      }
+    },
+    {
+      "id": "R2B_CONT_4.5_M10_EX_OCT10",
+      "raw": 505,
+      "exec": 504,
+      "gap": 1,
+      "portN": 282,
+      "avgPct": 1.244,
+      "wrPct": 56.75,
+      "btcAdj24h": 1.088,
+      "btcAdj48h": 0.617,
+      "epCluster5d": {
+        "nEps": 75,
+        "nEffEp": 20.16,
+        "epMean": 3.558,
+        "epPosPct": 58.67,
+        "tEp": 1.44
+      },
+      "coinCluster": {
+        "mean": 1.244,
+        "ci95": [
+          0.428,
+          2.335
+        ],
+        "nCoins": 136,
+        "nEffCoins": 98.92
+      },
+      "mtm": {
+        "finalEq": 1603.41,
+        "dollarPF": 1.64,
+        "pctPF": 1.68,
+        "DDc": 23.81,
+        "DDwFix": 28.54,
+        "sr": 1.26,
+        "dsrPct": 6.71,
+        "turn": 68.28,
+        "recDiff": 0
+      },
+      "kill15": {
+        "killed": true,
+        "finalEq": 1109.47,
+        "killedAt": "2026-01-19T01:00:00.000Z",
+        "maxDDw": 15.12
+      },
+      "stress": {
+        "s2xEq": 1365.53,
+        "ex5UsdEq": 1022.2,
+        "ex5DayEq": 944.03,
+        "ex10Eq": 1088.62,
+        "ex10Avg": 0.451
+      },
+      "bootstrap": {
+        "vsRand": {
+          "pEqPct": 99.94,
+          "pSrPct": 99.94,
+          "annDiffCi95": [
+            0.566,
+            2.528
+          ]
+        },
+        "vsA15": {
+          "pEqPct": 94.58,
+          "pSrPct": 83.72,
+          "annDiffCi95": [
+            -0.031,
+            0.74
+          ]
+        },
+        "vsA1": {
+          "pEqPct": 88.56,
+          "pSrPct": 76.36,
+          "annDiffCi95": [
+            -0.14,
+            0.694
+          ]
+        }
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 302,
+          "wr": 48.01,
+          "avg": -0.366
+        },
+        "DEV": {
+          "n": 59,
+          "wr": 64.41,
+          "avg": 5.381
+        },
+        "HOLDOUT_INT": {
+          "n": 141,
+          "wr": 72.34,
+          "avg": 3.043
+        }
+      },
+      "posMonths": "14/18",
+      "epUP8": {
+        "captured": 61,
+        "recallPct": 0.34,
+        "lagP50": 15,
+        "bothA15": 0,
+        "bothA1": 3,
+        "lagDeltaA1Med": -15
+      }
+    },
+    {
+      "id": "R2B_CONT_4.5_BTC_LT_M2",
+      "raw": 446,
+      "exec": 445,
+      "gap": 1,
+      "portN": 228,
+      "avgPct": 2.219,
+      "wrPct": 59.55,
+      "btcAdj24h": 1.667,
+      "btcAdj48h": 1.591,
+      "epCluster5d": {
+        "nEps": 45,
+        "nEffEp": 16.85,
+        "epMean": 5.261,
+        "epPosPct": 66.67,
+        "tEp": 1.35
+      },
+      "coinCluster": {
+        "mean": 2.219,
+        "ci95": [
+          1.264,
+          3.415
+        ],
+        "nCoins": 127,
+        "nEffCoins": 91.13
+      },
+      "mtm": {
+        "finalEq": 1838.59,
+        "dollarPF": 2.17,
+        "pctPF": 2.25,
+        "DDc": 16.99,
+        "DDwFix": 21.9,
+        "sr": 1.57,
+        "dsrPct": 13,
+        "turn": 60.92,
+        "recDiff": 0
+      },
+      "kill15": {
+        "killed": true,
+        "finalEq": 1066.9,
+        "killedAt": "2025-10-10T22:00:00.000Z",
+        "maxDDw": 15.2
+      },
+      "stress": {
+        "s2xEq": 1631.84,
+        "ex5UsdEq": 1348.11,
+        "ex5DayEq": 1307.11,
+        "ex10Eq": 1376.98,
+        "ex10Avg": 1.643
+      },
+      "bootstrap": {
+        "vsRand": {
+          "pEqPct": 99.96,
+          "pSrPct": 99.94,
+          "annDiffCi95": [
+            0.601,
+            2.693
+          ]
+        },
+        "vsA15": {
+          "pEqPct": 97.38,
+          "pSrPct": 90.52,
+          "annDiffCi95": [
+            0.023,
+            0.873
+          ]
+        },
+        "vsA1": {
+          "pEqPct": 96.64,
+          "pSrPct": 89.42,
+          "annDiffCi95": [
+            -0.009,
+            0.769
+          ]
+        }
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 283,
+          "wr": 51.24,
+          "avg": 1.004
+        },
+        "DEV": {
+          "n": 43,
+          "wr": 72.09,
+          "avg": 6.365
+        },
+        "HOLDOUT_INT": {
+          "n": 119,
+          "wr": 74.79,
+          "avg": 3.609
+        }
+      },
+      "posMonths": "11/15",
+      "epUP8": {
+        "captured": 67,
+        "recallPct": 0.37,
+        "lagP50": 15,
+        "bothA15": 0,
+        "bothA1": 4,
+        "lagDeltaA1Med": 0
+      }
+    },
+    {
+      "id": "R2B_CONT_4.5_BTC_GE_M2",
+      "raw": 86,
+      "exec": 86,
+      "gap": 0,
+      "portN": 80,
+      "avgPct": 0.114,
+      "wrPct": 48.84,
+      "btcAdj24h": -0.417,
+      "btcAdj48h": -0.367,
+      "epCluster5d": {
+        "nEps": 47,
+        "nEffEp": 23.86,
+        "epMean": 0.322,
+        "epPosPct": 51.06,
+        "tEp": 0.21
+      },
+      "coinCluster": {
+        "mean": 0.114,
+        "ci95": [
+          -2.082,
+          2.299
+        ],
+        "nCoins": 60,
+        "nEffCoins": 49.97
+      },
+      "mtm": {
+        "finalEq": 1013.68,
+        "dollarPF": 1.04,
+        "pctPF": 1.06,
+        "DDc": 16.6,
+        "DDwFix": 21.27,
+        "sr": 0.13,
+        "dsrPct": 0.34,
+        "turn": 16.44,
+        "recDiff": 0
+      },
+      "kill15": {
+        "killed": true,
+        "finalEq": 961.85,
+        "killedAt": "2026-01-31T18:00:00.000Z",
+        "maxDDw": 18.48
+      },
+      "stress": {
+        "s2xEq": 959.96,
+        "ex5UsdEq": 886.16,
+        "ex5DayEq": 905.57,
+        "ex10Eq": 838.03,
+        "ex10Avg": -2.765
+      },
+      "bootstrap": {
+        "vsRand": {
+          "pEqPct": 99.84,
+          "pSrPct": 98.22,
+          "annDiffCi95": [
+            0.298,
+            2.141
+          ]
+        },
+        "vsA15": {
+          "pEqPct": 43.76,
+          "pSrPct": 41.68,
+          "annDiffCi95": [
+            -0.203,
+            0.176
+          ]
+        },
+        "vsA1": {
+          "pEqPct": 35.08,
+          "pSrPct": 33.82,
+          "annDiffCi95": [
+            -0.36,
+            0.199
+          ]
+        }
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 45,
+          "wr": 46.67,
+          "avg": -0.395
+        },
+        "DEV": {
+          "n": 16,
+          "wr": 43.75,
+          "avg": 2.737
+        },
+        "HOLDOUT_INT": {
+          "n": 23,
+          "wr": 56.52,
+          "avg": -0.316
+        }
+      },
+      "posMonths": "10/17",
+      "epUP8": {
+        "captured": 9,
+        "recallPct": 0.05,
+        "lagP50": 15,
+        "bothA15": 0,
+        "bothA1": 1,
+        "lagDeltaA1Med": -15
+      }
+    },
+    {
+      "id": "R2B_CONT_NO_FR_3.8",
+      "raw": 747,
+      "exec": 744,
+      "gap": 3,
+      "portN": 345,
+      "avgPct": 2.16,
+      "wrPct": 60.08,
+      "btcAdj24h": 1.515,
+      "btcAdj48h": 1.662,
+      "epCluster5d": {
+        "nEps": 75,
+        "nEffEp": 22.39,
+        "epMean": 2.14,
+        "epPosPct": 61.33,
+        "tEp": 2.57
+      },
+      "coinCluster": {
+        "mean": 2.16,
+        "ci95": [
+          1.437,
+          3.018
+        ],
+        "nCoins": 143,
+        "nEffCoins": 98.39
+      },
+      "mtm": {
+        "finalEq": 1827.84,
+        "dollarPF": 1.65,
+        "pctPF": 1.72,
+        "DDc": 17.74,
+        "DDwFix": 21.71,
+        "sr": 1.54,
+        "dsrPct": 12.93,
+        "turn": 95.37,
+        "recDiff": 0
+      },
+      "kill15": {
+        "killed": true,
+        "finalEq": 1147.9,
+        "killedAt": "2025-10-10T23:00:00.000Z",
+        "maxDDw": 16.2
+      },
+      "stress": {
+        "s2xEq": 1511.59,
+        "ex5UsdEq": 1232.59,
+        "ex5DayEq": 1050.06,
+        "ex10Eq": 1425.61,
+        "ex10Avg": 1.224
+      },
+      "bootstrap": {
+        "vsRand": {
+          "pEqPct": 99.96,
+          "pSrPct": 99.94,
+          "annDiffCi95": [
+            0.62,
+            2.663
+          ]
+        },
+        "vsA15": {
+          "pEqPct": 97.32,
+          "pSrPct": 90.46,
+          "annDiffCi95": [
+            0.024,
+            0.862
+          ]
+        },
+        "vsA1": {
+          "pEqPct": 96.62,
+          "pSrPct": 89.12,
+          "annDiffCi95": [
+            -0.005,
+            0.751
+          ]
+        }
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 438,
+          "wr": 52.05,
+          "avg": 1.351
+        },
+        "DEV": {
+          "n": 106,
+          "wr": 63.21,
+          "avg": 2.58
+        },
+        "HOLDOUT_INT": {
+          "n": 198,
+          "wr": 75.76,
+          "avg": 3.68
+        }
+      },
+      "posMonths": "15/18",
+      "epUP8": {
+        "captured": 106,
+        "recallPct": 0.59,
+        "lagP50": 15,
+        "bothA15": 0,
+        "bothA1": 6,
+        "lagDeltaA1Med": 0
+      }
+    },
+    {
+      "id": "R2B_CONT_NO_FR_3.8_S5PCT",
+      "raw": 747,
+      "exec": 744,
+      "gap": 3,
+      "portN": 506,
+      "avgPct": 2.16,
+      "wrPct": 60.08,
+      "btcAdj24h": 1.515,
+      "btcAdj48h": 1.662,
+      "epCluster5d": {
+        "nEps": 75,
+        "nEffEp": 22.39,
+        "epMean": 2.14,
+        "epPosPct": 61.33,
+        "tEp": 2.57
+      },
+      "coinCluster": {
+        "mean": 2.16,
+        "ci95": [
+          1.437,
+          3.018
+        ],
+        "nCoins": 143,
+        "nEffCoins": 98.39
+      },
+      "mtm": {
+        "finalEq": 1832.95,
+        "dollarPF": 2.04,
+        "pctPF": 2.1,
+        "DDc": 18.27,
+        "DDwFix": 20.14,
+        "sr": 1.76,
+        "dsrPct": 19.86,
+        "turn": 69.06,
+        "recDiff": 0
+      },
+      "kill15": {
+        "killed": true,
+        "finalEq": 1140.73,
+        "killedAt": "2026-01-31T15:00:00.000Z",
+        "maxDDw": 17.29
+      },
+      "stress": {
+        "s2xEq": 1606.79,
+        "ex5UsdEq": 1299.37,
+        "ex5DayEq": 1132.3,
+        "ex10Eq": 1517.32,
+        "ex10Avg": 1.887
+      },
+      "bootstrap": {
+        "vsRand": {
+          "pEqPct": 99.96,
+          "pSrPct": 99.94,
+          "annDiffCi95": [
+            0.618,
+            2.668
+          ]
+        },
+        "vsA15": {
+          "pEqPct": 98.4,
+          "pSrPct": 93.74,
+          "annDiffCi95": [
+            0.055,
+            0.802
+          ]
+        },
+        "vsA1": {
+          "pEqPct": 98.24,
+          "pSrPct": 94.92,
+          "annDiffCi95": [
+            0.035,
+            0.694
+          ]
+        }
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 438,
+          "wr": 52.05,
+          "avg": 1.351
+        },
+        "DEV": {
+          "n": 106,
+          "wr": 63.21,
+          "avg": 2.58
+        },
+        "HOLDOUT_INT": {
+          "n": 198,
+          "wr": 75.76,
+          "avg": 3.68
+        }
+      },
+      "posMonths": "15/18",
+      "epUP8": {
+        "captured": 106,
+        "recallPct": 0.59,
+        "lagP50": 15,
+        "bothA15": 0,
+        "bothA1": 6,
+        "lagDeltaA1Med": 0
+      }
+    },
+    {
+      "id": "R2B_CONT_NO_FR_3.8_EX_OCT10",
+      "raw": 717,
+      "exec": 714,
+      "gap": 3,
+      "portN": 334,
+      "avgPct": 1.563,
+      "wrPct": 59.1,
+      "btcAdj24h": 1.282,
+      "btcAdj48h": 1.035,
+      "epCluster5d": {
+        "nEps": 75,
+        "nEffEp": 21.51,
+        "epMean": 1.871,
+        "epPosPct": 60,
+        "tEp": 2.29
+      },
+      "coinCluster": {
+        "mean": 1.563,
+        "ci95": [
+          0.881,
+          2.297
+        ],
+        "nCoins": 141,
+        "nEffCoins": 98.08
+      },
+      "mtm": {
+        "finalEq": 1540.09,
+        "dollarPF": 1.52,
+        "pctPF": 1.54,
+        "DDc": 17.74,
+        "DDwFix": 21.71,
+        "sr": 1.21,
+        "dsrPct": 6.02,
+        "turn": 79.31,
+        "recDiff": 0
+      },
+      "kill15": {
+        "killed": true,
+        "finalEq": 950.58,
+        "killedAt": "2026-01-31T15:00:00.000Z",
+        "maxDDw": 17.46
+      },
+      "stress": {
+        "s2xEq": 1282.28,
+        "ex5UsdEq": 1028.51,
+        "ex5DayEq": 969.93,
+        "ex10Eq": 1151.74,
+        "ex10Avg": 0.539
+      },
+      "bootstrap": {
+        "vsRand": {
+          "pEqPct": 99.96,
+          "pSrPct": 99.94,
+          "annDiffCi95": [
+            0.558,
+            2.488
+          ]
+        },
+        "vsA15": {
+          "pEqPct": 93.12,
+          "pSrPct": 83.02,
+          "annDiffCi95": [
+            -0.054,
+            0.696
+          ]
+        },
+        "vsA1": {
+          "pEqPct": 87.32,
+          "pSrPct": 76.5,
+          "annDiffCi95": [
+            -0.145,
+            0.652
+          ]
+        }
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 408,
+          "wr": 49.75,
+          "avg": 0.246
+        },
+        "DEV": {
+          "n": 106,
+          "wr": 63.21,
+          "avg": 2.58
+        },
+        "HOLDOUT_INT": {
+          "n": 198,
+          "wr": 75.76,
+          "avg": 3.68
+        }
+      },
+      "posMonths": "14/18",
+      "epUP8": {
+        "captured": 86,
+        "recallPct": 0.48,
+        "lagP50": 15,
+        "bothA15": 0,
+        "bothA1": 4,
+        "lagDeltaA1Med": -7.5
+      }
+    },
+    {
+      "id": "R2B_CONT_NO_OI_3.8",
+      "raw": 595,
+      "exec": 593,
+      "gap": 2,
+      "portN": 326,
+      "avgPct": 1.064,
+      "wrPct": 53.96,
+      "btcAdj24h": 0.987,
+      "btcAdj48h": 0.786,
+      "epCluster5d": {
+        "nEps": 73,
+        "nEffEp": 20.35,
+        "epMean": 0.284,
+        "epPosPct": 47.95,
+        "tEp": 0.41
+      },
+      "coinCluster": {
+        "mean": 1.064,
+        "ci95": [
+          0.302,
+          1.834
+        ],
+        "nCoins": 136,
+        "nEffCoins": 95.69
+      },
+      "mtm": {
+        "finalEq": 1382.02,
+        "dollarPF": 1.32,
+        "pctPF": 1.44,
+        "DDc": 23.6,
+        "DDwFix": 25.49,
+        "sr": 0.99,
+        "dsrPct": 3.88,
+        "turn": 82.02,
+        "recDiff": 0
+      },
+      "kill15": {
+        "killed": true,
+        "finalEq": 1145.6,
+        "killedAt": "2025-10-10T23:00:00.000Z",
+        "maxDDw": 16.85
+      },
+      "stress": {
+        "s2xEq": 1144.11,
+        "ex5UsdEq": 1134.43,
+        "ex5DayEq": 966.47,
+        "ex10Eq": 1189.35,
+        "ex10Avg": 0.81
+      },
+      "bootstrap": {
+        "vsRand": {
+          "pEqPct": 99.9,
+          "pSrPct": 99.76,
+          "annDiffCi95": [
+            0.464,
+            2.453
+          ]
+        },
+        "vsA15": {
+          "pEqPct": 82.96,
+          "pSrPct": 73.46,
+          "annDiffCi95": [
+            -0.193,
+            0.645
+          ]
+        },
+        "vsA1": {
+          "pEqPct": 83.44,
+          "pSrPct": 72.66,
+          "annDiffCi95": [
+            -0.141,
+            0.484
+          ]
+        }
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 412,
+          "wr": 49.27,
+          "avg": 0.74
+        },
+        "DEV": {
+          "n": 63,
+          "wr": 57.14,
+          "avg": 0.71
+        },
+        "HOLDOUT_INT": {
+          "n": 118,
+          "wr": 68.64,
+          "avg": 2.382
+        }
+      },
+      "posMonths": "11/17",
+      "epUP8": {
+        "captured": 63,
+        "recallPct": 0.35,
+        "lagP50": 15,
+        "bothA15": 0,
+        "bothA1": 6,
+        "lagDeltaA1Med": 0
+      }
+    },
+    {
+      "id": "R2B_CONT_NO_FL_3.8",
+      "raw": 490,
+      "exec": 486,
+      "gap": 3,
+      "portN": 409,
+      "avgPct": -0.206,
+      "wrPct": 46.91,
+      "btcAdj24h": -0.165,
+      "btcAdj48h": -0.846,
+      "epCluster5d": {
+        "nEps": 96,
+        "nEffEp": 43.85,
+        "epMean": 0.104,
+        "epPosPct": 50,
+        "tEp": 0.13
+      },
+      "coinCluster": {
+        "mean": -0.206,
+        "ci95": [
+          -1.271,
+          1.006
+        ],
+        "nCoins": 143,
+        "nEffCoins": 98.17
+      },
+      "mtm": {
+        "finalEq": 1030.36,
+        "dollarPF": 1.02,
+        "pctPF": 1.05,
+        "DDc": 30.02,
+        "DDwFix": 30.4,
+        "sr": 0.21,
+        "dsrPct": 0.47,
+        "turn": 81.16,
+        "recDiff": 0
+      },
+      "kill15": {
+        "killed": true,
+        "finalEq": 986.01,
+        "killedAt": "2026-01-25T19:00:00.000Z",
+        "maxDDw": 15.02
+      },
+      "stress": {
+        "s2xEq": 770.73,
+        "ex5UsdEq": 516.17,
+        "ex5DayEq": 540.32,
+        "ex10Eq": 628.95,
+        "ex10Avg": -1.186
+      },
+      "bootstrap": {
+        "vsRand": {
+          "pEqPct": 99.78,
+          "pSrPct": 97.7,
+          "annDiffCi95": [
+            0.269,
+            2.272
+          ]
+        },
+        "vsA15": {
+          "pEqPct": 50.6,
+          "pSrPct": 47.06,
+          "annDiffCi95": [
+            -0.492,
+            0.562
+          ]
+        },
+        "vsA1": {
+          "pEqPct": 43.08,
+          "pSrPct": 36.08,
+          "annDiffCi95": [
+            -0.463,
+            0.459
+          ]
+        }
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 264,
+          "wr": 42.8,
+          "avg": -1.146
+        },
+        "DEV": {
+          "n": 97,
+          "wr": 51.55,
+          "avg": 2.188
+        },
+        "HOLDOUT_INT": {
+          "n": 121,
+          "wr": 52.07,
+          "avg": -0.021
+        }
+      },
+      "posMonths": "10/18",
+      "epUP8": {
+        "captured": 66,
+        "recallPct": 0.37,
+        "lagP50": 15,
+        "bothA15": 0,
+        "bothA1": 6,
+        "lagDeltaA1Med": 0
+      }
+    },
+    {
+      "id": "R2B_CONT_NO_SHIFT_3.8",
+      "raw": 543,
+      "exec": 540,
+      "gap": 2,
+      "portN": 235,
+      "avgPct": 2.38,
+      "wrPct": 60.74,
+      "btcAdj24h": 1.217,
+      "btcAdj48h": 0.861,
+      "epCluster5d": {
+        "nEps": 61,
+        "nEffEp": 16.73,
+        "epMean": 1.955,
+        "epPosPct": 54.1,
+        "tEp": 1.29
+      },
+      "coinCluster": {
+        "mean": 2.38,
+        "ci95": [
+          1.477,
+          3.258
+        ],
+        "nCoins": 145,
+        "nEffCoins": 103.7
+      },
+      "mtm": {
+        "finalEq": 1485.63,
+        "dollarPF": 1.49,
+        "pctPF": 1.58,
+        "DDc": 27.9,
+        "DDwFix": 31.67,
+        "sr": 1.1,
+        "dsrPct": 4.8,
+        "turn": 56.6,
+        "recDiff": 0
+      },
+      "kill15": {
+        "killed": true,
+        "finalEq": 1101.54,
+        "killedAt": "2025-10-10T23:00:00.000Z",
+        "maxDDw": 15.95
+      },
+      "stress": {
+        "s2xEq": 1261.96,
+        "ex5UsdEq": 1101.86,
+        "ex5DayEq": 1034.43,
+        "ex10Eq": 1184.63,
+        "ex10Avg": 0.943
+      },
+      "bootstrap": {
+        "vsRand": {
+          "pEqPct": 99.9,
+          "pSrPct": 99.8,
+          "annDiffCi95": [
+            0.488,
+            2.543
+          ]
+        },
+        "vsA15": {
+          "pEqPct": 88.64,
+          "pSrPct": 78.84,
+          "annDiffCi95": [
+            -0.118,
+            0.729
+          ]
+        },
+        "vsA1": {
+          "pEqPct": 85.62,
+          "pSrPct": 73.5,
+          "annDiffCi95": [
+            -0.154,
+            0.655
+          ]
+        }
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 333,
+          "wr": 49.25,
+          "avg": 1.156
+        },
+        "DEV": {
+          "n": 50,
+          "wr": 76,
+          "avg": 3.921
+        },
+        "HOLDOUT_INT": {
+          "n": 155,
+          "wr": 80.65,
+          "avg": 4.601
+        }
+      },
+      "posMonths": "14/18",
+      "epUP8": {
+        "captured": 94,
+        "recallPct": 0.52,
+        "lagP50": 15,
+        "bothA15": 0,
+        "bothA1": 4,
+        "lagDeltaA1Med": -7.5
+      }
+    },
+    {
+      "id": "R2B_CONT_NO_FR_4.2",
+      "raw": 436,
+      "exec": 435,
+      "gap": 1,
+      "portN": 232,
+      "avgPct": 2.145,
+      "wrPct": 59.54,
+      "btcAdj24h": 1.805,
+      "btcAdj48h": 1.869,
+      "epCluster5d": {
+        "nEps": 58,
+        "nEffEp": 17.34,
+        "epMean": 4.889,
+        "epPosPct": 63.79,
+        "tEp": 1.58
+      },
+      "coinCluster": {
+        "mean": 2.145,
+        "ci95": [
+          1.128,
+          3.384
+        ],
+        "nCoins": 126,
+        "nEffCoins": 88.63
+      },
+      "mtm": {
+        "finalEq": 1958.8,
+        "dollarPF": 2.34,
+        "pctPF": 2.37,
+        "DDc": 17.99,
+        "DDwFix": 19.99,
+        "sr": 1.71,
+        "dsrPct": 17.07,
+        "turn": 64.2,
+        "recDiff": 0
+      },
+      "kill15": {
+        "killed": true,
+        "finalEq": 1099.16,
+        "killedAt": "2025-10-10T22:00:00.000Z",
+        "maxDDw": 15.14
+      },
+      "stress": {
+        "s2xEq": 1736.45,
+        "ex5UsdEq": 1340.52,
+        "ex5DayEq": 1182.48,
+        "ex10Eq": 1321.29,
+        "ex10Avg": 1.433
+      },
+      "bootstrap": {
+        "vsRand": {
+          "pEqPct": 99.96,
+          "pSrPct": 99.94,
+          "annDiffCi95": [
+            0.644,
+            2.749
+          ]
+        },
+        "vsA15": {
+          "pEqPct": 98.18,
+          "pSrPct": 93.18,
+          "annDiffCi95": [
+            0.048,
+            0.924
+          ]
+        },
+        "vsA1": {
+          "pEqPct": 98.1,
+          "pSrPct": 92.14,
+          "annDiffCi95": [
+            0.032,
+            0.834
+          ]
+        }
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 260,
+          "wr": 49.23,
+          "avg": 0.718
+        },
+        "DEV": {
+          "n": 51,
+          "wr": 70.59,
+          "avg": 5.329
+        },
+        "HOLDOUT_INT": {
+          "n": 123,
+          "wr": 76.42,
+          "avg": 3.792
+        }
+      },
+      "posMonths": "13/18",
+      "epUP8": {
+        "captured": 61,
+        "recallPct": 0.34,
+        "lagP50": 15,
+        "bothA15": 0,
+        "bothA1": 5,
+        "lagDeltaA1Med": 0
+      }
+    },
+    {
+      "id": "R2B_CONT_AT_A1TH_5.49",
+      "raw": 99,
+      "exec": 98,
+      "gap": 1,
+      "portN": 76,
+      "avgPct": 1.779,
+      "wrPct": 58.16,
+      "btcAdj24h": 1.407,
+      "btcAdj48h": 0.934,
+      "epCluster5d": {
+        "nEps": 24,
+        "nEffEp": 8.54,
+        "epMean": 2.874,
+        "epPosPct": 66.67,
+        "tEp": 1.83
+      },
+      "coinCluster": {
+        "mean": 1.779,
+        "ci95": [
+          0.048,
+          3.508
+        ],
+        "nCoins": 75,
+        "nEffCoins": 59.28
+      },
+      "mtm": {
+        "finalEq": 1201.73,
+        "dollarPF": 2.08,
+        "pctPF": 2.07,
+        "DDc": 9.66,
+        "DDwFix": 10.42,
+        "sr": 1.01,
+        "dsrPct": 4.31,
+        "turn": 16.19,
+        "recDiff": 0
+      },
+      "kill15": {
+        "killed": false,
+        "finalEq": 1201.73,
+        "killedAt": null,
+        "maxDDw": 10.42
+      },
+      "stress": {
+        "s2xEq": 1154.88,
+        "ex5UsdEq": 1079.71,
+        "ex5DayEq": 1084.99,
+        "ex10Eq": 993.51,
+        "ex10Avg": -0.068
+      },
+      "bootstrap": {
+        "vsRand": {
+          "pEqPct": 99.86,
+          "pSrPct": 99.86,
+          "annDiffCi95": [
+            0.381,
+            2.278
+          ]
+        },
+        "vsA15": {
+          "pEqPct": 84.32,
+          "pSrPct": 79.72,
+          "annDiffCi95": [
+            -0.097,
+            0.308
+          ]
+        },
+        "vsA1": {
+          "pEqPct": 68.18,
+          "pSrPct": 70.56,
+          "annDiffCi95": [
+            -0.181,
+            0.29
+          ]
+        }
+      },
+      "bySplit": {
+        "TRAIN": {
+          "n": 69,
+          "wr": 49.28,
+          "avg": 0.182
+        },
+        "DEV": {
+          "n": 5,
+          "wr": 80,
+          "avg": 5.796
+        },
+        "HOLDOUT_INT": {
+          "n": 24,
+          "wr": 79.17,
+          "avg": 5.534
+        }
+      },
+      "posMonths": "9/12",
+      "epUP8": {
+        "captured": 17,
+        "recallPct": 0.09,
+        "lagP50": 15,
+        "bothA15": 0,
+        "bothA1": 2,
+        "lagDeltaA1Med": -7.5
+      }
+    }
+  ]
+}

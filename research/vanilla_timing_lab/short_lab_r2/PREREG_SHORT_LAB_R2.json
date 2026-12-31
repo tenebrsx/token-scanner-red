@@ -1,0 +1,124 @@
+{
+  "id": "PREREG_SHORT_LAB_R2",
+  "lockedAt": "2026-12-29T12:48:00.000Z",
+  "strictCutoffMs": 1798547280000,
+  "archiveSpan": {
+    "startIso": "2025-07-01T00:00:00.000Z",
+    "endIso": "2026-12-26T16:00:00.000Z",
+    "months": 18,
+    "vaults": [
+      "token_scanner_2025_h2",
+      "token_scanner_2026_h1",
+      "token_scanner_90d_oos",
+      "token_scanner_90d",
+      "mega_7y/funding"
+    ],
+    "venue": "BINANCE_UM_PERP",
+    "label": "DIAGNOSTIC_ONLY_PREVIOUSLY_MINED_NOT_FRESH",
+    "note": "Archives only; zero live v4_3 tape/outcomes; zero network calls; zero edits to src/ or R1."
+  },
+  "chronologicalSplits": {
+    "TRAIN": { "startIso": "2025-07-01T00:00:00.000Z", "endIso": "2026-03-01T00:00:00.000Z", "note": "8 months — ONLY split used to freeze B1/B2 threshold." },
+    "PURGE_1": { "startIso": "2026-03-01T00:00:00.000Z", "endIso": "2026-03-03T00:00:00.000Z", "note": "48h purge covers max hold E3=48h." },
+    "DEV": { "startIso": "2026-03-03T00:00:00.000Z", "endIso": "2026-07-01T00:00:00.000Z", "note": "4 months internal dev." },
+    "PURGE_2": { "startIso": "2026-07-01T00:00:00.000Z", "endIso": "2026-07-03T00:00:00.000Z", "note": "48h purge." },
+    "HOLDOUT_INT": { "startIso": "2026-07-03T00:00:00.000Z", "endIso": "2026-12-26T16:00:00.000Z", "note": "~5.8 months internal holdout inside previously mined archive — NOT fresh OOS." }
+  },
+  "universeAndExclusions": {
+    "btcLoadedSeparately": true,
+    "excludeFunction": "isExcludedResMomSymbol(sym) || /STOCK|^NVDUSDT$/i.test(sym)",
+    "min24hQuoteVolumeUsd": 5000000,
+    "minContiguousPriorBars15m": 96,
+    "betaWindowHours": 72,
+    "betaMinPairedHours": 48,
+    "betaClamp": [0.0, 3.0],
+    "noSilentDefaultBeta": true,
+    "activePumpVeto": "If (ret4h > 3.0% || chg24 >= 15.0%) AND NOT (close < prior4Low && close < open && perpTakerImb15m <= -10.0%), veto SHORT across all A/B arms."
+  },
+  "macroRegimeDefinition": {
+    "MACRO_ON": "btcRet4h <= -2.0% AND (pctEligibleRet4hLeNeg3 >= 25.0% OR greenBr24 <= 35.0%) AND eligibleCount >= 20",
+    "btcBarRegime4h": {
+      "CRASH": "btcRet4h <= -2.0%",
+      "FLAT": "-2.0% < btcRet4h < 2.0%",
+      "RALLY": "btcRet4h >= 2.0%"
+    },
+    "btcMonthlyRegime": {
+      "BEAR": "btcMonthRet < -5.0%",
+      "RANGE": "-5.0% <= btcMonthRet <= 5.0%",
+      "BULL": "btcMonthRet > 5.0%"
+    }
+  },
+  "arms": [
+    {
+      "armId": "A1_MACRO_WEAK_PCTL",
+      "group": "A_MACRO_FLUSH",
+      "rule": "MACRO_ON + res4h_btc <= bottom 20th percentile (cross-sectional, point-in-time) + chg24 > -22% + close < 48-bar VWAP + perpTakerImb15m <= -10% + activePumpVeto + 6h cooldown."
+    },
+    {
+      "armId": "A1_NOREGIME",
+      "group": "A_ABLATION",
+      "rule": "EXACT A1 logic WITHOUT MACRO_ON gate (proves whether macro gate adds lift)."
+    },
+    {
+      "armId": "A2_MACRO_FAIL_RECLAIM",
+      "group": "A_MACRO_FLUSH",
+      "rule": "MACRO_ON + failed reclaim (bar high > max(ema16, prior4High) AND close < ema16 AND close < 48-bar VWAP AND close < open AND clv <= 0.35) + perpTakerImb15m <= -10% + chg24 > -22% + activePumpVeto + 6h cooldown."
+    },
+    {
+      "armId": "A2_NOREGIME",
+      "group": "A_ABLATION",
+      "rule": "EXACT A2 logic WITHOUT MACRO_ON gate."
+    },
+    {
+      "armId": "B1_RW_RESID_CONT_BR",
+      "group": "B_RESIDUAL_WEAKNESS",
+      "rule": "Continuous score WITHOUT hard BTC gate (allows BTC-flat alpha breakdowns!): rwScore = resZ(btcBetaPctRank, mktMedPctRank) + takerZ + structZ + oiFrZ + breadthBoost; threshold selected from {1.8, 2.3, 2.8} strictly on TRAIN (maximizing net alpha above C3 random null w/ n>=100), then frozen untouched on DEV/HOLDOUT_INT; activePumpVeto + 6h cooldown."
+    },
+    {
+      "armId": "B2_RW_RESID_NO_BREADTH",
+      "group": "B_ABLATION",
+      "rule": "EXACT B1 formula minus breadthBoost; threshold selected from {1.6, 2.1, 2.6} strictly on TRAIN (isolates continuous breadth contribution)."
+    },
+    {
+      "armId": "C1_MACRO_MATCHED_RAND",
+      "group": "C_CONTROL",
+      "rule": "Exact same MACRO_ON timestamps and monthly trade count as A1_MACRO_WEAK_PCTL, randomly picking eligible non-equity non-active-pump coin (plus 200-draw paired date-block Monte Carlo null for p-value)."
+    },
+    {
+      "armId": "C2_MACRO_BROAD_BASKET",
+      "group": "C_CONTROL",
+      "rule": "Pure short beta benchmark: at MACRO_ON timestamps (12h market cooldown), short equal-weight 10 liquid eligible coins (qv24 >= $15M) selected deterministically by hash (zero selection signal)."
+    },
+    {
+      "armId": "C3_B1_MATCHED_RAND",
+      "group": "C_CONTROL",
+      "rule": "Exact same timestamps and trade count as B1_RW_RESID_CONT_BR, randomly picking another eligible coin at the same bar (isolates pure cross-sectional selection alpha from timing beta)."
+    },
+    {
+      "armId": "C4_VANILLA_SS_PROXY",
+      "group": "C_CONTROL",
+      "rule": "Frozen evaluateToken() STRONG_SHORT on Binance archive (honest proxy: missing OB/spot/topTrader), reported BOTH unrestricted AND filtered to MACRO_ON + matched risk."
+    }
+  ],
+  "exits": {
+    "E1_8H_SL6_TP9": { "maxHoldMin": 480, "slFrac": 0.06, "tpFrac": 0.09 },
+    "E2_24H_SL8_TP16": { "maxHoldMin": 1440, "slFrac": 0.08, "tpFrac": 0.16 },
+    "E3_48H_SL15_NOTP": { "maxHoldMin": 2880, "slFrac": 0.15, "tpFrac": null }
+  },
+  "costsAndPortfolio": {
+    "baseFeeRtPct": 0.40,
+    "baseSlOvershootPct": 2.0,
+    "stress2xFeeRtPct": 0.80,
+    "stress2xSlOvershootPct": 4.0,
+    "funding": "Exact fixed-quantity settlement-time funding from mega_7y/funding (SHORT receives +rate, pays -rate; missing coverage flagged honestly).",
+    "startEquity": 1000,
+    "slotFrac": 0.05,
+    "maxConcurrent": 20,
+    "maxGrossLeverage": 1.0,
+    "maxOneOpenPerSymbol": true,
+    "averagingDown": false,
+    "permanentKillDDPct": 15.0,
+    "ddMode": "MARK_TO_MARKET_INCL_OPEN_BAR_HIGHS_UNRESET"
+  },
+  "promotionGate": "Freeze strongest candidate ONLY IF: (1) positive net expectancy on standalone AND portfolio under base AND 2x stress, (2) positive net alpha above matched controls (C1/C2/C3) with date-block bootstrap CI > 0, (3) positive on HOLDOUT_INT and multiple regimes (not 1 crash month), (4) survives top-5% trade removal and ex-top-10 coins, and (5) avoids permanent 15% MTM kill. Otherwise report negative honestly — no threshold manipulation."
+}

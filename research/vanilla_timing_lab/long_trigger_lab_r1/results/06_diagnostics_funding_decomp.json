@@ -1,0 +1,943 @@
+{
+  "generatedAtUtc": "2026-12-29T13:28:58.292Z",
+  "nTrialsDsrUpdated": 81,
+  "fundingDecomp": {
+    "A3_SMOOTH_15M": {
+      "deepNeg_le_m10bp": {
+        "n": 405,
+        "price48": 0.096,
+        "fund48": 2.59,
+        "net48": 2.286,
+        "opp12Pct": 24.69,
+        "exBtc24h": 1.142,
+        "exPeer24h": 1.294
+      },
+      "mildNeg_m10_to_0": {
+        "n": 865,
+        "price48": 0.143,
+        "fund48": 0.361,
+        "net48": 0.104,
+        "opp12Pct": 18.27,
+        "exBtc24h": 0.095,
+        "exPeer24h": 0.351
+      },
+      "nonNeg_ge_0": {
+        "n": 2538,
+        "price48": -0.643,
+        "fund48": 0.014,
+        "net48": -1.029,
+        "opp12Pct": 16.23,
+        "exBtc24h": 0.252,
+        "exPeer24h": 0.533
+      }
+    },
+    "A4_SMOOTH_EQ1H": {
+      "deepNeg_le_m10bp": {
+        "n": 291,
+        "price48": 0.923,
+        "fund48": 2.547,
+        "net48": 3.07,
+        "opp12Pct": 26.8,
+        "exBtc24h": 2.587,
+        "exPeer24h": 2.655
+      },
+      "mildNeg_m10_to_0": {
+        "n": 761,
+        "price48": -0.06,
+        "fund48": 0.301,
+        "net48": -0.159,
+        "opp12Pct": 16.29,
+        "exBtc24h": 0.11,
+        "exPeer24h": 0.358
+      },
+      "nonNeg_ge_0": {
+        "n": 2481,
+        "price48": -0.475,
+        "fund48": 0,
+        "net48": -0.874,
+        "opp12Pct": 14.43,
+        "exBtc24h": 0.297,
+        "exPeer24h": 0.663
+      }
+    },
+    "B1_RS_ACCEL_COIL": {
+      "deepNeg_le_m10bp": {
+        "n": 328,
+        "price48": -3.135,
+        "fund48": 2.05,
+        "net48": -1.485,
+        "opp12Pct": 17.38,
+        "exBtc24h": -1.395,
+        "exPeer24h": -0.972
+      },
+      "mildNeg_m10_to_0": {
+        "n": 1483,
+        "price48": -0.876,
+        "fund48": 0.188,
+        "net48": -1.088,
+        "opp12Pct": 10.25,
+        "exBtc24h": -0.003,
+        "exPeer24h": 0.33
+      },
+      "nonNeg_ge_0": {
+        "n": 4717,
+        "price48": -0.37,
+        "fund48": -0.055,
+        "net48": -0.825,
+        "opp12Pct": 14.37,
+        "exBtc24h": 0.381,
+        "exPeer24h": 0.738
+      }
+    },
+    "B3_COIL_SCORE": {
+      "deepNeg_le_m10bp": {
+        "n": 309,
+        "price48": -3.458,
+        "fund48": 1.758,
+        "net48": -2.1,
+        "opp12Pct": 17.8,
+        "exBtc24h": -1.65,
+        "exPeer24h": -1.148
+      },
+      "mildNeg_m10_to_0": {
+        "n": 1598,
+        "price48": -0.917,
+        "fund48": 0.151,
+        "net48": -1.167,
+        "opp12Pct": 7.88,
+        "exBtc24h": -0.112,
+        "exPeer24h": 0.149
+      },
+      "nonNeg_ge_0": {
+        "n": 4972,
+        "price48": -0.488,
+        "fund48": -0.045,
+        "net48": -0.933,
+        "opp12Pct": 12.89,
+        "exBtc24h": 0.301,
+        "exPeer24h": 0.633
+      }
+    },
+    "C1_ABSORB_DEMAND": {
+      "deepNeg_le_m10bp": {
+        "n": 1027,
+        "price48": -1.957,
+        "fund48": 1.552,
+        "net48": -0.805,
+        "opp12Pct": 11.98,
+        "exBtc24h": -0.818,
+        "exPeer24h": -0.656
+      },
+      "mildNeg_m10_to_0": {
+        "n": 10009,
+        "price48": -0.286,
+        "fund48": 0.095,
+        "net48": -0.591,
+        "opp12Pct": 4.52,
+        "exBtc24h": 0.066,
+        "exPeer24h": 0.066
+      },
+      "nonNeg_ge_0": {
+        "n": 20258,
+        "price48": -0.398,
+        "fund48": -0.032,
+        "net48": -0.83,
+        "opp12Pct": 6.81,
+        "exBtc24h": 0.08,
+        "exPeer24h": 0.251
+      }
+    },
+    "C2_CROWD_FUND_OI": {
+      "deepNeg_le_m10bp": {
+        "n": 3330,
+        "price48": -1.948,
+        "fund48": 1.683,
+        "net48": -0.665,
+        "opp12Pct": 15.77,
+        "exBtc24h": -0.922,
+        "exPeer24h": -0.659
+      },
+      "mildNeg_m10_to_0": {
+        "n": 22291,
+        "price48": -0.335,
+        "fund48": 0.113,
+        "net48": -0.622,
+        "opp12Pct": 6.81,
+        "exBtc24h": 0.092,
+        "exPeer24h": 0.268
+      },
+      "nonNeg_ge_0": {
+        "n": 157,
+        "price48": -0.467,
+        "fund48": 0.003,
+        "net48": -0.864,
+        "opp12Pct": 3.82,
+        "exBtc24h": 0.353,
+        "exPeer24h": 0.337
+      }
+    },
+    "D1_TREND_PB_RECLAIM": {
+      "deepNeg_le_m10bp": {
+        "n": 781,
+        "price48": -1.532,
+        "fund48": 1.687,
+        "net48": -0.245,
+        "opp12Pct": 18.05,
+        "exBtc24h": -0.554,
+        "exPeer24h": -0.254
+      },
+      "mildNeg_m10_to_0": {
+        "n": 2342,
+        "price48": -0.808,
+        "fund48": 0.153,
+        "net48": -1.055,
+        "opp12Pct": 11.49,
+        "exBtc24h": 0.192,
+        "exPeer24h": 0.583
+      },
+      "nonNeg_ge_0": {
+        "n": 11194,
+        "price48": -0.629,
+        "fund48": -0.057,
+        "net48": -1.086,
+        "opp12Pct": 12.28,
+        "exBtc24h": 0.049,
+        "exPeer24h": 0.559
+      }
+    },
+    "D3_PULLBACK_SCORE": {
+      "deepNeg_le_m10bp": {
+        "n": 1116,
+        "price48": -1.195,
+        "fund48": 1.988,
+        "net48": 0.393,
+        "opp12Pct": 19.98,
+        "exBtc24h": -0.047,
+        "exPeer24h": 0.193
+      },
+      "mildNeg_m10_to_0": {
+        "n": 1980,
+        "price48": -0.905,
+        "fund48": 0.192,
+        "net48": -1.113,
+        "opp12Pct": 15.15,
+        "exBtc24h": 0.311,
+        "exPeer24h": 0.729
+      },
+      "nonNeg_ge_0": {
+        "n": 6306,
+        "price48": -0.379,
+        "fund48": -0.059,
+        "net48": -0.838,
+        "opp12Pct": 17.9,
+        "exBtc24h": 0.38,
+        "exPeer24h": 0.916
+      }
+    },
+    "BASE_SIMPLE_MOM": {
+      "deepNeg_le_m10bp": {
+        "n": 2148,
+        "price48": -1.777,
+        "fund48": 2.016,
+        "net48": -0.16,
+        "opp12Pct": 21.14,
+        "exBtc24h": -0.799,
+        "exPeer24h": -0.556
+      },
+      "mildNeg_m10_to_0": {
+        "n": 9228,
+        "price48": -0.294,
+        "fund48": 0.191,
+        "net48": -0.503,
+        "opp12Pct": 11.76,
+        "exBtc24h": 0.104,
+        "exPeer24h": 0.124
+      },
+      "nonNeg_ge_0": {
+        "n": 27880,
+        "price48": -0.067,
+        "fund48": -0.034,
+        "net48": -0.501,
+        "opp12Pct": 15.79,
+        "exBtc24h": 0.302,
+        "exPeer24h": 0.479
+      }
+    }
+  },
+  "cohortSlices": {
+    "V0_NATIVE_UNMASK": {
+      "inTop18": {
+        "n": 7,
+        "price48": -4.2,
+        "fund48": -0.07,
+        "net48": -4.669,
+        "exPeer24h": -2.677
+      },
+      "outsideTop18": {
+        "n": 34,
+        "price48": -1.839,
+        "fund48": 0.08,
+        "net48": -2.16,
+        "exPeer24h": -0.162
+      },
+      "alphaLowMid_5_50M": {
+        "n": 33,
+        "price48": -2.825,
+        "fund48": 0.073,
+        "net48": -3.152,
+        "exPeer24h": -0.732
+      },
+      "highLiq_50MPlus": {
+        "n": 8,
+        "price48": 0.16,
+        "fund48": -0.023,
+        "net48": -0.263,
+        "exPeer24h": -0.014
+      },
+      "highVolBroad": {
+        "n": 18,
+        "price48": -1.904,
+        "fund48": -0.024,
+        "net48": -2.328,
+        "exPeer24h": -0.877
+      },
+      "calmVol": {
+        "n": 23,
+        "price48": -2.507,
+        "fund48": 0.115,
+        "net48": -2.792,
+        "exPeer24h": -0.369
+      }
+    },
+    "A3_SMOOTH_15M": {
+      "inTop18": {
+        "n": 1988,
+        "price48": -0.37,
+        "fund48": 0.497,
+        "net48": -0.273,
+        "exPeer24h": 0.849
+      },
+      "outsideTop18": {
+        "n": 1820,
+        "price48": -0.404,
+        "fund48": 0.224,
+        "net48": -0.58,
+        "exPeer24h": 0.271
+      },
+      "alphaLowMid_5_50M": {
+        "n": 2498,
+        "price48": -0.651,
+        "fund48": 0.267,
+        "net48": -0.784,
+        "exPeer24h": 0.24
+      },
+      "highLiq_50MPlus": {
+        "n": 1310,
+        "price48": 0.119,
+        "fund48": 0.557,
+        "net48": 0.276,
+        "exPeer24h": 1.207
+      },
+      "highVolBroad": {
+        "n": 2982,
+        "price48": -0.451,
+        "fund48": 0.418,
+        "net48": -0.434,
+        "exPeer24h": 0.711
+      },
+      "calmVol": {
+        "n": 826,
+        "price48": -0.15,
+        "fund48": 0.182,
+        "net48": -0.368,
+        "exPeer24h": 0.074
+      }
+    },
+    "A4_SMOOTH_EQ1H": {
+      "inTop18": {
+        "n": 1899,
+        "price48": 0.067,
+        "fund48": 0.371,
+        "net48": 0.038,
+        "exPeer24h": 1.132
+      },
+      "outsideTop18": {
+        "n": 1634,
+        "price48": -0.662,
+        "fund48": 0.162,
+        "net48": -0.9,
+        "exPeer24h": 0.33
+      },
+      "alphaLowMid_5_50M": {
+        "n": 2345,
+        "price48": -0.714,
+        "fund48": 0.206,
+        "net48": -0.908,
+        "exPeer24h": 0.333
+      },
+      "highLiq_50MPlus": {
+        "n": 1188,
+        "price48": 0.606,
+        "fund48": 0.41,
+        "net48": 0.616,
+        "exPeer24h": 1.607
+      },
+      "highVolBroad": {
+        "n": 2869,
+        "price48": -0.189,
+        "fund48": 0.315,
+        "net48": -0.274,
+        "exPeer24h": 0.858
+      },
+      "calmVol": {
+        "n": 664,
+        "price48": -0.62,
+        "fund48": 0.1,
+        "net48": -0.92,
+        "exPeer24h": 0.344
+      }
+    },
+    "B1_RS_ACCEL_COIL": {
+      "inTop18": {
+        "n": 774,
+        "price48": 0.275,
+        "fund48": 0.153,
+        "net48": 0.027,
+        "exPeer24h": 1.576
+      },
+      "outsideTop18": {
+        "n": 5754,
+        "price48": -0.744,
+        "fund48": 0.1,
+        "net48": -1.045,
+        "exPeer24h": 0.423
+      },
+      "alphaLowMid_5_50M": {
+        "n": 4392,
+        "price48": -0.568,
+        "fund48": 0.066,
+        "net48": -0.902,
+        "exPeer24h": 0.593
+      },
+      "highLiq_50MPlus": {
+        "n": 2136,
+        "price48": -0.738,
+        "fund48": 0.188,
+        "net48": -0.95,
+        "exPeer24h": 0.492
+      },
+      "highVolBroad": {
+        "n": 1741,
+        "price48": 0.174,
+        "fund48": 0.161,
+        "net48": -0.065,
+        "exPeer24h": 1
+      },
+      "calmVol": {
+        "n": 4787,
+        "price48": -0.914,
+        "fund48": 0.086,
+        "net48": -1.228,
+        "exPeer24h": 0.399
+      }
+    },
+    "D3_PULLBACK_SCORE": {
+      "inTop18": {
+        "n": 3917,
+        "price48": -0.564,
+        "fund48": 0.337,
+        "net48": -0.627,
+        "exPeer24h": 0.76
+      },
+      "outsideTop18": {
+        "n": 5485,
+        "price48": -0.603,
+        "fund48": 0.165,
+        "net48": -0.838,
+        "exPeer24h": 0.813
+      },
+      "alphaLowMid_5_50M": {
+        "n": 4767,
+        "price48": -0.159,
+        "fund48": 0.11,
+        "net48": -0.449,
+        "exPeer24h": 0.756
+      },
+      "highLiq_50MPlus": {
+        "n": 4635,
+        "price48": -1.027,
+        "fund48": 0.367,
+        "net48": -1.06,
+        "exPeer24h": 0.827
+      },
+      "highVolBroad": {
+        "n": 6362,
+        "price48": -0.499,
+        "fund48": 0.288,
+        "net48": -0.611,
+        "exPeer24h": 0.831
+      },
+      "calmVol": {
+        "n": 3040,
+        "price48": -0.771,
+        "fund48": 0.129,
+        "net48": -1.042,
+        "exPeer24h": 0.706
+      }
+    },
+    "BASE_SIMPLE_MOM": {
+      "inTop18": {
+        "n": 10862,
+        "price48": -0.169,
+        "fund48": 0.267,
+        "net48": -0.301,
+        "exPeer24h": 0.7
+      },
+      "outsideTop18": {
+        "n": 28394,
+        "price48": -0.231,
+        "fund48": 0.079,
+        "net48": -0.552,
+        "exPeer24h": 0.201
+      },
+      "alphaLowMid_5_50M": {
+        "n": 23942,
+        "price48": -0.134,
+        "fund48": 0.098,
+        "net48": -0.437,
+        "exPeer24h": 0.394
+      },
+      "highLiq_50MPlus": {
+        "n": 15314,
+        "price48": -0.337,
+        "fund48": 0.183,
+        "net48": -0.554,
+        "exPeer24h": 0.253
+      },
+      "highVolBroad": {
+        "n": 20883,
+        "price48": 0.086,
+        "fund48": 0.19,
+        "net48": -0.124,
+        "exPeer24h": 0.528
+      },
+      "calmVol": {
+        "n": 18373,
+        "price48": -0.554,
+        "fund48": 0.064,
+        "net48": -0.891,
+        "exPeer24h": 0.124
+      }
+    }
+  },
+  "postHocSummaries": {
+    "DIAG_A3_FRNEG": {
+      "tag": "POST_HOC_DIAGNOSTIC_NOT_PREREGISTERED",
+      "n": 1270,
+      "uniqueCoins": 157,
+      "alphaSharePct": 62.83,
+      "price48": 0.128,
+      "fund48": 1.072,
+      "net48": 0.799,
+      "exBtc24h": 0.429,
+      "exPeer24h": 0.652,
+      "clNet48": {
+        "n": 1270,
+        "nClusters": 107,
+        "mean": 0.163,
+        "tStat": 0.27,
+        "pTwo": 0.7903
+      },
+      "clPrice48": {
+        "n": 1270,
+        "nClusters": 107,
+        "mean": -0.411,
+        "tStat": -0.69,
+        "pTwo": 0.4874
+      },
+      "portN": 1037,
+      "portEq": 1454.82,
+      "cumPriceUsd": -152.04,
+      "cumFundUsd": 1021.66,
+      "cumFeeUsd": -414.8,
+      "pf": 1.09,
+      "maxDdPct": 27.4,
+      "srAnn": 0.6,
+      "dsrPct": 3.49,
+      "exTop5AvgPct": -2.51,
+      "ex10Eq": 129.8,
+      "stress2xEq": 764.62,
+      "killTrail15": {
+        "killed": true,
+        "n": 166,
+        "finalEq": 1237.01
+      },
+      "top1Coin": {
+        "sym": "SYNUSDT",
+        "usd": 314.42
+      },
+      "top5CoinsUsd": 966.14,
+      "hhi": 0.014,
+      "splits": {
+        "TRAIN": {
+          "n": 641,
+          "price48": 0.294,
+          "fund48": 1.264,
+          "net48": 1.158
+        },
+        "DEV": {
+          "n": 313,
+          "price48": 0.881,
+          "fund48": 0.746,
+          "net48": 1.227
+        },
+        "HOLDOUT_INT": {
+          "n": 286,
+          "price48": -0.821,
+          "fund48": 1.031,
+          "net48": -0.19
+        }
+      }
+    },
+    "DIAG_A4_FRNEG": {
+      "tag": "POST_HOC_DIAGNOSTIC_NOT_PREREGISTERED",
+      "n": 1052,
+      "uniqueCoins": 157,
+      "alphaSharePct": 65.78,
+      "price48": 0.212,
+      "fund48": 0.922,
+      "net48": 0.734,
+      "exBtc24h": 0.795,
+      "exPeer24h": 0.994,
+      "clNet48": {
+        "n": 1052,
+        "nClusters": 107,
+        "mean": 0.262,
+        "tStat": 0.31,
+        "pTwo": 0.7545
+      },
+      "clPrice48": {
+        "n": 1052,
+        "nClusters": 107,
+        "mean": -0.179,
+        "tStat": -0.22,
+        "pTwo": 0.828
+      },
+      "portN": 886,
+      "portEq": 1450.92,
+      "cumPriceUsd": 46.21,
+      "cumFundUsd": 759.11,
+      "cumFeeUsd": -354.4,
+      "pf": 1.11,
+      "maxDdPct": 23.18,
+      "srAnn": 0.69,
+      "dsrPct": 4.05,
+      "exTop5AvgPct": -2.432,
+      "ex10Eq": 198.6,
+      "stress2xEq": 902.72,
+      "killTrail15": {
+        "killed": true,
+        "n": 189,
+        "finalEq": 1252.98
+      },
+      "top1Coin": {
+        "sym": "LABUSDT",
+        "usd": 266.35
+      },
+      "top5CoinsUsd": 848.57,
+      "hhi": 0.015,
+      "splits": {
+        "TRAIN": {
+          "n": 556,
+          "price48": 0.57,
+          "fund48": 1.078,
+          "net48": 1.248
+        },
+        "DEV": {
+          "n": 256,
+          "price48": 0.771,
+          "fund48": 0.585,
+          "net48": 0.956
+        },
+        "HOLDOUT_INT": {
+          "n": 218,
+          "price48": -1.326,
+          "fund48": 0.926,
+          "net48": -0.8
+        }
+      }
+    },
+    "DIAG_A3_MILDNEG_m10_0": {
+      "tag": "POST_HOC_DIAGNOSTIC_NOT_PREREGISTERED",
+      "n": 865,
+      "uniqueCoins": 147,
+      "alphaSharePct": 66.01,
+      "price48": 0.143,
+      "fund48": 0.361,
+      "net48": 0.104,
+      "exBtc24h": 0.095,
+      "exPeer24h": 0.351,
+      "clNet48": {
+        "n": 865,
+        "nClusters": 107,
+        "mean": -0.483,
+        "tStat": -0.8,
+        "pTwo": 0.4233
+      },
+      "clPrice48": {
+        "n": 865,
+        "nClusters": 107,
+        "mean": -0.448,
+        "tStat": -0.78,
+        "pTwo": 0.4327
+      },
+      "portN": 768,
+      "portEq": 855.84,
+      "cumPriceUsd": -125.65,
+      "cumFundUsd": 288.69,
+      "cumFeeUsd": -307.2,
+      "pf": 0.96,
+      "maxDdPct": 35.76,
+      "srAnn": -0.26,
+      "dsrPct": 0.28,
+      "exTop5AvgPct": -2.597,
+      "ex10Eq": -42.46,
+      "stress2xEq": 382.04,
+      "killTrail15": {
+        "killed": true,
+        "n": 182,
+        "finalEq": 1105.81
+      },
+      "top1Coin": {
+        "sym": "ZECUSDT",
+        "usd": 151.62
+      },
+      "top5CoinsUsd": 590.19,
+      "hhi": 0.015,
+      "splits": {
+        "TRAIN": {
+          "n": 409,
+          "price48": 0.734,
+          "fund48": 0.486,
+          "net48": 0.82
+        },
+        "DEV": {
+          "n": 231,
+          "price48": 0.296,
+          "fund48": 0.146,
+          "net48": 0.042
+        },
+        "HOLDOUT_INT": {
+          "n": 204,
+          "price48": -1.088,
+          "fund48": 0.323,
+          "net48": -1.165
+        }
+      }
+    },
+    "DIAG_A4_MILDNEG_m10_0": {
+      "tag": "POST_HOC_DIAGNOSTIC_NOT_PREREGISTERED",
+      "n": 761,
+      "uniqueCoins": 142,
+      "alphaSharePct": 66.23,
+      "price48": -0.06,
+      "fund48": 0.301,
+      "net48": -0.159,
+      "exBtc24h": 0.11,
+      "exPeer24h": 0.358,
+      "clNet48": {
+        "n": 761,
+        "nClusters": 107,
+        "mean": -0.752,
+        "tStat": -1.01,
+        "pTwo": 0.3109
+      },
+      "clPrice48": {
+        "n": 761,
+        "nClusters": 107,
+        "mean": -0.636,
+        "tStat": -0.87,
+        "pTwo": 0.3819
+      },
+      "portN": 685,
+      "portEq": 717.01,
+      "cumPriceUsd": -217.5,
+      "cumFundUsd": 208.51,
+      "cumFeeUsd": -274,
+      "pf": 0.9,
+      "maxDdPct": 46.05,
+      "srAnn": -0.62,
+      "dsrPct": 0.1,
+      "exTop5AvgPct": -2.482,
+      "ex10Eq": -80.07,
+      "stress2xEq": 324.01,
+      "killTrail15": {
+        "killed": true,
+        "n": 223,
+        "finalEq": 1074.28
+      },
+      "top1Coin": {
+        "sym": "VVVUSDT",
+        "usd": 176.67
+      },
+      "top5CoinsUsd": 544.12,
+      "hhi": 0.017,
+      "splits": {
+        "TRAIN": {
+          "n": 385,
+          "price48": 0.557,
+          "fund48": 0.389,
+          "net48": 0.546
+        },
+        "DEV": {
+          "n": 194,
+          "price48": 0.132,
+          "fund48": 0.093,
+          "net48": -0.174
+        },
+        "HOLDOUT_INT": {
+          "n": 164,
+          "price48": -1.851,
+          "fund48": 0.295,
+          "net48": -1.957
+        }
+      }
+    },
+    "DIAG_D3_FRNEG": {
+      "tag": "POST_HOC_DIAGNOSTIC_NOT_PREREGISTERED",
+      "n": 3096,
+      "uniqueCoins": 170,
+      "alphaSharePct": 47.19,
+      "price48": -1.01,
+      "fund48": 0.839,
+      "net48": -0.57,
+      "exBtc24h": 0.182,
+      "exPeer24h": 0.535,
+      "clNet48": {
+        "n": 3096,
+        "nClusters": 109,
+        "mean": -0.85,
+        "tStat": -1.49,
+        "pTwo": 0.1366
+      },
+      "clPrice48": {
+        "n": 3096,
+        "nClusters": 109,
+        "mean": -1.241,
+        "tStat": -2.16,
+        "pTwo": 0.0308
+      },
+      "portN": 1537,
+      "portEq": 389.73,
+      "cumPriceUsd": -1258.13,
+      "cumFundUsd": 1262.67,
+      "cumFeeUsd": -614.8,
+      "pf": 0.92,
+      "maxDdPct": 78.86,
+      "srAnn": -0.69,
+      "dsrPct": 0.05,
+      "exTop5AvgPct": -2.954,
+      "ex10Eq": -569.34,
+      "stress2xEq": -634.77,
+      "killTrail15": {
+        "killed": true,
+        "n": 68,
+        "finalEq": 1017.64
+      },
+      "top1Coin": {
+        "sym": "RIVERUSDT",
+        "usd": 167.71
+      },
+      "top5CoinsUsd": 629.02,
+      "hhi": 0.012,
+      "splits": {
+        "TRAIN": {
+          "n": 1825,
+          "price48": -1.347,
+          "fund48": 0.912,
+          "net48": -0.835
+        },
+        "DEV": {
+          "n": 623,
+          "price48": 0.323,
+          "fund48": 0.735,
+          "net48": 0.658
+        },
+        "HOLDOUT_INT": {
+          "n": 625,
+          "price48": -1.324,
+          "fund48": 0.726,
+          "net48": -0.998
+        }
+      }
+    },
+    "DIAG_B1_FRNEG": {
+      "tag": "POST_HOC_DIAGNOSTIC_NOT_PREREGISTERED",
+      "n": 1811,
+      "uniqueCoins": 162,
+      "alphaSharePct": 63.83,
+      "price48": -1.285,
+      "fund48": 0.525,
+      "net48": -1.16,
+      "exBtc24h": -0.255,
+      "exPeer24h": 0.094,
+      "clNet48": {
+        "n": 1811,
+        "nClusters": 108,
+        "mean": -1.045,
+        "tStat": -2.64,
+        "pTwo": 0.0082
+      },
+      "clPrice48": {
+        "n": 1811,
+        "nClusters": 108,
+        "mean": -1.136,
+        "tStat": -2.85,
+        "pTwo": 0.0044
+      },
+      "portN": 1265,
+      "portEq": -160.07,
+      "cumPriceUsd": -1311.77,
+      "cumFundUsd": 657.69,
+      "cumFeeUsd": -506,
+      "pf": 0.77,
+      "maxDdPct": 127.89,
+      "srAnn": -1.94,
+      "dsrPct": 0,
+      "exTop5AvgPct": -2.483,
+      "ex10Eq": -856.66,
+      "stress2xEq": -885.37,
+      "killTrail15": {
+        "killed": true,
+        "n": 142,
+        "finalEq": 898.94
+      },
+      "top1Coin": {
+        "sym": "FILUSDT",
+        "usd": 124.73
+      },
+      "top5CoinsUsd": 410.32,
+      "hhi": 0.011,
+      "splits": {
+        "TRAIN": {
+          "n": 984,
+          "price48": -1.591,
+          "fund48": 0.552,
+          "net48": -1.439
+        },
+        "DEV": {
+          "n": 378,
+          "price48": -1.251,
+          "fund48": 0.445,
+          "net48": -1.207
+        },
+        "HOLDOUT_INT": {
+          "n": 426,
+          "price48": -0.568,
+          "fund48": 0.52,
+          "net48": -0.448
+        }
+      }
+    }
+  }
+}

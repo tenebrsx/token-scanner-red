@@ -1,0 +1,481 @@
+{
+  "generatedAt": "2026-12-29T11:22:37.198Z",
+  "warning": "DEVELOPMENT DIAGNOSTICS ONLY (55.3h live_tape, NOT fresh out-of-sample!). Do NOT tune on this window.",
+  "tapeSpan": {
+    "minIso": "2026-12-27T04:02:28.120Z",
+    "maxIso": "2026-12-29T11:21:40.591Z",
+    "hours": 55.32,
+    "cycles": 10987
+  },
+  "arms": {
+    "CTRL_STORED_LIVEEVAL_SL": {
+      "stats": {
+        "total": 53,
+        "closed": 26,
+        "censLeft": 24,
+        "censEnd": 3,
+        "wr012": 80.77,
+        "avg012": 2.476,
+        "avg040": 2.196,
+        "pPF012": 2.69,
+        "markouts": {
+          "m1": {
+            "n": 0,
+            "mean": null
+          },
+          "m5": {
+            "n": 1,
+            "mean": -7.989
+          },
+          "m15": {
+            "n": 7,
+            "mean": 0.563
+          },
+          "m60": {
+            "n": 11,
+            "mean": 3.523
+          }
+        },
+        "byVenue": {
+          "MEXC": {
+            "n": 24,
+            "wr": 83.33,
+            "avg012": 2.821,
+            "avg040": 2.541
+          },
+          "GATE": {
+            "n": 2,
+            "wr": 50,
+            "avg012": -1.668,
+            "avg040": -1.947
+          }
+        }
+      },
+      "pairing": null
+    },
+    "C1_SL_SCORE72_EARLY": {
+      "stats": {
+        "total": 124,
+        "closed": 64,
+        "censLeft": 56,
+        "censEnd": 4,
+        "wr012": 71.88,
+        "avg012": 1.193,
+        "avg040": 0.913,
+        "pPF012": 1.63,
+        "markouts": {
+          "m1": {
+            "n": 2,
+            "mean": 15.332
+          },
+          "m5": {
+            "n": 4,
+            "mean": 11.992
+          },
+          "m15": {
+            "n": 12,
+            "mean": 4.952
+          },
+          "m60": {
+            "n": 25,
+            "mean": 2.868
+          }
+        },
+        "byVenue": {
+          "MEXC": {
+            "n": 50,
+            "wr": 74,
+            "avg012": 1.672,
+            "avg040": 1.392
+          },
+          "GATE": {
+            "n": 12,
+            "wr": 66.67,
+            "avg012": -0.731,
+            "avg040": -1.011
+          },
+          "OKX": {
+            "n": 2,
+            "wr": 50,
+            "avg012": 0.786,
+            "avg040": 0.506
+          }
+        }
+      },
+      "pairing": {
+        "ctrlEpisodes": 53,
+        "matchedEpisodes": 52,
+        "recallPct": 98.11,
+        "precisionPct": 47.58,
+        "chalOnlyCount": 65,
+        "chalOnlyClosed": 28,
+        "chalOnlyAvg012": -0.235,
+        "chalOnlyAvg040": -0.515,
+        "pairedLeadMin": {
+          "med": -6.02,
+          "mean": -24.26,
+          "pctEarlier": 67.8
+        },
+        "pairedPxAdvPct": {
+          "med": 0,
+          "mean": 2.454
+        }
+      }
+    },
+    "C2_HOLD_PRE_BOS_68": {
+      "stats": {
+        "total": 133,
+        "closed": 75,
+        "censLeft": 54,
+        "censEnd": 4,
+        "wr012": 74.67,
+        "avg012": 1.342,
+        "avg040": 1.062,
+        "pPF012": 1.7,
+        "markouts": {
+          "m1": {
+            "n": 1,
+            "mean": 18.709
+          },
+          "m5": {
+            "n": 3,
+            "mean": 2.273
+          },
+          "m15": {
+            "n": 14,
+            "mean": 7.497
+          },
+          "m60": {
+            "n": 28,
+            "mean": 3.272
+          }
+        },
+        "byVenue": {
+          "MEXC": {
+            "n": 56,
+            "wr": 75,
+            "avg012": 1.766,
+            "avg040": 1.486
+          },
+          "GATE": {
+            "n": 13,
+            "wr": 69.23,
+            "avg012": -0.021,
+            "avg040": -0.301
+          },
+          "BINANCE": {
+            "n": 1,
+            "wr": 100,
+            "avg012": 0.714,
+            "avg040": 0.434
+          },
+          "OKX": {
+            "n": 5,
+            "wr": 80,
+            "avg012": 0.271,
+            "avg040": -0.009
+          }
+        }
+      },
+      "pairing": {
+        "ctrlEpisodes": 53,
+        "matchedEpisodes": 45,
+        "recallPct": 84.91,
+        "precisionPct": 37.59,
+        "chalOnlyCount": 83,
+        "chalOnlyClosed": 40,
+        "chalOnlyAvg012": -0.005,
+        "chalOnlyAvg040": -0.285,
+        "pairedLeadMin": {
+          "med": -6.83,
+          "mean": -24.06,
+          "pctEarlier": 74
+        },
+        "pairedPxAdvPct": {
+          "med": 0.518,
+          "mean": 2.621
+        }
+      }
+    },
+    "C3_SPOT_LED_IGNITION": {
+      "stats": {
+        "total": 53,
+        "closed": 31,
+        "censLeft": 18,
+        "censEnd": 4,
+        "wr012": 45.16,
+        "avg012": -0.972,
+        "avg040": -1.252,
+        "pPF012": 0.68,
+        "markouts": {
+          "m1": {
+            "n": 0,
+            "mean": null
+          },
+          "m5": {
+            "n": 0,
+            "mean": null
+          },
+          "m15": {
+            "n": 1,
+            "mean": -2.408
+          },
+          "m60": {
+            "n": 11,
+            "mean": 2.207
+          }
+        },
+        "byVenue": {
+          "MEXC": {
+            "n": 30,
+            "wr": 46.67,
+            "avg012": -0.92,
+            "avg040": -1.2
+          },
+          "GATE": {
+            "n": 1,
+            "wr": 0,
+            "avg012": -2.531,
+            "avg040": -2.811
+          }
+        }
+      },
+      "pairing": {
+        "ctrlEpisodes": 53,
+        "matchedEpisodes": 16,
+        "recallPct": 30.19,
+        "precisionPct": 33.96,
+        "chalOnlyCount": 35,
+        "chalOnlyClosed": 17,
+        "chalOnlyAvg012": -3.811,
+        "chalOnlyAvg040": -4.091,
+        "pairedLeadMin": {
+          "med": -0.16,
+          "mean": -30.33,
+          "pctEarlier": 50
+        },
+        "pairedPxAdvPct": {
+          "med": 0,
+          "mean": 2.465
+        }
+      }
+    },
+    "C4_NO_OB_SCORE72": {
+      "stats": {
+        "total": 113,
+        "closed": 56,
+        "censLeft": 53,
+        "censEnd": 4,
+        "wr012": 71.43,
+        "avg012": 1.187,
+        "avg040": 0.907,
+        "pPF012": 1.58,
+        "markouts": {
+          "m1": {
+            "n": 1,
+            "mean": 18.709
+          },
+          "m5": {
+            "n": 3,
+            "mean": 7.922
+          },
+          "m15": {
+            "n": 9,
+            "mean": 4.838
+          },
+          "m60": {
+            "n": 21,
+            "mean": 3.159
+          }
+        },
+        "byVenue": {
+          "MEXC": {
+            "n": 46,
+            "wr": 73.91,
+            "avg012": 1.692,
+            "avg040": 1.412
+          },
+          "GATE": {
+            "n": 9,
+            "wr": 66.67,
+            "avg012": -1.068,
+            "avg040": -1.348
+          },
+          "OKX": {
+            "n": 1,
+            "wr": 0,
+            "avg012": -1.757,
+            "avg040": -2.037
+          }
+        }
+      },
+      "pairing": {
+        "ctrlEpisodes": 53,
+        "matchedEpisodes": 52,
+        "recallPct": 98.11,
+        "precisionPct": 51.33,
+        "chalOnlyCount": 55,
+        "chalOnlyClosed": 21,
+        "chalOnlyAvg012": -0.96,
+        "chalOnlyAvg040": -1.24,
+        "pairedLeadMin": {
+          "med": -0.73,
+          "mean": -19.86,
+          "pctEarlier": 62.07
+        },
+        "pairedPxAdvPct": {
+          "med": 0,
+          "mean": 1.937
+        }
+      }
+    },
+    "CTRL_STORED_LIVEEVAL_SS": {
+      "stats": {
+        "total": 15,
+        "closed": 9,
+        "censLeft": 5,
+        "censEnd": 1,
+        "wr012": 77.78,
+        "avg012": -0.244,
+        "avg040": -0.524,
+        "pPF012": 0.95,
+        "markouts": {
+          "m1": {
+            "n": 0,
+            "mean": null
+          },
+          "m5": {
+            "n": 0,
+            "mean": null
+          },
+          "m15": {
+            "n": 0,
+            "mean": null
+          },
+          "m60": {
+            "n": 2,
+            "mean": 6.991
+          }
+        },
+        "byVenue": {
+          "MEXC": {
+            "n": 7,
+            "wr": 71.43,
+            "avg012": -2.294,
+            "avg040": -2.574
+          },
+          "GATE": {
+            "n": 2,
+            "wr": 100,
+            "avg012": 6.934,
+            "avg040": 6.654
+          }
+        }
+      },
+      "pairing": null
+    },
+    "S1_SS_SCORE72_EARLY": {
+      "stats": {
+        "total": 38,
+        "closed": 17,
+        "censLeft": 20,
+        "censEnd": 1,
+        "wr012": 58.82,
+        "avg012": -1.213,
+        "avg040": -1.493,
+        "pPF012": 0.72,
+        "markouts": {
+          "m1": {
+            "n": 0,
+            "mean": null
+          },
+          "m5": {
+            "n": 0,
+            "mean": null
+          },
+          "m15": {
+            "n": 0,
+            "mean": null
+          },
+          "m60": {
+            "n": 4,
+            "mean": 0.124
+          }
+        },
+        "byVenue": {
+          "MEXC": {
+            "n": 14,
+            "wr": 57.14,
+            "avg012": -2.369,
+            "avg040": -2.649
+          },
+          "GATE": {
+            "n": 2,
+            "wr": 100,
+            "avg012": 6.804,
+            "avg040": 6.524
+          },
+          "OKX": {
+            "n": 1,
+            "wr": 0,
+            "avg012": -1.057,
+            "avg040": -1.337
+          }
+        }
+      },
+      "pairing": {
+        "ctrlEpisodes": 15,
+        "matchedEpisodes": 15,
+        "recallPct": 100,
+        "precisionPct": 42.11,
+        "chalOnlyCount": 22,
+        "chalOnlyClosed": 7,
+        "chalOnlyAvg012": -0.599,
+        "chalOnlyAvg040": -0.879,
+        "pairedLeadMin": {
+          "med": -0.17,
+          "mean": -2.62,
+          "pctEarlier": 50
+        },
+        "pairedPxAdvPct": {
+          "med": 0,
+          "mean": -0.643
+        }
+      }
+    }
+  },
+  "livePaperTrades_STRONG_SHORT": {
+    "closed": 14,
+    "open": 1,
+    "allAvg012": -0.695,
+    "allAvg040": -0.975,
+    "allWr012": 57.14,
+    "byVenue": {
+      "MEXC": {
+        "n": 9,
+        "wr": 55.56,
+        "avg012": -2.884,
+        "avg040": -3.164
+      },
+      "GATE": {
+        "n": 4,
+        "wr": 50,
+        "avg012": 2.744,
+        "avg040": 2.465
+      },
+      "BINANCE": {
+        "n": 1,
+        "wr": 100,
+        "avg012": 5.245,
+        "avg040": 4.965
+      }
+    },
+    "reasons": {
+      "TIME_EXIT": 4,
+      "HARD_SL": 3,
+      "TP2_HIT": 4,
+      "BE_STOP": 2,
+      "ML_MON_V2_CUT": 1
+    }
+  }
+}

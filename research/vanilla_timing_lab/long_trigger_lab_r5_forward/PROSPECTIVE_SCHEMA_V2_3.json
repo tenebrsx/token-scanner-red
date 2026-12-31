@@ -1,0 +1,115 @@
+{
+  "schemaId": "long_r5_forward_tape_v1",
+  "status": "DESIGN_ONLY_INACTIVE_NO_COLLECTOR_RUNNING",
+  "approvalRequired": "EXPLICIT_OWNER_APPROVAL_BEFORE_ANY_NETWORK_OR_COLLECTOR_LAUNCH",
+  "targetVenue": "BINANCE_USDM_PRIMARY",
+  "instrumentMapping": {
+    "requiredFields": [
+      "venue",
+      "nativeSymbol",
+      "canonicalSymbol",
+      "contractType",
+      "quoteAsset",
+      "marginAsset",
+      "baseAsset",
+      "contractSize",
+      "tickSize",
+      "lotSize",
+      "onboardDateMs",
+      "isEquityLinked",
+      "isStableOrCommodity",
+      "rosterEligible",
+      "mappedAtMs",
+      "receiptWallMs"
+    ],
+    "btcSeparate": "BTCUSDT recorded with canonicalSymbol='BTCUSDT', excluded from tradable alt universe, required for beta/residual & BTC 4h regime controls.",
+    "exclusionRule": "Exact reuse of isExcludedLongSym() + explicit exchange contractType === 'PERPETUAL' && quoteAsset === 'USDT' && marginAsset === 'USDT' && isEquityLinked === false."
+  },
+  "recordTypesAppendOnlyGzipJsonl": {
+    "fileLayout": "<root>/YYYY-MM-DD/<recordType>.jsonl.gz (multi-member RFC-1952 gzip per flush, append-only, crash-safe; NEVER overwrite prior days)",
+    "commonEnvelope": {
+      "schemaId": "long_r5_forward_tape_v1",
+      "recordType": "INST_META | KLINE_1M | MARK_1M | INDEX_1M | PREM_1M | BOOK_BAND_1M | OI_5M | FUNDING_SETTLE | FLOW_SPOT_1M | GAP_EVENT",
+      "venue": "BINANCE_USDM",
+      "nativeSymbol": "string",
+      "canonicalSymbol": "string",
+      "eventTsMs": "integer UTC ms (exchange event/bar-close time)",
+      "receiptWallMs": "integer UTC ms (monotonic collector receipt wall clock)",
+      "seqId": "integer/string (exchange lastUpdateId or deterministic key for dedupe)",
+      "units": "explicit object declaring every numeric unit — MISSING_UNITS rejected!"
+    },
+    "KLINE_1M": {
+      "tuple": ["barOpenTsMs", "barCloseTsMs", "o", "h", "l", "c", "baseVol", "quoteVol", "tradeCount", "takerBuyBase", "takerBuyQuote", "isClosed"],
+      "units": { "price": "USDT", "baseVol": "BASE_TOKEN", "quoteVol": "USDT", "takerBuyBase": "BASE_TOKEN", "takerBuyQuote": "USDT" },
+      "rule": "isClosed MUST be true and barCloseTsMs === barOpenTsMs + 60000 and barCloseTsMs <= receiptWallMs"
+    },
+    "BOOK_BAND_1M": {
+      "acquisitionMethod": "Local synchronized diff-depth WS (@depth@500ms + initial limit=1000 REST snapshot) emitted strictly AFTER minute close; NEVER REST limit=20 scan-time snapshot.",
+      "fields": [
+        "minOpenTsMs", "minCloseTsMs", "snapshotEventTsMs", "lastUpdateId", "refMidPx",
+        "bestBidPx", "bestAskPx", "spreadBps",
+        "bid02Usd", "ask02Usd", "bid1Usd", "ask1Usd", "bid2Usd", "ask2Usd", "bid5Usd", "ask5Usd",
+        "obi02", "obi1", "obi2", "obi5",
+        "maxBidCoveredBps", "maxAskCoveredBps",
+        "band02Complete", "band1Complete", "band2Complete", "band5Complete",
+        "bookSynced", "resyncCountSincePrevMin"
+      ],
+      "units": { "price": "USDT", "depthUsd": "USDT", "obi": "UNITLESS_RATIO_-1_TO_1", "coveredBps": "BPS_FROM_MID" },
+      "completenessRule": "For R4 H3 E1, band02Complete && band1Complete && bookSynced MUST all be true (maxBidCoveredBps >= 100 && maxAskCoveredBps >= 100). Partial bands are REJECTED (never approximated!).",
+      "queueDisclaimer": "Cumulative %-band snapshots measure resting notional within ±% of mid at minute close — NOT FIFO queue priority. Passive fills remain BLOCKED."
+    },
+    "OI_5M": {
+      "fields": ["bucketOpenTsMs", "bucketCloseTsMs", "oiBase", "oiQuoteUsd", "oiUnit"],
+      "units": { "oiBase": "BASE_TOKEN", "oiQuoteUsd": "USDT" },
+      "rule": "oiUnit MUST explicitly equal 'BASE_TOKEN_AND_USDT' with both finite > 0; bucketCloseTsMs <= receiptWallMs."
+    },
+    "MARK_INDEX_PREM_1M": {
+      "fields": ["barOpenTsMs", "barCloseTsMs", "o", "h", "l", "c", "isClosed"],
+      "units": { "MARK_1M": "USDT", "INDEX_1M": "USDT", "PREM_1M": "FRACTION_RATE" }
+    },
+    "FUNDING_SETTLE": {
+      "fields": ["fundingTimeMs", "fundingRate", "markPrice", "fundingIntervalHours", "isSettled"],
+      "units": { "fundingRate": "FRACTION_PER_INTERVAL", "markPrice": "USDT", "fundingIntervalHours": "HOURS" },
+      "rule": "Exact exchange settlement only (isSettled===true, fundingTimeMs <= receiptWallMs). Minute-bucket dedupe; conflict > 1e-8 => REJECT_CONFLICT."
+    },
+    "FLOW_SPOT_1M": {
+      "optional": true,
+      "fields": ["barOpenTsMs", "barCloseTsMs", "spotQuoteVol", "spotTakerBuyQuote", "spotPresent", "isClosed"],
+      "units": { "spotQuoteVol": "USDT", "spotTakerBuyQuote": "USDT" },
+      "rule": "If unavailable on exchange, emit spotPresent=false and null volumes — NEVER synthesize from perp!"
+    },
+    "GAP_EVENT": {
+      "fields": ["gapKind", "startTsMs", "endTsMs", "reason", "affectedSymbols"],
+      "gapKinds": ["WS_DISCONNECT", "DEPTH_RESYNC", "DISK_GUARD_PAUSE", "RATE_LIMIT_BACKOFF", "CLOCK_DRIFT", "PARTIAL_BAND_DROP"]
+    }
+  },
+  "gapAndDuplicateHandling": {
+    "dedupeKey": "(recordType, venue, nativeSymbol, Math.round(eventTsMs / 60000) * 60000) for minute/funding records; exact bucketCloseTsMs for OI_5M.",
+    "conflictRule": "Same dedupeKey with different numeric values (>1e-8 on rate, >1e-10 relative on price/vol/oi) -> QUARANTINE_CONFLICT (never silently overwrite!).",
+    "maxAllowedReceiptLatencyMs": {
+      "KLINE_1M": 15000,
+      "BOOK_BAND_1M": 15000,
+      "MARK_INDEX_PREM_1M": 15000,
+      "OI_5M": 120000,
+      "FUNDING_SETTLE": 600000
+    },
+    "clockSkewGuard": "Reject any record where eventTsMs > receiptWallMs + 2000 (future-stamped/clock-skew).",
+    "gapPolicy": "Never forward-fill missing 1m bars, missing book bands, missing OI, or missing funding. Missing minute inside hold window -> CENSORED_GAP_1M; missing funding coverage -> BLOCKED_UNVERIFIED_FUNDING; <14/15 complete book mins -> BLOCKED_NO_BOOK."
+  },
+  "resourceBudgetMac8GB": {
+    "universeSizeRange": "40..60 non-equity Binance USD-M alts + BTCUSDT separate (default target: 50)",
+    "storageCompactGzip": {
+      "40_coins_6m_MB": 890.4,
+      "50_coins_6m_MB": 1113.0,
+      "60_coins_6m_MB": 1335.6,
+      "50_coins_plus_15m_top20_6m_MB": 1273.4,
+      "daily50CoinsMB": 6.1,
+      "diskHardPauseFloorGiB": 5.0,
+      "note": "At 11 GiB free disk, 50 coins * 6m = 1.09 GiB (~9.9% of free disk). Hard pause at <5 GiB free preserves live services and existing archives."
+    },
+    "cpuBudget": "< 3% avg of 1 core (pure WS event parsing + 1/min gzip flush, no continuous REST polling)",
+    "memoryBudget": "heap <= 128 MB, RSS <= 220 MB (fixed ring buffers of 300 15m bars + 60 1m bars + top-1000 depth map per coin = ~35 MB for 50 coins)",
+    "networkRestWeightBudget": "Steady-state REST <= 30 weight/min (5m OI poll + 8h funding settle reconcile only; depth/klines/mark/index/prem via WS). Hard abort at Binance x-mbx-used-weight-1m >= 1200.",
+    "crossCheckOptional": "D+1 Binance Vision data.binance.vision S3 daily CSV reconciliation (NOT substituted for live receiptWallMs)."
+  }
+}

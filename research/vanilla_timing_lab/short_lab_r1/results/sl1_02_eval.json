@@ -1,0 +1,2698 @@
+{
+  "generatedAt": "2026-12-29T12:42:45.485Z",
+  "preregId": "PREREG_SHORT_LAB_R1",
+  "cutoffMs": 1798547280000,
+  "datasetB": {
+    "label": "DIAGNOSTIC_ONLY_PREVIOUSLY_MINED_NOT_FRESH",
+    "elapsedSec": 43.78,
+    "coinsProcessed": 329,
+    "oiCoveredCoins": 133,
+    "totalBars15": 908698,
+    "spotCoveredBarsPct": 21.87,
+    "totalEligCoinHours": 77113,
+    "cleanDn5Episodes": 4460,
+    "dn5BaseRatePer100CoinHours": 5.78,
+    "h4TrainFrozenKey": "H4_CONT_GE_3.0",
+    "h4TrainFrozenAvgPct": -0.293,
+    "summaryByExit": {
+      "EXIT_WALLET_A_CAP15": {
+        "base": [
+          {
+            "armId": "CTRL_VANILLA_SS",
+            "emitted": 17,
+            "executed": 17,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 35.29,
+            "avgPriceRetPct": -4.08,
+            "avgFundingPct": 0.014,
+            "avgNetPct": -4.467,
+            "medianNetPct": -12.401,
+            "pctPF": 0.54,
+            "top5Removed": {
+              "dropped": 1,
+              "remaining": 16,
+              "avgNetPct": -8.197,
+              "pctPF": 0.2
+            },
+            "mtm": {
+              "finalEq": 961.98,
+              "ddMtmPct": 3.96,
+              "kill15": false,
+              "killAtIso": null,
+              "dollarPF": 0.53,
+              "ex10FinalEq": 977.3,
+              "ex10DD": 2.27
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 13,
+                "wrPct": 30.77,
+                "avgNetPct": -4.301,
+                "pctPF": 0.61
+              },
+              "DEV": {
+                "n": 3,
+                "wrPct": 66.67,
+                "avgNetPct": -3.407,
+                "pctPF": 0.21
+              },
+              "HOLDOUT_INT": {
+                "n": 1,
+                "wrPct": 0,
+                "avgNetPct": -9.802,
+                "pctPF": 0
+              }
+            },
+            "byReason": {
+              "HARD_SL": 11,
+              "TIME_EXIT": 3,
+              "BE_STOP": 3
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 11,
+              "recallPct": 0.25,
+              "lagMinMedian": 120,
+              "moveGonePctMedian": 7.4,
+              "uniqueSignals": 17,
+              "precisionPct": 64.71
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 17,
+              "ctrlOnly": 0,
+              "chalOnly": 0,
+              "medianLeadMin": 0,
+              "medianPriceAdvPct": 0
+            }
+          },
+          {
+            "armId": "CTRL_VANILLA_SS_NOPUMP",
+            "emitted": 7,
+            "executed": 7,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 42.86,
+            "avgPriceRetPct": 1.981,
+            "avgFundingPct": 0.006,
+            "avgNetPct": 1.587,
+            "medianNetPct": -9.802,
+            "pctPF": 1.25,
+            "top5Removed": {
+              "dropped": 1,
+              "remaining": 6,
+              "avgNetPct": -7.353,
+              "pctPF": 0.02
+            },
+            "mtm": {
+              "finalEq": 1005.09,
+              "ddMtmPct": 1.13,
+              "kill15": false,
+              "killAtIso": null,
+              "dollarPF": 1.22,
+              "ex10FinalEq": 1000,
+              "ex10DD": 0
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 5,
+                "wrPct": 40,
+                "avgNetPct": 4.073,
+                "pctPF": 1.58
+              },
+              "DEV": {
+                "n": 1,
+                "wrPct": 100,
+                "avgNetPct": 0.542,
+                "pctPF": 99
+              },
+              "HOLDOUT_INT": {
+                "n": 1,
+                "wrPct": 0,
+                "avgNetPct": -9.802,
+                "pctPF": 0
+              }
+            },
+            "byReason": {
+              "HARD_SL": 4,
+              "TIME_EXIT": 1,
+              "BE_STOP": 2
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 6,
+              "recallPct": 0.13,
+              "lagMinMedian": 112.5,
+              "moveGonePctMedian": 5.88,
+              "uniqueSignals": 7,
+              "precisionPct": 85.71
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 7,
+              "ctrlOnly": 10,
+              "chalOnly": 0,
+              "medianLeadMin": 0,
+              "medianPriceAdvPct": 0
+            }
+          },
+          {
+            "armId": "BASE_SIMPLE_RED_BREAK",
+            "emitted": 4034,
+            "executed": 4034,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 43.51,
+            "avgPriceRetPct": -0.691,
+            "avgFundingPct": 0.003,
+            "avgNetPct": -1.087,
+            "medianNetPct": -0.205,
+            "pctPF": 0.44,
+            "top5Removed": {
+              "dropped": 202,
+              "remaining": 3832,
+              "avgNetPct": -1.48,
+              "pctPF": 0.28
+            },
+            "mtm": {
+              "finalEq": 856.25,
+              "ddMtmPct": 15.08,
+              "kill15": true,
+              "killAtIso": "2026-12-01T04:25:00.000Z",
+              "dollarPF": 0.54,
+              "ex10FinalEq": 831.19,
+              "ex10DD": 17.01
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 2340,
+                "wrPct": 47.78,
+                "avgNetPct": -0.84,
+                "pctPF": 0.55
+              },
+              "DEV": {
+                "n": 955,
+                "wrPct": 38.22,
+                "avgNetPct": -1.426,
+                "pctPF": 0.32
+              },
+              "HOLDOUT_INT": {
+                "n": 739,
+                "wrPct": 36.81,
+                "avgNetPct": -1.433,
+                "pctPF": 0.29
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 517,
+              "TP2_HIT": 1099,
+              "HARD_SL": 1209,
+              "BE_STOP": 1209
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1581,
+              "recallPct": 35.45,
+              "lagMinMedian": 165,
+              "moveGonePctMedian": 3.97,
+              "uniqueSignals": 4034,
+              "precisionPct": 39.19
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 5,
+              "ctrlOnly": 12,
+              "chalOnly": 4029,
+              "medianLeadMin": 30,
+              "medianPriceAdvPct": -0.675
+            }
+          },
+          {
+            "armId": "BASE_RAND_ELIG_S",
+            "emitted": 338,
+            "executed": 338,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 42.9,
+            "avgPriceRetPct": -0.506,
+            "avgFundingPct": -0.004,
+            "avgNetPct": -0.91,
+            "medianNetPct": -0.235,
+            "pctPF": 0.52,
+            "top5Removed": {
+              "dropped": 17,
+              "remaining": 321,
+              "avgNetPct": -1.37,
+              "pctPF": 0.31
+            },
+            "mtm": {
+              "finalEq": 860.31,
+              "ddMtmPct": 15.11,
+              "kill15": true,
+              "killAtIso": "2026-12-25T03:35:00.000Z",
+              "dollarPF": 0.52,
+              "ex10FinalEq": 856.08,
+              "ex10DD": 15.17
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 188,
+                "wrPct": 43.62,
+                "avgNetPct": -0.932,
+                "pctPF": 0.53
+              },
+              "DEV": {
+                "n": 84,
+                "wrPct": 34.52,
+                "avgNetPct": -1.374,
+                "pctPF": 0.36
+              },
+              "HOLDOUT_INT": {
+                "n": 66,
+                "wrPct": 51.52,
+                "avgNetPct": -0.258,
+                "pctPF": 0.81
+              }
+            },
+            "byReason": {
+              "BE_STOP": 83,
+              "TIME_EXIT": 35,
+              "HARD_SL": 120,
+              "TP2_HIT": 100
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 74,
+              "recallPct": 1.66,
+              "lagMinMedian": 127.5,
+              "moveGonePctMedian": 2.34,
+              "uniqueSignals": 338,
+              "precisionPct": 21.89
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 1,
+              "ctrlOnly": 16,
+              "chalOnly": 337,
+              "medianLeadMin": 105,
+              "medianPriceAdvPct": 3.975
+            }
+          },
+          {
+            "armId": "H1_WEAK_FAIL_TAKER",
+            "emitted": 4166,
+            "executed": 4166,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 43.54,
+            "avgPriceRetPct": -0.616,
+            "avgFundingPct": 0.002,
+            "avgNetPct": -1.014,
+            "medianNetPct": -0.214,
+            "pctPF": 0.44,
+            "top5Removed": {
+              "dropped": 209,
+              "remaining": 3957,
+              "avgNetPct": -1.352,
+              "pctPF": 0.3
+            },
+            "mtm": {
+              "finalEq": 851.51,
+              "ddMtmPct": 15.89,
+              "kill15": true,
+              "killAtIso": "2026-11-30T23:30:00.000Z",
+              "dollarPF": 0.5,
+              "ex10FinalEq": 850.9,
+              "ex10DD": 15.16
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 2505,
+                "wrPct": 47.19,
+                "avgNetPct": -0.838,
+                "pctPF": 0.53
+              },
+              "DEV": {
+                "n": 926,
+                "wrPct": 35.85,
+                "avgNetPct": -1.41,
+                "pctPF": 0.3
+              },
+              "HOLDOUT_INT": {
+                "n": 735,
+                "wrPct": 40.82,
+                "avgNetPct": -1.116,
+                "pctPF": 0.36
+              }
+            },
+            "byReason": {
+              "BE_STOP": 1183,
+              "TP2_HIT": 1157,
+              "TIME_EXIT": 630,
+              "HARD_SL": 1196
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1435,
+              "recallPct": 32.17,
+              "lagMinMedian": 150,
+              "moveGonePctMedian": 3.75,
+              "uniqueSignals": 4166,
+              "precisionPct": 34.45
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 3,
+              "ctrlOnly": 14,
+              "chalOnly": 4163,
+              "medianLeadMin": 90,
+              "medianPriceAdvPct": 4.297
+            }
+          },
+          {
+            "armId": "H2_LH_SWEEP_RECLAIM_FAIL",
+            "emitted": 3777,
+            "executed": 3777,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 40.48,
+            "avgPriceRetPct": -0.814,
+            "avgFundingPct": 0.002,
+            "avgNetPct": -1.212,
+            "medianNetPct": -0.281,
+            "pctPF": 0.36,
+            "top5Removed": {
+              "dropped": 189,
+              "remaining": 3588,
+              "avgNetPct": -1.527,
+              "pctPF": 0.23
+            },
+            "mtm": {
+              "finalEq": 852.16,
+              "ddMtmPct": 15.04,
+              "kill15": true,
+              "killAtIso": "2026-11-30T01:36:00.000Z",
+              "dollarPF": 0.35,
+              "ex10FinalEq": 846.24,
+              "ex10DD": 15.53
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 2235,
+                "wrPct": 42.77,
+                "avgNetPct": -1.196,
+                "pctPF": 0.38
+              },
+              "DEV": {
+                "n": 883,
+                "wrPct": 35.33,
+                "avgNetPct": -1.392,
+                "pctPF": 0.31
+              },
+              "HOLDOUT_INT": {
+                "n": 659,
+                "wrPct": 39.61,
+                "avgNetPct": -1.027,
+                "pctPF": 0.38
+              }
+            },
+            "byReason": {
+              "HARD_SL": 1294,
+              "BE_STOP": 1059,
+              "TIME_EXIT": 499,
+              "TP2_HIT": 925
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1060,
+              "recallPct": 23.77,
+              "lagMinMedian": 105,
+              "moveGonePctMedian": 2.93,
+              "uniqueSignals": 3777,
+              "precisionPct": 28.06
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 3,
+              "ctrlOnly": 14,
+              "chalOnly": 3774,
+              "medianLeadMin": 45,
+              "medianPriceAdvPct": 4.419
+            }
+          },
+          {
+            "armId": "H3_OI_UNWIND_VS_CROWDING",
+            "emitted": 1253,
+            "executed": 1253,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 41.82,
+            "avgPriceRetPct": -0.804,
+            "avgFundingPct": 0.006,
+            "avgNetPct": -1.198,
+            "medianNetPct": -0.24,
+            "pctPF": 0.41,
+            "top5Removed": {
+              "dropped": 63,
+              "remaining": 1190,
+              "avgNetPct": -1.602,
+              "pctPF": 0.25
+            },
+            "mtm": {
+              "finalEq": 848.37,
+              "ddMtmPct": 15.75,
+              "kill15": true,
+              "killAtIso": "2026-12-03T13:46:00.000Z",
+              "dollarPF": 0.42,
+              "ex10FinalEq": 847.7,
+              "ex10DD": 15.57
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 609,
+                "wrPct": 45.81,
+                "avgNetPct": -1.064,
+                "pctPF": 0.49
+              },
+              "DEV": {
+                "n": 334,
+                "wrPct": 41.02,
+                "avgNetPct": -1.134,
+                "pctPF": 0.41
+              },
+              "HOLDOUT_INT": {
+                "n": 310,
+                "wrPct": 34.84,
+                "avgNetPct": -1.532,
+                "pctPF": 0.26
+              }
+            },
+            "byReason": {
+              "TP2_HIT": 318,
+              "TIME_EXIT": 165,
+              "HARD_SL": 379,
+              "BE_STOP": 391
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 444,
+              "recallPct": 9.96,
+              "lagMinMedian": 180,
+              "moveGonePctMedian": 4.23,
+              "uniqueSignals": 1253,
+              "precisionPct": 35.43
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 3,
+              "ctrlOnly": 14,
+              "chalOnly": 1250,
+              "medianLeadMin": -150,
+              "medianPriceAdvPct": 0.397
+            }
+          },
+          {
+            "armId": "H4_CONT_GE_2.5",
+            "emitted": 5517,
+            "executed": 5517,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 44.77,
+            "avgPriceRetPct": -0.727,
+            "avgFundingPct": -0.005,
+            "avgNetPct": -1.132,
+            "medianNetPct": -0.196,
+            "pctPF": 0.46,
+            "top5Removed": {
+              "dropped": 276,
+              "remaining": 5241,
+              "avgNetPct": -1.545,
+              "pctPF": 0.3
+            },
+            "mtm": {
+              "finalEq": 851.6,
+              "ddMtmPct": 15.51,
+              "kill15": true,
+              "killAtIso": "2026-12-01T01:55:00.000Z",
+              "dollarPF": 0.55,
+              "ex10FinalEq": 834.49,
+              "ex10DD": 16.55
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 3432,
+                "wrPct": 48.05,
+                "avgNetPct": -0.984,
+                "pctPF": 0.53
+              },
+              "DEV": {
+                "n": 1269,
+                "wrPct": 39.09,
+                "avgNetPct": -1.41,
+                "pctPF": 0.36
+              },
+              "HOLDOUT_INT": {
+                "n": 816,
+                "wrPct": 39.83,
+                "avgNetPct": -1.324,
+                "pctPF": 0.34
+              }
+            },
+            "byReason": {
+              "TP2_HIT": 1425,
+              "HARD_SL": 1598,
+              "BE_STOP": 1544,
+              "TIME_EXIT": 950
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1975,
+              "recallPct": 44.28,
+              "lagMinMedian": 150,
+              "moveGonePctMedian": 4.12,
+              "uniqueSignals": 5517,
+              "precisionPct": 35.8
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 8,
+              "ctrlOnly": 9,
+              "chalOnly": 5509,
+              "medianLeadMin": -45,
+              "medianPriceAdvPct": -0.94
+            }
+          },
+          {
+            "armId": "H4_CONT_GE_3.0",
+            "emitted": 4447,
+            "executed": 4447,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 45.38,
+            "avgPriceRetPct": -0.743,
+            "avgFundingPct": -0.005,
+            "avgNetPct": -1.148,
+            "medianNetPct": -0.17,
+            "pctPF": 0.46,
+            "top5Removed": {
+              "dropped": 223,
+              "remaining": 4224,
+              "avgNetPct": -1.57,
+              "pctPF": 0.3
+            },
+            "mtm": {
+              "finalEq": 848.11,
+              "ddMtmPct": 15.74,
+              "kill15": true,
+              "killAtIso": "2026-12-01T12:15:00.000Z",
+              "dollarPF": 0.54,
+              "ex10FinalEq": 839.73,
+              "ex10DD": 16.09
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 2786,
+                "wrPct": 49.21,
+                "avgNetPct": -0.912,
+                "pctPF": 0.55
+              },
+              "DEV": {
+                "n": 1039,
+                "wrPct": 38.21,
+                "avgNetPct": -1.622,
+                "pctPF": 0.31
+              },
+              "HOLDOUT_INT": {
+                "n": 622,
+                "wrPct": 40.19,
+                "avgNetPct": -1.412,
+                "pctPF": 0.32
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 772,
+              "TP2_HIT": 1132,
+              "HARD_SL": 1286,
+              "BE_STOP": 1257
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1722,
+              "recallPct": 38.61,
+              "lagMinMedian": 165,
+              "moveGonePctMedian": 4.3,
+              "uniqueSignals": 4447,
+              "precisionPct": 38.72
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 5,
+              "ctrlOnly": 12,
+              "chalOnly": 4442,
+              "medianLeadMin": 90,
+              "medianPriceAdvPct": 0.397
+            }
+          },
+          {
+            "armId": "H4_CONT_GE_3.5",
+            "emitted": 3437,
+            "executed": 3437,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 46.76,
+            "avgPriceRetPct": -0.756,
+            "avgFundingPct": -0.002,
+            "avgNetPct": -1.158,
+            "medianNetPct": -0.139,
+            "pctPF": 0.47,
+            "top5Removed": {
+              "dropped": 172,
+              "remaining": 3265,
+              "avgNetPct": -1.578,
+              "pctPF": 0.31
+            },
+            "mtm": {
+              "finalEq": 850.81,
+              "ddMtmPct": 15.8,
+              "kill15": true,
+              "killAtIso": "2026-12-01T15:01:00.000Z",
+              "dollarPF": 0.52,
+              "ex10FinalEq": 851.9,
+              "ex10DD": 15.38
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 2200,
+                "wrPct": 50.23,
+                "avgNetPct": -0.929,
+                "pctPF": 0.56
+              },
+              "DEV": {
+                "n": 785,
+                "wrPct": 39.87,
+                "avgNetPct": -1.618,
+                "pctPF": 0.33
+              },
+              "HOLDOUT_INT": {
+                "n": 452,
+                "wrPct": 41.81,
+                "avgNetPct": -1.478,
+                "pctPF": 0.31
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 630,
+              "TP2_HIT": 894,
+              "HARD_SL": 990,
+              "BE_STOP": 923
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1413,
+              "recallPct": 31.68,
+              "lagMinMedian": 165,
+              "moveGonePctMedian": 4.38,
+              "uniqueSignals": 3437,
+              "precisionPct": 41.11
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 5,
+              "ctrlOnly": 12,
+              "chalOnly": 3432,
+              "medianLeadMin": 90,
+              "medianPriceAdvPct": 0.397
+            }
+          }
+        ],
+        "stress2x": [
+          {
+            "armId": "CTRL_VANILLA_SS",
+            "executed": 17,
+            "wrPct": 23.53,
+            "avgNetPct": -6.409,
+            "pctPF": 0.44,
+            "finalEq": 946.12,
+            "ddMtmPct": 5.39,
+            "kill15": false,
+            "holdoutAvg": -12.348
+          },
+          {
+            "armId": "CTRL_VANILLA_SS_NOPUMP",
+            "executed": 7,
+            "wrPct": 14.29,
+            "avgNetPct": -0.198,
+            "pctPF": 0.98,
+            "finalEq": 998.8,
+            "ddMtmPct": 1.43,
+            "kill15": false,
+            "holdoutAvg": -12.348
+          },
+          {
+            "armId": "BASE_SIMPLE_RED_BREAK",
+            "executed": 4034,
+            "wrPct": 34.66,
+            "avgNetPct": -2.257,
+            "pctPF": 0.23,
+            "finalEq": 841.87,
+            "ddMtmPct": 15.81,
+            "kill15": true,
+            "holdoutAvg": -2.64
+          },
+          {
+            "armId": "BASE_RAND_ELIG_S",
+            "executed": 338,
+            "wrPct": 36.39,
+            "avgNetPct": -2.161,
+            "pctPF": 0.27,
+            "finalEq": 851.26,
+            "ddMtmPct": 15.41,
+            "kill15": true,
+            "holdoutAvg": -1.322
+          },
+          {
+            "armId": "H1_WEAK_FAIL_TAKER",
+            "executed": 4166,
+            "wrPct": 35.38,
+            "avgNetPct": -2.149,
+            "pctPF": 0.23,
+            "finalEq": 836.59,
+            "ddMtmPct": 16.46,
+            "kill15": true,
+            "holdoutAvg": -2.241
+          },
+          {
+            "armId": "H2_LH_SWEEP_RECLAIM_FAIL",
+            "executed": 3777,
+            "wrPct": 31.53,
+            "avgNetPct": -2.456,
+            "pctPF": 0.18,
+            "finalEq": 842.35,
+            "ddMtmPct": 15.81,
+            "kill15": true,
+            "holdoutAvg": -2.205
+          },
+          {
+            "armId": "H3_OI_UNWIND_VS_CROWDING",
+            "executed": 1253,
+            "wrPct": 31.92,
+            "avgNetPct": -2.381,
+            "pctPF": 0.22,
+            "finalEq": 841.42,
+            "ddMtmPct": 16.03,
+            "kill15": true,
+            "holdoutAvg": -2.738
+          },
+          {
+            "armId": "H4_CONT_GE_2.5",
+            "executed": 5517,
+            "wrPct": 35.36,
+            "avgNetPct": -2.274,
+            "pctPF": 0.26,
+            "finalEq": 827.64,
+            "ddMtmPct": 17.24,
+            "kill15": true,
+            "holdoutAvg": -2.491
+          },
+          {
+            "armId": "H4_CONT_GE_3.0",
+            "executed": 4447,
+            "wrPct": 35.37,
+            "avgNetPct": -2.29,
+            "pctPF": 0.26,
+            "finalEq": 827.23,
+            "ddMtmPct": 17.28,
+            "kill15": true,
+            "holdoutAvg": -2.593
+          },
+          {
+            "armId": "H4_CONT_GE_3.5",
+            "executed": 3437,
+            "wrPct": 36.4,
+            "avgNetPct": -2.293,
+            "pctPF": 0.26,
+            "finalEq": 849.08,
+            "ddMtmPct": 15.22,
+            "kill15": true,
+            "holdoutAvg": -2.684
+          }
+        ]
+      },
+      "EXIT_SHORT_8H_FIXED": {
+        "base": [
+          {
+            "armId": "CTRL_VANILLA_SS",
+            "emitted": 17,
+            "executed": 17,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 35.29,
+            "avgPriceRetPct": -2.078,
+            "avgFundingPct": 0.003,
+            "avgNetPct": -2.475,
+            "medianNetPct": -8.52,
+            "pctPF": 0.55,
+            "top5Removed": {
+              "dropped": 1,
+              "remaining": 16,
+              "avgNetPct": -3.169,
+              "pctPF": 0.46
+            },
+            "mtm": {
+              "finalEq": 979.01,
+              "ddMtmPct": 2.94,
+              "kill15": false,
+              "killAtIso": null,
+              "dollarPF": 0.55,
+              "ex10FinalEq": 987.27,
+              "ex10DD": 1.27
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 13,
+                "wrPct": 30.77,
+                "avgNetPct": -3.249,
+                "pctPF": 0.45
+              },
+              "DEV": {
+                "n": 3,
+                "wrPct": 66.67,
+                "avgNetPct": 2.893,
+                "pctPF": 2.02
+              },
+              "HOLDOUT_INT": {
+                "n": 1,
+                "wrPct": 0,
+                "avgNetPct": -8.515,
+                "pctPF": 0
+              }
+            },
+            "byReason": {
+              "HARD_SL": 11,
+              "TP2_HIT": 6
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 11,
+              "recallPct": 0.25,
+              "lagMinMedian": 120,
+              "moveGonePctMedian": 7.4,
+              "uniqueSignals": 17,
+              "precisionPct": 64.71
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 17,
+              "ctrlOnly": 0,
+              "chalOnly": 0,
+              "medianLeadMin": 0,
+              "medianPriceAdvPct": 0
+            }
+          },
+          {
+            "armId": "CTRL_VANILLA_SS_NOPUMP",
+            "emitted": 7,
+            "executed": 7,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 28.57,
+            "avgPriceRetPct": -3.229,
+            "avgFundingPct": 0.006,
+            "avgNetPct": -3.623,
+            "medianNetPct": -8.52,
+            "pctPF": 0.4,
+            "top5Removed": {
+              "dropped": 1,
+              "remaining": 6,
+              "avgNetPct": -5.666,
+              "pctPF": 0.2
+            },
+            "mtm": {
+              "finalEq": 987.32,
+              "ddMtmPct": 1.41,
+              "kill15": false,
+              "killAtIso": null,
+              "dollarPF": 0.4,
+              "ex10FinalEq": 1000,
+              "ex10DD": 0
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 5,
+                "wrPct": 20,
+                "avgNetPct": -5.089,
+                "pctPF": 0.25
+              },
+              "DEV": {
+                "n": 1,
+                "wrPct": 100,
+                "avgNetPct": 8.6,
+                "pctPF": 99
+              },
+              "HOLDOUT_INT": {
+                "n": 1,
+                "wrPct": 0,
+                "avgNetPct": -8.515,
+                "pctPF": 0
+              }
+            },
+            "byReason": {
+              "HARD_SL": 5,
+              "TP2_HIT": 2
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 6,
+              "recallPct": 0.13,
+              "lagMinMedian": 112.5,
+              "moveGonePctMedian": 5.88,
+              "uniqueSignals": 7,
+              "precisionPct": 85.71
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 7,
+              "ctrlOnly": 10,
+              "chalOnly": 0,
+              "medianLeadMin": 0,
+              "medianPriceAdvPct": 0
+            }
+          },
+          {
+            "armId": "BASE_SIMPLE_RED_BREAK",
+            "emitted": 4034,
+            "executed": 4034,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 47.05,
+            "avgPriceRetPct": -0.174,
+            "avgFundingPct": 0.006,
+            "avgNetPct": -0.568,
+            "medianNetPct": -0.298,
+            "pctPF": 0.74,
+            "top5Removed": {
+              "dropped": 202,
+              "remaining": 3832,
+              "avgNetPct": -1.052,
+              "pctPF": 0.54
+            },
+            "mtm": {
+              "finalEq": 914.86,
+              "ddMtmPct": 16.47,
+              "kill15": true,
+              "killAtIso": "2026-12-07T22:45:00.000Z",
+              "dollarPF": 0.9,
+              "ex10FinalEq": 852.87,
+              "ex10DD": 15.55
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 2340,
+                "wrPct": 50.68,
+                "avgNetPct": -0.148,
+                "pctPF": 0.93
+              },
+              "DEV": {
+                "n": 955,
+                "wrPct": 41.78,
+                "avgNetPct": -1.097,
+                "pctPF": 0.52
+              },
+              "HOLDOUT_INT": {
+                "n": 739,
+                "wrPct": 42.35,
+                "avgNetPct": -1.212,
+                "pctPF": 0.46
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 2913,
+              "TP2_HIT": 392,
+              "HARD_SL": 729
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1581,
+              "recallPct": 35.45,
+              "lagMinMedian": 165,
+              "moveGonePctMedian": 3.97,
+              "uniqueSignals": 4034,
+              "precisionPct": 39.19
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 5,
+              "ctrlOnly": 12,
+              "chalOnly": 4029,
+              "medianLeadMin": 30,
+              "medianPriceAdvPct": -0.675
+            }
+          },
+          {
+            "armId": "BASE_RAND_ELIG_S",
+            "emitted": 338,
+            "executed": 338,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 52.37,
+            "avgPriceRetPct": 0.019,
+            "avgFundingPct": -0.008,
+            "avgNetPct": -0.389,
+            "medianNetPct": 0.1,
+            "pctPF": 0.81,
+            "top5Removed": {
+              "dropped": 17,
+              "remaining": 321,
+              "avgNetPct": -0.865,
+              "pctPF": 0.61
+            },
+            "mtm": {
+              "finalEq": 933.13,
+              "ddMtmPct": 9.32,
+              "kill15": false,
+              "killAtIso": null,
+              "dollarPF": 0.81,
+              "ex10FinalEq": 879.77,
+              "ex10DD": 13.34
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 188,
+                "wrPct": 51.06,
+                "avgNetPct": -0.456,
+                "pctPF": 0.79
+              },
+              "DEV": {
+                "n": 84,
+                "wrPct": 53.57,
+                "avgNetPct": -0.143,
+                "pctPF": 0.93
+              },
+              "HOLDOUT_INT": {
+                "n": 66,
+                "wrPct": 54.55,
+                "avgNetPct": -0.512,
+                "pctPF": 0.73
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 246,
+              "HARD_SL": 64,
+              "TP2_HIT": 28
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 74,
+              "recallPct": 1.66,
+              "lagMinMedian": 127.5,
+              "moveGonePctMedian": 2.34,
+              "uniqueSignals": 338,
+              "precisionPct": 21.89
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 1,
+              "ctrlOnly": 16,
+              "chalOnly": 337,
+              "medianLeadMin": 105,
+              "medianPriceAdvPct": 3.975
+            }
+          },
+          {
+            "armId": "H1_WEAK_FAIL_TAKER",
+            "emitted": 4166,
+            "executed": 4166,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 48.08,
+            "avgPriceRetPct": -0.078,
+            "avgFundingPct": 0.003,
+            "avgNetPct": -0.475,
+            "medianNetPct": -0.191,
+            "pctPF": 0.77,
+            "top5Removed": {
+              "dropped": 209,
+              "remaining": 3957,
+              "avgNetPct": -0.954,
+              "pctPF": 0.56
+            },
+            "mtm": {
+              "finalEq": 912.62,
+              "ddMtmPct": 15.02,
+              "kill15": true,
+              "killAtIso": "2026-12-03T04:45:00.000Z",
+              "dollarPF": 0.76,
+              "ex10FinalEq": 862.03,
+              "ex10DD": 15.02
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 2505,
+                "wrPct": 51.7,
+                "avgNetPct": -0.055,
+                "pctPF": 0.97
+              },
+              "DEV": {
+                "n": 926,
+                "wrPct": 41.14,
+                "avgNetPct": -1.187,
+                "pctPF": 0.47
+              },
+              "HOLDOUT_INT": {
+                "n": 735,
+                "wrPct": 44.49,
+                "avgNetPct": -1.005,
+                "pctPF": 0.51
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 3117,
+              "TP2_HIT": 365,
+              "HARD_SL": 684
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1435,
+              "recallPct": 32.17,
+              "lagMinMedian": 150,
+              "moveGonePctMedian": 3.75,
+              "uniqueSignals": 4166,
+              "precisionPct": 34.45
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 3,
+              "ctrlOnly": 14,
+              "chalOnly": 4163,
+              "medianLeadMin": 90,
+              "medianPriceAdvPct": 4.297
+            }
+          },
+          {
+            "armId": "H2_LH_SWEEP_RECLAIM_FAIL",
+            "emitted": 3777,
+            "executed": 3777,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 47.71,
+            "avgPriceRetPct": -0.21,
+            "avgFundingPct": 0.004,
+            "avgNetPct": -0.606,
+            "medianNetPct": -0.214,
+            "pctPF": 0.7,
+            "top5Removed": {
+              "dropped": 189,
+              "remaining": 3588,
+              "avgNetPct": -1.091,
+              "pctPF": 0.48
+            },
+            "mtm": {
+              "finalEq": 851.94,
+              "ddMtmPct": 16.14,
+              "kill15": true,
+              "killAtIso": "2026-12-01T13:28:00.000Z",
+              "dollarPF": 0.51,
+              "ex10FinalEq": 852.01,
+              "ex10DD": 15.66
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 2235,
+                "wrPct": 51.01,
+                "avgNetPct": -0.35,
+                "pctPF": 0.82
+              },
+              "DEV": {
+                "n": 883,
+                "wrPct": 39.3,
+                "avgNetPct": -1.186,
+                "pctPF": 0.47
+              },
+              "HOLDOUT_INT": {
+                "n": 659,
+                "wrPct": 47.8,
+                "avgNetPct": -0.695,
+                "pctPF": 0.61
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 2957,
+              "TP2_HIT": 239,
+              "HARD_SL": 581
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1060,
+              "recallPct": 23.77,
+              "lagMinMedian": 105,
+              "moveGonePctMedian": 2.93,
+              "uniqueSignals": 3777,
+              "precisionPct": 28.06
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 3,
+              "ctrlOnly": 14,
+              "chalOnly": 3774,
+              "medianLeadMin": 45,
+              "medianPriceAdvPct": 4.419
+            }
+          },
+          {
+            "armId": "H3_OI_UNWIND_VS_CROWDING",
+            "emitted": 1253,
+            "executed": 1253,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 44.53,
+            "avgPriceRetPct": -0.42,
+            "avgFundingPct": 0.011,
+            "avgNetPct": -0.809,
+            "medianNetPct": -0.542,
+            "pctPF": 0.66,
+            "top5Removed": {
+              "dropped": 63,
+              "remaining": 1190,
+              "avgNetPct": -1.308,
+              "pctPF": 0.49
+            },
+            "mtm": {
+              "finalEq": 910.83,
+              "ddMtmPct": 15.33,
+              "kill15": true,
+              "killAtIso": "2026-12-07T18:31:00.000Z",
+              "dollarPF": 0.83,
+              "ex10FinalEq": 868.12,
+              "ex10DD": 15.36
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 609,
+                "wrPct": 47.62,
+                "avgNetPct": -0.424,
+                "pctPF": 0.83
+              },
+              "DEV": {
+                "n": 334,
+                "wrPct": 44.01,
+                "avgNetPct": -0.856,
+                "pctPF": 0.63
+              },
+              "HOLDOUT_INT": {
+                "n": 310,
+                "wrPct": 39.03,
+                "avgNetPct": -1.514,
+                "pctPF": 0.38
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 869,
+              "HARD_SL": 257,
+              "TP2_HIT": 127
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 444,
+              "recallPct": 9.96,
+              "lagMinMedian": 180,
+              "moveGonePctMedian": 4.23,
+              "uniqueSignals": 1253,
+              "precisionPct": 35.43
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 3,
+              "ctrlOnly": 14,
+              "chalOnly": 1250,
+              "medianLeadMin": -150,
+              "medianPriceAdvPct": 0.397
+            }
+          },
+          {
+            "armId": "H4_CONT_GE_2.5",
+            "emitted": 5517,
+            "executed": 5517,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 46.91,
+            "avgPriceRetPct": -0.287,
+            "avgFundingPct": -0.006,
+            "avgNetPct": -0.693,
+            "medianNetPct": -0.303,
+            "pctPF": 0.71,
+            "top5Removed": {
+              "dropped": 276,
+              "remaining": 5241,
+              "avgNetPct": -1.183,
+              "pctPF": 0.53
+            },
+            "mtm": {
+              "finalEq": 853.47,
+              "ddMtmPct": 16.49,
+              "kill15": true,
+              "killAtIso": "2026-12-01T14:59:00.000Z",
+              "dollarPF": 0.61,
+              "ex10FinalEq": 851.45,
+              "ex10DD": 16.34
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 3432,
+                "wrPct": 49.59,
+                "avgNetPct": -0.398,
+                "pctPF": 0.83
+              },
+              "DEV": {
+                "n": 1269,
+                "wrPct": 41.29,
+                "avgNetPct": -1.262,
+                "pctPF": 0.48
+              },
+              "HOLDOUT_INT": {
+                "n": 816,
+                "wrPct": 44.36,
+                "avgNetPct": -1.046,
+                "pctPF": 0.53
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 3834,
+              "TP2_HIT": 561,
+              "HARD_SL": 1122
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1975,
+              "recallPct": 44.28,
+              "lagMinMedian": 150,
+              "moveGonePctMedian": 4.12,
+              "uniqueSignals": 5517,
+              "precisionPct": 35.8
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 8,
+              "ctrlOnly": 9,
+              "chalOnly": 5509,
+              "medianLeadMin": -45,
+              "medianPriceAdvPct": -0.94
+            }
+          },
+          {
+            "armId": "H4_CONT_GE_3.0",
+            "emitted": 4447,
+            "executed": 4447,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 46.8,
+            "avgPriceRetPct": -0.254,
+            "avgFundingPct": -0.005,
+            "avgNetPct": -0.659,
+            "medianNetPct": -0.314,
+            "pctPF": 0.73,
+            "top5Removed": {
+              "dropped": 223,
+              "remaining": 4224,
+              "avgNetPct": -1.148,
+              "pctPF": 0.55
+            },
+            "mtm": {
+              "finalEq": 899.64,
+              "ddMtmPct": 16.51,
+              "kill15": true,
+              "killAtIso": "2026-12-01T15:27:00.000Z",
+              "dollarPF": 0.72,
+              "ex10FinalEq": 847.42,
+              "ex10DD": 16.65
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 2786,
+                "wrPct": 49.89,
+                "avgNetPct": -0.293,
+                "pctPF": 0.88
+              },
+              "DEV": {
+                "n": 1039,
+                "wrPct": 39.46,
+                "avgNetPct": -1.451,
+                "pctPF": 0.45
+              },
+              "HOLDOUT_INT": {
+                "n": 622,
+                "wrPct": 45.18,
+                "avgNetPct": -0.974,
+                "pctPF": 0.55
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 3011,
+              "TP2_HIT": 503,
+              "HARD_SL": 933
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1722,
+              "recallPct": 38.61,
+              "lagMinMedian": 165,
+              "moveGonePctMedian": 4.3,
+              "uniqueSignals": 4447,
+              "precisionPct": 38.72
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 5,
+              "ctrlOnly": 12,
+              "chalOnly": 4442,
+              "medianLeadMin": 90,
+              "medianPriceAdvPct": 0.397
+            }
+          },
+          {
+            "armId": "H4_CONT_GE_3.5",
+            "emitted": 3437,
+            "executed": 3437,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 0,
+            "wrPct": 46.73,
+            "avgPriceRetPct": -0.265,
+            "avgFundingPct": -0.003,
+            "avgNetPct": -0.668,
+            "medianNetPct": -0.308,
+            "pctPF": 0.73,
+            "top5Removed": {
+              "dropped": 172,
+              "remaining": 3265,
+              "avgNetPct": -1.157,
+              "pctPF": 0.56
+            },
+            "mtm": {
+              "finalEq": 914.63,
+              "ddMtmPct": 15.04,
+              "kill15": true,
+              "killAtIso": "2026-12-01T19:02:00.000Z",
+              "dollarPF": 0.73,
+              "ex10FinalEq": 875.55,
+              "ex10DD": 15.37
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 2200,
+                "wrPct": 49.5,
+                "avgNetPct": -0.326,
+                "pctPF": 0.87
+              },
+              "DEV": {
+                "n": 785,
+                "wrPct": 39.24,
+                "avgNetPct": -1.424,
+                "pctPF": 0.46
+              },
+              "HOLDOUT_INT": {
+                "n": 452,
+                "wrPct": 46.24,
+                "avgNetPct": -1.021,
+                "pctPF": 0.54
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 2287,
+              "TP2_HIT": 405,
+              "HARD_SL": 745
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1413,
+              "recallPct": 31.68,
+              "lagMinMedian": 165,
+              "moveGonePctMedian": 4.38,
+              "uniqueSignals": 3437,
+              "precisionPct": 41.11
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 5,
+              "ctrlOnly": 12,
+              "chalOnly": 3432,
+              "medianLeadMin": 90,
+              "medianPriceAdvPct": 0.397
+            }
+          }
+        ],
+        "stress2x": [
+          {
+            "armId": "CTRL_VANILLA_SS",
+            "executed": 17,
+            "wrPct": 35.29,
+            "avgNetPct": -4.247,
+            "pctPF": 0.41,
+            "finalEq": 964.31,
+            "ddMtmPct": 4.36,
+            "kill15": false,
+            "holdoutAvg": -11.035
+          },
+          {
+            "armId": "CTRL_VANILLA_SS_NOPUMP",
+            "executed": 7,
+            "wrPct": 28.57,
+            "avgNetPct": -5.537,
+            "pctPF": 0.3,
+            "finalEq": 980.69,
+            "ddMtmPct": 1.93,
+            "kill15": false,
+            "holdoutAvg": -11.035
+          },
+          {
+            "armId": "BASE_SIMPLE_RED_BREAK",
+            "executed": 4034,
+            "wrPct": 42.27,
+            "avgNetPct": -1.351,
+            "pctPF": 0.52,
+            "finalEq": 850.27,
+            "ddMtmPct": 15.84,
+            "kill15": true,
+            "holdoutAvg": -1.976
+          },
+          {
+            "armId": "BASE_RAND_ELIG_S",
+            "executed": 338,
+            "wrPct": 45.56,
+            "avgNetPct": -1.191,
+            "pctPF": 0.56,
+            "finalEq": 868.91,
+            "ddMtmPct": 15.03,
+            "kill15": true,
+            "holdoutAvg": -1.265
+          },
+          {
+            "armId": "H1_WEAK_FAIL_TAKER",
+            "executed": 4166,
+            "wrPct": 42.82,
+            "avgNetPct": -1.223,
+            "pctPF": 0.53,
+            "finalEq": 849.57,
+            "ddMtmPct": 15.83,
+            "kill15": true,
+            "holdoutAvg": -1.734
+          },
+          {
+            "armId": "H2_LH_SWEEP_RECLAIM_FAIL",
+            "executed": 3777,
+            "wrPct": 41.83,
+            "avgNetPct": -1.332,
+            "pctPF": 0.47,
+            "finalEq": 827.05,
+            "ddMtmPct": 17.75,
+            "kill15": true,
+            "holdoutAvg": -1.359
+          },
+          {
+            "armId": "H3_OI_UNWIND_VS_CROWDING",
+            "executed": 1253,
+            "wrPct": 40.14,
+            "avgNetPct": -1.644,
+            "pctPF": 0.47,
+            "finalEq": 874.91,
+            "ddMtmPct": 15.49,
+            "kill15": true,
+            "holdoutAvg": -2.324
+          },
+          {
+            "armId": "H4_CONT_GE_2.5",
+            "executed": 5517,
+            "wrPct": 42.49,
+            "avgNetPct": -1.524,
+            "pctPF": 0.5,
+            "finalEq": 857.92,
+            "ddMtmPct": 15.41,
+            "kill15": true,
+            "holdoutAvg": -1.82
+          },
+          {
+            "armId": "H4_CONT_GE_3.0",
+            "executed": 4447,
+            "wrPct": 42.97,
+            "avgNetPct": -1.504,
+            "pctPF": 0.51,
+            "finalEq": 871.25,
+            "ddMtmPct": 15.8,
+            "kill15": true,
+            "holdoutAvg": -1.736
+          },
+          {
+            "armId": "H4_CONT_GE_3.5",
+            "executed": 3437,
+            "wrPct": 42.86,
+            "avgNetPct": -1.528,
+            "pctPF": 0.52,
+            "finalEq": 863.3,
+            "ddMtmPct": 16.77,
+            "kill15": true,
+            "holdoutAvg": -1.801
+          }
+        ]
+      },
+      "EXIT_R3_48H_SL15": {
+        "base": [
+          {
+            "armId": "CTRL_VANILLA_SS",
+            "emitted": 17,
+            "executed": 17,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 3,
+            "wrPct": 23.53,
+            "avgPriceRetPct": -2.053,
+            "avgFundingPct": 0.085,
+            "avgNetPct": -2.368,
+            "medianNetPct": -17.652,
+            "pctPF": 0.82,
+            "top5Removed": {
+              "dropped": 1,
+              "remaining": 16,
+              "avgNetPct": -8.213,
+              "pctPF": 0.43
+            },
+            "mtm": {
+              "finalEq": 945.48,
+              "ddMtmPct": 6.06,
+              "kill15": false,
+              "killAtIso": null,
+              "dollarPF": 0.51,
+              "ex10FinalEq": 973.74,
+              "ex10DD": 2.63
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 13,
+                "wrPct": 15.38,
+                "avgNetPct": -2.581,
+                "pctPF": 0.83
+              },
+              "DEV": {
+                "n": 3,
+                "wrPct": 66.67,
+                "avgNetPct": 3.65,
+                "pctPF": 1.62
+              },
+              "HOLDOUT_INT": {
+                "n": 1,
+                "wrPct": 0,
+                "avgNetPct": -17.652,
+                "pctPF": 0
+              }
+            },
+            "byReason": {
+              "HARD_SL": 13,
+              "TIME_EXIT": 4
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 11,
+              "recallPct": 0.25,
+              "lagMinMedian": 120,
+              "moveGonePctMedian": 7.4,
+              "uniqueSignals": 17,
+              "precisionPct": 64.71
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 17,
+              "ctrlOnly": 0,
+              "chalOnly": 0,
+              "medianLeadMin": 0,
+              "medianPriceAdvPct": 0
+            }
+          },
+          {
+            "armId": "CTRL_VANILLA_SS_NOPUMP",
+            "emitted": 7,
+            "executed": 7,
+            "noFill": 0,
+            "censoredGap": 0,
+            "censorPct": 0,
+            "unverifiedFunding": 2,
+            "wrPct": 28.57,
+            "avgPriceRetPct": -2.065,
+            "avgFundingPct": 0.12,
+            "avgNetPct": -2.345,
+            "medianNetPct": -17.365,
+            "pctPF": 0.81,
+            "top5Removed": {
+              "dropped": 1,
+              "remaining": 6,
+              "avgNetPct": -14.253,
+              "pctPF": 0.03
+            },
+            "mtm": {
+              "finalEq": 991.27,
+              "ddMtmPct": 3.17,
+              "kill15": false,
+              "killAtIso": null,
+              "dollarPF": 0.8,
+              "ex10FinalEq": 1000,
+              "ex10DD": 0
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 5,
+                "wrPct": 20,
+                "avgNetPct": -0.197,
+                "pctPF": 0.99
+              },
+              "DEV": {
+                "n": 1,
+                "wrPct": 100,
+                "avgNetPct": 2.221,
+                "pctPF": 99
+              },
+              "HOLDOUT_INT": {
+                "n": 1,
+                "wrPct": 0,
+                "avgNetPct": -17.652,
+                "pctPF": 0
+              }
+            },
+            "byReason": {
+              "HARD_SL": 5,
+              "TIME_EXIT": 2
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 6,
+              "recallPct": 0.13,
+              "lagMinMedian": 112.5,
+              "moveGonePctMedian": 5.88,
+              "uniqueSignals": 7,
+              "precisionPct": 85.71
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 7,
+              "ctrlOnly": 10,
+              "chalOnly": 0,
+              "medianLeadMin": 0,
+              "medianPriceAdvPct": 0
+            }
+          },
+          {
+            "armId": "BASE_SIMPLE_RED_BREAK",
+            "emitted": 4034,
+            "executed": 3812,
+            "noFill": 0,
+            "censoredGap": 222,
+            "censorPct": 5.5,
+            "unverifiedFunding": 1201,
+            "wrPct": 47.4,
+            "avgPriceRetPct": -0.139,
+            "avgFundingPct": 0.033,
+            "avgNetPct": -0.506,
+            "medianNetPct": -0.636,
+            "pctPF": 0.9,
+            "top5Removed": {
+              "dropped": 191,
+              "remaining": 3621,
+              "avgNetPct": -2.177,
+              "pctPF": 0.6
+            },
+            "mtm": {
+              "finalEq": 935.39,
+              "ddMtmPct": 18.75,
+              "kill15": true,
+              "killAtIso": "2026-12-09T15:15:00.000Z",
+              "dollarPF": 0.85,
+              "ex10FinalEq": 877.57,
+              "ex10DD": 17.92
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 2340,
+                "wrPct": 55.3,
+                "avgNetPct": 1.432,
+                "pctPF": 1.31
+              },
+              "DEV": {
+                "n": 955,
+                "wrPct": 38.12,
+                "avgNetPct": -3.132,
+                "pctPF": 0.46
+              },
+              "HOLDOUT_INT": {
+                "n": 517,
+                "wrPct": 28.82,
+                "avgNetPct": -4.426,
+                "pctPF": 0.28
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 3032,
+              "HARD_SL": 780
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1581,
+              "recallPct": 35.45,
+              "lagMinMedian": 165,
+              "moveGonePctMedian": 3.97,
+              "uniqueSignals": 4034,
+              "precisionPct": 39.19
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 5,
+              "ctrlOnly": 12,
+              "chalOnly": 4029,
+              "medianLeadMin": 30,
+              "medianPriceAdvPct": -0.675
+            }
+          },
+          {
+            "armId": "BASE_RAND_ELIG_S",
+            "emitted": 338,
+            "executed": 315,
+            "noFill": 0,
+            "censoredGap": 23,
+            "censorPct": 6.8,
+            "unverifiedFunding": 90,
+            "wrPct": 47.94,
+            "avgPriceRetPct": 0.075,
+            "avgFundingPct": -0.089,
+            "avgNetPct": -0.414,
+            "medianNetPct": -0.416,
+            "pctPF": 0.92,
+            "top5Removed": {
+              "dropped": 16,
+              "remaining": 299,
+              "avgNetPct": -1.99,
+              "pctPF": 0.61
+            },
+            "mtm": {
+              "finalEq": 1039.71,
+              "ddMtmPct": 15.63,
+              "kill15": true,
+              "killAtIso": "2026-12-09T14:16:00.000Z",
+              "dollarPF": 1.13,
+              "ex10FinalEq": 945.94,
+              "ex10DD": 16.4
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 188,
+                "wrPct": 53.19,
+                "avgNetPct": 1.13,
+                "pctPF": 1.26
+              },
+              "DEV": {
+                "n": 84,
+                "wrPct": 42.86,
+                "avgNetPct": -2.831,
+                "pctPF": 0.51
+              },
+              "HOLDOUT_INT": {
+                "n": 43,
+                "wrPct": 34.88,
+                "avgNetPct": -2.44,
+                "pctPF": 0.55
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 256,
+              "HARD_SL": 59
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 74,
+              "recallPct": 1.66,
+              "lagMinMedian": 127.5,
+              "moveGonePctMedian": 2.34,
+              "uniqueSignals": 338,
+              "precisionPct": 21.89
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 1,
+              "ctrlOnly": 16,
+              "chalOnly": 337,
+              "medianLeadMin": 105,
+              "medianPriceAdvPct": 3.975
+            }
+          },
+          {
+            "armId": "H1_WEAK_FAIL_TAKER",
+            "emitted": 4166,
+            "executed": 3948,
+            "noFill": 0,
+            "censoredGap": 218,
+            "censorPct": 5.23,
+            "unverifiedFunding": 1277,
+            "wrPct": 48.45,
+            "avgPriceRetPct": -0.008,
+            "avgFundingPct": 0.018,
+            "avgNetPct": -0.39,
+            "medianNetPct": -0.26,
+            "pctPF": 0.92,
+            "top5Removed": {
+              "dropped": 198,
+              "remaining": 3750,
+              "avgNetPct": -1.932,
+              "pctPF": 0.62
+            },
+            "mtm": {
+              "finalEq": 1016.58,
+              "ddMtmPct": 19.21,
+              "kill15": true,
+              "killAtIso": "2026-12-07T16:00:00.000Z",
+              "dollarPF": 1.04,
+              "ex10FinalEq": 964.67,
+              "ex10DD": 19.65
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 2505,
+                "wrPct": 56.29,
+                "avgNetPct": 1.4,
+                "pctPF": 1.33
+              },
+              "DEV": {
+                "n": 926,
+                "wrPct": 37.58,
+                "avgNetPct": -3.371,
+                "pctPF": 0.42
+              },
+              "HOLDOUT_INT": {
+                "n": 517,
+                "wrPct": 29.98,
+                "avgNetPct": -3.726,
+                "pctPF": 0.31
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 3211,
+              "HARD_SL": 737
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1435,
+              "recallPct": 32.17,
+              "lagMinMedian": 150,
+              "moveGonePctMedian": 3.75,
+              "uniqueSignals": 4166,
+              "precisionPct": 34.45
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 3,
+              "ctrlOnly": 14,
+              "chalOnly": 4163,
+              "medianLeadMin": 90,
+              "medianPriceAdvPct": 4.297
+            }
+          },
+          {
+            "armId": "H2_LH_SWEEP_RECLAIM_FAIL",
+            "emitted": 3777,
+            "executed": 3569,
+            "noFill": 0,
+            "censoredGap": 208,
+            "censorPct": 5.51,
+            "unverifiedFunding": 1109,
+            "wrPct": 47.8,
+            "avgPriceRetPct": -0.114,
+            "avgFundingPct": 0.021,
+            "avgNetPct": -0.493,
+            "medianNetPct": -0.528,
+            "pctPF": 0.9,
+            "top5Removed": {
+              "dropped": 179,
+              "remaining": 3390,
+              "avgNetPct": -2.028,
+              "pctPF": 0.6
+            },
+            "mtm": {
+              "finalEq": 1012.42,
+              "ddMtmPct": 18.29,
+              "kill15": true,
+              "killAtIso": "2026-12-07T09:14:00.000Z",
+              "dollarPF": 1.04,
+              "ex10FinalEq": 996.75,
+              "ex10DD": 16.51
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 2235,
+                "wrPct": 56.24,
+                "avgNetPct": 1.361,
+                "pctPF": 1.32
+              },
+              "DEV": {
+                "n": 883,
+                "wrPct": 35.22,
+                "avgNetPct": -3.422,
+                "pctPF": 0.42
+              },
+              "HOLDOUT_INT": {
+                "n": 451,
+                "wrPct": 30.6,
+                "avgNetPct": -3.947,
+                "pctPF": 0.29
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 2937,
+              "HARD_SL": 632
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1060,
+              "recallPct": 23.77,
+              "lagMinMedian": 105,
+              "moveGonePctMedian": 2.93,
+              "uniqueSignals": 3777,
+              "precisionPct": 28.06
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 3,
+              "ctrlOnly": 14,
+              "chalOnly": 3774,
+              "medianLeadMin": 45,
+              "medianPriceAdvPct": 4.419
+            }
+          },
+          {
+            "armId": "H3_OI_UNWIND_VS_CROWDING",
+            "emitted": 1253,
+            "executed": 1145,
+            "noFill": 0,
+            "censoredGap": 108,
+            "censorPct": 8.62,
+            "unverifiedFunding": 0,
+            "wrPct": 42.79,
+            "avgPriceRetPct": -1.214,
+            "avgFundingPct": 0.063,
+            "avgNetPct": -1.551,
+            "medianNetPct": -1.755,
+            "pctPF": 0.74,
+            "top5Removed": {
+              "dropped": 58,
+              "remaining": 1087,
+              "avgNetPct": -3.394,
+              "pctPF": 0.46
+            },
+            "mtm": {
+              "finalEq": 918.26,
+              "ddMtmPct": 17.64,
+              "kill15": true,
+              "killAtIso": "2026-12-18T18:30:00.000Z",
+              "dollarPF": 0.87,
+              "ex10FinalEq": 945.54,
+              "ex10DD": 16.5
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 609,
+                "wrPct": 51.72,
+                "avgNetPct": 0.651,
+                "pctPF": 1.12
+              },
+              "DEV": {
+                "n": 334,
+                "wrPct": 33.23,
+                "avgNetPct": -4.204,
+                "pctPF": 0.39
+              },
+              "HOLDOUT_INT": {
+                "n": 202,
+                "wrPct": 31.68,
+                "avgNetPct": -3.803,
+                "pctPF": 0.37
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 852,
+              "HARD_SL": 293
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 444,
+              "recallPct": 9.96,
+              "lagMinMedian": 180,
+              "moveGonePctMedian": 4.23,
+              "uniqueSignals": 1253,
+              "precisionPct": 35.43
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 3,
+              "ctrlOnly": 14,
+              "chalOnly": 1250,
+              "medianLeadMin": -150,
+              "medianPriceAdvPct": 0.397
+            }
+          },
+          {
+            "armId": "H4_CONT_GE_2.5",
+            "emitted": 5517,
+            "executed": 5349,
+            "noFill": 0,
+            "censoredGap": 168,
+            "censorPct": 3.05,
+            "unverifiedFunding": 1756,
+            "wrPct": 47.26,
+            "avgPriceRetPct": 0.058,
+            "avgFundingPct": -0.041,
+            "avgNetPct": -0.383,
+            "medianNetPct": -0.72,
+            "pctPF": 0.93,
+            "top5Removed": {
+              "dropped": 268,
+              "remaining": 5081,
+              "avgNetPct": -2.088,
+              "pctPF": 0.63
+            },
+            "mtm": {
+              "finalEq": 1105.5,
+              "ddMtmPct": 15.1,
+              "kill15": true,
+              "killAtIso": "2026-12-10T05:45:00.000Z",
+              "dollarPF": 1.24,
+              "ex10FinalEq": 976.74,
+              "ex10DD": 16.93
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 3432,
+                "wrPct": 53.38,
+                "avgNetPct": 1.227,
+                "pctPF": 1.25
+              },
+              "DEV": {
+                "n": 1269,
+                "wrPct": 36.88,
+                "avgNetPct": -3.336,
+                "pctPF": 0.45
+              },
+              "HOLDOUT_INT": {
+                "n": 648,
+                "wrPct": 35.19,
+                "avgNetPct": -3.126,
+                "pctPF": 0.43
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 4229,
+              "HARD_SL": 1120
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1975,
+              "recallPct": 44.28,
+              "lagMinMedian": 150,
+              "moveGonePctMedian": 4.12,
+              "uniqueSignals": 5517,
+              "precisionPct": 35.8
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 8,
+              "ctrlOnly": 9,
+              "chalOnly": 5509,
+              "medianLeadMin": -45,
+              "medianPriceAdvPct": -0.94
+            }
+          },
+          {
+            "armId": "H4_CONT_GE_3.0",
+            "emitted": 4447,
+            "executed": 4334,
+            "noFill": 0,
+            "censoredGap": 113,
+            "censorPct": 2.54,
+            "unverifiedFunding": 1430,
+            "wrPct": 47.46,
+            "avgPriceRetPct": 0.153,
+            "avgFundingPct": -0.04,
+            "avgNetPct": -0.287,
+            "medianNetPct": -0.627,
+            "pctPF": 0.95,
+            "top5Removed": {
+              "dropped": 217,
+              "remaining": 4117,
+              "avgNetPct": -2.018,
+              "pctPF": 0.64
+            },
+            "mtm": {
+              "finalEq": 1013.15,
+              "ddMtmPct": 15.31,
+              "kill15": true,
+              "killAtIso": "2026-12-08T03:45:00.000Z",
+              "dollarPF": 1.03,
+              "ex10FinalEq": 953.41,
+              "ex10DD": 16.57
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 2786,
+                "wrPct": 53.63,
+                "avgNetPct": 1.47,
+                "pctPF": 1.29
+              },
+              "DEV": {
+                "n": 1039,
+                "wrPct": 36.19,
+                "avgNetPct": -3.717,
+                "pctPF": 0.4
+              },
+              "HOLDOUT_INT": {
+                "n": 509,
+                "wrPct": 36.74,
+                "avgNetPct": -2.903,
+                "pctPF": 0.46
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 3413,
+              "HARD_SL": 921
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1722,
+              "recallPct": 38.61,
+              "lagMinMedian": 165,
+              "moveGonePctMedian": 4.3,
+              "uniqueSignals": 4447,
+              "precisionPct": 38.72
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 5,
+              "ctrlOnly": 12,
+              "chalOnly": 4442,
+              "medianLeadMin": 90,
+              "medianPriceAdvPct": 0.397
+            }
+          },
+          {
+            "armId": "H4_CONT_GE_3.5",
+            "emitted": 3437,
+            "executed": 3364,
+            "noFill": 0,
+            "censoredGap": 73,
+            "censorPct": 2.12,
+            "unverifiedFunding": 1119,
+            "wrPct": 47.06,
+            "avgPriceRetPct": 0.102,
+            "avgFundingPct": -0.019,
+            "avgNetPct": -0.318,
+            "medianNetPct": -0.794,
+            "pctPF": 0.94,
+            "top5Removed": {
+              "dropped": 169,
+              "remaining": 3195,
+              "avgNetPct": -2.063,
+              "pctPF": 0.64
+            },
+            "mtm": {
+              "finalEq": 973.42,
+              "ddMtmPct": 16.96,
+              "kill15": true,
+              "killAtIso": "2026-12-08T02:15:00.000Z",
+              "dollarPF": 0.94,
+              "ex10FinalEq": 910.75,
+              "ex10DD": 15.62
+            },
+            "bySplit": {
+              "TRAIN": {
+                "n": 2200,
+                "wrPct": 52.5,
+                "avgNetPct": 1.378,
+                "pctPF": 1.27
+              },
+              "DEV": {
+                "n": 785,
+                "wrPct": 36.43,
+                "avgNetPct": -3.842,
+                "pctPF": 0.39
+              },
+              "HOLDOUT_INT": {
+                "n": 379,
+                "wrPct": 37.47,
+                "avgNetPct": -2.86,
+                "pctPF": 0.46
+              }
+            },
+            "byReason": {
+              "TIME_EXIT": 2620,
+              "HARD_SL": 744
+            },
+            "epDn5": {
+              "totalEpisodes": 4460,
+              "captured": 1413,
+              "recallPct": 31.68,
+              "lagMinMedian": 165,
+              "moveGonePctMedian": 4.38,
+              "uniqueSignals": 3437,
+              "precisionPct": 41.11
+            },
+            "vsCtrl1to1": {
+              "pairedCount": 5,
+              "ctrlOnly": 12,
+              "chalOnly": 3432,
+              "medianLeadMin": 90,
+              "medianPriceAdvPct": 0.397
+            }
+          }
+        ],
+        "stress2x": [
+          {
+            "armId": "CTRL_VANILLA_SS",
+            "executed": 17,
+            "wrPct": 23.53,
+            "avgNetPct": -4.527,
+            "pctPF": 0.71,
+            "finalEq": 928.33,
+            "ddMtmPct": 7.49,
+            "kill15": false,
+            "holdoutAvg": -20.352
+          },
+          {
+            "armId": "CTRL_VANILLA_SS_NOPUMP",
+            "executed": 7,
+            "wrPct": 28.57,
+            "avgNetPct": -4.388,
+            "pctPF": 0.7,
+            "finalEq": 984.16,
+            "ddMtmPct": 3.6,
+            "kill15": false,
+            "holdoutAvg": -20.352
+          },
+          {
+            "armId": "BASE_SIMPLE_RED_BREAK",
+            "executed": 3812,
+            "wrPct": 45.8,
+            "avgNetPct": -1.377,
+            "pctPF": 0.76,
+            "finalEq": 947.65,
+            "ddMtmPct": 16.76,
+            "kill15": true,
+            "holdoutAvg": -5.315
+          },
+          {
+            "armId": "BASE_RAND_ELIG_S",
+            "executed": 315,
+            "wrPct": 47.3,
+            "avgNetPct": -1.245,
+            "pctPF": 0.78,
+            "finalEq": 979.82,
+            "ddMtmPct": 16.88,
+            "kill15": true,
+            "holdoutAvg": -3.268
+          },
+          {
+            "armId": "H1_WEAK_FAIL_TAKER",
+            "executed": 3948,
+            "wrPct": 46.91,
+            "avgNetPct": -1.22,
+            "pctPF": 0.78,
+            "finalEq": 981.52,
+            "ddMtmPct": 19.12,
+            "kill15": true,
+            "holdoutAvg": -4.517
+          },
+          {
+            "armId": "H2_LH_SWEEP_RECLAIM_FAIL",
+            "executed": 3569,
+            "wrPct": 46.32,
+            "avgNetPct": -1.3,
+            "pctPF": 0.76,
+            "finalEq": 1002.27,
+            "ddMtmPct": 16.63,
+            "kill15": true,
+            "holdoutAvg": -4.739
+          },
+          {
+            "armId": "H3_OI_UNWIND_VS_CROWDING",
+            "executed": 1145,
+            "wrPct": 41.48,
+            "avgNetPct": -2.54,
+            "pctPF": 0.63,
+            "finalEq": 909.28,
+            "ddMtmPct": 16.46,
+            "kill15": true,
+            "holdoutAvg": -4.715
+          },
+          {
+            "armId": "H4_CONT_GE_2.5",
+            "executed": 5349,
+            "wrPct": 45.92,
+            "avgNetPct": -1.265,
+            "pctPF": 0.79,
+            "finalEq": 984.1,
+            "ddMtmPct": 16.74,
+            "kill15": true,
+            "holdoutAvg": -3.938
+          },
+          {
+            "armId": "H4_CONT_GE_3.0",
+            "executed": 4334,
+            "wrPct": 46.1,
+            "avgNetPct": -1.176,
+            "pctPF": 0.81,
+            "finalEq": 971.8,
+            "ddMtmPct": 16.88,
+            "kill15": true,
+            "holdoutAvg": -3.705
+          },
+          {
+            "armId": "H4_CONT_GE_3.5",
+            "executed": 3364,
+            "wrPct": 45.57,
+            "avgNetPct": -1.226,
+            "pctPF": 0.8,
+            "finalEq": 921.91,
+            "ddMtmPct": 15.83,
+            "kill15": true,
+            "holdoutAvg": -3.679
+          }
+        ]
+      }
+    }
+  },
+  "datasetA": {
+    "label": "DIAGNOSTIC_ONLY_DEV_TAPE_NOT_FRESH",
+    "elapsedSec": 10.04,
+    "cleanDn5Episodes": 59,
+    "cleanUp5Episodes": 52,
+    "rows": [
+      {
+        "armId": "CTRL_VANILLA_SS",
+        "uniqueSignals": 17,
+        "dn5": {
+          "totalEpisodes": 59,
+          "captured": 8,
+          "recallPct": 13.56,
+          "lagMinMedian": 63.74,
+          "moveGonePctMedian": 5.95,
+          "uniqueSignals": 17,
+          "precisionPct": 47.06
+        },
+        "squeezeUp5Overlap": 4,
+        "squeezeUp5PctOfSigs": 23.53,
+        "vsLiveCtrl1to1": {
+          "pairedCount": 17,
+          "ctrlOnly": 0,
+          "chalOnly": 0,
+          "medianLeadMin": 0,
+          "medianPriceAdvPct": 0
+        },
+        "obs1h": 12,
+        "avg1hPct": -1.222,
+        "obs4h": 7,
+        "cen4hPct": 58.82,
+        "avg4hPct": -2.246,
+        "wr4hPct": 57.14
+      },
+      {
+        "armId": "CTRL_VANILLA_SS_NOPUMP",
+        "uniqueSignals": 13,
+        "dn5": {
+          "totalEpisodes": 59,
+          "captured": 6,
+          "recallPct": 10.17,
+          "lagMinMedian": 74.04,
+          "moveGonePctMedian": 5.08,
+          "uniqueSignals": 13,
+          "precisionPct": 46.15
+        },
+        "squeezeUp5Overlap": 2,
+        "squeezeUp5PctOfSigs": 15.38,
+        "vsLiveCtrl1to1": {
+          "pairedCount": 13,
+          "ctrlOnly": 4,
+          "chalOnly": 0,
+          "medianLeadMin": 0,
+          "medianPriceAdvPct": 0
+        },
+        "obs1h": 9,
+        "avg1hPct": 0.358,
+        "obs4h": 5,
+        "cen4hPct": 61.54,
+        "avg4hPct": 6.216,
+        "wr4hPct": 80
+      },
+      {
+        "armId": "BASE_SIMPLE_RED_BREAK",
+        "uniqueSignals": 139,
+        "dn5": {
+          "totalEpisodes": 59,
+          "captured": 24,
+          "recallPct": 40.68,
+          "lagMinMedian": 65.86,
+          "moveGonePctMedian": 3.41,
+          "uniqueSignals": 139,
+          "precisionPct": 17.27
+        },
+        "squeezeUp5Overlap": 6,
+        "squeezeUp5PctOfSigs": 4.32,
+        "vsLiveCtrl1to1": {
+          "pairedCount": 11,
+          "ctrlOnly": 6,
+          "chalOnly": 128,
+          "medianLeadMin": 6.96,
+          "medianPriceAdvPct": -0.299
+        },
+        "obs1h": 82,
+        "avg1hPct": 0.949,
+        "obs4h": 38,
+        "cen4hPct": 72.66,
+        "avg4hPct": 2.688,
+        "wr4hPct": 73.68
+      },
+      {
+        "armId": "H1_WEAK_FAIL_TAKER",
+        "uniqueSignals": 146,
+        "dn5": {
+          "totalEpisodes": 59,
+          "captured": 23,
+          "recallPct": 38.98,
+          "lagMinMedian": 114.26,
+          "moveGonePctMedian": 3.09,
+          "uniqueSignals": 146,
+          "precisionPct": 15.75
+        },
+        "squeezeUp5Overlap": 8,
+        "squeezeUp5PctOfSigs": 5.48,
+        "vsLiveCtrl1to1": {
+          "pairedCount": 10,
+          "ctrlOnly": 7,
+          "chalOnly": 136,
+          "medianLeadMin": 3,
+          "medianPriceAdvPct": -0.145
+        },
+        "obs1h": 86,
+        "avg1hPct": 1.072,
+        "obs4h": 40,
+        "cen4hPct": 72.6,
+        "avg4hPct": 1.85,
+        "wr4hPct": 77.5
+      },
+      {
+        "armId": "H2_LH_SWEEP_RECLAIM_FAIL",
+        "uniqueSignals": 66,
+        "dn5": {
+          "totalEpisodes": 59,
+          "captured": 17,
+          "recallPct": 28.81,
+          "lagMinMedian": 80.68,
+          "moveGonePctMedian": 4.17,
+          "uniqueSignals": 66,
+          "precisionPct": 25.76
+        },
+        "squeezeUp5Overlap": 10,
+        "squeezeUp5PctOfSigs": 15.15,
+        "vsLiveCtrl1to1": {
+          "pairedCount": 6,
+          "ctrlOnly": 11,
+          "chalOnly": 60,
+          "medianLeadMin": 29.54,
+          "medianPriceAdvPct": 3.121
+        },
+        "obs1h": 45,
+        "avg1hPct": 1.176,
+        "obs4h": 19,
+        "cen4hPct": 71.21,
+        "avg4hPct": 1.213,
+        "wr4hPct": 68.42
+      },
+      {
+        "armId": "H3_OI_UNWIND_VS_CROWDING",
+        "uniqueSignals": 99,
+        "dn5": {
+          "totalEpisodes": 59,
+          "captured": 16,
+          "recallPct": 27.12,
+          "lagMinMedian": 70.13,
+          "moveGonePctMedian": 3.46,
+          "uniqueSignals": 99,
+          "precisionPct": 16.16
+        },
+        "squeezeUp5Overlap": 5,
+        "squeezeUp5PctOfSigs": 5.05,
+        "vsLiveCtrl1to1": {
+          "pairedCount": 11,
+          "ctrlOnly": 6,
+          "chalOnly": 88,
+          "medianLeadMin": 38.99,
+          "medianPriceAdvPct": -0.59
+        },
+        "obs1h": 57,
+        "avg1hPct": 1.347,
+        "obs4h": 27,
+        "cen4hPct": 72.73,
+        "avg4hPct": 1.937,
+        "wr4hPct": 66.67
+      },
+      {
+        "armId": "H4_CONT_GE_3_0",
+        "uniqueSignals": 301,
+        "dn5": {
+          "totalEpisodes": 59,
+          "captured": 44,
+          "recallPct": 74.58,
+          "lagMinMedian": 99.97,
+          "moveGonePctMedian": 3.27,
+          "uniqueSignals": 301,
+          "precisionPct": 14.62
+        },
+        "squeezeUp5Overlap": 20,
+        "squeezeUp5PctOfSigs": 6.64,
+        "vsLiveCtrl1to1": {
+          "pairedCount": 12,
+          "ctrlOnly": 5,
+          "chalOnly": 289,
+          "medianLeadMin": 32.99,
+          "medianPriceAdvPct": 1.603
+        },
+        "obs1h": 191,
+        "avg1hPct": 0.51,
+        "obs4h": 96,
+        "cen4hPct": 68.11,
+        "avg4hPct": 1.702,
+        "wr4hPct": 72.92
+      }
+    ]
+  }
+}

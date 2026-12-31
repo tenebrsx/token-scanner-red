@@ -1,0 +1,688 @@
+{
+  "lab": "long_trigger_lab_r25_wallet_a_ml_1m_cycle4_final",
+  "elapsedSec": 72.93,
+  "trialLedgerUpdate": {
+    "previousGlobal": 739,
+    "newVariants": 4,
+    "conservativeGlobal": 743,
+    "previousLong": 608,
+    "newLong": 612
+  },
+  "zeroTestPeekNote": "Ridge threshold strictly uses trainMedian (H2_25 for H1_26; H2_25+H1_26 for Q3_26 and blind 30d).",
+  "U1_U2_MKT_48H_MONV2": {
+    "oos9m_ALL": {
+      "n": 673,
+      "coins": 130,
+      "wr": 30.91,
+      "pf": 1.05,
+      "avg": 0.164,
+      "med": -2.896,
+      "dayT": 1.03,
+      "exT5": -0.477,
+      "exT10": -0.859,
+      "pf3w": {
+        "n": 579,
+        "eq": 1010.26,
+        "dd": 13.92,
+        "kill": false,
+        "posMo": "5/9"
+      },
+      "pf5w": {
+        "n": 233,
+        "eq": 921.31,
+        "dd": 15.11,
+        "kill": true,
+        "posMo": "1/4"
+      },
+      "d5": {
+        "n": 377,
+        "eq": 868.8,
+        "dd": 15.05,
+        "kill": true,
+        "posMo": "0/7"
+      },
+      "d10": {
+        "n": 370,
+        "eq": 860.62,
+        "dd": 15.56,
+        "kill": true,
+        "posMo": "0/7"
+      }
+    },
+    "oos9m_RIDGE_GATE": {
+      "n": 356,
+      "coins": 98,
+      "wr": 30.06,
+      "pf": 0.88,
+      "avg": -0.475,
+      "med": -3.064,
+      "dayT": -0.65,
+      "exT5": -1.259,
+      "exT10": -1.672,
+      "pf3w": {
+        "n": 301,
+        "eq": 954.56,
+        "dd": 8.79,
+        "kill": false,
+        "posMo": "4/9"
+      },
+      "pf5w": {
+        "n": 295,
+        "eq": 928.97,
+        "dd": 14,
+        "kill": false,
+        "posMo": "4/9"
+      },
+      "d5": {
+        "n": 262,
+        "eq": 891.47,
+        "dd": 11.94,
+        "kill": false,
+        "posMo": "1/9"
+      },
+      "d10": {
+        "n": 255,
+        "eq": 867.96,
+        "dd": 14.28,
+        "kill": false,
+        "posMo": "0/9"
+      },
+      "randNullP": 0.959,
+      "p2xAvg": -1.012
+    },
+    "oos9m_SIMPLE_RULE": {
+      "n": 423,
+      "coins": 103,
+      "wr": 33.1,
+      "pf": 1.08,
+      "avg": 0.281,
+      "med": -2.675,
+      "dayT": 1.77,
+      "exT5": -0.421,
+      "exT10": -0.872,
+      "pf3w": {
+        "n": 350,
+        "eq": 1003.9,
+        "dd": 7.22,
+        "kill": false,
+        "posMo": "4/9"
+      },
+      "pf5w": {
+        "n": 344,
+        "eq": 1011.74,
+        "dd": 11.34,
+        "kill": false,
+        "posMo": "4/9"
+      },
+      "d5": {
+        "n": 314,
+        "eq": 951.02,
+        "dd": 9.26,
+        "kill": false,
+        "posMo": "3/9"
+      },
+      "d10": {
+        "n": 296,
+        "eq": 907.8,
+        "dd": 10.77,
+        "kill": false,
+        "posMo": "2/9"
+      }
+    },
+    "H1_26_GATE": {
+      "n": 267,
+      "coins": 92,
+      "wr": 32.58,
+      "pf": 0.88,
+      "avg": -0.465,
+      "med": -3.019,
+      "dayT": 0.1,
+      "exT5": -1.273,
+      "exT10": -1.828,
+      "pf3w": {
+        "n": 219,
+        "eq": 959.15,
+        "dd": 8.46,
+        "kill": false,
+        "posMo": "2/6"
+      },
+      "pf5w": {
+        "n": 213,
+        "eq": 936.61,
+        "dd": 13.46,
+        "kill": false,
+        "posMo": "2/6"
+      },
+      "d5": {
+        "n": 194,
+        "eq": 910.89,
+        "dd": 9.89,
+        "kill": false,
+        "posMo": "1/6"
+      },
+      "d10": {
+        "n": 184,
+        "eq": 888.6,
+        "dd": 12.15,
+        "kill": false,
+        "posMo": "0/6"
+      }
+    },
+    "Q3_26_GATE": {
+      "n": 89,
+      "coins": 36,
+      "wr": 22.47,
+      "pf": 0.87,
+      "avg": -0.505,
+      "med": -3.268,
+      "dayT": -1.35,
+      "exT5": -2.998,
+      "exT10": -4.451,
+      "pf3w": {
+        "n": 82,
+        "eq": 995.41,
+        "dd": 3.2,
+        "kill": false,
+        "posMo": "2/3"
+      },
+      "pf5w": {
+        "n": 82,
+        "eq": 992.36,
+        "dd": 5.28,
+        "kill": false,
+        "posMo": "2/3"
+      },
+      "d5": {
+        "n": 67,
+        "eq": 942.9,
+        "dd": 6.31,
+        "kill": false,
+        "posMo": "0/3"
+      },
+      "d10": {
+        "n": 57,
+        "eq": 926.58,
+        "dd": 7.34,
+        "kill": false,
+        "posMo": "0/3"
+      }
+    },
+    "blind30d_ALL": {
+      "n": 516,
+      "coins": 144,
+      "wr": 38.37,
+      "pf": 1.4,
+      "avg": 1.143,
+      "med": -1.96,
+      "dayT": 0.67,
+      "exT5": 0.408,
+      "exT10": -0.079,
+      "pf3w": {
+        "n": 267,
+        "eq": 1103.11,
+        "dd": 4.26,
+        "kill": false,
+        "posMo": "1/2"
+      },
+      "pf5w": {
+        "n": 256,
+        "eq": 1165.9,
+        "dd": 6.75,
+        "kill": false,
+        "posMo": "1/2"
+      },
+      "d5": {
+        "n": 226,
+        "eq": 1044.28,
+        "dd": 6.33,
+        "kill": false,
+        "posMo": "1/2"
+      },
+      "d10": {
+        "n": 218,
+        "eq": 1022.88,
+        "dd": 7.04,
+        "kill": false,
+        "posMo": "1/2"
+      }
+    },
+    "blind30d_RIDGE_GATE": {
+      "n": 213,
+      "coins": 78,
+      "wr": 29.58,
+      "pf": 1.1,
+      "avg": 0.345,
+      "med": -2.715,
+      "dayT": 0.16,
+      "exT5": -1.431,
+      "exT10": -2.852,
+      "pf3w": {
+        "n": 149,
+        "eq": 1036.2,
+        "dd": 4.14,
+        "kill": false,
+        "posMo": "1/1"
+      },
+      "pf5w": {
+        "n": 149,
+        "eq": 1060.33,
+        "dd": 6.62,
+        "kill": false,
+        "posMo": "1/1"
+      },
+      "d5": {
+        "n": 122,
+        "eq": 979.03,
+        "dd": 4.56,
+        "kill": false,
+        "posMo": "0/1"
+      },
+      "d10": {
+        "n": 104,
+        "eq": 944.48,
+        "dd": 6.68,
+        "kill": false,
+        "posMo": "0/1"
+      },
+      "randNullP": 0.932,
+      "p2xAvg": -0.147
+    },
+    "blind30d_SIMPLE_RULE": {
+      "n": 48,
+      "coins": 34,
+      "wr": 56.25,
+      "pf": 3.78,
+      "avg": 4.742,
+      "med": 1.716,
+      "dayT": 1.2,
+      "exT5": 2.129,
+      "exT10": 0.539,
+      "pf3w": {
+        "n": 44,
+        "eq": 1059.04,
+        "dd": 1.16,
+        "kill": false,
+        "posMo": "1/1"
+      },
+      "pf5w": {
+        "n": 42,
+        "eq": 1098.46,
+        "dd": 1.93,
+        "kill": false,
+        "posMo": "1/1"
+      },
+      "d5": {
+        "n": 36,
+        "eq": 1023.34,
+        "dd": 1.61,
+        "kill": false,
+        "posMo": "1/1"
+      },
+      "d10": {
+        "n": 29,
+        "eq": 1004.09,
+        "dd": 1.64,
+        "kill": false,
+        "posMo": "1/1"
+      }
+    }
+  },
+  "U3_U4_LIM10_48H_MONV2": {
+    "oos9m_ALL": {
+      "n": 570,
+      "coins": 121,
+      "wr": 31.05,
+      "pf": 1.15,
+      "avg": 0.527,
+      "med": -2.907,
+      "dayT": 1.31,
+      "exT5": -0.133,
+      "exT10": -0.528,
+      "pf3w": {
+        "n": 501,
+        "eq": 1065.83,
+        "dd": 7.23,
+        "kill": false,
+        "posMo": "6/9"
+      },
+      "pf5w": {
+        "n": 494,
+        "eq": 1075.47,
+        "dd": 13.35,
+        "kill": false,
+        "posMo": "5/9"
+      },
+      "d5": {
+        "n": 441,
+        "eq": 971.4,
+        "dd": 9.59,
+        "kill": false,
+        "posMo": "5/9"
+      },
+      "d10": {
+        "n": 419,
+        "eq": 928.79,
+        "dd": 12.27,
+        "kill": false,
+        "posMo": "3/9"
+      }
+    },
+    "oos9m_RIDGE_GATE": {
+      "n": 305,
+      "coins": 92,
+      "wr": 33.77,
+      "pf": 1.16,
+      "avg": 0.596,
+      "med": -2.998,
+      "dayT": 0.63,
+      "exT5": -0.27,
+      "exT10": -0.824,
+      "pf3w": {
+        "n": 271,
+        "eq": 1046.46,
+        "dd": 5.95,
+        "kill": false,
+        "posMo": "5/9"
+      },
+      "pf5w": {
+        "n": 264,
+        "eq": 1043.18,
+        "dd": 11.37,
+        "kill": false,
+        "posMo": "4/9"
+      },
+      "d5": {
+        "n": 241,
+        "eq": 982.33,
+        "dd": 8.12,
+        "kill": false,
+        "posMo": "3/9"
+      },
+      "d10": {
+        "n": 232,
+        "eq": 947.14,
+        "dd": 10.12,
+        "kill": false,
+        "posMo": "2/9"
+      },
+      "randNullP": 0.428,
+      "p2xAvg": 0.068
+    },
+    "oos9m_SIMPLE_RULE": {
+      "n": 356,
+      "coins": 92,
+      "wr": 35.39,
+      "pf": 1.35,
+      "avg": 1.125,
+      "med": -2.561,
+      "dayT": 2.1,
+      "exT5": 0.239,
+      "exT10": -0.304,
+      "pf3w": {
+        "n": 306,
+        "eq": 1101.91,
+        "dd": 4.7,
+        "kill": false,
+        "posMo": "7/9"
+      },
+      "pf5w": {
+        "n": 299,
+        "eq": 1141.72,
+        "dd": 6.64,
+        "kill": false,
+        "posMo": "7/9"
+      },
+      "d5": {
+        "n": 272,
+        "eq": 1020.21,
+        "dd": 4.78,
+        "kill": false,
+        "posMo": "5/9"
+      },
+      "d10": {
+        "n": 264,
+        "eq": 990.92,
+        "dd": 5.59,
+        "kill": false,
+        "posMo": "5/9"
+      }
+    },
+    "H1_26_GATE": {
+      "n": 235,
+      "coins": 87,
+      "wr": 35.32,
+      "pf": 1.15,
+      "avg": 0.546,
+      "med": -2.998,
+      "dayT": 0.55,
+      "exT5": -0.395,
+      "exT10": -1.233,
+      "pf3w": {
+        "n": 205,
+        "eq": 1024.34,
+        "dd": 5.95,
+        "kill": false,
+        "posMo": "3/6"
+      },
+      "pf5w": {
+        "n": 198,
+        "eq": 1006.31,
+        "dd": 11.37,
+        "kill": false,
+        "posMo": "2/6"
+      },
+      "d5": {
+        "n": 190,
+        "eq": 973.2,
+        "dd": 7.39,
+        "kill": false,
+        "posMo": "2/6"
+      },
+      "d10": {
+        "n": 176,
+        "eq": 934.68,
+        "dd": 8.69,
+        "kill": false,
+        "posMo": "0/6"
+      }
+    },
+    "Q3_26_GATE": {
+      "n": 70,
+      "coins": 30,
+      "wr": 28.57,
+      "pf": 1.23,
+      "avg": 0.761,
+      "med": -3.024,
+      "dayT": 0.29,
+      "exT5": -2.206,
+      "exT10": -4.194,
+      "pf3w": {
+        "n": 66,
+        "eq": 1022.12,
+        "dd": 1.81,
+        "kill": false,
+        "posMo": "2/3"
+      },
+      "pf5w": {
+        "n": 66,
+        "eq": 1036.87,
+        "dd": 2.99,
+        "kill": false,
+        "posMo": "2/3"
+      },
+      "d5": {
+        "n": 53,
+        "eq": 967.91,
+        "dd": 4.06,
+        "kill": false,
+        "posMo": "1/3"
+      },
+      "d10": {
+        "n": 41,
+        "eq": 948.6,
+        "dd": 5.17,
+        "kill": false,
+        "posMo": "0/3"
+      }
+    },
+    "blind30d_ALL": {
+      "n": 435,
+      "coins": 137,
+      "wr": 36.55,
+      "pf": 1.35,
+      "avg": 1.048,
+      "med": -2.22,
+      "dayT": 0.9,
+      "exT5": 0.25,
+      "exT10": -0.22,
+      "pf3w": {
+        "n": 248,
+        "eq": 1082,
+        "dd": 5.72,
+        "kill": false,
+        "posMo": "1/2"
+      },
+      "pf5w": {
+        "n": 240,
+        "eq": 1115.26,
+        "dd": 8.62,
+        "kill": false,
+        "posMo": "1/2"
+      },
+      "d5": {
+        "n": 217,
+        "eq": 1030.75,
+        "dd": 7.09,
+        "kill": false,
+        "posMo": "1/2"
+      },
+      "d10": {
+        "n": 196,
+        "eq": 995.23,
+        "dd": 9.18,
+        "kill": false,
+        "posMo": "0/2"
+      }
+    },
+    "blind30d_RIDGE_GATE": {
+      "n": 137,
+      "coins": 61,
+      "wr": 35.04,
+      "pf": 1.44,
+      "avg": 1.627,
+      "med": -2.807,
+      "dayT": 0.16,
+      "exT5": -0.441,
+      "exT10": -2.392,
+      "pf3w": {
+        "n": 102,
+        "eq": 1058.92,
+        "dd": 1.61,
+        "kill": false,
+        "posMo": "1/1"
+      },
+      "pf5w": {
+        "n": 102,
+        "eq": 1098.2,
+        "dd": 2.56,
+        "kill": false,
+        "posMo": "1/1"
+      },
+      "d5": {
+        "n": 79,
+        "eq": 1010.28,
+        "dd": 3.34,
+        "kill": false,
+        "posMo": "1/1"
+      },
+      "d10": {
+        "n": 68,
+        "eq": 973.78,
+        "dd": 6.53,
+        "kill": false,
+        "posMo": "0/1"
+      },
+      "randNullP": 0.2,
+      "p2xAvg": 1.095
+    },
+    "blind30d_SIMPLE_RULE": {
+      "n": 36,
+      "coins": 30,
+      "wr": 50,
+      "pf": 3.28,
+      "avg": 4.23,
+      "med": 0.33,
+      "dayT": 0.43,
+      "exT5": 1.321,
+      "exT10": -0.88,
+      "pf3w": {
+        "n": 35,
+        "eq": 1041.5,
+        "dd": 1.1,
+        "kill": false,
+        "posMo": "1/1"
+      },
+      "pf5w": {
+        "n": 35,
+        "eq": 1069.16,
+        "dd": 1.79,
+        "kill": false,
+        "posMo": "1/1"
+      },
+      "d5": {
+        "n": 30,
+        "eq": 1011.89,
+        "dd": 1.84,
+        "kill": false,
+        "posMo": "1/1"
+      },
+      "d10": {
+        "n": 25,
+        "eq": 993.4,
+        "dd": 2.05,
+        "kill": false,
+        "posMo": "0/1"
+      }
+    }
+  },
+  "U6_OOS9M_HYBRID_U2_C6_R20C_exitEqNote": "R21 C6/R20C rows carry exit-time PnL inside pfWick (no 5m mtmW arrays saved in R21 jsonl; R21 verified 1m MTM separately!).",
+  "U6_OOS9M_HYBRID": {
+    "n": 982,
+    "coins": 158,
+    "wr": 50.61,
+    "pf": 1.57,
+    "avg": 2.276,
+    "med": 0.198,
+    "dayT": 2.37,
+    "exT5": 1.681,
+    "exT10": 1.349,
+    "pf3w": {
+      "n": 766,
+      "eq": 1353.22,
+      "dd": 6.26,
+      "kill": false,
+      "posMo": "9/9"
+    },
+    "pf5w": {
+      "n": 755,
+      "eq": 1593.15,
+      "dd": 8.06,
+      "kill": false,
+      "posMo": "9/9"
+    },
+    "d5": {
+      "n": 627,
+      "eq": 1129.21,
+      "dd": 5.79,
+      "kill": false,
+      "posMo": "6/9"
+    },
+    "d10": {
+      "n": 545,
+      "eq": 999.02,
+      "dd": 9.54,
+      "kill": false,
+      "posMo": "4/9"
+    }
+  }
+}

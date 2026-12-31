@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-12-30T01:03:33.495Z",
+  "total": 8,
+  "matched": 8,
+  "mismatches": 0,
+  "hashes": {
+    "src/engine/stateMachine.js": {
+      "sha256": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+      "expected": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+      "match": true
+    },
+    "src/engine/liveTape.js": {
+      "sha256": "fa3415d9bbb2497bfab6f3218e26944c0c309cac1706f0d760e6f11ecbb6b776",
+      "expected": "fa3415d9bbb2497bfab6f3218e26944c0c309cac1706f0d760e6f11ecbb6b776",
+      "match": true
+    },
+    "src/backtest/paperLogger.js": {
+      "sha256": "8dce9762eeebe98e4b1f7adc87c747b9d1084f82633321c444bfecd9ca91a681",
+      "expected": "8dce9762eeebe98e4b1f7adc87c747b9d1084f82633321c444bfecd9ca91a681",
+      "match": true
+    },
+    "src/backtest/shadowWalletResMom.js": {
+      "sha256": "81095f3e397699eda30a0dce5d087e7b73831bbbe1689ef1ca47daa7d1a1d220",
+      "expected": "81095f3e397699eda30a0dce5d087e7b73831bbbe1689ef1ca47daa7d1a1d220",
+      "match": true
+    },
+    "research/vanilla_timing_lab/long_trigger_lab_r15_capacity_and_real_limit/engine_r15_limit.mjs": {
+      "sha256": "e9de8a0d4e041a6ba1cf069405819e61e20f5200716d5df6083d62fe46af8ddf",
+      "expected": "e9de8a0d4e041a6ba1cf069405819e61e20f5200716d5df6083d62fe46af8ddf",
+      "match": true
+    },
+    "research/vanilla_timing_lab/long_trigger_lab_r17_cliff_and_329c_1m/engine_r17_exact_1m.mjs": {
+      "sha256": "847ce2ffdcc48bd6a7b4b6e61677827a134b0ee16ce5ac585e66391b81b488c3",
+      "expected": "847ce2ffdcc48bd6a7b4b6e61677827a134b0ee16ce5ac585e66391b81b488c3",
+      "match": true
+    },
+    "research/vanilla_timing_lab/long_trigger_lab_r18_master_1m/LONG_TRIGGER_LAB_R18_REPORT.md": {
+      "sha256": "1d0db2ccfa6d6095b2981a47d0227a3ace1e171f63875d3a408a6c10665a7536",
+      "expected": "1d0db2ccfa6d6095b2981a47d0227a3ace1e171f63875d3a408a6c10665a7536",
+      "match": true
+    },
+    "research/vanilla_timing_lab/long_trigger_lab_r19_exante_carry_and_mtm/LONG_TRIGGER_LAB_R19_REPORT.md": {
+      "sha256": "478620cbb3c57cd7b4f43720863c0625fa87f4e0647f5035ea20f641721c9719",
+      "expected": "478620cbb3c57cd7b4f43720863c0625fa87f4e0647f5035ea20f641721c9719",
+      "match": true
+    }
+  }
+}

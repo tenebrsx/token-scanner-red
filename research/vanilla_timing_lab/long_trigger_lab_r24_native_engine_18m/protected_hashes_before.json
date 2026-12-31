@@ -1,0 +1,13 @@
+{
+  "createdAt": "2026-12-30T01:26:32.022Z",
+  "total": 7,
+  "hashes": {
+    "src/engine/stateMachine.js": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+    "src/engine/indicators.js": "d4aac7041f8ce9c76c73da7cef2bbe5c2cd789f4c0f9d27c1bcf82c5fcb23052",
+    "src/engine/microstructure.js": "99b8e198c434c1a0bc81399d43d01a5429d26626e85aeafc5940f21d5244194c",
+    "src/config.js": "9501347f4e80053487b0f8a84d2c316b2099e457ff18d962a0154c377080cacf",
+    "src/backtest/paperLogger.js": "8dce9762eeebe98e4b1f7adc87c747b9d1084f82633321c444bfecd9ca91a681",
+    "src/backtest/shadowWalletResMom.js": "81095f3e397699eda30a0dce5d087e7b73831bbbe1689ef1ca47daa7d1a1d220",
+    "research/vanilla_timing_lab/long_trigger_lab_r23_dyn_exit_and_alpha/LONG_TRIGGER_LAB_R23_REPORT.md": "a248d270354c7592c0295c86585fcf359f5975452b8c6c03812f88d8ebe59e2e"
+  }
+}

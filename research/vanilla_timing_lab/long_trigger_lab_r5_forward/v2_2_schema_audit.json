@@ -1,0 +1,94 @@
+{
+  "auditVersion": "long_r5_v2_2_source_audit_v1",
+  "auditedAtUtc": "2026-12-29T22:14:00Z",
+  "mode": "SOURCE_CODE_ONLY_NO_POST_CUTOFF_LIVE_TAPE_READS",
+  "cutoffExclusiveUtc": "2026-12-29T12:28:00Z",
+  "overallEquivalenceStatus": "BLOCKED",
+  "blockingSummary": "Existing live_tape_v2_2 cannot reproduce frozen R4 H3 E1 or R3 M2B without approximate substitution. All 10 required data contracts fail exact equivalence (0 PASS, 1 PARTIAL/BLOCKED, 9 BLOCKED). Passive FIFO queue fills are also BLOCKED on both hires_s3 and v2_2.",
+  "sourceFilesInspected": [
+    "src/engine/liveTape.js",
+    "src/engine/microstructure.js",
+    "src/exchanges/binance.js",
+    "src/exchanges/mexc.js",
+    "src/backtest/highFidelityArchive.js",
+    "src/backtest/shadowWalletResMom.js",
+    "research/vanilla_timing_lab/v4_3/observer_v4_3.mjs",
+    "research/vanilla_timing_lab/v4_3/PREREG_LOCK_v4_3.json",
+    "research/vanilla_timing_lab/v2_1/forward_shadow/forward_shadow_collector_v2_1.mjs",
+    "research/vanilla_timing_lab/long_trigger_lab_r3/run_long_lab_r3.mjs",
+    "research/vanilla_timing_lab/long_trigger_lab_r4/lib_long_lab_r4.mjs",
+    "research/vanilla_timing_lab/long_trigger_lab_r4/run_long_lab_r4.mjs"
+  ],
+  "fieldEquivalenceMatrix": [
+    {
+      "field": "instrument_mapping_and_equity_exclusion",
+      "archiveContract": "Binance USD-M USDT perp symbols; BTCUSDT loaded separately; isExcludedLongSym() drops stables, PAXG, BTCDOM, DEFI, CVXUSDT, HKD/STOCK suffixes, and NON_CRYPTO_EXACT/RE.",
+      "v2_2Actual": "Multi-venue (BINANCE, MEXC) exchange+symbol; MEXC converts BTC_USDT -> BTCUSDT with contractSize scaling in mexc.js. No nativeSymbol, marginAsset, quoteAsset, contractType, instrumentClass, or isEquityLinked flag persisted in liveTape.js.",
+      "status": "BLOCKED",
+      "missingGap": "Explicit exchange-native instrument metadata + point-in-time non-equity verification tag per symbol."
+    },
+    {
+      "field": "minute_bars_ohlcv_quoteVol_takerFlow",
+      "archiveContract": "Closed 1m klines1m [mTs, o, h, l, c, baseVol, quoteVol, trades, takerBuyBase, takerBuyQuote]; 15m aggregated requiring cnt===15; exact takerImb15m = ((2*tbv - v)/v)*100.",
+      "v2_2Actual": "snapshot.candles stores only last 60 15m candles [time, o, h, l, c, volume] — NO 1m bars, NO quoteVolume, NO tradeCount, NO takerBuyBase/Quote. openPosTelemetry fetches 1m OHLCV only for open paper trades (maxPerCycle=8), not full universe.",
+      "status": "BLOCKED",
+      "missingGap": "Full-universe closed 1m OHLCV + quoteVolume + tradeCount + takerBuyBase + takerBuyQuote with barOpenTs, barCloseTs, eventTs, receiptWallMs."
+    },
+    {
+      "field": "orderbook_cumulative_band_depth",
+      "archiveContract": "hires_s3 book1m [mTs, b02, a02, b1, a1, b5, a5, obi02, obi1, obi2, obi5] from S3 30s bookDepth CSV (last snapshot <= minute close), full cumulative ±0.2%/±1%/±2%/±5% USD bands.",
+      "v2_2Actual": "snapshot.orderBook stores top-20 discrete [price, qty] levels at scan wall time (depth?limit=20); obSummary computes ±2% only via analyzeOrderBook(). Top-20 levels often span <0.2%–0.4%, NEVER guaranteed to reach ±1%! No ±0.2%/±1%/±5% bands, no completeness booleans, no obEventTs, no obLastUpdateId, no per-book receiptWallMs.",
+      "status": "BLOCKED",
+      "missingGap": "Last-closed-minute cumulative ±0.2%, ±1%, ±2%, ±5% bid/ask USD bands with explicit min/max covered bps, bandComplete booleans, refMidPrice, exchange eventTs, lastUpdateId, and receiptWallMs."
+    },
+    {
+      "field": "open_interest_base_units",
+      "archiveContract": "hires_s3 metrics5m.oiBase (exact base-token units, zero price inflation); 18M M2B used hourly oiUsd/pxH55 causal proxy.",
+      "v2_2Actual": "snapshot.oiUsd only (Binance sumOpenInterestValue 15m hist; MEXC holdVol*contractSize*price). Drops oiBase, OI unit tag, and exchange OI timestamp.",
+      "status": "BLOCKED",
+      "missingGap": "Explicit oiBase, oiQuoteUsd, oiUnit ('BASE_TOKEN'/'USD'), interval, exchange eventTs, and receiptWallMs."
+    },
+    {
+      "field": "funding_settlements_and_interval",
+      "archiveContract": "Minute-bucket ms-jitter deduped [fundingTimeMs, rate] verified continuously over (execTs, exitTs]; missing coverage -> BLOCKED_UNVERIFIED_FUNDING.",
+      "v2_2Actual": "snapshot.fundingRate + nextFundingTimeMs point-in-time snapshot only; MEXC light telemetry skips funding; no settlement history, no fundingIntervalHours, no settlement markPrice in snapshot.",
+      "status": "BLOCKED",
+      "missingGap": "Append-only settlement log with fundingTimeMs, fundingRate, markPrice, fundingIntervalHours, exchangeEventTs, receiptWallMs, and interval continuity proof."
+    },
+    {
+      "field": "mark_index_premium_1m",
+      "archiveContract": "Closed 1m mark1m, index1m, premium1m.",
+      "v2_2Actual": "Only scan-time scalar perpSpotBasisPct persisted; raw markPrice, indexPrice, and premium1m dropped before JSONL write.",
+      "status": "BLOCKED",
+      "missingGap": "Closed 1m mark, index, and premium rate OHLC/close with eventTs and receiptWallMs."
+    },
+    {
+      "field": "exchange_event_vs_receipt_timestamps",
+      "archiveContract": "Archive bar open/close UTC ms (no live receipt latency stored).",
+      "v2_2Actual": "Cycle-level evaluatedAtMs and observedWallMs only; no per-field exchangeEventTs or per-HTTP/WS receiptWallMs (liveTape.js buildV22Record).",
+      "status": "BLOCKED",
+      "missingGap": "Mandatory per-record eventTsMs, barCloseTsMs, and receiptWallMs; entry execTs strictly >= max(decisionCloseTsMs, maxFieldReceiptWallMs) rounded UP to next full 1m open."
+    },
+    {
+      "field": "spot_perp_flow_integrity",
+      "archiveContract": "Perp takerBuyBase/baseVol from klines1m; zero silent spot substitution.",
+      "v2_2Actual": "binance.js:139-141 sets spotCandleCvd = perpCvdSlope * 0.72 silently when spot klines are missing; blends 70% last-100 aggTrades + 30% candle-range proxy.",
+      "status": "BLOCKED",
+      "missingGap": "Separate raw perp taker buy/sell quote+base volume from raw spot taker buy/sell volume with explicit null/MISSING when unavailable; zero synthetic 0.72 fallback."
+    },
+    {
+      "field": "universe_completeness_and_btc_separate",
+      "archiveContract": "Full eligible non-equity universe (qv24 >= $5M) including quiet flat coils for H3/M2B & exact matched-random controls; BTCUSDT loaded separately.",
+      "v2_2Actual": "Records only top-N absolute-mover candidates (minAbs24hChangePct filter) — systematically omits quiet flat coils required by H3 & M2B and destroys matched-time random pools.",
+      "status": "BLOCKED",
+      "missingGap": "Fixed/point-in-time eligible universe roster (>=40 non-equity coins, qv24 >= $5M) recorded EVERY minute regardless of mover rank, plus BTCUSDT recorded separately."
+    },
+    {
+      "field": "passive_limit_queue_priority",
+      "archiveContract": "Unavailable (30s cumulative %-band snapshots only).",
+      "v2_2Actual": "Unavailable (depth?limit=20 snapshots only; no L3 order-by-order queue).",
+      "status": "BLOCKED",
+      "missingGap": "No public exchange feed gives true FIFO order IDs. Passive limit fills remain permanently marked PASSIVE_EXECUTION_BLOCKED_NO_QUEUE_DATA (only conservative taker execution is admissible)."
+    }
+  ]
+}

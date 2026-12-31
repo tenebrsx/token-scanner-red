@@ -1,0 +1,60 @@
+{
+  "id": "PREREG_FUNDING_CLOCK_V1",
+  "status": "BLOCKED_PENDING_FRESH_EXACT_MARK_QUOTES_AND_RECEIPT_PROVENANCE",
+  "frozenAtUtc": "2026-12-29T22:50:00Z",
+  "collaboration": "Independent Dot + Gemini prospective spec (no edits to dot_funding_clock_lab, zero auto-launch)",
+  "ownerGoalRealityCheck": {
+    "target": "$1,000 -> $2,000 in ONE 30-day month (+100%/30d) sustained across 18 consecutive months compounded without reset",
+    "compoundedEndEquityMath": "$1,000 * 2^18 = $262,144,000",
+    "status": "UNMET_NOT_PROMISED_BLOCKED_NO_EDGE",
+    "capacityNote": "With 5% slots on hires_s3 alts (e.g., AXS ±0.2% band ~$52.3k, ±1% ~$332.1k), liquidity/impact breaks fixed-bps assumptions long before month 12 ($4.096M equity = $204.8k/slot)."
+  },
+  "dataRequirementsBeforeAnyTest": {
+    "exactSettlementMark": "Timestamped exchange settlement mark price stored WITH every funding rate event (NOT 1m mark open proxy)",
+    "realExecutableQuotes": "Top-of-book bid/ask + visible size (askSizeQty >= qty) for short buy-back exit fills",
+    "receiptProvenance": "Both exchangeEventTsMs and localRecvWallMs, plus audited NTP skew (|offset| <= 250ms)",
+    "announcedFunding": "Timestamped pre-settlement predicted/announced next funding rate and nextFundingTime strictly <= receivedAtMs <= nowMs",
+    "noProxySubstitution": "Missing any required field => BLOCKED (counted in denominator, never 0 or proxied as exact)"
+  },
+  "experimentDesign": {
+    "frozenEntrySource": "Single pre-locked short entry stream (zero retuning or new signal selection inside this experiment). Candidate evaluation requires independent fresh post-cutoff capture.",
+    "arms": [
+      {
+        "id": "FC_BASE_FIXED_48H_SL15",
+        "role": "BASELINE",
+        "rule": "Hold every frozen short entry to 48h TIME exit or +15% SL (with overshoot & real executable ask), paying/receiving exact settlement funding cashflow sideSign * qty * settlementMark * rate."
+      },
+      {
+        "id": "FC_POLICY_PRE_SETTLE_EXIT_V1",
+        "role": "SINGLE_FIXED_POLICY_NO_SWEEP",
+        "rule": "Evaluate every 15s (maxAge=60s) inside [nextFundingMs - 15m, nextFundingMs - 2m]. Exit at next observed executable ask after localRecvWallMs when conservative lower-bound improvement USD = qty*(exitAsk - estExitAskUpper) + linearFundingLowerBoundUsd + closeNowCostUsd - holdExitCostUsd <= 0. NO reentry unless an independent new episode fires (12h+ reset). NO post-settlement information in decision."
+      }
+    ],
+    "continuationForecast": "Strictly past-only chronological regularized model trained on purged pre-settlement windows (48h purge), outputting conservative upper-bound exitAsk (e.g. 90th-pct residual or mean + 1.28*sigma) — fit once on chronological TRAIN, frozen for fresh VALIDATION.",
+    "matchedControls": [
+      "Same exact entry timestamps, same universe, same fees/overshoot, same 15% MTM kill",
+      "Same-time liquidity/vol/BTC-regime matched random exit timing (200-draw MC) controlling for simply shortening hold duration"
+    ],
+    "splits": {
+      "train": "First 50% of fresh forward sample (min 3 months) for continuation forecast only",
+      "purge": "48h (covers full 48h baseline hold)",
+      "freshValidation": "Untouched forward 18 consecutive 30-day months without reset for durability target (minimum 6m interim diagnostic only)"
+    }
+  },
+  "riskCostsAndRobustness": {
+    "startEquityUsd": 1000,
+    "slotFrac": 0.05,
+    "maxConcurrent": 20,
+    "maxGrossLeverage": 1.0,
+    "permanentKillDDPct": 15.0,
+    "killMetric": "Synchronized 15m adverse-HIGH MTM vs $850 initial and trailing close-MTM peak DD >= 15%",
+    "feesAndSlip": "Explicit entry notional fee + exit notional fee (0.20%/side base = ~0.40% RT; 2x stress 0.40%/side + 4% SL overshoot + doubled ask slippage bounds); VIP0 0.05%/side sensitivity diagnostic only",
+    "robustnessChecks": [
+      "All abstentions/BLOCKED events kept in equal-opportunity denominator",
+      "Direction vs funding carry strictly separated",
+      "Ex-best 5% trades and ex-top 10 coins full portfolio re-sim (empty/tiny = NOT PASS)",
+      "Median / worst 30-day month, max DD, turnover, capacity vs live BBO depth",
+      "Multiplicity added on top of 379 Short / 638 Global prior trials (R6B adds 2 new prospective arms => 381 Short / 640 Global once executed)"
+    ]
+  }
+}

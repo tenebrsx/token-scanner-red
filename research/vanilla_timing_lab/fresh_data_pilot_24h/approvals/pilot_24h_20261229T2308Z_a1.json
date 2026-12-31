@@ -1,0 +1,16 @@
+{
+  "runId": "pilot_24h_20261229T2308Z_a1",
+  "writesEnabled": true,
+  "ownerApprovedAtLocal": "2026-12-29T18:26:00-04:00",
+  "ownerApprovedAtUtc": "2026-12-29T22:26:00Z",
+  "ownerRenewedAtLocal": "2026-12-29T19:04:00-04:00",
+  "ownerRenewedAtUtc": "2026-12-29T23:04:00Z",
+  "ownerChoiceVerbatim": "Yes, start the isolated data pilot",
+  "preregFile": "PREREG_PILOT_24H_v1_1.json",
+  "preregSha256": "5abd03badc554e1168426d926e3553e988caae43a44aaccc8d9d1b411af66b7c",
+  "collectorSha256": "75dc26a180f44f1f88e33a66579446bdd05c76041770c96d8e039ddea389eefd",
+  "maxElapsedMs": 86400000,
+  "maxTotalBytes": 25000000,
+  "reservedFinalManifestBytes": 500000,
+  "noAutoRestart": true
+}

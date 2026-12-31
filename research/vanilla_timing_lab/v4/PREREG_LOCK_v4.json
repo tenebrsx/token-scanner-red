@@ -1,0 +1,85 @@
+{
+  "version": "v4.0",
+  "status": "LOCKED_PROSPECTIVE_PREREG",
+  "lockedAtUtc": "2026-12-29T12:08:00.000Z",
+  "lockedAtAst": "2026-12-29T08:08:00-04:00",
+  "prospectiveStartUtc": "2026-12-29T12:02:00.000Z",
+  "prospectiveStartMs": 1798545720000,
+  "priorTapeExcluded": "All v1 live_tape cycles before 2026-12-29T12:02:00.000Z are development diagnostics only.",
+  "sourceTapeDir": "~/token_scanner_cache/live_tape_v2_2",
+  "networkCallsAllowed": false,
+  "backgroundProcessAllowed": false,
+  "frozenReferenceHashes": {
+    "research/vanilla_timing_lab/v3/PRE_REGISTERED_CHALLENGERS.md": "b66545bba60eeccf2c21804ea265fdd2c9d72c74a7dd546138056bce2ffb2c09",
+    "research/vanilla_timing_lab/v3_1/scripts/v3_1_live_tape_eval.mjs": "dba4bab4d3d34b071842543ec7a11641d3557b86302075de078e9aba3d6720f1",
+    "src/engine/stateMachine.js": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+    "research/vanilla_timing_lab/v3_5/patched/liveTape.js": "fa3415d9bbb2497bfab6f3218e26944c0c309cac1706f0d760e6f11ecbb6b776"
+  },
+  "primaryLongArms": [
+    {
+      "id": "CTRL_LIVE_VANILLA_SL",
+      "role": "CONTROL",
+      "rule": "Authoritative recorded liveEval.stateCode === 'STRONG_LONG' (exact stored live readout, never substituted)."
+    },
+    {
+      "id": "C1_SL_SCORE72_EARLY",
+      "role": "CHALLENGER_FROZEN",
+      "rule": "!blockedHigh && finite(spotCvdSlope)>=10 && (bosBullish||isSqueeze||quadrant==='REAL_MOMENTUM') && finite(fundingRate)<=0.00025 && finite(longScore)>=72"
+    },
+    {
+      "id": "C2_HOLD_PRE_BOS_68",
+      "role": "CHALLENGER_FROZEN",
+      "rule": "!blockedHigh && aboveVwap && trend==='UPTREND' && finite(spotCvdSlope)>=10 && finite(perpCvdSlope)>=5 && finite(fundingRate)<=0.00025 && finite(oiChangePct)>=1 && finite(longScore)>=68 && oiDivergenceBearish!==true && !chochBearish"
+    }
+  ],
+  "shortDiagnosticArms": [
+    {
+      "id": "CTRL_LIVE_VANILLA_SS",
+      "role": "DIAGNOSTIC_CONTROL",
+      "rule": "Authoritative recorded liveEval.stateCode === 'STRONG_SHORT' (kept strictly separate from LONG)."
+    },
+    {
+      "id": "S1_SS_SCORE72_EARLY",
+      "role": "DIAGNOSTIC_CHALLENGER_FROZEN",
+      "rule": "!shortVetoed && belowVwap && (inAirPocket||bosBearish) && finite(spotCvdSlope)<=-6 && finite(shortScore)>=72 (no tuning, diagnostic only)."
+    }
+  ],
+  "blockedHighStates": [
+    "SQUEEZE_TRAP",
+    "CAPITULATION_FLIP",
+    "STRONG_SHORT",
+    "FLIP_SHORT",
+    "NEAR_EXHAUSTION"
+  ],
+  "shortVetoCodes": [
+    "VETO_SQUEEZE_TRAP",
+    "VETO_FUNDING_CLOCK"
+  ],
+  "matchingAndExecutionRules": {
+    "signalEpisodeKey": "venue::symbol",
+    "signalEpisodeDebounceMs": 900000,
+    "bijectiveMatchWindowMs": { "beforeCtrlMs": 14400000, "afterCtrlMs": 15000 },
+    "productionPositionGateAudit": "per-symbol (matches paperLogger.js openSymbols)",
+    "entryRule": "STRICTLY next observed same-(venue,symbol) quote/bar with obsTs > decisionObservedWallMs and obsTs - decisionObservedWallMs <= 60000",
+    "maxCandleStalenessMs": 1200000,
+    "maxObsGapCensorMs": 900000,
+    "maxHoldMs": 28800000,
+    "sameBarRule": "STOP_FIRST",
+    "gapThroughRule": "LONG stop fill = min(bar.open, sl); SHORT stop fill = max(bar.open, sl); sparse quote fill = observed px",
+    "tp1ScaleOutFrac": 0.5,
+    "tp1MovesSlToBreakeven": true,
+    "crossVenueSubstitutionAllowed": false,
+    "missingFollowupLabel": "MISSING_SAME_VENUE_FOLLOWUP",
+    "fundingProvenance": "UNAVAILABLE_IN_V22_TAPE_UNLESS_BINANCE_OPEN_POS_TELEMETRY"
+  },
+  "riskAndCostAssumptions": {
+    "baseEquityUsd": 1000,
+    "riskPerTradeUsd": 10,
+    "riskPerTradePct": 1.0,
+    "minStopDistFrac": 0.005,
+    "maxNotionalPerTradeUsd": 1000,
+    "primaryFeeRtPct": 0.40,
+    "secondaryFeeRtPct": 0.12,
+    "minClosedTradesForVerdict": 100
+  }
+}

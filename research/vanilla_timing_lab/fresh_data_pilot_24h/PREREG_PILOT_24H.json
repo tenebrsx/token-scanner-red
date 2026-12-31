@@ -1,0 +1,123 @@
+{
+  "pilotId": "fresh_data_pilot_24h_v1",
+  "schemaId": "fresh_data_pilot_24h_v1",
+  "derivedFromSpecs": [
+    "research/vanilla_timing_lab/long_trigger_lab_r5_forward/PROSPECTIVE_SCHEMA_V2_3.json",
+    "research/vanilla_timing_lab/short_lab_r6/MULTI_VENUE_LEAD_LAG_AND_LIQ_ACQ_SPEC.md"
+  ],
+  "purpose": "24-hour isolated read-only market data quality and acquisition feasibility pilot. NOT a strategy, NOT a paper wallet, NO signal evaluation or tuning on pilot sample.",
+  "writesEnabledByDefault": false,
+  "ownerApproval": {
+    "approved": true,
+    "ownerChoiceVerbatim": "Yes, start the isolated data pilot",
+    "approvedAtLocal": "2026-12-29T18:26:00-04:00",
+    "approvedAtUtc": "2026-12-29T22:26:00Z"
+  },
+  "researchTargetNote": "2x in 30d sustained across 18 months remains the separate research target; this pilot evaluates data quality/feasibility only.",
+  "coreSymbols12": [
+    { "base": "BTC", "canonical": "BTCUSDT", "isMacroRef": true, "rosterEligible": false, "native": { "BINANCE_USDM": "BTCUSDT", "BINANCE_SPOT": "BTCUSDT", "OKX_SWAP": "BTC-USDT-SWAP", "OKX_INDEX": "BTC-USDT", "BYBIT_LINEAR": "BTCUSDT", "GATE_USDT": "BTC_USDT" } },
+    { "base": "AXS", "canonical": "AXSUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "AXSUSDT", "BINANCE_SPOT": "AXSUSDT", "OKX_SWAP": "AXS-USDT-SWAP", "OKX_INDEX": "AXS-USDT", "BYBIT_LINEAR": "AXSUSDT", "GATE_USDT": "AXS_USDT" } },
+    { "base": "BNB", "canonical": "BNBUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "BNBUSDT", "BINANCE_SPOT": "BNBUSDT", "OKX_SWAP": "BNB-USDT-SWAP", "OKX_INDEX": "BNB-USDT", "BYBIT_LINEAR": "BNBUSDT", "GATE_USDT": "BNB_USDT" } },
+    { "base": "DOGE", "canonical": "DOGEUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "DOGEUSDT", "BINANCE_SPOT": "DOGEUSDT", "OKX_SWAP": "DOGE-USDT-SWAP", "OKX_INDEX": "DOGE-USDT", "BYBIT_LINEAR": "DOGEUSDT", "GATE_USDT": "DOGE_USDT" } },
+    { "base": "ETH", "canonical": "ETHUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "ETHUSDT", "BINANCE_SPOT": "ETHUSDT", "OKX_SWAP": "ETH-USDT-SWAP", "OKX_INDEX": "ETH-USDT", "BYBIT_LINEAR": "ETHUSDT", "GATE_USDT": "ETH_USDT" } },
+    { "base": "HYPE", "canonical": "HYPEUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "HYPEUSDT", "BINANCE_SPOT": "HYPEUSDT", "OKX_SWAP": "HYPE-USDT-SWAP", "OKX_INDEX": "HYPE-USDT", "BYBIT_LINEAR": "HYPEUSDT", "GATE_USDT": "HYPE_USDT" } },
+    { "base": "LINK", "canonical": "LINKUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "LINKUSDT", "BINANCE_SPOT": "LINKUSDT", "OKX_SWAP": "LINK-USDT-SWAP", "OKX_INDEX": "LINK-USDT", "BYBIT_LINEAR": "LINKUSDT", "GATE_USDT": "LINK_USDT" } },
+    { "base": "NEAR", "canonical": "NEARUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "NEARUSDT", "BINANCE_SPOT": "NEARUSDT", "OKX_SWAP": "NEAR-USDT-SWAP", "OKX_INDEX": "NEAR-USDT", "BYBIT_LINEAR": "NEARUSDT", "GATE_USDT": "NEAR_USDT" } },
+    { "base": "SOL", "canonical": "SOLUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "SOLUSDT", "BINANCE_SPOT": "SOLUSDT", "OKX_SWAP": "SOL-USDT-SWAP", "OKX_INDEX": "SOL-USDT", "BYBIT_LINEAR": "SOLUSDT", "GATE_USDT": "SOL_USDT" } },
+    { "base": "WLD", "canonical": "WLDUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "WLDUSDT", "BINANCE_SPOT": "WLDUSDT", "OKX_SWAP": "WLD-USDT-SWAP", "OKX_INDEX": "WLD-USDT", "BYBIT_LINEAR": "WLDUSDT", "GATE_USDT": "WLD_USDT" } },
+    { "base": "XRP", "canonical": "XRPUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "XRPUSDT", "BINANCE_SPOT": "XRPUSDT", "OKX_SWAP": "XRP-USDT-SWAP", "OKX_INDEX": "XRP-USDT", "BYBIT_LINEAR": "XRPUSDT", "GATE_USDT": "XRP_USDT" } },
+    { "base": "ZEC", "canonical": "ZECUSDT", "isMacroRef": false, "rosterEligible": true, "native": { "BINANCE_USDM": "ZECUSDT", "BINANCE_SPOT": "ZECUSDT", "OKX_SWAP": "ZEC-USDT-SWAP", "OKX_INDEX": "ZEC-USDT", "BYBIT_LINEAR": "ZECUSDT", "GATE_USDT": "ZEC_USDT" } }
+  ],
+  "hardLimits": {
+    "maxElapsedMs": 86400000,
+    "maxTotalBytes": 25000000,
+    "reservedFinalManifestBytes": 500000,
+    "maxActiveBytes": 24500000,
+    "maxLogBytes": 200000,
+    "minFreeDiskGiB": 10.0,
+    "minAvailableMemPct": 30.0,
+    "minFreeSwapGiB": 1.0,
+    "maxHeapUsedBytes": 128000000,
+    "maxRssBytes": 220000000,
+    "binanceMaxUsedWeight1m": 1200,
+    "stopOnHttpStatuses": [418, 429],
+    "hostCheckIntervalMs": 30000,
+    "blockFlushIntervalMs": 900000,
+    "initialBlockFlushAfterMs": 120000,
+    "maxBlockRawBytes": 1000000,
+    "maxLiqEventsPerVenuePerMin": 200,
+    "maxBookLevelsPerSide": 2500,
+    "pruneOutsideBps": 700,
+    "clockSkewRejectFutureMs": 2000,
+    "ntpWarnAbsOffsetMs": 250,
+    "noRetryOrRestartOnGuardStop": true,
+    "noDeletion": true,
+    "noProxies": true,
+    "noLaunchdOrAutostart": true,
+    "noOrdersOrKeys": true
+  },
+  "venueAvailability": {
+    "BINANCE_USDM": {
+      "status": "AVAILABLE",
+      "wsMarketUrl": "wss://fstream.binance.com/market/stream",
+      "wsPublicUrl": "wss://fstream.binance.com/public/stream",
+      "restBase": "https://fapi.binance.com",
+      "streams": ["KLINE_1M", "BBO_1M", "BOOK_BAND_1M", "MARK_INDEX_PREM_1M", "OI_5M", "FUNDING_SETTLE", "LIQ_PRINT"],
+      "caveats": [
+        "forceOrder pushes at most 1 latest snapshot per symbol per 1000ms (THROTTLED_LIQ_SNAPSHOT_1_PER_SYM_PER_SEC)",
+        "REST depth?limit=1000 may cover <100 bps on BTC; incomplete bands flagged false, never approximated",
+        "Cumulative %-band depth does not establish FIFO queue fill priority"
+      ]
+    },
+    "BINANCE_SPOT": {
+      "status": "AVAILABLE",
+      "wsUrl": "wss://stream.binance.com:9443/stream",
+      "restBase": "https://api.binance.com",
+      "streams": ["KLINE_1M", "BBO_1M"],
+      "caveats": [
+        "Spot bookTicker payload lacks exchange event timestamp; recorded with eventTsMs=null and receiptWallMs only"
+      ]
+    },
+    "OKX_SWAP": {
+      "status": "AVAILABLE",
+      "wsUrl": "wss://ws.okx.com/ws/v5/public",
+      "restBase": "https://www.okx.com",
+      "streams": ["INST_META", "FLOW_1M", "BBO_1M", "BOOK_BAND_1M", "MARK_INDEX_PREM_1M", "OI_1M", "FUNDING_SETTLE", "LIQ_PRINT"],
+      "caveats": [
+        "Using port 443 endpoint per OKX notice 64010 retiring port 8443",
+        "Contract sizes scaled using live ctVal*ctMult from /api/v5/public/instruments",
+        "liquidation-orders filtered strictly to the 12 preregistered instIds"
+      ]
+    },
+    "BYBIT_LINEAR": {
+      "status": "AVAILABLE",
+      "wsUrl": "wss://stream.bybit.com/v5/public/linear",
+      "restBase": "https://api.bybit.com",
+      "streams": ["INST_META", "KLINE_1M", "FLOW_1M", "BBO_1M", "BOOK_BAND_1M", "MARK_INDEX_PREM_1M", "OI_1M", "FUNDING_SETTLE", "LIQ_PRINT"],
+      "caveats": [
+        "orderbook.200 covers finite 200 levels per side; incomplete +-1/2/5% bands flagged false",
+        "allLiquidation pushes every 500ms per official v5 docs",
+        "tickers stream sends delta updates merged onto last snapshot"
+      ]
+    },
+    "GATE_USDT": {
+      "status": "PARTIAL_WS_ONLY_REST_NA",
+      "wsUrl": "wss://fx-ws.gateio.ws/v4/ws/usdt",
+      "restBase": "N/A (api.gateio.ws resolved to :: / ECONNREFUSED locally; direct public only, no proxy/bypass)",
+      "streams": ["CANDLE_1M", "FLOW_1M", "BBO_1M", "MARK_INDEX_PREM_1M", "LIQ_PRINT"],
+      "unavailableStreams": ["INST_META", "BOOK_BAND_1M", "FUNDING_SETTLE"],
+      "caveats": [
+        "quanto_multiplier cannot be dynamically verified while api.gateio.ws is unreachable; raw contract sizes kept unscaled with unitTag=CONTRACTS_QUANTO_UNVERIFIED and quoteUsd=null",
+        "futures.candlesticks field 'a' is exchange-reported USDT quote volume; 'v' is unscaled contracts",
+        "BOOK_BAND_1M and FUNDING_SETTLE marked N/A rather than approximated"
+      ]
+    }
+  },
+  "dataPolicies": {
+    "fundingSeparation": "Announced/indicative funding rates emitted inside MARK_INDEX_PREM_1M with isSettled=false; actual realized/settled rates emitted exclusively as FUNDING_SETTLE with isSettled=true from venue settlement history endpoints.",
+    "oiUnitPolicy": "Every OI record carries explicit oiUnit. Never sum raw contracts across venues.",
+    "dedupeAndConflict": "Minute/funding dedupe key=(recordType,venue,nativeSymbol,bucketMs); conflict (>1e-8 rate, >1e-10 relative price/vol/oi) emits GAP_EVENT(CONFLICT_QUARANTINED) and never overwrites.",
+    "gapPolicy": "Never forward-fill missing bars, book bands, OI, or funding. Emit explicit GAP_EVENT on disconnect, sequence gap, resync, partial band drop, clock skew, or burst truncation.",
+    "queueFillDisclaimer": "Cumulative %-band depth snapshots do NOT establish FIFO queue priority or passive maker fill probability."
+  }
+}

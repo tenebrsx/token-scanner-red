@@ -1,0 +1,65 @@
+{
+  "lab": "long_trigger_lab_r28_breadth_parity",
+  "breadthStats30d": {
+    "totalHours": 748,
+    "validHours": 698,
+    "missingHours": 50,
+    "meanActiveM8": 284.58,
+    "meanActiveM15": 284.58,
+    "m8Ge30Hrs": 38,
+    "m8Ge30Pct": 5.44,
+    "m15Ge30Hrs": 23,
+    "m15Ge30Pct": 3.3,
+    "m15Ge15Hrs": 24,
+    "m15Ge15Pct": 3.44,
+    "maxM8FlPct": 93.31,
+    "maxM15FlPct": 79.64
+  },
+  "cases": [
+    {
+      "id": "B0_NO_VETO",
+      "n": 326,
+      "vetoed": 0,
+      "avg": -0.484,
+      "eq1m": 956.9,
+      "ddC": 6.19,
+      "ddA": 6.23,
+      "kill": false,
+      "killBasis": null
+    },
+    {
+      "id": "B1_LEGACY_M8_FL30",
+      "n": 322,
+      "vetoed": 4,
+      "avg": -0.424,
+      "eq1m": 963.24,
+      "ddC": 5.57,
+      "ddA": 5.61,
+      "kill": false,
+      "killBasis": null
+    },
+    {
+      "id": "B2_NATIVE_M15_FL30",
+      "n": 324,
+      "vetoed": 2,
+      "avg": -0.448,
+      "eq1m": 960.62,
+      "ddC": 5.83,
+      "ddA": 5.86,
+      "kill": false,
+      "killBasis": null
+    },
+    {
+      "id": "B3_NATIVE_M15_FL15_DIAG",
+      "n": 324,
+      "vetoed": 2,
+      "avg": -0.448,
+      "eq1m": 960.62,
+      "ddC": 5.83,
+      "ddA": 5.86,
+      "kill": false,
+      "killBasis": null
+    }
+  ],
+  "trialLedgerNote": "Unchanged 770 / 639 — pure parity audit, zero retuning."
+}

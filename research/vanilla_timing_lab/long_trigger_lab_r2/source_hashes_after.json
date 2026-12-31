@@ -1,0 +1,131 @@
+{
+  "verifiedAtUtc": "2026-12-29T17:12:22.360Z",
+  "mismatches": [],
+  "files": {
+    "src/config.js": {
+      "sha256": "9501347f4e80053487b0f8a84d2c316b2099e457ff18d962a0154c377080cacf",
+      "bytes": 5219,
+      "match": true
+    },
+    "src/engine/stateMachine.js": {
+      "sha256": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+      "bytes": 17909,
+      "match": true
+    },
+    "src/engine/indicators.js": {
+      "sha256": "d4aac7041f8ce9c76c73da7cef2bbe5c2cd789f4c0f9d27c1bcf82c5fcb23052",
+      "bytes": 8696,
+      "match": true
+    },
+    "src/engine/microstructure.js": {
+      "sha256": "99b8e198c434c1a0bc81399d43d01a5429d26626e85aeafc5940f21d5244194c",
+      "bytes": 7943,
+      "match": true
+    },
+    "src/engine/scanner.js": {
+      "sha256": "efd539ff771a905220e0df7a4e7ea7954557507b22ee7a7bf23d754d494c503e",
+      "bytes": 10606,
+      "match": true
+    },
+    "src/engine/strategies/strongLong.js": {
+      "sha256": "b37eaa60a04e6f9a221c0e17932b740ae85c8c0e98e263039306103c5f0e4efa",
+      "bytes": 12061,
+      "match": true
+    },
+    "src/backtest/paperLogger.js": {
+      "sha256": "8dce9762eeebe98e4b1f7adc87c747b9d1084f82633321c444bfecd9ca91a681",
+      "bytes": 22164,
+      "match": true
+    },
+    "src/backtest/shadowWalletResMom.js": {
+      "sha256": "81095f3e397699eda30a0dce5d087e7b73831bbbe1689ef1ca47daa7d1a1d220",
+      "bytes": 26808,
+      "match": true
+    },
+    "server.js": {
+      "sha256": "3c1fb384911aa9dc87ae427c5f60ef2f01ef652931055735cc8d4b6ebb01a4d6",
+      "bytes": 26901,
+      "match": true
+    },
+    "docs/PROJECT_DIARY.md": {
+      "sha256": "5f6b0cb0ffbd947759cb2ea6dad74bbd5b1de74017711f49d6299a1fe87000c9",
+      "bytes": 72590,
+      "match": true
+    },
+    "docs/CRACK_REGISTER.md": {
+      "sha256": "957808f174bcaea1a3098a84fccaef6bce1c807da462da1c32ec44c0d8019c1c",
+      "bytes": 29443,
+      "match": true
+    },
+    "research/vanilla_timing_lab/frozen_manifest.json": {
+      "sha256": "9d4f321b426bcdab8d02e3aadb9a24d61d337f0f4820d1f3219aa6b7473d130a",
+      "bytes": 14689,
+      "match": true
+    },
+    "research/vanilla_timing_lab/long_trigger_lab_r1/PREREG_LONG_LAB_R1.md": {
+      "sha256": "dfe766d2e1780e8ddb335094a1857c796f9dcf8b0989025e6f4ce0b1501044ff",
+      "bytes": 8263,
+      "match": true
+    },
+    "research/vanilla_timing_lab/long_trigger_lab_r1/PREREG_LONG_LAB_R1.json": {
+      "sha256": "3534ca16b8f48a084eac2ae4906bf0938682e6b8501819efff4fe29c0299a786",
+      "bytes": 4056,
+      "match": true
+    },
+    "research/vanilla_timing_lab/long_trigger_lab_r1/LONG_TRIGGER_LAB_R1_REPORT.md": {
+      "sha256": "a05267154a22128d111fe6892776d8089a044cc5c18ded8e6a23ccd0da7bb734",
+      "bytes": 28188,
+      "match": true
+    },
+    "research/vanilla_timing_lab/long_trigger_lab_r1/source_hashes_after.json": {
+      "sha256": "09480eae4c6f7b5aa387d0c217fa823122f78b425f1ec73abf0608b9b7dee4a9",
+      "bytes": 4900,
+      "match": true
+    },
+    "research/vanilla_timing_lab/long_trigger_lab_r1/trial_registry.jsonl": {
+      "sha256": "62caf6a52bf962615d1e4e02abb1c90685f4521f4ae17ad7ff09a33ad6b05d2a",
+      "bytes": 6901,
+      "match": true
+    },
+    "research/vanilla_timing_lab/long_trigger_lab_r1/results/01_live_reconcile_and_inventory.json": {
+      "sha256": "5fb012c4be2345f4172c369331e7c00a61419c2b929b58f4bcf163787066f264",
+      "bytes": 27650,
+      "match": true
+    },
+    "research/vanilla_timing_lab/long_trigger_lab_r1/results/02_18m_collection_meta.json": {
+      "sha256": "6cb24303195bdfce746ad3623e24438c0ae32f7aae4bd9fe9c585022a5fa8cc8",
+      "bytes": 4345,
+      "match": true
+    },
+    "research/vanilla_timing_lab/long_trigger_lab_r1/results/03_18m_analysis.json": {
+      "sha256": "06d4cdb70721b9096b4600bc6a32c39b8224a39dcd0697c0f3b78e78aced5b34",
+      "bytes": 140775,
+      "match": true
+    },
+    "research/vanilla_timing_lab/long_trigger_lab_r1/results/04_hires_s3_family_c.json": {
+      "sha256": "6e346e3517ff4f7923097a3e700c17da6fa5877401b2254a0d7f291e50c4bceb",
+      "bytes": 1997,
+      "match": true
+    },
+    "research/vanilla_timing_lab/long_trigger_lab_r1/results/05_blind_2025h1.json": {
+      "sha256": "70b913d958329a5b35a84185b1ae6d277fd1ba00d32c95c2b35d461f4b0320c2",
+      "bytes": 10593,
+      "match": true
+    },
+    "research/vanilla_timing_lab/long_trigger_lab_r1/results/06_diagnostics_funding_decomp.json": {
+      "sha256": "b32258b19235e7a1987ad93865bb8dfbcbb6514493856306ccfa2f7338ef9ae7",
+      "bytes": 20989,
+      "match": true
+    },
+    "research/vanilla_timing_lab/short_lab_r2/PREREG_SHORT_LAB_R2.json": {
+      "sha256": "a6a2412f958e702176d5647aaa04171ac9236e6d6e6719759f94cb789ceca136",
+      "bytes": 6315,
+      "match": true
+    },
+    "research/vanilla_timing_lab/v4_3/PREREG_LOCK_v4_3.json": {
+      "sha256": "437389477ce689d37aba91dd8ea63661b7ce9ab142b32785e2a1b055cc71bb4b",
+      "bytes": 3151,
+      "match": true
+    }
+  }
+}

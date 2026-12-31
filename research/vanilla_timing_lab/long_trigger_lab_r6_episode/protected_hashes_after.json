@@ -1,0 +1,22 @@
+{
+  "capturedAtUtc": "2026-12-29T23:27:13.391Z",
+  "count": 15,
+  "mismatches": 0,
+  "hashes": {
+    "src/engine/stateMachine.js": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+    "src/engine/liveTape.js": "fa3415d9bbb2497bfab6f3218e26944c0c309cac1706f0d760e6f11ecbb6b776",
+    "research/vanilla_timing_lab/v4_3/PREREG_LOCK_v4_3.json": "437389477ce689d37aba91dd8ea63661b7ce9ab142b32785e2a1b055cc71bb4b",
+    "research/vanilla_timing_lab/v4_3/observer_v4_3.mjs": "58ad94c4c27c1d9d15cf2c0762f8ee892551f6ff00dadf7bb754973fc1e171e6",
+    "research/vanilla_timing_lab/v4_3/funding_reconciler_v4_3.mjs": "4fdf3cd516b23e05b561a1c96be1a948b2d5168e8b5128b995cb7983874bc21b",
+    "research/vanilla_timing_lab/long_trigger_lab_r3/lib_long_lab_r3.mjs": "2769383638d62f48f5fbc64ef28b4cb8d70086933eba9fe0af15107ac97a6e65",
+    "research/vanilla_timing_lab/long_trigger_lab_r3/run_long_lab_r3.mjs": "690bba76500a57e0ea345c6b054da0c961427e487cc0f058e783d58621ef5a5a",
+    "research/vanilla_timing_lab/long_trigger_lab_r4/lib_long_lab_r4.mjs": "35b8f4559efc58503da521a55cc3a424fa11d35e24b3bca5ea9b73210f6123ea",
+    "research/vanilla_timing_lab/long_trigger_lab_r4/run_long_lab_r4.mjs": "2786c2bdf12631276acdba36bcb098f4bd16639ec6eb4a706077a935513afac0",
+    "research/vanilla_timing_lab/long_trigger_lab_r4/results/long_r4_summary.json": "5975232de4eb4ac962d943648a7910f80fd29b710f64345746860c576a0ac070",
+    "research/vanilla_timing_lab/long_trigger_lab_r5_forward/forward_evaluator.mjs": "15ea23db605c1a12d5d48adf658c1c6d0ba0f58003cefa88629ef24a8718149d",
+    "research/vanilla_timing_lab/long_trigger_lab_r5_forward/PREREG_LONG_LAB_R5_FORWARD.json": "5b5fd8d3befc6f713c22606b791305895a6c201660d5a82c27be11c539df49b2",
+    "research/vanilla_timing_lab/long_trigger_lab_r5_forward/PROSPECTIVE_SCHEMA_V2_3.json": "e23b887a974d64586735678b5a231f7429beeafcbb587dd9b043bf1d53056fcb",
+    "research/vanilla_timing_lab/long_trigger_lab_r5_forward/test_long_r5_forward.mjs": "09b4cbd80086dcc41c72163e3755befea80dc48dfe6bbf7684dec31fd9e6f620",
+    "research/vanilla_timing_lab/long_trigger_lab_r5_forward/LONG_TRIGGER_LAB_R5_FORWARD_REPORT.md": "ffc5786867e117246b941363d259331ef92e5d12e5e9d64559c27ca1ab9aef04"
+  }
+}

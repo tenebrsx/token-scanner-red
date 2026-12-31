@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-12-30T02:16:21.019Z",
+  "total": 8,
+  "matched": 8,
+  "mismatches": [],
+  "hashes": {
+    "src/engine/stateMachine.js": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+    "src/engine/walletAMlMonitor.js": "040d42476331085cdccd302f1d256b66fa1df87719ed548d2c9e2431759e23be",
+    "src/exchanges/aggregator.js": "4a6e3d284310213b1fb2275387e001241511b33b81d6ed889b26ef7d87aad7ca",
+    "src/engine/scanner.js": "49219c65a06dd21c607f33fcd5482c445c48f449e5bfb4141771318599be6833",
+    "src/backtest/paperLogger.js": "8dce9762eeebe98e4b1f7adc87c747b9d1084f82633321c444bfecd9ca91a681",
+    "src/exchanges/binance.js": "e1fcffe0b14ac16c4b9b4afab7855363530b226b12d051fc947753ec12b0d8ae",
+    "src/config.js": "9501347f4e80053487b0f8a84d2c316b2099e457ff18d962a0154c377080cacf",
+    "models/wallet_a_monitor_v2.json": "59fb29b15070636198d1a769dca3d40787653dcf0db9f6e632c41dbc629376af"
+  }
+}

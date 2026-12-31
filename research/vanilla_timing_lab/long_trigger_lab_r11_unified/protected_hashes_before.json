@@ -1,0 +1,15 @@
+{
+  "capturedAtUtc": "2026-12-29T23:59:55.788Z",
+  "count": 9,
+  "hashes": {
+    "src/engine/stateMachine.js": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+    "src/engine/liveTape.js": "fa3415d9bbb2497bfab6f3218e26944c0c309cac1706f0d760e6f11ecbb6b776",
+    "research/vanilla_timing_lab/long_trigger_lab_r6b_autopsy/engine_r6b.mjs": "7f8b74eccde4f2c475ed66554f0f83be3ca7a0d9b6cd0354daaf7a6daae64d7e",
+    "research/vanilla_timing_lab/long_trigger_lab_r7_free_research/research_r7.mjs": "3c620bdbd57e2df4a8b23c9db2b6b639431799a9758fcfea7ef6ac654a476893",
+    "research/vanilla_timing_lab/long_trigger_lab_r8_machine/machine_r8.mjs": "8f1a5cb7d296fefd1904365735c7175876c085e15153ea9e5fe56bec637c97f1",
+    "research/vanilla_timing_lab/long_trigger_lab_r9_first_principles/lab_r9.mjs": "3a3ac0e542c83b54d58501e57d0bf466912a05f7e0a7672da81316d5a805a3fc",
+    "research/vanilla_timing_lab/long_trigger_lab_r9_first_principles/RESEARCH_LOG_CUMULATIVE.md": "c122a97ab65b9147039b92879a4c0119e748b7257ab32d0e27d225e14fe9d891",
+    "research/vanilla_timing_lab/long_trigger_lab_r10_synthesis/lab_r10.mjs": "1635a9f326a6a4a8e0723d5e76be95ae16888696676b20f63f18a6d512e6805e",
+    "research/vanilla_timing_lab/long_trigger_lab_r10_synthesis/LONG_TRIGGER_LAB_R10_REPORT.md": "a1bc13c66c94941bf59a5869521133b3a75406e860cfd07122380798e0280cbc"
+  }
+}

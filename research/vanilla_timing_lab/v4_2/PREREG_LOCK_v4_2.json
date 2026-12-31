@@ -1,0 +1,67 @@
+{
+  "version": "v4.2",
+  "status": "LOCKED_PENDING_REVIEW_FUTURE_START",
+  "lockedAtUtc": "2026-12-29T12:20:00.000Z",
+  "lockedAtAst": "2026-12-29T08:20:00-04:00",
+  "prospectiveStartUtc": "2026-12-29T18:00:00.000Z",
+  "prospectiveStartAst": "2026-12-29T14:00:00-04:00",
+  "prospectiveStartMs": 1798567200000,
+  "startGate": "CONTINGENT_ON_DOT_REVIEW_IF_MISSED_SET_NEW_FUTURE_START_BEFORE_ANY_OUTCOMES",
+  "priorVersionsImmutable": ["research/vanilla_timing_lab/v4/", "research/vanilla_timing_lab/v4_1/"],
+  "networkCallsAllowedInLab": false,
+  "backgroundProcessAllowed": false,
+  "codeAndReferenceHashes": {
+    "research/vanilla_timing_lab/v4_2/funding_reconciler_v4_2.mjs": "4fdf3cd516b23e05b561a1c96be1a948b2d5168e8b5128b995cb7983874bc21b",
+    "research/vanilla_timing_lab/v4_2/followup_runner_v4_2.mjs": "a3bd5a724a1d6ffd9618853c40cf952d1bfcf9e2569cc644f77e3269aa60cc66",
+    "research/vanilla_timing_lab/v4_2/observer_v4_2.mjs": "0ec4be3ecfbee29d18b84cd083290d0efce2a1d8b7c94120307e17a5058c86b0",
+    "research/vanilla_timing_lab/v4_1/PREREG_LOCK_v4_1.json": "0b970a7d1be5c8a0d68ef6941be9ef2c23ee91793a6b139c4ec91f35062f975f",
+    "research/vanilla_timing_lab/v3/PRE_REGISTERED_CHALLENGERS.md": "b66545bba60eeccf2c21804ea265fdd2c9d72c74a7dd546138056bce2ffb2c09",
+    "src/engine/stateMachine.js": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8"
+  },
+  "frozenArms": {
+    "primaryLong": ["CTRL_LIVE_VANILLA_SL", "C1_SL_SCORE72_EARLY", "C2_HOLD_PRE_BOS_68"],
+    "shortDiagnostic": ["CTRL_LIVE_VANILLA_SS", "S1_SS_SCORE72_EARLY"]
+  },
+  "blockedHighStates": ["SQUEEZE_TRAP", "CAPITULATION_FLIP", "STRONG_SHORT", "FLIP_SHORT", "NEAR_EXHAUSTION"],
+  "shortVetoCodes": ["VETO_SQUEEZE_TRAP", "VETO_FUNDING_CLOCK"],
+  "matchingAndExecutionRules": {
+    "eventMergeOrder": "CAUSAL_OBSERVED_TIME (availableAtMs, kindRank, tieKey)",
+    "entryPriority1": "BID_ASK_DEPTH_VWAP; mid-bar fill explicitly flagged UNOBSERVABLE_MID_BAR_REMAINDER & continuousPathVerified=false",
+    "entryPriority2Fallback": "NEXT_FULL_1M_OPEN_SLIP precommitted before seeing bar; entryBarFloorTs=firstFullOpen (entire fill bar stepped stop-first!)",
+    "next1mOpenAdverseSlipBps": 5,
+    "fundingCoverageRule": "INTERVAL_SPECIFIC_MERGED_RANGES (availableAtMs <= asOfMs); closed trades reconcile delayed funding via FUNDING_RECONCILED",
+    "sameBarRule": "STOP_FIRST",
+    "gapThroughRule": "LONG min(open, sl); SHORT max(open, sl).",
+    "tp1ScaleOutFrac": 0.5,
+    "tp1MovesSlToBreakeven": true,
+    "signalEpisodeDebounceMs": 900000,
+    "bijectiveMatchWindowMs": { "beforeCtrlMs": 14400000, "afterCtrlMs": 15000 },
+    "maxCandleStalenessMs": 1200000,
+    "maxObsGapCensorMs": 900000,
+    "maxHoldMs": 28800000,
+    "crossVenueSubstitutionAllowed": false
+  },
+  "followupLimits": {
+    "maxTotalRequestsPerCycle": 32,
+    "binanceMaxTicketsPerCycle": 16,
+    "binanceReqsPerTicketOnSettlement": 3,
+    "mexcMaxTicketsPerCycle": 24,
+    "binanceWeightSoftCap": 1500,
+    "hardDeadlineMs": 20000,
+    "diskWarnThresholdBytes": 5368709120
+  },
+  "riskAndCostAssumptions": {
+    "baseEquityUsd": 1000,
+    "riskPerTradeUsd": 10,
+    "riskPerTradePct": 1.0,
+    "minStopDistFrac": 0.005,
+    "maxNotionalPerTradeUsd": 1000,
+    "maxGrossExposureUsd": 1000,
+    "maxConcurrentPositions": 10,
+    "killDdPct": 15.0,
+    "killSwitchPermanentUnreset": true,
+    "primaryFeeRtPct": 0.40,
+    "secondaryFeeRtPct": 0.12,
+    "minClosedCleanPerArm": 100
+  }
+}

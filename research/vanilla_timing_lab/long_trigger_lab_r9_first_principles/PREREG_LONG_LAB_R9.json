@@ -1,0 +1,24 @@
+{
+  "preregId": "PREREG_LONG_LAB_R9_FIRST_PRINCIPLES",
+  "status": "SYNTHETIC_MULTICYCLE_RESEARCH_NO_MARKET_PROOF",
+  "frozenAtUtc": "2026-12-29T23:57:00Z",
+  "trialLedger": {
+    "confirmedPriorGlobalBeforeR6b": 638,
+    "queuedLongR5ToR8Reserved": 14,
+    "r9NewDistinctMechanisms": 4,
+    "conservativeGlobalForCi": 656,
+    "longTrackTotalWithQueued": 525
+  },
+  "coreQuestions": [
+    "Cycle 1: Can a guard-gapped lagged baseline + Shiryaev-Roberts + multi-scale GLR bank beat R8's self-contaminated single-window CUSUM at EXACT MATCHED empirical null ARL_0 across IID, AR(1) 0.75, Student-t(3), GARCH vol bursts, and fast/medium/slow/transient/decaying shifts?",
+    "Cycle 2: Can 3 genuinely orthogonal pathways (A: multiplicative trapped-short Kyle-SR, B: anti-coil forced-liquidation flush-reclaim, C: BTC-orthogonal downside-beta RS leader) solve the 4.65% coil-only recall starvation without loosening thresholds into junk?",
+    "Cycle 3: How does Optimal-Stopping utility entry (T_STOP_UTILITY_V3) trade off missed vertical gapouts vs iceberg fakeouts and shakeouts against T0_IMMEDIATE and T1_BAYES_V2 on identical ITT net-after-cost accounting?"
+  ],
+  "constraints": {
+    "noArchiveOrPilotReads": true,
+    "noNetworkOrRestarts": true,
+    "noProductionOrWalletChanges": true,
+    "heapCapMB": 64,
+    "rssCapMB": 128
+  }
+}

@@ -1,0 +1,350 @@
+{
+  "createdAt": "2026-12-29T10:09:52.941Z",
+  "gitHead": "5bde50bc1e809b9b7f8ff054e94fcf826bfdb27b",
+  "nodeVersion": "v20.15.0",
+  "files": [
+    {
+      "path": "src/config.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__config.js",
+      "bytes": 5219,
+      "mtimeIso": "2026-12-28T02:00:44.996Z",
+      "sha256": "9501347f4e80053487b0f8a84d2c316b2099e457ff18d962a0154c377080cacf"
+    },
+    {
+      "path": "src/engine/stateMachine.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__stateMachine.js",
+      "bytes": 17909,
+      "mtimeIso": "2026-12-28T02:00:45.056Z",
+      "sha256": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8"
+    },
+    {
+      "path": "src/engine/indicators.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__indicators.js",
+      "bytes": 8696,
+      "mtimeIso": "2026-12-25T20:49:04.325Z",
+      "sha256": "d4aac7041f8ce9c76c73da7cef2bbe5c2cd789f4c0f9d27c1bcf82c5fcb23052"
+    },
+    {
+      "path": "src/engine/microstructure.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__microstructure.js",
+      "bytes": 7943,
+      "mtimeIso": "2026-12-27T06:20:57.845Z",
+      "sha256": "99b8e198c434c1a0bc81399d43d01a5429d26626e85aeafc5940f21d5244194c"
+    },
+    {
+      "path": "src/engine/rollingHistory.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__rollingHistory.js",
+      "bytes": 2902,
+      "mtimeIso": "2026-12-25T20:59:51.513Z",
+      "sha256": "708cdc7af4cdd5ebeb991567a40bd94929a9ea8aa6d0bf5c21402ba95bc9e287"
+    },
+    {
+      "path": "src/engine/mathIndicators.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__mathIndicators.js",
+      "bytes": 15329,
+      "mtimeIso": "2026-12-27T22:54:08.939Z",
+      "sha256": "b8d49ce0170830ea674432b756d6c116a83399ab91eff93138f56fdc120aa664"
+    },
+    {
+      "path": "src/engine/krutonsMetrics.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__krutonsMetrics.js",
+      "bytes": 8804,
+      "mtimeIso": "2026-12-27T07:18:06.573Z",
+      "sha256": "8d7d41374b741eeb13040aa38b7f1e8930ea724c44bb2e2f5b26544c43efaa47"
+    },
+    {
+      "path": "src/engine/meanReversion.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__meanReversion.js",
+      "bytes": 11496,
+      "mtimeIso": "2026-12-27T06:15:07.960Z",
+      "sha256": "3d1e479769e077895d6b3dfd6b3b24dd97a0bf005deadb909d4f482d1e0dd85d"
+    },
+    {
+      "path": "src/engine/meanReversionV3.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__meanReversionV3.js",
+      "bytes": 13233,
+      "mtimeIso": "2026-12-27T06:20:14.527Z",
+      "sha256": "e016a4155ea8af56f242682b1ae79773ffad0711141b1e9e31b290e70cfe9e32"
+    },
+    {
+      "path": "src/engine/strategies/strongLong.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__strategies__strongLong.js",
+      "bytes": 12061,
+      "mtimeIso": "2026-12-27T04:05:32.422Z",
+      "sha256": "b37eaa60a04e6f9a221c0e17932b740ae85c8c0e98e263039306103c5f0e4efa"
+    },
+    {
+      "path": "src/engine/strategies/squeezeSurge15m.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__strategies__squeezeSurge15m.js",
+      "bytes": 5265,
+      "mtimeIso": "2026-12-27T04:18:15.706Z",
+      "sha256": "79f4e260f23f20450d1576fdd8f279933275bfc8dae0490c34d491a3649c23b3"
+    },
+    {
+      "path": "src/engine/longWatch.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__longWatch.js",
+      "bytes": 8957,
+      "mtimeIso": "2026-12-27T05:52:44.108Z",
+      "sha256": "02a4d511a2d96c99ae9c45ef2f27ad35862370757f269839159b6a4be6657e00"
+    },
+    {
+      "path": "src/engine/walletAMlMonitor.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__walletAMlMonitor.js",
+      "bytes": 12990,
+      "mtimeIso": "2026-12-29T03:47:04.556Z",
+      "sha256": "040d42476331085cdccd302f1d256b66fa1df87719ed548d2c9e2431759e23be"
+    },
+    {
+      "path": "src/engine/scanner.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__scanner.js",
+      "bytes": 9434,
+      "mtimeIso": "2026-12-29T00:01:09.358Z",
+      "sha256": "5491671f91d0685480a0470cfed6ecf1616bb38e2e330515c4dfb5e1f7788299"
+    },
+    {
+      "path": "server.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/server.js",
+      "bytes": 26901,
+      "mtimeIso": "2026-12-29T05:11:37.620Z",
+      "sha256": "3c1fb384911aa9dc87ae427c5f60ef2f01ef652931055735cc8d4b6ebb01a4d6"
+    },
+    {
+      "path": "src/exchanges/index.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__exchanges__index.js",
+      "bytes": 3945,
+      "mtimeIso": "2026-12-28T02:00:45.016Z",
+      "sha256": "4bdef97ae82dd4ab944aa8225d96cbcbea39116ad6c406bb9526652518ed3ac0"
+    },
+    {
+      "path": "src/exchanges/aggregator.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__exchanges__aggregator.js",
+      "bytes": 23737,
+      "mtimeIso": "2026-12-28T02:01:43.094Z",
+      "sha256": "4a6e3d284310213b1fb2275387e001241511b33b81d6ed889b26ef7d87aad7ca"
+    },
+    {
+      "path": "src/exchanges/http.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__exchanges__http.js",
+      "bytes": 8581,
+      "mtimeIso": "2026-12-28T01:59:55.704Z",
+      "sha256": "f6d688143cef80b0ec44c7a31cd7a010fcf50dc7eb17612ce5bff17448848ad6"
+    },
+    {
+      "path": "src/exchanges/binance.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__exchanges__binance.js",
+      "bytes": 9120,
+      "mtimeIso": "2026-12-27T22:51:54.866Z",
+      "sha256": "e1fcffe0b14ac16c4b9b4afab7855363530b226b12d051fc947753ec12b0d8ae"
+    },
+    {
+      "path": "src/exchanges/binanceSpotVision.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__exchanges__binanceSpotVision.js",
+      "bytes": 6312,
+      "mtimeIso": "2026-12-28T01:59:55.715Z",
+      "sha256": "2aad4d4dfae824c52e65ce92f7cdd76b9d9074a55898e09bca31f3a2541119e4"
+    },
+    {
+      "path": "src/exchanges/gate.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__exchanges__gate.js",
+      "bytes": 14508,
+      "mtimeIso": "2026-12-28T01:59:55.724Z",
+      "sha256": "7f268355566c7a68def185d7bde611cee62836994e712a89d4d2dcede1bab1f9"
+    },
+    {
+      "path": "src/exchanges/mexc.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__exchanges__mexc.js",
+      "bytes": 15304,
+      "mtimeIso": "2026-12-28T02:00:44.975Z",
+      "sha256": "dbb8888e814e2541ac303198f3327c3737851ff38eb1d1a9e35218c9d335aab5"
+    },
+    {
+      "path": "src/exchanges/okx.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__exchanges__okx.js",
+      "bytes": 12525,
+      "mtimeIso": "2026-12-28T01:59:55.733Z",
+      "sha256": "915bd3206f12e87bfcdd022d5dfdf7acd1ce98a995fab9b773682a0e66b1ab93"
+    },
+    {
+      "path": "src/exchanges/bitget.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__exchanges__bitget.js",
+      "bytes": 10584,
+      "mtimeIso": "2026-12-28T01:59:55.741Z",
+      "sha256": "af07f23aa7db560e4c22c6e48fd5cf0adc723f6a4a036e284210dd2fdbd73aae"
+    },
+    {
+      "path": "src/exchanges/hyperliquid.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__exchanges__hyperliquid.js",
+      "bytes": 9956,
+      "mtimeIso": "2026-12-28T01:59:55.751Z",
+      "sha256": "7b0a9af5f42696607839f83eb966bf77c42d6497909032ed6f74e23aefb2af1b"
+    },
+    {
+      "path": "src/exchanges/singleLookup.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__exchanges__singleLookup.js",
+      "bytes": 13698,
+      "mtimeIso": "2026-12-28T02:00:45.045Z",
+      "sha256": "3b4195b7129ee5c851151b2a72eef5acc9a5f2621ba6ffd530071baa66ff7775"
+    },
+    {
+      "path": "src/exchanges/chartKlines.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__exchanges__chartKlines.js",
+      "bytes": 6467,
+      "mtimeIso": "2026-12-28T02:00:45.030Z",
+      "sha256": "729c7b34fa5c17f0146d4dfd37345264dc61ce46ffc44b935a3cd12f729ca7b4"
+    },
+    {
+      "path": "src/backtest/paperLogger.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__backtest__paperLogger.js",
+      "bytes": 20287,
+      "mtimeIso": "2026-12-29T03:46:40.957Z",
+      "sha256": "5343dcff668912046bdffe172fb59996332780e8f3c983076ab376e5fc57d012"
+    },
+    {
+      "path": "src/backtest/shadowVanillaMl.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__backtest__shadowVanillaMl.js",
+      "bytes": 28513,
+      "mtimeIso": "2026-12-29T03:38:21.510Z",
+      "sha256": "e0bc08b4cf8c40ba0201114a32f41fd43edc876ba7e05c04acb216c7343cc6bc"
+    },
+    {
+      "path": "src/backtest/shadowWalletALab.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__backtest__shadowWalletALab.js",
+      "bytes": 98447,
+      "mtimeIso": "2026-12-28T21:56:13.674Z",
+      "sha256": "f1ea99a2b43897ddb88276fcf0db8f56d9e82238c227fc66a08040f40666730a"
+    },
+    {
+      "path": "src/backtest/shadowWalletB.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__backtest__shadowWalletB.js",
+      "bytes": 21988,
+      "mtimeIso": "2026-12-27T03:21:21.934Z",
+      "sha256": "051a472d57b9c5bd2ee40bfaebcbef45a25269806b22b15255850b698f9144cf"
+    },
+    {
+      "path": "src/backtest/shadowWalletC.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__backtest__shadowWalletC.js",
+      "bytes": 35346,
+      "mtimeIso": "2026-12-28T18:46:15.790Z",
+      "sha256": "f5bb0e6ea3edebac7027f016de927f27f608c8cfebf7054d03a9addbd38e767f"
+    },
+    {
+      "path": "src/backtest/shadowWalletD.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__backtest__shadowWalletD.js",
+      "bytes": 36436,
+      "mtimeIso": "2026-12-28T07:16:05.476Z",
+      "sha256": "d5b65037ea82817b248d0a8a567ac6ad3f0ad29a0b03f5c7a5cb66e11a3ea28b"
+    },
+    {
+      "path": "src/backtest/shadowWalletE.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__backtest__shadowWalletE.js",
+      "bytes": 32041,
+      "mtimeIso": "2026-12-28T18:46:15.828Z",
+      "sha256": "bb99bf3b8a00fb53ea170b10b1598f2ed0cf42b34a0cdf40abe1ddb49bab869b"
+    },
+    {
+      "path": "src/backtest/shadowCarryApex.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__backtest__shadowCarryApex.js",
+      "bytes": 36383,
+      "mtimeIso": "2026-12-29T00:15:58.082Z",
+      "sha256": "a91b0c95624e5a0ef54245d6c6bb9483dad824e472c95181b490acf6708047f5"
+    },
+    {
+      "path": "src/backtest/shadowCore25.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__backtest__shadowCore25.js",
+      "bytes": 42822,
+      "mtimeIso": "2026-12-29T03:25:37.446Z",
+      "sha256": "e57e79804a8d331b05452c417eefbf09bf148dc2c3f367ee0fa749ecf9b960ef"
+    },
+    {
+      "path": "src/backtest/shadowBeast.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__backtest__shadowBeast.js",
+      "bytes": 24987,
+      "mtimeIso": "2026-12-29T06:36:43.883Z",
+      "sha256": "2a1e73b77e72f66fc92123b63e6ea47f43c692ce2a99dc4702191cf953a9fdd5"
+    },
+    {
+      "path": "src/backtest/shadowWalletResMom.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__backtest__shadowWalletResMom.js",
+      "bytes": 26808,
+      "mtimeIso": "2026-12-28T18:18:14.131Z",
+      "sha256": "81095f3e397699eda30a0dce5d087e7b73831bbbe1689ef1ca47daa7d1a1d220"
+    },
+    {
+      "path": "src/backtest/safeJsonStore.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__backtest__safeJsonStore.js",
+      "bytes": 3987,
+      "mtimeIso": "2026-12-27T03:21:04.795Z",
+      "sha256": "cbe179123b5c3c2bcce97cb75cce941adf9a2456caa544929dcddebe56d04419"
+    },
+    {
+      "path": "src/engine/riskEngine.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__riskEngine.js",
+      "bytes": 35162,
+      "mtimeIso": "2026-12-28T18:46:04.316Z",
+      "sha256": "6f810862fb9626914ecd3b9de4b0bb9c48de09ceaabc32799c240d6a3963c54e"
+    },
+    {
+      "path": "src/engine/slSystem.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__slSystem.js",
+      "bytes": 17154,
+      "mtimeIso": "2026-12-27T08:20:10.386Z",
+      "sha256": "33872013a1d9ba5edb5f3c59b64585dc44c79fbbe52e940041a36e0dd6248c68"
+    },
+    {
+      "path": "src/engine/tpSystem.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__tpSystem.js",
+      "bytes": 18625,
+      "mtimeIso": "2026-12-27T07:54:45.531Z",
+      "sha256": "15059b0f84fd6f9cab6a23f1030bf2e0930a67dd06a7e85ac5efe6548bed890d"
+    },
+    {
+      "path": "src/engine/executionIntelligence.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__executionIntelligence.js",
+      "bytes": 15220,
+      "mtimeIso": "2026-12-28T09:54:40.586Z",
+      "sha256": "3851f56161b96003d365803e31048bcb5dffc4cb86232352a40e9033672286a0"
+    },
+    {
+      "path": "src/engine/adaptiveExecutionPlanner.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__adaptiveExecutionPlanner.js",
+      "bytes": 11285,
+      "mtimeIso": "2026-12-28T09:54:40.692Z",
+      "sha256": "1585cc5d6f20c51f98ec7984a5e4924329abdace86f65b9d77d342d7da0e19a2"
+    },
+    {
+      "path": "src/engine/smartOrderRouter.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__smartOrderRouter.js",
+      "bytes": 14052,
+      "mtimeIso": "2026-12-28T11:11:05.153Z",
+      "sha256": "d10d6daeea3fb05877fa28f69ff6e3e864d5cc6ae36f6f25b6f440139cf9c4ea"
+    },
+    {
+      "path": "src/engine/limitExecutionSim.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__limitExecutionSim.js",
+      "bytes": 21005,
+      "mtimeIso": "2026-12-28T09:40:06.451Z",
+      "sha256": "eaedb3689aeb7e2770f6ce93c1ca926be098fce9e55949d843932f392bbd23bb"
+    },
+    {
+      "path": "src/engine/liveTape.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__liveTape.js",
+      "bytes": 6964,
+      "mtimeIso": "2026-12-28T02:11:51.969Z",
+      "sha256": "e6bd8a383fcc93992339144d8bf5e40061bf189a4dd96f6ad74a082e64911462"
+    },
+    {
+      "path": "src/engine/indicatorMonitor.js",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/src__engine__indicatorMonitor.js",
+      "bytes": 12356,
+      "mtimeIso": "2026-12-27T07:18:20.593Z",
+      "sha256": "63febafc30f82f377f92ff256c1a1593609924da32c5b2ea07a16155fefaca03"
+    },
+    {
+      "path": "models/wallet_a_monitor_v2.json",
+      "frozenCopy": "research/vanilla_timing_lab/frozen/models__wallet_a_monitor_v2.json",
+      "bytes": 694,
+      "mtimeIso": "2026-12-28T21:15:50.986Z",
+      "sha256": "59fb29b15070636198d1a769dca3d40787653dcf0db9f6e632c41dbc629376af"
+    }
+  ]
+}

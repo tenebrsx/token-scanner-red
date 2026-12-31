@@ -1,0 +1,643 @@
+{
+  "generatedAt": "2026-12-29T11:21:20.788Z",
+  "note": "Authoritative stored liveEval audit (Round 4). Development diagnostics only (NOT fresh OOS).",
+  "tapeSpan": {
+    "minIso": "2026-12-27T04:02:28.120Z",
+    "maxIso": "2026-12-29T11:20:40.736Z",
+    "hours": 55.3,
+    "cycles": 10986,
+    "totalEntries": 188851
+  },
+  "cycleGapMsQuantiles": {
+    "p10": 3380,
+    "p50": 14236,
+    "p90": 20400,
+    "p99": 60245,
+    "max": 30109972,
+    "over15sPct": 45.71,
+    "over30sPct": 3.91
+  },
+  "storedStateByVenue": {
+    "BINANCE": {
+      "HOLD_TRAIL": 226,
+      "SQUEEZE_TRAP": 350,
+      "CHOP_NO_TRADE": 3760,
+      "NEAR_EXHAUSTION": 97,
+      "STRONG_LONG": 3
+    },
+    "MEXC": {
+      "SQUEEZE_TRAP": 3933,
+      "CHOP_NO_TRADE": 129836,
+      "NEAR_EXHAUSTION": 3904,
+      "HOLD_TRAIL": 11967,
+      "STRONG_LONG": 138,
+      "CAPITULATION_FLIP": 171,
+      "STRONG_SHORT": 32,
+      "FLIP_SHORT": 148
+    },
+    "GATE": {
+      "CHOP_NO_TRADE": 16738,
+      "HOLD_TRAIL": 1066,
+      "SQUEEZE_TRAP": 393,
+      "NEAR_EXHAUSTION": 889,
+      "STRONG_LONG": 33,
+      "FLIP_SHORT": 16,
+      "STRONG_SHORT": 17,
+      "CAPITULATION_FLIP": 7
+    },
+    "OKX": {
+      "SQUEEZE_TRAP": 672,
+      "CHOP_NO_TRADE": 13023,
+      "HOLD_TRAIL": 1356,
+      "NEAR_EXHAUSTION": 52,
+      "FLIP_SHORT": 1,
+      "STRONG_LONG": 1
+    },
+    "BITGET": {
+      "CHOP_NO_TRADE": 1
+    },
+    "HYPERLIQUID": {
+      "CHOP_NO_TRADE": 21
+    }
+  },
+  "unique15mBuckets": {
+    "liveEvalSL": 84,
+    "liveEvalSS": 21
+  },
+  "missingAudit": {
+    "all": {
+      "n": 188851,
+      "noOB": 58598,
+      "noSpot": 47332,
+      "noOi": 14,
+      "whaleEq1": 165257,
+      "retailEq50": 295,
+      "spotEqPerp": 578,
+      "hasDataSources": 80987,
+      "obLevelsHist": {
+        "0": 58598,
+        "10": 130253
+      }
+    },
+    "liveEvalSL": {
+      "n": 175,
+      "noOB": 24,
+      "noSpot": 28,
+      "noOi": 0,
+      "whaleEq1": 139,
+      "retailEq50": 0,
+      "spotEqPerp": 1,
+      "byVenue": {
+        "MEXC": 138,
+        "BINANCE": 3,
+        "GATE": 33,
+        "OKX": 1
+      },
+      "obiGe15_10lvl": 72,
+      "obi10to20_10lvl": 19,
+      "spotGtPerp": 121
+    },
+    "liveEvalSS": {
+      "n": 49,
+      "noOB": 2,
+      "noSpot": 18,
+      "noOi": 0,
+      "whaleEq1": 32,
+      "retailEq50": 0,
+      "spotEqPerp": 0,
+      "byVenue": {
+        "MEXC": 32,
+        "GATE": 17
+      },
+      "obiLeM15_10lvl": 27,
+      "spotLtM8": 49
+    }
+  },
+  "reconciliation_STRONG_LONG": {
+    "total": 57,
+    "beforeTape": 5,
+    "insideTape": 52,
+    "matched": 52,
+    "postEntryOnly": 0,
+    "storedExactBoth": 47,
+    "storedAndReplayExactBoth": 35,
+    "details": [
+      {
+        "id": "BEATUSDT-1798348707333",
+        "sym": "BEATUSDT",
+        "venue": "MEXC",
+        "dtMs": 8,
+        "tradeState": "STRONG_LONG",
+        "tradeScore": 77,
+        "tradeObiPct": 18.8,
+        "tapeObi10Pct": 0.1,
+        "obLvls": 10,
+        "obiCrossedThreshold": true,
+        "storedState": "STRONG_LONG",
+        "storedScore": 77,
+        "replayState": "HOLD_TRAIL",
+        "replayScore": 74,
+        "scoreDiffReMinusTrade": -3,
+        "nearbyDtsMs": [
+          -20082,
+          8,
+          19453
+        ],
+        "cause": "REPRODUCED_OBI_THRESHOLD_FLIP_10_VS_20LVL"
+      },
+      {
+        "id": "STRKUSDT-1798353359816",
+        "sym": "STRKUSDT",
+        "venue": "MEXC",
+        "dtMs": 36,
+        "tradeState": "STRONG_LONG",
+        "tradeScore": 77,
+        "tradeObiPct": 37.7,
+        "tapeObi10Pct": 3.9,
+        "obLvls": 10,
+        "obiCrossedThreshold": true,
+        "storedState": "STRONG_LONG",
+        "storedScore": 77,
+        "replayState": "HOLD_TRAIL",
+        "replayScore": 74,
+        "scoreDiffReMinusTrade": -3,
+        "nearbyDtsMs": [
+          36
+        ],
+        "cause": "REPRODUCED_OBI_THRESHOLD_FLIP_10_VS_20LVL"
+      },
+      {
+        "id": "HOMEUSDT-1798423788541",
+        "sym": "HOMEUSDT",
+        "venue": "GATE",
+        "dtMs": 15,
+        "tradeState": "STRONG_LONG",
+        "tradeScore": 79,
+        "tradeObiPct": 12,
+        "tapeObi10Pct": 32.1,
+        "obLvls": 10,
+        "obiCrossedThreshold": true,
+        "storedState": "STRONG_LONG",
+        "storedScore": 79,
+        "replayState": "STRONG_LONG",
+        "replayScore": 82,
+        "scoreDiffReMinusTrade": 3,
+        "nearbyDtsMs": [
+          -21951,
+          15,
+          16627
+        ],
+        "cause": "REPRODUCED_OBI_THRESHOLD_FLIP_10_VS_20LVL"
+      },
+      {
+        "id": "VTHOUSDT-1798423800410",
+        "sym": "VTHOUSDT",
+        "venue": "MEXC",
+        "dtMs": 16,
+        "tradeState": "STRONG_LONG",
+        "tradeScore": 80,
+        "tradeObiPct": 65.3,
+        "tapeObi10Pct": -25.8,
+        "obLvls": 10,
+        "obiCrossedThreshold": true,
+        "storedState": "STRONG_LONG",
+        "storedScore": 80,
+        "replayState": "STRONG_LONG",
+        "replayScore": 77,
+        "scoreDiffReMinusTrade": -3,
+        "nearbyDtsMs": [
+          -15052,
+          16,
+          20413
+        ],
+        "cause": "REPRODUCED_OBI_THRESHOLD_FLIP_10_VS_20LVL"
+      },
+      {
+        "id": "AIOTUSDT-1798425708661",
+        "sym": "AIOTUSDT",
+        "venue": "GATE",
+        "dtMs": 16,
+        "tradeState": "STRONG_LONG",
+        "tradeScore": 77,
+        "tradeObiPct": 41.2,
+        "tapeObi10Pct": 10.2,
+        "obLvls": 10,
+        "obiCrossedThreshold": true,
+        "storedState": "STRONG_LONG",
+        "storedScore": 77,
+        "replayState": "HOLD_TRAIL",
+        "replayScore": 74,
+        "scoreDiffReMinusTrade": -3,
+        "nearbyDtsMs": [
+          -21710,
+          16
+        ],
+        "cause": "REPRODUCED_OBI_THRESHOLD_FLIP_10_VS_20LVL"
+      },
+      {
+        "id": "BANUSDT-1798445010672",
+        "sym": "BANUSDT",
+        "venue": "GATE",
+        "dtMs": 802,
+        "tradeState": "STRONG_LONG",
+        "tradeScore": 77,
+        "tradeObiPct": 17.5,
+        "tapeObi10Pct": 22.4,
+        "obLvls": 10,
+        "obiCrossedThreshold": false,
+        "storedState": "HOLD_TRAIL",
+        "storedScore": 74,
+        "replayState": "STRONG_LONG",
+        "replayScore": 77,
+        "scoreDiffReMinusTrade": 0,
+        "nearbyDtsMs": [
+          -17705,
+          802,
+          21314
+        ],
+        "cause": "STORED_LIVEEVAL_DIFF_NEEDS_CHECK"
+      },
+      {
+        "id": "MAGMAUSDT-1798446739781",
+        "sym": "MAGMAUSDT",
+        "venue": "MEXC",
+        "dtMs": 9,
+        "tradeState": "STRONG_LONG",
+        "tradeScore": 79,
+        "tradeObiPct": -2.1,
+        "tapeObi10Pct": 61.4,
+        "obLvls": 10,
+        "obiCrossedThreshold": true,
+        "storedState": "STRONG_LONG",
+        "storedScore": 79,
+        "replayState": "STRONG_LONG",
+        "replayScore": 82,
+        "scoreDiffReMinusTrade": 3,
+        "nearbyDtsMs": [
+          -19609,
+          9,
+          20347
+        ],
+        "cause": "REPRODUCED_OBI_THRESHOLD_FLIP_10_VS_20LVL"
+      },
+      {
+        "id": "ICNTUSDT-1798474499479",
+        "sym": "ICNTUSDT",
+        "venue": "MEXC",
+        "dtMs": 5,
+        "tradeState": "STRONG_LONG",
+        "tradeScore": 77,
+        "tradeObiPct": 22.4,
+        "tapeObi10Pct": 11.5,
+        "obLvls": 10,
+        "obiCrossedThreshold": true,
+        "storedState": "STRONG_LONG",
+        "storedScore": 77,
+        "replayState": "HOLD_TRAIL",
+        "replayScore": 74,
+        "scoreDiffReMinusTrade": -3,
+        "nearbyDtsMs": [
+          -19728,
+          5,
+          20155
+        ],
+        "cause": "REPRODUCED_OBI_THRESHOLD_FLIP_10_VS_20LVL"
+      },
+      {
+        "id": "FRAXUSDT-1798475579203",
+        "sym": "FRAXUSDT",
+        "venue": "MEXC",
+        "dtMs": 5,
+        "tradeState": "STRONG_LONG",
+        "tradeScore": 79,
+        "tradeObiPct": 13.7,
+        "tapeObi10Pct": 19.7,
+        "obLvls": 10,
+        "obiCrossedThreshold": true,
+        "storedState": "STRONG_LONG",
+        "storedScore": 79,
+        "replayState": "STRONG_LONG",
+        "replayScore": 82,
+        "scoreDiffReMinusTrade": 3,
+        "nearbyDtsMs": [
+          -20006,
+          -4556,
+          5,
+          19857
+        ],
+        "cause": "REPRODUCED_OBI_THRESHOLD_FLIP_10_VS_20LVL"
+      },
+      {
+        "id": "BTWUSDT-1798501655333",
+        "sym": "BTWUSDT",
+        "venue": "MEXC",
+        "dtMs": 14848,
+        "tradeState": "STRONG_LONG",
+        "tradeScore": 79,
+        "tradeObiPct": 34.7,
+        "tapeObi10Pct": -10.9,
+        "obLvls": 10,
+        "obiCrossedThreshold": true,
+        "storedState": "HOLD_TRAIL",
+        "storedScore": 71,
+        "replayState": "HOLD_TRAIL",
+        "replayScore": 71,
+        "scoreDiffReMinusTrade": -8,
+        "nearbyDtsMs": [
+          -19622,
+          14848
+        ],
+        "cause": "STORED_LIVEEVAL_DIFF_NEEDS_CHECK"
+      },
+      {
+        "id": "KMNOUSDT-1798514620016",
+        "sym": "KMNOUSDT",
+        "venue": "MEXC",
+        "dtMs": 14641,
+        "tradeState": "STRONG_LONG",
+        "tradeScore": 79,
+        "tradeObiPct": 0,
+        "tapeObi10Pct": 0,
+        "obLvls": 0,
+        "obiCrossedThreshold": false,
+        "storedState": "HOLD_TRAIL",
+        "storedScore": 74,
+        "replayState": "HOLD_TRAIL",
+        "replayScore": 74,
+        "scoreDiffReMinusTrade": -5,
+        "nearbyDtsMs": [
+          14641
+        ],
+        "cause": "STORED_LIVEEVAL_DIFF_NEEDS_CHECK"
+      },
+      {
+        "id": "AEVOUSDT-1798525219485",
+        "sym": "AEVOUSDT",
+        "venue": "MEXC",
+        "dtMs": 3208,
+        "tradeState": "STRONG_LONG",
+        "tradeScore": 79,
+        "tradeObiPct": 0,
+        "tapeObi10Pct": 0,
+        "obLvls": 0,
+        "obiCrossedThreshold": false,
+        "storedState": "HOLD_TRAIL",
+        "storedScore": 70,
+        "replayState": "HOLD_TRAIL",
+        "replayScore": 70,
+        "scoreDiffReMinusTrade": -9,
+        "nearbyDtsMs": [
+          -17532,
+          3208,
+          22608
+        ],
+        "cause": "STORED_LIVEEVAL_DIFF_NEEDS_CHECK"
+      },
+      {
+        "id": "AEVOUSDT-1798526440189",
+        "sym": "AEVOUSDT",
+        "venue": "MEXC",
+        "dtMs": 512,
+        "tradeState": "STRONG_LONG",
+        "tradeScore": 77,
+        "tradeObiPct": 16.2,
+        "tapeObi10Pct": 0,
+        "obLvls": 10,
+        "obiCrossedThreshold": true,
+        "storedState": "STRONG_LONG",
+        "storedScore": 77,
+        "replayState": "HOLD_TRAIL",
+        "replayScore": 74,
+        "scoreDiffReMinusTrade": -3,
+        "nearbyDtsMs": [
+          512
+        ],
+        "cause": "REPRODUCED_OBI_THRESHOLD_FLIP_10_VS_20LVL"
+      },
+      {
+        "id": "BANANAUSDT-1798531660180",
+        "sym": "BANANAUSDT",
+        "venue": "GATE",
+        "dtMs": 97,
+        "tradeState": "STRONG_LONG",
+        "tradeScore": 82,
+        "tradeObiPct": 49.4,
+        "tapeObi10Pct": 7.7,
+        "obLvls": 10,
+        "obiCrossedThreshold": true,
+        "storedState": "STRONG_LONG",
+        "storedScore": 82,
+        "replayState": "STRONG_LONG",
+        "replayScore": 79,
+        "scoreDiffReMinusTrade": -3,
+        "nearbyDtsMs": [
+          97
+        ],
+        "cause": "REPRODUCED_OBI_THRESHOLD_FLIP_10_VS_20LVL"
+      },
+      {
+        "id": "VVVUSDT-1798534731817",
+        "sym": "VVVUSDT",
+        "venue": "GATE",
+        "dtMs": 112,
+        "tradeState": "STRONG_LONG",
+        "tradeScore": 82,
+        "tradeObiPct": 35.2,
+        "tapeObi10Pct": -91.8,
+        "obLvls": 10,
+        "obiCrossedThreshold": true,
+        "storedState": "STRONG_LONG",
+        "storedScore": 82,
+        "replayState": "STRONG_LONG",
+        "replayScore": 79,
+        "scoreDiffReMinusTrade": -3,
+        "nearbyDtsMs": [
+          112
+        ],
+        "cause": "REPRODUCED_OBI_THRESHOLD_FLIP_10_VS_20LVL"
+      },
+      {
+        "id": "MAGMAUSDT-1798536412816",
+        "sym": "MAGMAUSDT",
+        "venue": "GATE",
+        "dtMs": 467,
+        "tradeState": "STRONG_LONG",
+        "tradeScore": 76,
+        "tradeObiPct": 67.6,
+        "tapeObi10Pct": -3,
+        "obLvls": 10,
+        "obiCrossedThreshold": true,
+        "storedState": "STRONG_LONG",
+        "storedScore": 76,
+        "replayState": "HOLD_TRAIL",
+        "replayScore": 73,
+        "scoreDiffReMinusTrade": -3,
+        "nearbyDtsMs": [
+          467
+        ],
+        "cause": "REPRODUCED_OBI_THRESHOLD_FLIP_10_VS_20LVL"
+      },
+      {
+        "id": "MAGMAUSDT-1798541209085",
+        "sym": "MAGMAUSDT",
+        "venue": "MEXC",
+        "dtMs": 7931,
+        "tradeState": "STRONG_LONG",
+        "tradeScore": 76,
+        "tradeObiPct": 100,
+        "tapeObi10Pct": 41.9,
+        "obLvls": 10,
+        "obiCrossedThreshold": false,
+        "storedState": "HOLD_TRAIL",
+        "storedScore": 65,
+        "replayState": "HOLD_TRAIL",
+        "replayScore": 65,
+        "scoreDiffReMinusTrade": -11,
+        "nearbyDtsMs": [
+          7931
+        ],
+        "cause": "STORED_LIVEEVAL_DIFF_NEEDS_CHECK"
+      }
+    ]
+  },
+  "reconciliation_STRONG_SHORT": {
+    "total": 15,
+    "beforeTape": 1,
+    "insideTape": 14,
+    "matched": 14,
+    "postEntryOnly": 0,
+    "storedExactBoth": 12,
+    "storedAndReplayExactBoth": 8,
+    "details": [
+      {
+        "id": "ZILUSDT-1798428833798",
+        "sym": "ZILUSDT",
+        "venue": "MEXC",
+        "dtMs": 13,
+        "tradeState": "STRONG_SHORT",
+        "tradeScore": 82,
+        "tradeObiPct": -16.9,
+        "tapeObi10Pct": 56.3,
+        "obLvls": 10,
+        "obiCrossedThreshold": true,
+        "storedState": "STRONG_SHORT",
+        "storedScore": 82,
+        "replayState": "STRONG_SHORT",
+        "replayScore": 79,
+        "scoreDiffReMinusTrade": -3,
+        "nearbyDtsMs": [
+          13
+        ],
+        "cause": "REPRODUCED_OBI_THRESHOLD_FLIP_10_VS_20LVL"
+      },
+      {
+        "id": "SKYAIUSDT-1798431099943",
+        "sym": "SKYAIUSDT",
+        "venue": "GATE",
+        "dtMs": 14225,
+        "tradeState": "STRONG_SHORT",
+        "tradeScore": 79,
+        "tradeObiPct": -1.9,
+        "tapeObi10Pct": -5.9,
+        "obLvls": 10,
+        "obiCrossedThreshold": false,
+        "storedState": "CHOP_NO_TRADE",
+        "storedScore": 49,
+        "replayState": "CHOP_NO_TRADE",
+        "replayScore": 49,
+        "scoreDiffReMinusTrade": -30,
+        "nearbyDtsMs": [
+          14225
+        ],
+        "cause": "STORED_LIVEEVAL_DIFF_NEEDS_CHECK"
+      },
+      {
+        "id": "PIPPINUSDT-1798438659381",
+        "sym": "PIPPINUSDT",
+        "venue": "MEXC",
+        "dtMs": 17,
+        "tradeState": "STRONG_SHORT",
+        "tradeScore": 80,
+        "tradeObiPct": -41.1,
+        "tapeObi10Pct": 12.2,
+        "obLvls": 10,
+        "obiCrossedThreshold": true,
+        "storedState": "STRONG_SHORT",
+        "storedScore": 80,
+        "replayState": "STRONG_SHORT",
+        "replayScore": 77,
+        "scoreDiffReMinusTrade": -3,
+        "nearbyDtsMs": [
+          -20306,
+          17,
+          18734
+        ],
+        "cause": "REPRODUCED_OBI_THRESHOLD_FLIP_10_VS_20LVL"
+      },
+      {
+        "id": "OUSDT-1798443864869",
+        "sym": "OUSDT",
+        "venue": "GATE",
+        "dtMs": 18,
+        "tradeState": "STRONG_SHORT",
+        "tradeScore": 76,
+        "tradeObiPct": -15.3,
+        "tapeObi10Pct": 1.3,
+        "obLvls": 10,
+        "obiCrossedThreshold": true,
+        "storedState": "STRONG_SHORT",
+        "storedScore": 76,
+        "replayState": "CHOP_NO_TRADE",
+        "replayScore": 49,
+        "scoreDiffReMinusTrade": -27,
+        "nearbyDtsMs": [
+          18,
+          19503
+        ],
+        "cause": "REPRODUCED_OBI_THRESHOLD_FLIP_10_VS_20LVL"
+      },
+      {
+        "id": "HOMEUSDT-1798482035413",
+        "sym": "HOMEUSDT",
+        "venue": "MEXC",
+        "dtMs": 12327,
+        "tradeState": "STRONG_SHORT",
+        "tradeScore": 77,
+        "tradeObiPct": 3.1,
+        "tapeObi10Pct": -12.7,
+        "obLvls": 10,
+        "obiCrossedThreshold": false,
+        "storedState": "CHOP_NO_TRADE",
+        "storedScore": 49,
+        "replayState": "CHOP_NO_TRADE",
+        "replayScore": 49,
+        "scoreDiffReMinusTrade": -28,
+        "nearbyDtsMs": [
+          12327
+        ],
+        "cause": "STORED_LIVEEVAL_DIFF_NEEDS_CHECK"
+      },
+      {
+        "id": "NVDUSDT-1798537371805",
+        "sym": "NVDUSDT",
+        "venue": "GATE",
+        "dtMs": 304,
+        "tradeState": "STRONG_SHORT",
+        "tradeScore": 80,
+        "tradeObiPct": -4.6,
+        "tapeObi10Pct": -32.8,
+        "obLvls": 10,
+        "obiCrossedThreshold": true,
+        "storedState": "STRONG_SHORT",
+        "storedScore": 80,
+        "replayState": "STRONG_SHORT",
+        "replayScore": 83,
+        "scoreDiffReMinusTrade": 3,
+        "nearbyDtsMs": [
+          304
+        ],
+        "cause": "REPRODUCED_OBI_THRESHOLD_FLIP_10_VS_20LVL"
+      }
+    ]
+  }
+}

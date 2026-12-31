@@ -1,0 +1,407 @@
+{
+  "settlementClock1m": {
+    "NEG_EXTREME_20bp": {
+      "n": 441,
+      "coins": 6,
+      "days": 40,
+      "m30_to_m10": 0.549,
+      "m10_to_m1": 0.019,
+      "m1_to_0": -0.172,
+      "p0_to_p1": -0.697,
+      "p1_to_p2": 0.005,
+      "p2_to_p15": 0.198,
+      "p15_to_p30": -0.286,
+      "full_m30_p2_gross": -0.322,
+      "fundCashLong": 0.552,
+      "dayT_m30_p2": -2.15,
+      "mayAug": {
+        "n": 353,
+        "gross": -0.175
+      },
+      "sepDec": {
+        "n": 88,
+        "gross": -0.911
+      },
+      "coinBreakdown": [
+        [
+          "BTWUSDT",
+          82,
+          -0.901
+        ],
+        [
+          "SLXUSDT",
+          74,
+          -0.411
+        ],
+        [
+          "LABUSDT",
+          271,
+          -0.173
+        ],
+        [
+          "AXSUSDT",
+          2,
+          -0.047
+        ],
+        [
+          "OPGUSDT",
+          5,
+          0.396
+        ],
+        [
+          "EPICUSDT",
+          7,
+          1.019
+        ]
+      ]
+    },
+    "NEG_MOD_5_20bp": {
+      "n": 727,
+      "coins": 10,
+      "days": 110,
+      "m30_to_m10": -0.158,
+      "m10_to_m1": -0.004,
+      "m1_to_0": 0.021,
+      "p0_to_p1": -0.231,
+      "p1_to_p2": 0.011,
+      "p2_to_p15": 0.032,
+      "p15_to_p30": -0.072,
+      "full_m30_p2_gross": -0.362,
+      "fundCashLong": 0.11,
+      "dayT_m30_p2": -3,
+      "mayAug": {
+        "n": 481,
+        "gross": -0.324
+      },
+      "sepDec": {
+        "n": 246,
+        "gross": -0.437
+      },
+      "coinBreakdown": [
+        [
+          "UBUSDT",
+          1,
+          -2.223
+        ],
+        [
+          "AXSUSDT",
+          6,
+          -0.763
+        ],
+        [
+          "SLXUSDT",
+          235,
+          -0.417
+        ],
+        [
+          "BTWUSDT",
+          212,
+          -0.407
+        ],
+        [
+          "ZECUSDT",
+          15,
+          -0.398
+        ],
+        [
+          "LABUSDT",
+          134,
+          -0.349
+        ],
+        [
+          "OPGUSDT",
+          32,
+          -0.315
+        ],
+        [
+          "WLDUSDT",
+          30,
+          -0.18
+        ],
+        [
+          "EPICUSDT",
+          57,
+          -0.069
+        ],
+        [
+          "TACUSDT",
+          5,
+          0.021
+        ]
+      ]
+    },
+    "NEUTRAL_1bp": {
+      "n": 14860,
+      "coins": 24,
+      "days": 225,
+      "m30_to_m10": -0.003,
+      "m10_to_m1": 0.016,
+      "m1_to_0": -0.003,
+      "p0_to_p1": -0.001,
+      "p1_to_p2": 0.002,
+      "p2_to_p15": 0.033,
+      "p15_to_p30": 0.003,
+      "full_m30_p2_gross": 0.01,
+      "fundCashLong": -0.004,
+      "dayT_m30_p2": 0.61,
+      "mayAug": {
+        "n": 6962,
+        "gross": 0.001
+      },
+      "sepDec": {
+        "n": 7898,
+        "gross": 0.018
+      },
+      "coinBreakdown": [
+        [
+          "SIRENUSDT",
+          74,
+          -0.224
+        ],
+        [
+          "EPICUSDT",
+          849,
+          -0.122
+        ],
+        [
+          "WLDUSDT",
+          331,
+          -0.066
+        ],
+        [
+          "SLXUSDT",
+          884,
+          -0.041
+        ],
+        [
+          "AXSUSDT",
+          1101,
+          -0.018
+        ],
+        [
+          "TACUSDT",
+          697,
+          -0.018
+        ],
+        [
+          "OPGUSDT",
+          1222,
+          -0.015
+        ],
+        [
+          "ZECUSDT",
+          395,
+          -0.011
+        ],
+        [
+          "DYDXUSDT",
+          89,
+          -0.01
+        ],
+        [
+          "HYPEUSDT",
+          1315,
+          -0.008
+        ],
+        [
+          "PIPPINUSDT",
+          167,
+          -0.007
+        ],
+        [
+          "EIGENUSDT",
+          1287,
+          -0.005
+        ],
+        [
+          "BNBUSDT",
+          609,
+          -0.004
+        ],
+        [
+          "ETHUSDT",
+          615,
+          0
+        ],
+        [
+          "XRPUSDT",
+          521,
+          0.004
+        ],
+        [
+          "SOLUSDT",
+          516,
+          0.013
+        ],
+        [
+          "DOGEUSDT",
+          505,
+          0.027
+        ],
+        [
+          "NEARUSDT",
+          369,
+          0.027
+        ],
+        [
+          "BLESSUSDT",
+          1057,
+          0.097
+        ],
+        [
+          "UBUSDT",
+          1278,
+          0.101
+        ],
+        [
+          "LINKUSDT",
+          58,
+          0.103
+        ],
+        [
+          "LABUSDT",
+          838,
+          0.108
+        ],
+        [
+          "TRBUSDT",
+          29,
+          0.16
+        ],
+        [
+          "BTWUSDT",
+          54,
+          0.743
+        ]
+      ]
+    },
+    "POS_3bp": {
+      "n": 634,
+      "coins": 12,
+      "days": 157,
+      "m30_to_m10": 0.051,
+      "m10_to_m1": -0.003,
+      "m1_to_0": 0.002,
+      "p0_to_p1": 0.025,
+      "p1_to_p2": 0.014,
+      "p2_to_p15": 0.035,
+      "p15_to_p30": -0.065,
+      "full_m30_p2_gross": 0.09,
+      "fundCashLong": -0.043,
+      "dayT_m30_p2": 0.53,
+      "mayAug": {
+        "n": 228,
+        "gross": 0.266
+      },
+      "sepDec": {
+        "n": 406,
+        "gross": -0.009
+      },
+      "coinBreakdown": [
+        [
+          "HYPEUSDT",
+          1,
+          -0.856
+        ],
+        [
+          "EPICUSDT",
+          8,
+          -0.372
+        ],
+        [
+          "BTWUSDT",
+          16,
+          -0.345
+        ],
+        [
+          "BNBUSDT",
+          2,
+          -0.086
+        ],
+        [
+          "BLESSUSDT",
+          93,
+          -0.03
+        ],
+        [
+          "SIRENUSDT",
+          75,
+          0.027
+        ],
+        [
+          "UBUSDT",
+          19,
+          0.039
+        ],
+        [
+          "TACUSDT",
+          285,
+          0.12
+        ],
+        [
+          "LABUSDT",
+          96,
+          0.206
+        ],
+        [
+          "SLXUSDT",
+          36,
+          0.297
+        ],
+        [
+          "PIPPINUSDT",
+          1,
+          0.315
+        ],
+        [
+          "OPGUSDT",
+          2,
+          0.821
+        ]
+      ]
+    }
+  },
+  "t1mF_Torture": {
+    "n": 1235,
+    "coins": 22,
+    "days": 211,
+    "avgGross": 0.324,
+    "avgNet40": -0.095,
+    "avgNet10Hypo": 0.206,
+    "univGross": 0.206,
+    "exUnivGross": 0.117,
+    "exUnivNet40": 0.081,
+    "dayT_exUniv": -0.61,
+    "portfolio40": {
+      "n": 450,
+      "finalEq": 1015.04,
+      "maxDdPct": 12.82,
+      "kill": false
+    },
+    "portfolio40_exT5": {
+      "n": 285,
+      "finalEq": 849.14,
+      "maxDdPct": 15.78,
+      "kill": true
+    },
+    "portfolio10Hypo": {
+      "n": 450,
+      "finalEq": 1082.7,
+      "maxDdPct": 11.13,
+      "kill": false
+    },
+    "portfolio10Hypo_exT5": {
+      "n": 312,
+      "finalEq": 905.88,
+      "maxDdPct": 12.15,
+      "kill": false
+    },
+    "top5Coins": [
+      "NEARUSDT",
+      "ZECUSDT",
+      "EPICUSDT",
+      "WLDUSDT",
+      "UBUSDT"
+    ]
+  }
+}

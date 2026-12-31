@@ -1,0 +1,15 @@
+{
+  "createdAt": "2026-12-30T01:45:33.962Z",
+  "total": 9,
+  "hashes": {
+    "src/engine/stateMachine.js": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+    "src/engine/walletAMlMonitor.js": "040d42476331085cdccd302f1d256b66fa1df87719ed548d2c9e2431759e23be",
+    "src/backtest/paperLogger.js": "8dce9762eeebe98e4b1f7adc87c747b9d1084f82633321c444bfecd9ca91a681",
+    "src/backtest/shadowVanillaMl.js": "e0bc08b4cf8c40ba0201114a32f41fd43edc876ba7e05c04acb216c7343cc6bc",
+    "src/config.js": "9501347f4e80053487b0f8a84d2c316b2099e457ff18d962a0154c377080cacf",
+    "models/wallet_a_monitor_v2.json": "59fb29b15070636198d1a769dca3d40787653dcf0db9f6e632c41dbc629376af",
+    "src/engine/indicators.js": "d4aac7041f8ce9c76c73da7cef2bbe5c2cd789f4c0f9d27c1bcf82c5fcb23052",
+    "src/engine/microstructure.js": "99b8e198c434c1a0bc81399d43d01a5429d26626e85aeafc5940f21d5244194c",
+    "research/vanilla_timing_lab/long_trigger_lab_r24_native_engine_18m/LONG_TRIGGER_LAB_R24_REPORT.md": "1129a7989fba8742451667034cddbd9b4597041e637e1ad1437c86a99fd288d2"
+  }
+}

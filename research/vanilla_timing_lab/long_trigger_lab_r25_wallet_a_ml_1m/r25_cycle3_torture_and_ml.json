@@ -1,0 +1,1067 @@
+{
+  "lab": "long_trigger_lab_r25_wallet_a_ml_1m_cycle3_torture",
+  "elapsedSec": 78.55,
+  "trialLedgerUpdate": {
+    "previousGlobal": 732,
+    "newVariants": 7,
+    "conservativeGlobal": 739,
+    "previousLong": 601,
+    "newLong": 608
+  },
+  "plateau15m": {
+    "P0_MKT_00": {
+      "n": 1135,
+      "fillPct": 99.82,
+      "wr": 29.43,
+      "avg40": -0.236,
+      "avgPerSignal": -0.236,
+      "dayT": 0.03
+    },
+    "P1_LIM_05": {
+      "n": 1015,
+      "fillPct": 89.27,
+      "wr": 30.05,
+      "avg40": 0.093,
+      "avgPerSignal": 0.083,
+      "dayT": 0.61
+    },
+    "P2_LIM_10": {
+      "n": 925,
+      "fillPct": 81.35,
+      "wr": 29.3,
+      "avg40": 0.117,
+      "avgPerSignal": 0.095,
+      "dayT": 0.18
+    },
+    "P3_LIM_15_5BP": {
+      "n": 836,
+      "fillPct": 73.53,
+      "wr": 28.35,
+      "avg40": 0.112,
+      "avgPerSignal": 0.082,
+      "dayT": -0.16
+    },
+    "P4_LIM_15_15BP": {
+      "n": 821,
+      "fillPct": 72.21,
+      "wr": 27.28,
+      "avg40": -0.068,
+      "avgPerSignal": -0.049,
+      "dayT": -0.61
+    },
+    "P5_LIM_20": {
+      "n": 757,
+      "fillPct": 66.58,
+      "wr": 27.61,
+      "avg40": -0.052,
+      "avgPerSignal": -0.035,
+      "dayT": -0.51
+    },
+    "P6_LIM_25": {
+      "n": 672,
+      "fillPct": 59.1,
+      "wr": 28.42,
+      "avg40": 0.169,
+      "avgPerSignal": 0.1,
+      "dayT": 0.31
+    },
+    "P7_E7_LIM15_NOTP": {
+      "n": 836,
+      "fillPct": 73.53,
+      "wr": 21.41,
+      "avg40": -0.23,
+      "avgPerSignal": -0.169,
+      "dayT": 0.22
+    }
+  },
+  "plateau30d": {
+    "P0_MKT_00": {
+      "n": 516,
+      "fillPct": 95.38,
+      "wr": 38.37,
+      "avg40": 1.143,
+      "avgPerSignal": 1.09,
+      "dayT": 0.67
+    },
+    "P1_LIM_05": {
+      "n": 471,
+      "fillPct": 87.06,
+      "wr": 37.58,
+      "avg40": 1.089,
+      "avgPerSignal": 0.948,
+      "dayT": 0.7
+    },
+    "P2_LIM_10": {
+      "n": 435,
+      "fillPct": 80.41,
+      "wr": 36.55,
+      "avg40": 1.048,
+      "avgPerSignal": 0.843,
+      "dayT": 0.9
+    },
+    "P3_LIM_15_5BP": {
+      "n": 397,
+      "fillPct": 73.38,
+      "wr": 36.52,
+      "avg40": 0.918,
+      "avgPerSignal": 0.674,
+      "dayT": 0.62
+    },
+    "P4_LIM_15_15BP": {
+      "n": 387,
+      "fillPct": 71.53,
+      "wr": 34.63,
+      "avg40": 0.704,
+      "avgPerSignal": 0.504,
+      "dayT": 0.17
+    },
+    "P5_LIM_20": {
+      "n": 356,
+      "fillPct": 65.8,
+      "wr": 36.24,
+      "avg40": 1.127,
+      "avgPerSignal": 0.742,
+      "dayT": 0.73
+    },
+    "P6_LIM_25": {
+      "n": 314,
+      "fillPct": 58.04,
+      "wr": 33.76,
+      "avg40": 0.676,
+      "avgPerSignal": 0.392,
+      "dayT": 0.42
+    },
+    "P7_E7_LIM15_NOTP": {
+      "n": 397,
+      "fillPct": 73.38,
+      "wr": 25.69,
+      "avg40": 0.829,
+      "avgPerSignal": 0.609,
+      "dayT": 0.16
+    }
+  },
+  "unfilledMktAudit": {
+    "u15": {
+      "n": 299,
+      "avgMktR40": 3.992,
+      "wr": 57.53
+    },
+    "u30": {
+      "n": 119,
+      "avgMktR40": 5.655,
+      "wr": 71.43
+    }
+  },
+  "e6Long15m_pMk": {
+    "n": 836,
+    "coins": 142,
+    "wr": 28.95,
+    "pf": 1.07,
+    "avg": 0.262,
+    "med": -2.901,
+    "dayT": 0.16,
+    "exT1": 0.108,
+    "exT3": -0.111,
+    "exT5": -0.23,
+    "exT10": -0.501,
+    "top5": [
+      [
+        "ESPORTSUSDT",
+        131.56
+      ],
+      [
+        "AKEUSDT",
+        107.92
+      ],
+      [
+        "PIEVERSEUSDT",
+        66.76
+      ],
+      [
+        "BLESSUSDT",
+        43.27
+      ],
+      [
+        "SENTUSDT",
+        42.3
+      ]
+    ],
+    "pf3_close": {
+      "n": 734,
+      "eq": 1043.3,
+      "dd": 9.39,
+      "kill": false,
+      "posMo": "8/15"
+    },
+    "pf3_wick": {
+      "n": 734,
+      "eq": 1043.3,
+      "dd": 8.53,
+      "kill": false,
+      "posMo": "8/15"
+    },
+    "pf5_wick": {
+      "n": 608,
+      "eq": 899.46,
+      "dd": 15.03,
+      "kill": true,
+      "posMo": "4/13"
+    },
+    "pf3_d5": {
+      "n": 661,
+      "eq": 957.97,
+      "dd": 11.49,
+      "kill": false,
+      "posMo": "6/15"
+    },
+    "pf3_d10": {
+      "n": 632,
+      "eq": 918.3,
+      "dd": 13.56,
+      "kill": false,
+      "posMo": "6/15"
+    }
+  },
+  "e6Long15m_p40": {
+    "n": 836,
+    "coins": 142,
+    "wr": 28.35,
+    "pf": 1.03,
+    "avg": 0.112,
+    "med": -3.049,
+    "dayT": -0.16,
+    "exT1": -0.043,
+    "exT3": -0.261,
+    "exT5": -0.369,
+    "exT10": -0.651,
+    "top5": [
+      [
+        "ESPORTSUSDT",
+        127.86
+      ],
+      [
+        "AKEUSDT",
+        104.69
+      ],
+      [
+        "PIEVERSEUSDT",
+        65.81
+      ],
+      [
+        "SENTUSDT",
+        41.52
+      ],
+      [
+        "1000BONKUSDT",
+        40.38
+      ]
+    ],
+    "pf3_close": {
+      "n": 734,
+      "eq": 1010.21,
+      "dd": 10.82,
+      "kill": false,
+      "posMo": "7/15"
+    },
+    "pf3_wick": {
+      "n": 734,
+      "eq": 1010.21,
+      "dd": 9.9,
+      "kill": false,
+      "posMo": "7/15"
+    },
+    "pf5_wick": {
+      "n": 515,
+      "eq": 874.5,
+      "dd": 15.37,
+      "kill": true,
+      "posMo": "4/11"
+    },
+    "pf3_d5": {
+      "n": 681,
+      "eq": 923.1,
+      "dd": 13.28,
+      "kill": false,
+      "posMo": "6/15"
+    },
+    "pf3_d10": {
+      "n": 531,
+      "eq": 851.38,
+      "dd": 15.08,
+      "kill": true,
+      "posMo": "3/13"
+    }
+  },
+  "e6Long15m_p2x": {
+    "n": 836,
+    "coins": 142,
+    "wr": 27.39,
+    "pf": 0.9,
+    "avg": -0.403,
+    "med": -3.444,
+    "dayT": -1.24,
+    "exT1": -0.56,
+    "exT3": -0.778,
+    "exT5": -0.887,
+    "exT10": -1.159,
+    "top5": [
+      [
+        "ESPORTSUSDT",
+        117.98
+      ],
+      [
+        "AKEUSDT",
+        92.55
+      ],
+      [
+        "PIEVERSEUSDT",
+        63.28
+      ],
+      [
+        "SENTUSDT",
+        39.43
+      ],
+      [
+        "1000BONKUSDT",
+        39.1
+      ]
+    ],
+    "pf3_close": {
+      "n": 532,
+      "eq": 853.09,
+      "dd": 15.1,
+      "kill": true,
+      "posMo": "2/11"
+    },
+    "pf3_wick": {
+      "n": 534,
+      "eq": 850.47,
+      "dd": 15.15,
+      "kill": true,
+      "posMo": "2/11"
+    },
+    "pf5_wick": {
+      "n": 89,
+      "eq": 910.59,
+      "dd": 15.2,
+      "kill": true,
+      "posMo": "1/4"
+    },
+    "pf3_d5": {
+      "n": 472,
+      "eq": 849.7,
+      "dd": 15.03,
+      "kill": true,
+      "posMo": "2/11"
+    },
+    "pf3_d10": {
+      "n": 408,
+      "eq": 854.23,
+      "dd": 15.58,
+      "kill": true,
+      "posMo": "2/10"
+    }
+  },
+  "e6Long15m_eras": {
+    "H2_25": {
+      "n": 320,
+      "coins": 97,
+      "wr": 26.25,
+      "pf": 0.86,
+      "avg": -0.544,
+      "med": -3.271,
+      "dayT": -2.35,
+      "exT1": -0.702,
+      "exT3": -1.002,
+      "exT5": -1.378,
+      "exT10": -2,
+      "top5": [
+        [
+          "SENTUSDT",
+          49.08
+        ],
+        [
+          "PIEVERSEUSDT",
+          47.02
+        ],
+        [
+          "TRUTHUSDT",
+          41.36
+        ],
+        [
+          "BLESSUSDT",
+          39.85
+        ],
+        [
+          "HANAUSDT",
+          38.54
+        ]
+      ],
+      "pf3_close": {
+        "n": 279,
+        "eq": 968.43,
+        "dd": 7.16,
+        "kill": false,
+        "posMo": "2/6"
+      },
+      "pf3_wick": {
+        "n": 279,
+        "eq": 968.43,
+        "dd": 7.64,
+        "kill": false,
+        "posMo": "2/6"
+      },
+      "pf5_wick": {
+        "n": 279,
+        "eq": 947.39,
+        "dd": 12.74,
+        "kill": false,
+        "posMo": "2/6"
+      },
+      "pf3_d5": {
+        "n": 248,
+        "eq": 913.41,
+        "dd": 9.39,
+        "kill": false,
+        "posMo": "1/6"
+      },
+      "pf3_d10": {
+        "n": 235,
+        "eq": 877.47,
+        "dd": 12.47,
+        "kill": false,
+        "posMo": "0/6"
+      }
+    },
+    "H1_26": {
+      "n": 370,
+      "coins": 100,
+      "wr": 29.19,
+      "pf": 1.02,
+      "avg": 0.092,
+      "med": -3.091,
+      "dayT": 0,
+      "exT1": -0.223,
+      "exT3": -0.474,
+      "exT5": -0.674,
+      "exT10": -1.069,
+      "top5": [
+        [
+          "ESPORTSUSDT",
+          114.13
+        ],
+        [
+          "POWERUSDT",
+          50.41
+        ],
+        [
+          "ORCAUSDT",
+          36.67
+        ],
+        [
+          "EVAAUSDT",
+          33.37
+        ],
+        [
+          "BTWUSDT",
+          29.11
+        ]
+      ],
+      "pf3_close": {
+        "n": 321,
+        "eq": 975.97,
+        "dd": 9.43,
+        "kill": false,
+        "posMo": "2/6"
+      },
+      "pf3_wick": {
+        "n": 321,
+        "eq": 975.97,
+        "dd": 8.6,
+        "kill": false,
+        "posMo": "2/6"
+      },
+      "pf5_wick": {
+        "n": 247,
+        "eq": 919.98,
+        "dd": 15.19,
+        "kill": true,
+        "posMo": "2/5"
+      },
+      "pf3_d5": {
+        "n": 298,
+        "eq": 927.39,
+        "dd": 11.76,
+        "kill": false,
+        "posMo": "1/6"
+      },
+      "pf3_d10": {
+        "n": 295,
+        "eq": 895.01,
+        "dd": 12.7,
+        "kill": false,
+        "posMo": "1/6"
+      }
+    },
+    "Q3_26": {
+      "n": 146,
+      "coins": 62,
+      "wr": 30.82,
+      "pf": 1.51,
+      "avg": 1.6,
+      "med": -2.723,
+      "dayT": 2.06,
+      "exT1": 0.972,
+      "exT3": 0.527,
+      "exT5": 0.08,
+      "exT10": -1.01,
+      "top5": [
+        [
+          "AKEUSDT",
+          101.32
+        ],
+        [
+          "BANKUSDT",
+          33.47
+        ],
+        [
+          "ESPORTSUSDT",
+          33.38
+        ],
+        [
+          "USELESSUSDT",
+          31.38
+        ],
+        [
+          "HOMEUSDT",
+          24.6
+        ]
+      ],
+      "pf3_close": {
+        "n": 134,
+        "eq": 1065.81,
+        "dd": 2.31,
+        "kill": false,
+        "posMo": "3/3"
+      },
+      "pf3_wick": {
+        "n": 134,
+        "eq": 1065.81,
+        "dd": 2.23,
+        "kill": false,
+        "posMo": "3/3"
+      },
+      "pf5_wick": {
+        "n": 134,
+        "eq": 1109.68,
+        "dd": 3.71,
+        "kill": false,
+        "posMo": "3/3"
+      },
+      "pf3_d5": {
+        "n": 108,
+        "eq": 1003.44,
+        "dd": 2.88,
+        "kill": false,
+        "posMo": "1/3"
+      },
+      "pf3_d10": {
+        "n": 103,
+        "eq": 974.36,
+        "dd": 5.05,
+        "kill": false,
+        "posMo": "1/3"
+      }
+    }
+  },
+  "e6Long30d_pMk": {
+    "n": 397,
+    "coins": 131,
+    "wr": 37.53,
+    "pf": 1.37,
+    "avg": 1.069,
+    "med": -2.322,
+    "dayT": 0.81,
+    "exT1": 0.802,
+    "exT3": 0.461,
+    "exT5": 0.231,
+    "exT10": -0.257,
+    "top5": [
+      [
+        "EDENUSDT",
+        121.15
+      ],
+      [
+        "ALLOUSDT",
+        70.51
+      ],
+      [
+        "SAPIENUSDT",
+        67.17
+      ],
+      [
+        "FRAXUSDT",
+        43.11
+      ],
+      [
+        "ARKUSDT",
+        41.73
+      ]
+    ],
+    "pf3_close": {
+      "n": 242,
+      "eq": 1067.97,
+      "dd": 4.93,
+      "kill": false,
+      "posMo": "1/2"
+    },
+    "pf3_wick": {
+      "n": 242,
+      "eq": 1067.97,
+      "dd": 5.01,
+      "kill": false,
+      "posMo": "1/2"
+    },
+    "pf5_wick": {
+      "n": 233,
+      "eq": 1108.44,
+      "dd": 7.85,
+      "kill": false,
+      "posMo": "1/2"
+    },
+    "pf3_d5": {
+      "n": 212,
+      "eq": 1026.38,
+      "dd": 6.5,
+      "kill": false,
+      "posMo": "1/2"
+    },
+    "pf3_d10": {
+      "n": 195,
+      "eq": 984.45,
+      "dd": 7.88,
+      "kill": false,
+      "posMo": "0/2"
+    }
+  },
+  "e6Long30d_p40": {
+    "n": 397,
+    "coins": 131,
+    "wr": 36.52,
+    "pf": 1.31,
+    "avg": 0.918,
+    "med": -2.471,
+    "dayT": 0.62,
+    "exT1": 0.651,
+    "exT3": 0.311,
+    "exT5": 0.081,
+    "exT10": -0.407,
+    "top5": [
+      [
+        "EDENUSDT",
+        118.2
+      ],
+      [
+        "ALLOUSDT",
+        68.65
+      ],
+      [
+        "SAPIENUSDT",
+        66.06
+      ],
+      [
+        "FRAXUSDT",
+        42.33
+      ],
+      [
+        "ARKUSDT",
+        40.95
+      ]
+    ],
+    "pf3_close": {
+      "n": 242,
+      "eq": 1057.02,
+      "dd": 5.38,
+      "kill": false,
+      "posMo": "1/2"
+    },
+    "pf3_wick": {
+      "n": 242,
+      "eq": 1057.02,
+      "dd": 5.43,
+      "kill": false,
+      "posMo": "1/2"
+    },
+    "pf5_wick": {
+      "n": 233,
+      "eq": 1090.87,
+      "dd": 8.26,
+      "kill": false,
+      "posMo": "1/2"
+    },
+    "pf3_d5": {
+      "n": 212,
+      "eq": 1016.81,
+      "dd": 6.95,
+      "kill": false,
+      "posMo": "1/2"
+    },
+    "pf3_d10": {
+      "n": 195,
+      "eq": 975.68,
+      "dd": 8.6,
+      "kill": false,
+      "posMo": "0/2"
+    }
+  },
+  "e6Long30d_p2x": {
+    "n": 397,
+    "coins": 131,
+    "wr": 34.01,
+    "pf": 1.14,
+    "avg": 0.458,
+    "med": -2.867,
+    "dayT": 0.04,
+    "exT1": 0.189,
+    "exT3": -0.154,
+    "exT5": -0.385,
+    "exT10": -0.878,
+    "top5": [
+      [
+        "EDENUSDT",
+        110.35
+      ],
+      [
+        "ALLOUSDT",
+        63.71
+      ],
+      [
+        "SAPIENUSDT",
+        63.13
+      ],
+      [
+        "FRAXUSDT",
+        40.24
+      ],
+      [
+        "ARKUSDT",
+        38.87
+      ]
+    ],
+    "pf3_close": {
+      "n": 242,
+      "eq": 1023.61,
+      "dd": 6.78,
+      "kill": false,
+      "posMo": "1/2"
+    },
+    "pf3_wick": {
+      "n": 242,
+      "eq": 1023.61,
+      "dd": 6.86,
+      "kill": false,
+      "posMo": "1/2"
+    },
+    "pf5_wick": {
+      "n": 233,
+      "eq": 1037,
+      "dd": 10.51,
+      "kill": false,
+      "posMo": "1/2"
+    },
+    "pf3_d5": {
+      "n": 212,
+      "eq": 987.09,
+      "dd": 9.12,
+      "kill": false,
+      "posMo": "0/2"
+    },
+    "pf3_d10": {
+      "n": 195,
+      "eq": 948.08,
+      "dd": 10.9,
+      "kill": false,
+      "posMo": "0/2"
+    }
+  },
+  "e6ShortClue15m": {
+    "n": 1056,
+    "coins": 158,
+    "wr": 29.92,
+    "pf": 0.82,
+    "avg": -0.717,
+    "med": -3.197,
+    "dayT": -2.38,
+    "exT1": -0.804,
+    "exT3": -0.959,
+    "exT5": -1.082,
+    "exT10": -1.326,
+    "top5": [
+      [
+        "HOMEUSDT",
+        81.17
+      ],
+      [
+        "EVAAUSDT",
+        69.64
+      ],
+      [
+        "INUSDT",
+        61.52
+      ],
+      [
+        "ZROUSDT",
+        61.18
+      ],
+      [
+        "MMTUSDT",
+        50.81
+      ]
+    ],
+    "pf3_close": {
+      "n": 395,
+      "eq": 867.93,
+      "dd": 15.05,
+      "kill": true,
+      "posMo": "1/7"
+    },
+    "pf3_wick": {
+      "n": 396,
+      "eq": 866.46,
+      "dd": 15.11,
+      "kill": true,
+      "posMo": "1/7"
+    },
+    "pf5_wick": {
+      "n": 348,
+      "eq": 874.25,
+      "dd": 15.08,
+      "kill": true,
+      "posMo": "1/6"
+    },
+    "pf3_d5": {
+      "n": 370,
+      "eq": 857.49,
+      "dd": 15.06,
+      "kill": true,
+      "posMo": "1/7"
+    },
+    "pf3_d10": {
+      "n": 339,
+      "eq": 857.8,
+      "dd": 15.01,
+      "kill": true,
+      "posMo": "1/7"
+    }
+  },
+  "e6ShortClue30d": {
+    "n": 77,
+    "coins": 53,
+    "wr": 19.48,
+    "pf": 0.49,
+    "avg": -2.201,
+    "med": -3.625,
+    "dayT": -1.46,
+    "exT1": -2.554,
+    "exT3": -3.249,
+    "exT5": -3.837,
+    "exT10": -4.933,
+    "top5": [
+      [
+        "TAKEUSDT",
+        24.66
+      ],
+      [
+        "ESPUSDT",
+        20.22
+      ],
+      [
+        "PORTALUSDT",
+        19.59
+      ],
+      [
+        "TNSRUSDT",
+        19.31
+      ],
+      [
+        "MANTRAUSDT",
+        15.38
+      ]
+    ],
+    "pf3_close": {
+      "n": 71,
+      "eq": 966.86,
+      "dd": 3.8,
+      "kill": false,
+      "posMo": "0/1"
+    },
+    "pf3_wick": {
+      "n": 71,
+      "eq": 966.86,
+      "dd": 3.31,
+      "kill": false,
+      "posMo": "0/1"
+    },
+    "pf5_wick": {
+      "n": 71,
+      "eq": 944.77,
+      "dd": 5.52,
+      "kill": false,
+      "posMo": "0/1"
+    },
+    "pf3_d5": {
+      "n": 64,
+      "eq": 937.11,
+      "dd": 6.29,
+      "kill": false,
+      "posMo": "0/1"
+    },
+    "pf3_d10": {
+      "n": 57,
+      "eq": 924.85,
+      "dd": 7.51,
+      "kill": false,
+      "posMo": "0/1"
+    }
+  },
+  "purgedMlGate": {
+    "H1_26_oos": {
+      "n": 370,
+      "allAvg": 0.092,
+      "botHalfAvg": -0.774,
+      "topHalfAvg": 0.957,
+      "topHalfPF3": {
+        "n": 163,
+        "eq": 1025.96,
+        "dd": 5.34,
+        "kill": false,
+        "posMo": "4/6",
+        "byM": {
+          "2026-01": 3.57,
+          "2026-02": 8.31,
+          "2026-03": -0.7,
+          "2026-04": 3.47,
+          "2026-05": -9.54,
+          "2026-06": 20.84
+        }
+      },
+      "topWeights": [
+        [
+          "chg24",
+          1.38
+        ],
+        [
+          "rsi14",
+          -1.361
+        ],
+        [
+          "chg4",
+          1.174
+        ],
+        [
+          "flPct",
+          1.078
+        ],
+        [
+          "atrPct",
+          1.057
+        ]
+      ]
+    },
+    "Q3_26_oos": {
+      "n": 146,
+      "allAvg": 1.6,
+      "botHalfAvg": 2.355,
+      "topHalfAvg": 0.844,
+      "topHalfPF3": {
+        "n": 67,
+        "eq": 1025.36,
+        "dd": 2.18,
+        "kill": false,
+        "posMo": "3/3",
+        "byM": {
+          "2026-07": 7.65,
+          "2026-08": 2.85,
+          "2026-09": 14.86
+        }
+      },
+      "topWeights": [
+        [
+          "rsi14",
+          -1.204
+        ],
+        [
+          "chg1",
+          0.903
+        ],
+        [
+          "chg24",
+          0.825
+        ],
+        [
+          "norm8hBps",
+          -0.812
+        ],
+        [
+          "oiChg4",
+          -0.789
+        ]
+      ]
+    },
+    "blind30d_oos": {
+      "n": 397,
+      "allAvg": 0.918,
+      "botHalfAvg": -0.306,
+      "topHalfAvg": 2.136,
+      "topHalfPF3": {
+        "n": 132,
+        "eq": 1058.9,
+        "dd": 2.64,
+        "kill": false,
+        "posMo": "1/1",
+        "byM": {
+          "2026-12": 58.9
+        }
+      },
+      "topWeights": [
+        [
+          "rsi14",
+          -1.204
+        ],
+        [
+          "chg1",
+          0.903
+        ],
+        [
+          "chg24",
+          0.825
+        ],
+        [
+          "norm8hBps",
+          -0.812
+        ],
+        [
+          "oiChg4",
+          -0.789
+        ]
+      ]
+    }
+  },
+  "e6Long15m_monthly": {
+    "2025-07": -16.61,
+    "2025-08": -18.78,
+    "2025-09": -21.04,
+    "2025-10": 57.43,
+    "2025-11": -35.35,
+    "2025-12": 2.78,
+    "2026-01": 23.93,
+    "2026-02": -1.59,
+    "2026-03": -20.31,
+    "2026-04": 0.11,
+    "2026-05": -20.27,
+    "2026-06": -5.9,
+    "2026-07": 33.42,
+    "2026-08": 11.82,
+    "2026-09": 20.56
+  }
+}

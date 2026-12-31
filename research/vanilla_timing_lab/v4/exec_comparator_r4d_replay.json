@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-12-29T12:09:46.954Z",
+  "note": "ISOLATED_EXECUTION_COMPARATOR_NO_RETROSPECTIVE_WALLET_REWRITE",
+  "totalNonBinanceTrades": 90,
+  "counts": {
+    "CLEAN_COMPARABLE": 26,
+    "AMBIGUOUS_BOUNDARY_BAR": 41,
+    "MISSING_ENTRY_VENUE_DATA": 19,
+    "MISSING_LEGACY_DATA": 3,
+    "NO_STRICT_FULL_BARS": 1
+  },
+  "cleanComparable": 26,
+  "cleanReasonDiffs": 1,
+  "cleanDivergences": [
+    {
+      "tradeId": "ARXUSDT-1798456824609",
+      "sym": "ARXUSDT",
+      "state": "STRONG_LONG",
+      "tradeVenue": "MEXC",
+      "classification": "CLEAN_COMPARABLE",
+      "medRatio": 1,
+      "sv": {
+        "status": "OK",
+        "nStrictBars": 107,
+        "expectedBars": 107,
+        "missingMinutes": 0,
+        "reason": "OPEN_AT_WINDOW_END",
+        "fillPx": 0.2231,
+        "tp1Filled": true,
+        "grossPct": 1.17,
+        "netPct": 0.77,
+        "boundaryAmbiguous": false
+      },
+      "bn": {
+        "status": "OK",
+        "nStrictBars": 107,
+        "expectedBars": 107,
+        "missingMinutes": 0,
+        "reason": "HARD_SL",
+        "fillPx": 0.21472,
+        "tp1Filled": false,
+        "grossPct": -3.105,
+        "netPct": -3.505,
+        "boundaryAmbiguous": false
+      },
+      "reasonDiff": true,
+      "netPctDeltaSvMinusBn": 4.275
+    }
+  ],
+  "meanNetPctDeltaSvMinusBn": 0.162
+}

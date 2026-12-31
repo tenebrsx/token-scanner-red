@@ -1,0 +1,31 @@
+{
+  "capturedAtUtc": "2026-12-29T21:39:17.200Z",
+  "count": 23,
+  "matched": 23,
+  "mismatches": 0,
+  "hashes": {
+    "src/engine/stateMachine.js": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+    "src/config.js": "9501347f4e80053487b0f8a84d2c316b2099e457ff18d962a0154c377080cacf",
+    "src/backtest/shadowWalletResMom.js": "81095f3e397699eda30a0dce5d087e7b73831bbbe1689ef1ca47daa7d1a1d220",
+    "server.js": "3c1fb384911aa9dc87ae427c5f60ef2f01ef652931055735cc8d4b6ebb01a4d6",
+    "docs/PROJECT_DIARY.md": "5f6b0cb0ffbd947759cb2ea6dad74bbd5b1de74017711f49d6299a1fe87000c9",
+    "docs/CRACK_REGISTER.md": "957808f174bcaea1a3098a84fccaef6bce1c807da462da1c32ec44c0d8019c1c",
+    "research/vanilla_timing_lab/v4_3/PREREG_LOCK_v4_3.json": "437389477ce689d37aba91dd8ea63661b7ce9ab142b32785e2a1b055cc71bb4b",
+    "research/vanilla_timing_lab/long_trigger_lab_r1/PREREG_LONG_LAB_R1.json": "3534ca16b8f48a084eac2ae4906bf0938682e6b8501819efff4fe29c0299a786",
+    "research/vanilla_timing_lab/long_trigger_lab_r1/LONG_TRIGGER_LAB_R1_REPORT.md": "a05267154a22128d111fe6892776d8089a044cc5c18ded8e6a23ccd0da7bb734",
+    "research/vanilla_timing_lab/long_trigger_lab_r1/trial_registry.jsonl": "62caf6a52bf962615d1e4e02abb1c90685f4521f4ae17ad7ff09a33ad6b05d2a",
+    "research/vanilla_timing_lab/long_trigger_lab_r1/scripts/lib_long_lab.mjs": "904fdd107e65ccb9284786f92e38633822ce9f8c1b43f714b7a461cd1cae8e55",
+    "research/vanilla_timing_lab/long_trigger_lab_r2/PREREG_LONG_LAB_R2.json": "df7a92b09f2bbc742e962ee2a54afc248992968d44a13b8178c29505e3522ccd",
+    "research/vanilla_timing_lab/long_trigger_lab_r2/LONG_TRIGGER_LAB_R2_REPORT.md": "a49981c3c125085cc5aef9a782a6ebbdd16cd6e1a32e20dc993db4667919dcca",
+    "research/vanilla_timing_lab/long_trigger_lab_r2/results/02_r2_18m_replay_summary.json": "940be84e122c33b7855b3b9f866b7027073b22e763f95dc76da90adf6a14669e",
+    "research/vanilla_timing_lab/long_trigger_lab_r2/scripts/lib_long_lab_r2.mjs": "1fc7d5d74b6fd8f6603ddf22a0471d66c54f62f5fe1955c34e90c16c875ff460",
+    "research/vanilla_timing_lab/long_squeeze_lab_r1/PREREG_LONG_SQUEEZE_LAB_R1.json": "096768a6cf8656264bf33f1bb57eacf67aca117d50be547fb8a8ce5c9e219109",
+    "research/vanilla_timing_lab/long_squeeze_lab_r1/LONG_SQUEEZE_LAB_R1_REPORT.md": "8dd31313e5600bd2c8e040491370a48f62cc55ead276e915656b8a233c3f4199",
+    "research/vanilla_timing_lab/long_squeeze_lab_r1/trial_registry.jsonl": "a9e1aa526750a75920e6e4cd2a032294103b8bb50116e74d19ddd24501f74ec0",
+    "research/vanilla_timing_lab/short_lab_r1/PREREG_SHORT_LAB_R1.json": "b06fd6556e5ce0d6392adbd283fece74f736d42edc450e680dfdbdd444fb37ec",
+    "research/vanilla_timing_lab/short_lab_r2/PREREG_SHORT_LAB_R2.json": "a6a2412f958e702176d5647aaa04171ac9236e6d6e6719759f94cb789ceca136",
+    "research/vanilla_timing_lab/short_lab_r3/PREREG_SHORT_LAB_R3.json": "7261c9191913dfc6051f27e42f76252268e6ad020a95d816e5bc1d8f9f2bf711",
+    "research/vanilla_timing_lab/short_lab_r4/PREREG_SHORT_LAB_R4.json": "92d9faa89d41b249ab63c823bfddeeff0f30ebaad4e014192b8197f39ba1cc14",
+    "research/vanilla_timing_lab/short_lab_r4/SHORT_LAB_R4_REPORT.md": "97b2c197b55c64b269c6291f915c068c49bb4ef42bc9ec79f867b6ebe0fcf9e9"
+  }
+}

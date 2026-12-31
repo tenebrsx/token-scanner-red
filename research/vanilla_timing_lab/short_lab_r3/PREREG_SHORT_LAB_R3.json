@@ -1,0 +1,56 @@
+{
+  "id": "PREREG_SHORT_LAB_R3",
+  "lockedAt": "2026-12-29T20:41:00.000Z",
+  "strictCutoffMs": 1798547280000,
+  "archiveSpan": {
+    "startIso": "2025-07-01T00:00:00.000Z",
+    "endIso": "2026-12-26T16:00:00.000Z",
+    "months": 18,
+    "label": "DIAGNOSTIC_ONLY_PREVIOUSLY_MINED_NOT_FRESH",
+    "btcEmaWarmupSource": "frontier_data/all697_perp_1d/BTCUSDT.json (2021-01-01 -> 2026-11-30) stitched with token_scanner_90d/klines15m/BTCUSDT.json daily closes (2026-12-01 -> 2026-12-25)",
+    "btcHedgeCaveat": "BTCUSDT 1m chunks are absent (0/18) across the 4 vaults; M3 BTC hedge leg uses exact contiguous 15m BTCUSDT bars, explicitly labeled BTC_HEDGE_15M_ONLY_NO_1M_CACHE. Altcoin legs use exact contiguous 1m bars."
+  },
+  "chronologicalSplits": {
+    "TRAIN": { "startIso": "2025-07-01T00:00:00.000Z", "endIso": "2026-03-01T00:00:00.000Z" },
+    "PURGE_1": { "startIso": "2026-03-01T00:00:00.000Z", "endIso": "2026-03-03T00:00:00.000Z" },
+    "DEV": { "startIso": "2026-03-03T00:00:00.000Z", "endIso": "2026-07-01T00:00:00.000Z" },
+    "PURGE_2": { "startIso": "2026-07-01T00:00:00.000Z", "endIso": "2026-07-03T00:00:00.000Z" },
+    "HOLDOUT_INT": { "startIso": "2026-07-03T00:00:00.000Z", "endIso": "2026-12-26T16:00:00.000Z" }
+  },
+  "mechanismsMax3": [
+    {
+      "id": "M1_A2_SLOW_BTC_EMA",
+      "description": "Exact unchanged R2 A2_MACRO_FAIL_RECLAIM / E3_48H_SL15_NOTP compared to causal prior-closed-UTC-day BTC < 20d EMA and separately BTC < 50d EMA (plus complements BTC >= EMA20/50, exact same-timestamp random controls C1_A2_EMA20_RAND / C1_A2_EMA50_RAND w/ 200-draw MC nulls, and pure short-beta baskets C2_EMA20_BASKET / C2_EMA50_BASKET). Must reproduce R2 A2 parity (n=463, avg=+0.553%, wr=53.35%, fAvg=-0.107%) first."
+    },
+    {
+      "id": "M2_RV_BETA_PAIR",
+      "description": "Dollar-neutral Long-Strong / Short-Weak liquid alts (qv24 >= $15M, non-equity, BTC excluded, >=20 eligible, valid causal 72h OLS beta w/ min 48 paired 1h returns). Daily UTC 00:00 rebalance, K=3 pairs/day (rank 1 vs N, 2 vs N-1, 3 vs N-2) ranked by trailing 72h skip-4h beta-adjusted residual (ret[t-72h..t-4h] - beta * btcRet[t-72h..t-4h]). Fixed 48h hold, synchronized 15% per-leg catastrophe SL (closing BOTH legs synchronously if either leg stops out), exact simultaneous 1m next-open entries (censor both if either leg has missing entry or gap). Comparators: C2_RV_RAW_RANK_PAIR (no beta adjustment), C2_RV_RAND_PAIR (same UTC 00:00 timestamps, random liquid pairs + 200-draw MC null), C2_RV_UNHEDGED_SHORT (exact M2 short legs unhedged at same 5% gross slot)."
+    },
+    {
+      "id": "M3_BTC_HEDGED_SHORT",
+      "description": "Dollar-neutral weak-alt Short (1m contiguous) + Long BTCUSDT (15m contiguous, explicitly labeled BTC_HEDGE_15M_ONLY_NO_1M_CACHE) at exact equal 5% gross slot (2.5% Short alt + 2.5% Long BTC, zero leverage amplification). Tested on BOTH M3_A2_BTC_HEDGED (exact A2 short legs) and M3_RV_SHORT_BTC_HEDGED (exact M2 short legs). Separates coin-selection alpha from BTC directional beta."
+    }
+  ],
+  "fixedRiskAndCosts": {
+    "startEquity": 1000,
+    "grossSlotFrac": 0.05,
+    "pairLegFracEach": 0.025,
+    "maxConcurrentSlots": 20,
+    "maxGrossLeverage": 1.0,
+    "averagingDown": false,
+    "permanentKillDDPct": 15.0,
+    "ddMode": "SYNCHRONIZED_ADVERSE_MTM_INCL_OPEN_BAR_HIGH_LOW_UNRESET",
+    "maxHoldMin": 2880,
+    "legStopLossFrac": 0.15,
+    "baseFeeRtPctPerLeg": 0.40,
+    "baseSlOvershootPct": 2.0,
+    "baseLegDelayMin": 0,
+    "stressFeeRtPctPerLeg": 0.80,
+    "stressSlOvershootPct": 4.0,
+    "stressLegDelayAltPairMin": 1,
+    "stressLegDelayBtcHedgeMin": 15,
+    "funding": "Fixed-quantity settlement funding from mega_7y/funding (LONG pays +rate, SHORT receives +rate; missing settlement >9h flagged unverified)."
+  },
+  "zeroThresholdSearch": true,
+  "noRetuningRule": "Zero parameter changes after seeing R3 outcomes. Report actual results even if all fail. Do not promote, add paper accounts, or auto-launch R4."
+}

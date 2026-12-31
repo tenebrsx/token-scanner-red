@@ -1,0 +1,1454 @@
+{
+  "lab": "phase213_r19_exante_squeeze_carry_15m_1m",
+  "coinsProcessed": 178,
+  "totalBars": 93520581,
+  "totalConflicts": 0,
+  "elapsedSec": 97.37,
+  "arms": {
+    "EXANTE_F50_48H": {
+      "fills": 1082,
+      "coins": 101,
+      "days": 368,
+      "wrPct": 36.69,
+      "slPct": 33.27,
+      "fflipPct": 0,
+      "avgTot": -0.548,
+      "avgDir": -3.589,
+      "avgFund": 3.04,
+      "avg2x": -1.505,
+      "dayT_Tot": -0.02,
+      "dayT_Dir": -2.78,
+      "pf5": {
+        "n": 128,
+        "finalEq": 1285.92,
+        "maxDdPct": 24.16,
+        "kill": true,
+        "posMonths": 3,
+        "nMonths": 5
+      },
+      "pf5_2x": {
+        "n": 103,
+        "finalEq": 936.01,
+        "maxDdPct": 15.29,
+        "kill": true,
+        "posMonths": 2,
+        "nMonths": 5
+      },
+      "pf5_d1": {
+        "n": 130,
+        "finalEq": 915.62,
+        "maxDdPct": 17.56,
+        "kill": true,
+        "posMonths": 2,
+        "nMonths": 5
+      },
+      "pf5_d3": {
+        "n": 124,
+        "finalEq": 872.89,
+        "maxDdPct": 17.35,
+        "kill": true,
+        "posMonths": 1,
+        "nMonths": 5
+      },
+      "pf5_d5": {
+        "n": 74,
+        "finalEq": 867.05,
+        "maxDdPct": 15.42,
+        "kill": true,
+        "posMonths": 1,
+        "nMonths": 4
+      },
+      "pf5_d10": {
+        "n": 72,
+        "finalEq": 867.03,
+        "maxDdPct": 15.4,
+        "kill": true,
+        "posMonths": 1,
+        "nMonths": 4
+      },
+      "pf3": {
+        "n": 128,
+        "finalEq": 1171.55,
+        "maxDdPct": 15.98,
+        "kill": true,
+        "posMonths": 3,
+        "nMonths": 5
+      },
+      "top5Coins": [
+        "TNSRUSDT",
+        "SYNUSDT",
+        "DIAUSDT",
+        "AXSUSDT",
+        "AIOTUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 303,
+          "tot": 2.005,
+          "dir": -0.442,
+          "fund": 2.447
+        },
+        "H1_26": {
+          "n": 593,
+          "tot": -1.117,
+          "dir": -4.581,
+          "fund": 3.463
+        },
+        "Q3_26": {
+          "n": 186,
+          "tot": -2.895,
+          "dir": -5.552,
+          "fund": 2.656
+        }
+      }
+    },
+    "EXANTE_F100_48H": {
+      "fills": 624,
+      "coins": 87,
+      "days": 289,
+      "wrPct": 36.22,
+      "slPct": 40.22,
+      "fflipPct": 0,
+      "avgTot": 0.378,
+      "avgDir": -3.851,
+      "avgFund": 4.23,
+      "avg2x": -0.696,
+      "dayT_Tot": 0.81,
+      "dayT_Dir": -0.87,
+      "pf5": {
+        "n": 439,
+        "finalEq": 1249.41,
+        "maxDdPct": 15.26,
+        "kill": true,
+        "posMonths": 4,
+        "nMonths": 13
+      },
+      "pf5_2x": {
+        "n": 338,
+        "finalEq": 1163.38,
+        "maxDdPct": 15.02,
+        "kill": true,
+        "posMonths": 4,
+        "nMonths": 10
+      },
+      "pf5_d1": {
+        "n": 71,
+        "finalEq": 904.86,
+        "maxDdPct": 15.76,
+        "kill": true,
+        "posMonths": 2,
+        "nMonths": 5
+      },
+      "pf5_d3": {
+        "n": 68,
+        "finalEq": 905.98,
+        "maxDdPct": 15.65,
+        "kill": true,
+        "posMonths": 2,
+        "nMonths": 5
+      },
+      "pf5_d5": {
+        "n": 67,
+        "finalEq": 914.38,
+        "maxDdPct": 15.53,
+        "kill": true,
+        "posMonths": 2,
+        "nMonths": 5
+      },
+      "pf5_d10": {
+        "n": 64,
+        "finalEq": 868.08,
+        "maxDdPct": 15.56,
+        "kill": true,
+        "posMonths": 2,
+        "nMonths": 5
+      },
+      "pf3": {
+        "n": 488,
+        "finalEq": 1140.62,
+        "maxDdPct": 12.66,
+        "kill": false,
+        "posMonths": 5,
+        "nMonths": 15
+      },
+      "top5Coins": [
+        "TNSRUSDT",
+        "RIVERUSDT",
+        "ORCAUSDT",
+        "SYNUSDT",
+        "SAHARAUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 153,
+          "tot": 4.368,
+          "dir": 0.876,
+          "fund": 3.492
+        },
+        "H1_26": {
+          "n": 377,
+          "tot": -0.435,
+          "dir": -5.092,
+          "fund": 4.657
+        },
+        "Q3_26": {
+          "n": 94,
+          "tot": -2.855,
+          "dir": -6.568,
+          "fund": 3.713
+        }
+      }
+    },
+    "EXANTE_F200_48H": {
+      "fills": 271,
+      "coins": 65,
+      "days": 190,
+      "wrPct": 38.01,
+      "slPct": 49.08,
+      "fflipPct": 0,
+      "avgTot": -0.368,
+      "avgDir": -6.157,
+      "avgFund": 5.789,
+      "avg2x": -1.587,
+      "dayT_Tot": 0.52,
+      "dayT_Dir": -4.18,
+      "pf5": {
+        "n": 200,
+        "finalEq": 1010.37,
+        "maxDdPct": 15.08,
+        "kill": true,
+        "posMonths": 6,
+        "nMonths": 13
+      },
+      "pf5_2x": {
+        "n": 122,
+        "finalEq": 976.55,
+        "maxDdPct": 15.49,
+        "kill": true,
+        "posMonths": 3,
+        "nMonths": 8
+      },
+      "pf5_d1": {
+        "n": 95,
+        "finalEq": 928.48,
+        "maxDdPct": 15.1,
+        "kill": true,
+        "posMonths": 3,
+        "nMonths": 8
+      },
+      "pf5_d3": {
+        "n": 76,
+        "finalEq": 920.28,
+        "maxDdPct": 15.16,
+        "kill": true,
+        "posMonths": 3,
+        "nMonths": 8
+      },
+      "pf5_d5": {
+        "n": 72,
+        "finalEq": 877.71,
+        "maxDdPct": 15.12,
+        "kill": true,
+        "posMonths": 3,
+        "nMonths": 8
+      },
+      "pf5_d10": {
+        "n": 52,
+        "finalEq": 865.32,
+        "maxDdPct": 16.03,
+        "kill": true,
+        "posMonths": 2,
+        "nMonths": 6
+      },
+      "pf3": {
+        "n": 228,
+        "finalEq": 965.38,
+        "maxDdPct": 13.33,
+        "kill": false,
+        "posMonths": 7,
+        "nMonths": 15
+      },
+      "top5Coins": [
+        "RIVERUSDT",
+        "SENTUSDT",
+        "ORCAUSDT",
+        "DIAUSDT",
+        "SAHARAUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 56,
+          "tot": 3.312,
+          "dir": -1.578,
+          "fund": 4.889
+        },
+        "H1_26": {
+          "n": 172,
+          "tot": -0.328,
+          "dir": -6.653,
+          "fund": 6.325
+        },
+        "Q3_26": {
+          "n": 43,
+          "tot": -5.318,
+          "dir": -10.136,
+          "fund": 4.817
+        }
+      }
+    },
+    "EXANTE_F200_72H_SL25": {
+      "fills": 271,
+      "coins": 65,
+      "days": 190,
+      "wrPct": 41.7,
+      "slPct": 31.37,
+      "fflipPct": 0,
+      "avgTot": 1.317,
+      "avgDir": -7.506,
+      "avgFund": 8.823,
+      "avg2x": 0.463,
+      "dayT_Tot": 1.08,
+      "dayT_Dir": -2.39,
+      "pf5": {
+        "n": 178,
+        "finalEq": 1140.83,
+        "maxDdPct": 15.51,
+        "kill": true,
+        "posMonths": 7,
+        "nMonths": 13
+      },
+      "pf5_2x": {
+        "n": 100,
+        "finalEq": 996.73,
+        "maxDdPct": 15.84,
+        "kill": true,
+        "posMonths": 3,
+        "nMonths": 8
+      },
+      "pf5_d1": {
+        "n": 166,
+        "finalEq": 998.18,
+        "maxDdPct": 15.17,
+        "kill": true,
+        "posMonths": 6,
+        "nMonths": 13
+      },
+      "pf5_d3": {
+        "n": 87,
+        "finalEq": 981.22,
+        "maxDdPct": 16.03,
+        "kill": true,
+        "posMonths": 4,
+        "nMonths": 8
+      },
+      "pf5_d5": {
+        "n": 64,
+        "finalEq": 946.14,
+        "maxDdPct": 16.47,
+        "kill": true,
+        "posMonths": 3,
+        "nMonths": 8
+      },
+      "pf5_d10": {
+        "n": 52,
+        "finalEq": 911.71,
+        "maxDdPct": 15.35,
+        "kill": true,
+        "posMonths": 3,
+        "nMonths": 7
+      },
+      "pf3": {
+        "n": 199,
+        "finalEq": 1054.15,
+        "maxDdPct": 12.87,
+        "kill": false,
+        "posMonths": 7,
+        "nMonths": 15
+      },
+      "top5Coins": [
+        "POWERUSDT",
+        "SENTUSDT",
+        "ORCAUSDT",
+        "SAHARAUSDT",
+        "RIVERUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 56,
+          "tot": 5.561,
+          "dir": -1.792,
+          "fund": 7.353
+        },
+        "H1_26": {
+          "n": 172,
+          "tot": 2.077,
+          "dir": -7.6,
+          "fund": 9.678
+        },
+        "Q3_26": {
+          "n": 43,
+          "tot": -7.25,
+          "dir": -14.57,
+          "fund": 7.32
+        }
+      }
+    },
+    "EXANTE_F200_FFLIP": {
+      "fills": 271,
+      "coins": 65,
+      "days": 190,
+      "wrPct": 40.59,
+      "slPct": 21.77,
+      "fflipPct": 66.42,
+      "avgTot": -0.613,
+      "avgDir": -8.247,
+      "avgFund": 7.634,
+      "avg2x": -1.323,
+      "dayT_Tot": 0.03,
+      "dayT_Dir": -6.05,
+      "pf5": {
+        "n": 208,
+        "finalEq": 921.84,
+        "maxDdPct": 15.24,
+        "kill": true,
+        "posMonths": 7,
+        "nMonths": 15
+      },
+      "pf5_2x": {
+        "n": 189,
+        "finalEq": 892.26,
+        "maxDdPct": 15.54,
+        "kill": true,
+        "posMonths": 6,
+        "nMonths": 13
+      },
+      "pf5_d1": {
+        "n": 192,
+        "finalEq": 873.54,
+        "maxDdPct": 15.33,
+        "kill": true,
+        "posMonths": 5,
+        "nMonths": 13
+      },
+      "pf5_d3": {
+        "n": 90,
+        "finalEq": 869.42,
+        "maxDdPct": 15.73,
+        "kill": true,
+        "posMonths": 3,
+        "nMonths": 8
+      },
+      "pf5_d5": {
+        "n": 80,
+        "finalEq": 876.51,
+        "maxDdPct": 15.17,
+        "kill": true,
+        "posMonths": 3,
+        "nMonths": 8
+      },
+      "pf5_d10": {
+        "n": 51,
+        "finalEq": 863.98,
+        "maxDdPct": 16.26,
+        "kill": true,
+        "posMonths": 2,
+        "nMonths": 7
+      },
+      "pf3": {
+        "n": 210,
+        "finalEq": 947.06,
+        "maxDdPct": 10,
+        "kill": false,
+        "posMonths": 7,
+        "nMonths": 15
+      },
+      "top5Coins": [
+        "TNSRUSDT",
+        "SAHARAUSDT",
+        "SENTUSDT",
+        "HOMEUSDT",
+        "AXSUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 56,
+          "tot": 1.378,
+          "dir": -3.633,
+          "fund": 5.01
+        },
+        "H1_26": {
+          "n": 172,
+          "tot": 0.034,
+          "dir": -8.735,
+          "fund": 8.769
+        },
+        "Q3_26": {
+          "n": 43,
+          "tot": -5.797,
+          "dir": -12.309,
+          "fund": 6.512
+        }
+      }
+    },
+    "EXANTE_F100_FFLIP": {
+      "fills": 624,
+      "coins": 87,
+      "days": 289,
+      "wrPct": 36.06,
+      "slPct": 12.18,
+      "fflipPct": 78.21,
+      "avgTot": -0.609,
+      "avgDir": -5.712,
+      "avgFund": 5.102,
+      "avg2x": -1.18,
+      "dayT_Tot": -1.07,
+      "dayT_Dir": -8.49,
+      "pf5": {
+        "n": 390,
+        "finalEq": 1009.11,
+        "maxDdPct": 15.95,
+        "kill": true,
+        "posMonths": 5,
+        "nMonths": 13
+      },
+      "pf5_2x": {
+        "n": 66,
+        "finalEq": 1027.16,
+        "maxDdPct": 15.07,
+        "kill": true,
+        "posMonths": 3,
+        "nMonths": 5
+      },
+      "pf5_d1": {
+        "n": 354,
+        "finalEq": 922.29,
+        "maxDdPct": 15.72,
+        "kill": true,
+        "posMonths": 4,
+        "nMonths": 12
+      },
+      "pf5_d3": {
+        "n": 185,
+        "finalEq": 877.45,
+        "maxDdPct": 15.52,
+        "kill": true,
+        "posMonths": 2,
+        "nMonths": 8
+      },
+      "pf5_d5": {
+        "n": 165,
+        "finalEq": 884.3,
+        "maxDdPct": 15.05,
+        "kill": true,
+        "posMonths": 3,
+        "nMonths": 8
+      },
+      "pf5_d10": {
+        "n": 103,
+        "finalEq": 868.08,
+        "maxDdPct": 15.13,
+        "kill": true,
+        "posMonths": 2,
+        "nMonths": 6
+      },
+      "pf3": {
+        "n": 458,
+        "finalEq": 976.42,
+        "maxDdPct": 13.65,
+        "kill": false,
+        "posMonths": 6,
+        "nMonths": 15
+      },
+      "top5Coins": [
+        "TNSRUSDT",
+        "AXSUSDT",
+        "SAHARAUSDT",
+        "SENTUSDT",
+        "FRAXUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 153,
+          "tot": 0.485,
+          "dir": -2.679,
+          "fund": 3.164
+        },
+        "H1_26": {
+          "n": 377,
+          "tot": -0.474,
+          "dir": -6.541,
+          "fund": 6.067
+        },
+        "Q3_26": {
+          "n": 94,
+          "tot": -2.933,
+          "dir": -7.322,
+          "fund": 4.389
+        }
+      }
+    },
+    "EXANTE_F100_CVD14POS": {
+      "fills": 362,
+      "coins": 66,
+      "days": 224,
+      "wrPct": 33.7,
+      "slPct": 41.71,
+      "fflipPct": 0,
+      "avgTot": -0.775,
+      "avgDir": -5.148,
+      "avgFund": 4.373,
+      "avg2x": -1.872,
+      "dayT_Tot": -0.39,
+      "dayT_Dir": -4.43,
+      "pf5": {
+        "n": 212,
+        "finalEq": 992.7,
+        "maxDdPct": 16.13,
+        "kill": true,
+        "posMonths": 4,
+        "nMonths": 10
+      },
+      "pf5_2x": {
+        "n": 195,
+        "finalEq": 932.84,
+        "maxDdPct": 15.92,
+        "kill": true,
+        "posMonths": 4,
+        "nMonths": 10
+      },
+      "pf5_d1": {
+        "n": 181,
+        "finalEq": 905.59,
+        "maxDdPct": 15.41,
+        "kill": true,
+        "posMonths": 4,
+        "nMonths": 10
+      },
+      "pf5_d3": {
+        "n": 110,
+        "finalEq": 902.71,
+        "maxDdPct": 15.45,
+        "kill": true,
+        "posMonths": 3,
+        "nMonths": 8
+      },
+      "pf5_d5": {
+        "n": 100,
+        "finalEq": 873.47,
+        "maxDdPct": 15.29,
+        "kill": true,
+        "posMonths": 3,
+        "nMonths": 8
+      },
+      "pf5_d10": {
+        "n": 76,
+        "finalEq": 848.26,
+        "maxDdPct": 15.17,
+        "kill": true,
+        "posMonths": 1,
+        "nMonths": 7
+      },
+      "pf3": {
+        "n": 292,
+        "finalEq": 993.67,
+        "maxDdPct": 10.23,
+        "kill": false,
+        "posMonths": 7,
+        "nMonths": 15
+      },
+      "top5Coins": [
+        "RIVERUSDT",
+        "ORCAUSDT",
+        "SYNUSDT",
+        "DIAUSDT",
+        "BERAUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 83,
+          "tot": 0.502,
+          "dir": -2.751,
+          "fund": 3.254
+        },
+        "H1_26": {
+          "n": 219,
+          "tot": -1.002,
+          "dir": -5.914,
+          "fund": 4.912
+        },
+        "Q3_26": {
+          "n": 60,
+          "tot": -1.714,
+          "dir": -5.667,
+          "fund": 3.954
+        }
+      }
+    },
+    "EXANTE_F100_OI_UP": {
+      "fills": 525,
+      "coins": 84,
+      "days": 267,
+      "wrPct": 37.52,
+      "slPct": 39.62,
+      "fflipPct": 0,
+      "avgTot": 1.138,
+      "avgDir": -3.202,
+      "avgFund": 4.339,
+      "avg2x": 0.072,
+      "dayT_Tot": 0.88,
+      "dayT_Dir": -0.69,
+      "pf5": {
+        "n": 435,
+        "finalEq": 1337.49,
+        "maxDdPct": 13.84,
+        "kill": false,
+        "posMonths": 7,
+        "nMonths": 15
+      },
+      "pf5_2x": {
+        "n": 388,
+        "finalEq": 1196.39,
+        "maxDdPct": 15.04,
+        "kill": true,
+        "posMonths": 5,
+        "nMonths": 13
+      },
+      "pf5_d1": {
+        "n": 59,
+        "finalEq": 886.62,
+        "maxDdPct": 17.34,
+        "kill": true,
+        "posMonths": 2,
+        "nMonths": 5
+      },
+      "pf5_d3": {
+        "n": 57,
+        "finalEq": 887.7,
+        "maxDdPct": 17.24,
+        "kill": true,
+        "posMonths": 2,
+        "nMonths": 5
+      },
+      "pf5_d5": {
+        "n": 57,
+        "finalEq": 887.7,
+        "maxDdPct": 17.24,
+        "kill": true,
+        "posMonths": 2,
+        "nMonths": 5
+      },
+      "pf5_d10": {
+        "n": 54,
+        "finalEq": 841.4,
+        "maxDdPct": 17.35,
+        "kill": true,
+        "posMonths": 2,
+        "nMonths": 5
+      },
+      "pf3": {
+        "n": 435,
+        "finalEq": 1202.5,
+        "maxDdPct": 9.61,
+        "kill": false,
+        "posMonths": 7,
+        "nMonths": 15
+      },
+      "top5Coins": [
+        "TNSRUSDT",
+        "RIVERUSDT",
+        "SYNUSDT",
+        "ORCAUSDT",
+        "SAHARAUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 127,
+          "tot": 5.203,
+          "dir": 1.452,
+          "fund": 3.75
+        },
+        "H1_26": {
+          "n": 323,
+          "tot": 0.461,
+          "dir": -4.201,
+          "fund": 4.662
+        },
+        "Q3_26": {
+          "n": 75,
+          "tot": -2.834,
+          "dir": -6.779,
+          "fund": 3.945
+        }
+      }
+    },
+    "EXANTE_F100_DR0": {
+      "fills": 377,
+      "coins": 71,
+      "days": 227,
+      "wrPct": 40.05,
+      "slPct": 36.6,
+      "fflipPct": 0,
+      "avgTot": 3.015,
+      "avgDir": -1.547,
+      "avgFund": 4.561,
+      "avg2x": 1.997,
+      "dayT_Tot": 1.35,
+      "dayT_Dir": -0.02,
+      "pf5": {
+        "n": 313,
+        "finalEq": 1579.61,
+        "maxDdPct": 7.54,
+        "kill": false,
+        "posMonths": 7,
+        "nMonths": 15
+      },
+      "pf5_2x": {
+        "n": 313,
+        "finalEq": 1423.07,
+        "maxDdPct": 10.02,
+        "kill": false,
+        "posMonths": 6,
+        "nMonths": 15
+      },
+      "pf5_d1": {
+        "n": 303,
+        "finalEq": 1262.41,
+        "maxDdPct": 9.75,
+        "kill": false,
+        "posMonths": 7,
+        "nMonths": 15
+      },
+      "pf5_d3": {
+        "n": 292,
+        "finalEq": 1065.58,
+        "maxDdPct": 10.15,
+        "kill": false,
+        "posMonths": 7,
+        "nMonths": 15
+      },
+      "pf5_d5": {
+        "n": 286,
+        "finalEq": 929.67,
+        "maxDdPct": 13.75,
+        "kill": false,
+        "posMonths": 7,
+        "nMonths": 15
+      },
+      "pf5_d10": {
+        "n": 111,
+        "finalEq": 861.25,
+        "maxDdPct": 15.35,
+        "kill": true,
+        "posMonths": 1,
+        "nMonths": 8
+      },
+      "pf3": {
+        "n": 313,
+        "finalEq": 1347.77,
+        "maxDdPct": 5.14,
+        "kill": false,
+        "posMonths": 7,
+        "nMonths": 15
+      },
+      "top5Coins": [
+        "TNSRUSDT",
+        "POWERUSDT",
+        "ESPORTSUSDT",
+        "SYNUSDT",
+        "PROMUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 84,
+          "tot": 7.038,
+          "dir": 3.993,
+          "fund": 3.044
+        },
+        "H1_26": {
+          "n": 227,
+          "tot": 2.726,
+          "dir": -2.628,
+          "fund": 5.354
+        },
+        "Q3_26": {
+          "n": 66,
+          "tot": -1.113,
+          "dir": -4.881,
+          "fund": 3.767
+        }
+      }
+    },
+    "EXANTE_F100_FNG40": {
+      "fills": 105,
+      "coins": 41,
+      "days": 61,
+      "wrPct": 43.81,
+      "slPct": 32.38,
+      "fflipPct": 0,
+      "avgTot": 1.044,
+      "avgDir": -2.185,
+      "avgFund": 3.229,
+      "avg2x": 0.099,
+      "dayT_Tot": 0.67,
+      "dayT_Dir": -1.04,
+      "pf5": {
+        "n": 90,
+        "finalEq": 1088.16,
+        "maxDdPct": 9.94,
+        "kill": false,
+        "posMonths": 7,
+        "nMonths": 10
+      },
+      "pf5_2x": {
+        "n": 90,
+        "finalEq": 1046.55,
+        "maxDdPct": 12.22,
+        "kill": false,
+        "posMonths": 7,
+        "nMonths": 10
+      },
+      "pf5_d1": {
+        "n": 87,
+        "finalEq": 1041.87,
+        "maxDdPct": 9.67,
+        "kill": false,
+        "posMonths": 6,
+        "nMonths": 10
+      },
+      "pf5_d3": {
+        "n": 84,
+        "finalEq": 988.92,
+        "maxDdPct": 9.67,
+        "kill": false,
+        "posMonths": 5,
+        "nMonths": 10
+      },
+      "pf5_d5": {
+        "n": 81,
+        "finalEq": 957.08,
+        "maxDdPct": 9.84,
+        "kill": false,
+        "posMonths": 4,
+        "nMonths": 10
+      },
+      "pf5_d10": {
+        "n": 66,
+        "finalEq": 891.45,
+        "maxDdPct": 11.05,
+        "kill": false,
+        "posMonths": 3,
+        "nMonths": 9
+      },
+      "pf3": {
+        "n": 90,
+        "finalEq": 1052.9,
+        "maxDdPct": 6.13,
+        "kill": false,
+        "posMonths": 7,
+        "nMonths": 10
+      },
+      "top5Coins": [
+        "DIAUSDT",
+        "AXSUSDT",
+        "FRAXUSDT",
+        "MAGICUSDT",
+        "JTOUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 42,
+          "tot": 1.371,
+          "dir": -1.346,
+          "fund": 2.717
+        },
+        "H1_26": {
+          "n": 36,
+          "tot": 0.75,
+          "dir": -3.442,
+          "fund": 4.191
+        },
+        "Q3_26": {
+          "n": 27,
+          "tot": 0.927,
+          "dir": -1.814,
+          "fund": 2.741
+        }
+      }
+    },
+    "EXANTE_F100_BTC_HDG": {
+      "fills": 624,
+      "coins": 87,
+      "days": 289,
+      "wrPct": 33.01,
+      "slPct": 40.22,
+      "fflipPct": 0,
+      "avgTot": 0.118,
+      "avgDir": -2.003,
+      "avgFund": 2.121,
+      "avg2x": -0.619,
+      "dayT_Tot": 0.65,
+      "dayT_Dir": -1.03,
+      "pf5": {
+        "n": 456,
+        "finalEq": 1087.48,
+        "maxDdPct": 15.22,
+        "kill": true,
+        "posMonths": 6,
+        "nMonths": 14
+      },
+      "pf5_2x": {
+        "n": 414,
+        "finalEq": 1003.52,
+        "maxDdPct": 15.2,
+        "kill": true,
+        "posMonths": 4,
+        "nMonths": 13
+      },
+      "pf5_d1": {
+        "n": 435,
+        "finalEq": 933.8,
+        "maxDdPct": 15.43,
+        "kill": true,
+        "posMonths": 5,
+        "nMonths": 13
+      },
+      "pf5_d3": {
+        "n": 394,
+        "finalEq": 897.26,
+        "maxDdPct": 15.15,
+        "kill": true,
+        "posMonths": 4,
+        "nMonths": 13
+      },
+      "pf5_d5": {
+        "n": 175,
+        "finalEq": 899.45,
+        "maxDdPct": 15.07,
+        "kill": true,
+        "posMonths": 2,
+        "nMonths": 8
+      },
+      "pf5_d10": {
+        "n": 139,
+        "finalEq": 860.37,
+        "maxDdPct": 15.05,
+        "kill": true,
+        "posMonths": 2,
+        "nMonths": 7
+      },
+      "pf3": {
+        "n": 488,
+        "finalEq": 1052.41,
+        "maxDdPct": 10.01,
+        "kill": false,
+        "posMonths": 6,
+        "nMonths": 15
+      },
+      "top5Coins": [
+        "TNSRUSDT",
+        "SYNUSDT",
+        "SENTUSDT",
+        "RIVERUSDT",
+        "ORCAUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 153,
+          "tot": 2.059,
+          "dir": 0.303,
+          "fund": 1.756
+        },
+        "H1_26": {
+          "n": 377,
+          "tot": -0.145,
+          "dir": -2.477,
+          "fund": 2.331
+        },
+        "Q3_26": {
+          "n": 94,
+          "tot": -1.984,
+          "dir": -3.854,
+          "fund": 1.87
+        }
+      }
+    },
+    "EXANTE_F200_BTC_FFL": {
+      "fills": 271,
+      "coins": 65,
+      "days": 190,
+      "wrPct": 40.22,
+      "slPct": 21.77,
+      "fflipPct": 66.42,
+      "avgTot": -0.072,
+      "avgDir": -3.894,
+      "avgFund": 3.822,
+      "avg2x": -0.626,
+      "dayT_Tot": 0.14,
+      "dayT_Dir": -5.77,
+      "pf5": {
+        "n": 210,
+        "finalEq": 975.27,
+        "maxDdPct": 11.32,
+        "kill": false,
+        "posMonths": 7,
+        "nMonths": 15
+      },
+      "pf5_2x": {
+        "n": 210,
+        "finalEq": 917.3,
+        "maxDdPct": 14.39,
+        "kill": false,
+        "posMonths": 6,
+        "nMonths": 15
+      },
+      "pf5_d1": {
+        "n": 205,
+        "finalEq": 946.7,
+        "maxDdPct": 11.98,
+        "kill": false,
+        "posMonths": 7,
+        "nMonths": 15
+      },
+      "pf5_d3": {
+        "n": 195,
+        "finalEq": 899.03,
+        "maxDdPct": 12.91,
+        "kill": false,
+        "posMonths": 5,
+        "nMonths": 15
+      },
+      "pf5_d5": {
+        "n": 187,
+        "finalEq": 874.83,
+        "maxDdPct": 14.34,
+        "kill": false,
+        "posMonths": 4,
+        "nMonths": 15
+      },
+      "pf5_d10": {
+        "n": 149,
+        "finalEq": 856.22,
+        "maxDdPct": 15.15,
+        "kill": true,
+        "posMonths": 2,
+        "nMonths": 13
+      },
+      "pf3": {
+        "n": 210,
+        "finalEq": 985.16,
+        "maxDdPct": 7.05,
+        "kill": false,
+        "posMonths": 7,
+        "nMonths": 15
+      },
+      "top5Coins": [
+        "SENTUSDT",
+        "TNSRUSDT",
+        "SAHARAUSDT",
+        "AXSUSDT",
+        "HOMEUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 56,
+          "tot": 0.681,
+          "dir": -1.831,
+          "fund": 2.512
+        },
+        "H1_26": {
+          "n": 172,
+          "tot": 0.465,
+          "dir": -3.921,
+          "fund": 4.387
+        },
+        "Q3_26": {
+          "n": 43,
+          "tot": -3.199,
+          "dir": -6.469,
+          "fund": 3.27
+        }
+      }
+    },
+    "EXANTE_F100_SHORT_INV": {
+      "fills": 624,
+      "coins": 87,
+      "days": 289,
+      "wrPct": 50,
+      "slPct": 30.77,
+      "fflipPct": 0,
+      "avgTot": -0.968,
+      "avgDir": 2.121,
+      "avgFund": -3.089,
+      "avg2x": -2.073,
+      "dayT_Tot": -1.31,
+      "dayT_Dir": 2.3,
+      "pf5": {
+        "n": 103,
+        "finalEq": 849.47,
+        "maxDdPct": 15.22,
+        "kill": true,
+        "posMonths": 1,
+        "nMonths": 6
+      },
+      "pf5_2x": {
+        "n": 69,
+        "finalEq": 854.84,
+        "maxDdPct": 16.21,
+        "kill": true,
+        "posMonths": 1,
+        "nMonths": 5
+      },
+      "pf5_d1": {
+        "n": 103,
+        "finalEq": 849.47,
+        "maxDdPct": 15.22,
+        "kill": true,
+        "posMonths": 1,
+        "nMonths": 6
+      },
+      "pf5_d3": {
+        "n": 103,
+        "finalEq": 849.47,
+        "maxDdPct": 15.22,
+        "kill": true,
+        "posMonths": 1,
+        "nMonths": 6
+      },
+      "pf5_d5": {
+        "n": 102,
+        "finalEq": 843.84,
+        "maxDdPct": 15.78,
+        "kill": true,
+        "posMonths": 1,
+        "nMonths": 6
+      },
+      "pf5_d10": {
+        "n": 90,
+        "finalEq": 841.21,
+        "maxDdPct": 15.88,
+        "kill": true,
+        "posMonths": 1,
+        "nMonths": 6
+      },
+      "pf3": {
+        "n": 402,
+        "finalEq": 848.1,
+        "maxDdPct": 15.31,
+        "kill": true,
+        "posMonths": 4,
+        "nMonths": 12
+      },
+      "top5Coins": [
+        "CLOUSDT",
+        "PLAYUSDT",
+        "ESPORTSUSDT",
+        "GWEIUSDT",
+        "PIEVERSEUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 153,
+          "tot": -1.586,
+          "dir": 0.547,
+          "fund": -2.133
+        },
+        "H1_26": {
+          "n": 377,
+          "tot": -0.931,
+          "dir": 2.447,
+          "fund": -3.378
+        },
+        "Q3_26": {
+          "n": 94,
+          "tot": -0.11,
+          "dir": 3.374,
+          "fund": -3.483
+        }
+      }
+    },
+    "EXANTE_POS100_SHORT": {
+      "fills": 11,
+      "coins": 5,
+      "days": 9,
+      "wrPct": 54.55,
+      "slPct": 45.45,
+      "fflipPct": 0,
+      "avgTot": 10.562,
+      "avgDir": 9.708,
+      "avgFund": 0.853,
+      "avg2x": 9.132,
+      "dayT_Tot": 1.08,
+      "dayT_Dir": 1.01,
+      "pf5": {
+        "n": 11,
+        "finalEq": 1058.09,
+        "maxDdPct": 3.22,
+        "kill": false,
+        "posMonths": 3,
+        "nMonths": 4
+      },
+      "pf5_2x": {
+        "n": 11,
+        "finalEq": 1050.23,
+        "maxDdPct": 3.74,
+        "kill": false,
+        "posMonths": 3,
+        "nMonths": 4
+      },
+      "pf5_d1": {
+        "n": 8,
+        "finalEq": 993.19,
+        "maxDdPct": 3.43,
+        "kill": false,
+        "posMonths": 1,
+        "nMonths": 3
+      },
+      "pf5_d3": {
+        "n": 6,
+        "finalEq": 968.61,
+        "maxDdPct": 4.36,
+        "kill": false,
+        "posMonths": 0,
+        "nMonths": 2
+      },
+      "pf5_d5": {
+        "n": 0,
+        "finalEq": 1000,
+        "maxDdPct": 0,
+        "kill": false,
+        "posMonths": 0,
+        "nMonths": 0
+      },
+      "pf5_d10": {
+        "n": 0,
+        "finalEq": 1000,
+        "maxDdPct": 0,
+        "kill": false,
+        "posMonths": 0,
+        "nMonths": 0
+      },
+      "pf3": {
+        "n": 11,
+        "finalEq": 1034.85,
+        "maxDdPct": 1.99,
+        "kill": false,
+        "posMonths": 3,
+        "nMonths": 4
+      },
+      "top5Coins": [
+        "JELLYJELLYUSDT",
+        "POWERUSDT",
+        "BANUSDT",
+        "MOCAUSDT",
+        "ESPORTSUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 5,
+          "tot": 25.483,
+          "dir": 24.813,
+          "fund": 0.67
+        },
+        "H1_26": {
+          "n": 6,
+          "tot": -1.873,
+          "dir": -2.879,
+          "fund": 1.006
+        },
+        "Q3_26": null
+      }
+    },
+    "EXANTE_POS100_BTC_HDG": {
+      "fills": 11,
+      "coins": 5,
+      "days": 9,
+      "wrPct": 54.55,
+      "slPct": 45.45,
+      "fflipPct": 0,
+      "avgTot": 5.749,
+      "avgDir": 5.328,
+      "avgFund": 0.421,
+      "avg2x": 4.833,
+      "dayT_Tot": 1.15,
+      "dayT_Dir": 1.09,
+      "pf5": {
+        "n": 11,
+        "finalEq": 1031.62,
+        "maxDdPct": 1.94,
+        "kill": false,
+        "posMonths": 3,
+        "nMonths": 4
+      },
+      "pf5_2x": {
+        "n": 11,
+        "finalEq": 1026.58,
+        "maxDdPct": 2.02,
+        "kill": false,
+        "posMonths": 3,
+        "nMonths": 4
+      },
+      "pf5_d1": {
+        "n": 8,
+        "finalEq": 999.05,
+        "maxDdPct": 1.73,
+        "kill": false,
+        "posMonths": 2,
+        "nMonths": 3
+      },
+      "pf5_d3": {
+        "n": 6,
+        "finalEq": 985.34,
+        "maxDdPct": 2.13,
+        "kill": false,
+        "posMonths": 0,
+        "nMonths": 2
+      },
+      "pf5_d5": {
+        "n": 0,
+        "finalEq": 1000,
+        "maxDdPct": 0,
+        "kill": false,
+        "posMonths": 0,
+        "nMonths": 0
+      },
+      "pf5_d10": {
+        "n": 0,
+        "finalEq": 1000,
+        "maxDdPct": 0,
+        "kill": false,
+        "posMonths": 0,
+        "nMonths": 0
+      },
+      "pf3": {
+        "n": 11,
+        "finalEq": 1018.97,
+        "maxDdPct": 1.18,
+        "kill": false,
+        "posMonths": 3,
+        "nMonths": 4
+      },
+      "top5Coins": [
+        "JELLYJELLYUSDT",
+        "POWERUSDT",
+        "BANUSDT",
+        "MOCAUSDT",
+        "ESPORTSUSDT"
+      ],
+      "eras": {
+        "H2_25": {
+          "n": 5,
+          "tot": 13.035,
+          "dir": 12.707,
+          "fund": 0.327
+        },
+        "H1_26": {
+          "n": 6,
+          "tot": -0.322,
+          "dir": -0.821,
+          "fund": 0.499
+        },
+        "Q3_26": null
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "pos3bp_1h_autopsy": {
+    "n": 85,
+    "coins": 2,
+    "avgR01": 0.617,
+    "avgFundPaidPct": -0.171,
+    "avgNet01AfterFund": 0.446,
+    "h1": 0.617,
+    "h2": null,
+    "byCoin": [
+      {
+        "sym": "BULLAUSDT",
+        "n": 43,
+        "r01": 0.501,
+        "fundPaid": -0.274
+      },
+      {
+        "sym": "EVAAUSDT",
+        "n": 42,
+        "r01": 0.737,
+        "fundPaid": -0.066
+      }
+    ]
+  },
+  "deferral329c_allNeg5bp_4h": {
+    "n": 3014,
+    "coins": 165,
+    "days": 31,
+    "defMinusM5_wf": -0.042,
+    "dayT_m5": -1.71,
+    "defMinusM1_wf": 0.015,
+    "dayT_m1": 1.6,
+    "defMinusFt_wf": -0.038,
+    "dayT_ft_wf": -1.57,
+    "defMinusFt_NO_FUND": 0.191,
+    "dayT_ft_nf": 11.51,
+    "h1_defMinusM1": 0.001,
+    "h2_defMinusM1": 0.033
+  },
+  "deferral329c_extreme20bp_4h": {
+    "n": 1054,
+    "coins": 97,
+    "days": 31,
+    "defMinusM1_wf": 0.021,
+    "dayT_m1": 0.9,
+    "defMinusFt_wf": -0.071,
+    "dayT_ft_wf": -2.66,
+    "defMinusFt_NO_FUND": 0.396
+  }
+}

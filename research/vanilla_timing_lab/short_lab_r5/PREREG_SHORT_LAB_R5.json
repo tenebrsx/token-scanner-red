@@ -1,0 +1,51 @@
+{
+  "id": "PREREG_SHORT_LAB_R5",
+  "lockedAt": "2026-12-29T21:16:00.000Z",
+  "strictCutoffMs": 1798547280000,
+  "label": "DIAGNOSTIC_LOWER_RESOLUTION_MINED_NOT_FRESH_NOT_LIVE_CANDIDATE",
+  "cumulativeMultiplicity": {
+    "priorThroughR4": 345,
+    "r5NewArms": 6,
+    "cumulativeTotalTrials": 351,
+    "bonferroniZAdj": 3.80
+  },
+  "hypotheses": [
+    {
+      "armId": "H1A_L10_PREM_COLLAPSE_1H",
+      "dataset": "l10_premium_1h + l10_perp_flow_1h + mega_7y/funding (10 majors, 2021-02 -> 2026-11-30)",
+      "resolution": "1h exact next-hour open (DIAGNOSTIC_LOWER_RES_1H, NOT 1m)",
+      "rule": "Strict causal lagged 30d (720h) rolling mean/std of hourly premium close EXCLUDING current bar (require >=80% valid hours). Arm when prior bar(s) within last 12h hit premZ >= +2.0 AND prem > 0.0002 (+2bps). Fire SHORT on first causal collapse bar: prem <= peakPrem - 0.5*lagSd30 && prem < prevPrem && perpClose < perpOpen. Hold 48h, SL 15% (1h high SL-first, gap-open fill), 48h cooldown. Separate price-only P&L vs exact settlement funding carry vs fees.",
+      "control": "C1A_L10_MATCHED_RAND (exact same timestamp, volTier, BTC 4h regime, random other L10 alt; 200-draw MC null)."
+    },
+    {
+      "armId": "H1B_T85_PREM_COLLAPSE_1D",
+      "dataset": "t85_prem_1d + t85_perp_1d + mega_7y/funding (83 non-equity alts w/ funding, BTC separate, 2021-02 -> 2026-11-30)",
+      "resolution": "1d daily close ONLY next-day open (DIAGNOSTIC_LOWER_RES_1D, NOT 1m)",
+      "rule": "Strict causal lagged 30d rolling mean/std of daily premium close EXCLUDING current day (require >=24/30 valid days). Arm when prior day within last 3d hit premZ >= +2.0 AND prem > 0.0005 (+5bps). Fire SHORT next-day open on first causal collapse day: prem <= peakPrem - 0.5*lagSd30 && prem < prevPrem && perpClose < perpOpen. Hold 5d (120h), SL 15% (daily high SL-first, gap-open fill), 5d cooldown. Separate price-only P&L vs exact settlement funding carry vs fees.",
+      "control": "C1B_T85_MATCHED_RAND (exact same day, liqTier, volTier, BTC regime; 200-draw MC null)."
+    },
+    {
+      "armId": "H2_MV_FLOW_DIV_1D",
+      "dataset": "multivenue_1d (69 common symbols w/ all697_perp_1d, 2026-04-01 -> 2026-11-29; OKX sorted chronologically & strictly mapped to nextUtc00 >= openTs + 24h!)",
+      "resolution": "DIAGNOSTIC_CROSS_VENUE_SIGNAL_ON_BINANCE_1D (NOT basis/funding, NOT same-venue OKX/Gate execution!)",
+      "rule": "Dimensionless normalized taker imbalances [-1, +1] only (never raw contract sizes). Fire SHORT next-day Binance 1d open when: (a) Binance Perp buying >= +0.08 while BOTH Gate & OKX perp taker imbalance <= -0.05 (cross-perp institutional divergence), OR (b) Binance+Gate perp mean >= +0.08 while Binance Spot <= -0.08 (perp-vs-spot distribution); AND Binance daily close < open OR upper wick >= 0.40 (causal stall), 5d cooldown. Hold 5d, SL 15%, separate price-only vs funding carry.",
+      "control": "C2_MV_MATCHED_RAND (exact same day, liqTier, volTier, BTC regime across same 69-symbol eligible roster; 200-draw MC null)."
+    },
+    {
+      "armId": "H3_LIQUIDATION_CASCADES",
+      "status": "BLOCKED_NO_LIQUIDATION_DATA",
+      "rule": "Not tested — zero real forced-liquidation print archives exist locally. No OI proxy substituted."
+    }
+  ],
+  "splitsPurged": {
+    "H1_2021_2026": { "TRAIN": "2021-02..2023-12", "PURGE_1": "7d", "DEV": "2024-01..2025-06", "PURGE_2": "7d", "HOLDOUT_INT": "2025-07..2026-11-30" },
+    "H2_2026_ONLY": { "TRAIN": "2026-04..2026-06", "PURGE_1": "7d", "DEV": "2026-07..2026-08", "PURGE_2": "7d", "HOLDOUT_INT": "2026-09..2026-11-29" }
+  },
+  "costsAndRisk": {
+    "startEquity": 1000, "slotFrac": 0.05, "maxConcurrent": 20, "maxGrossLeverage": 1.0,
+    "permanentKillDDPct": 15.0, "baseFeeRtPct": 0.40, "baseSlOvershootPct": 2.0,
+    "stress2xFeeRtPct": 0.80, "stress2xSlOvershootPct": 4.0,
+    "exBest5Pct": true, "exTop10Coins": true, "noRetuningOrSweep": true
+  },
+  "queuedExecutionPolicy": "DO NOT run while Strong Long R3 (PID 45019) is active. Run sl5_run_queued.mjs ONLY with --headroom-verified after R3 exits and RAM/swap/disk/health rechecked."
+}

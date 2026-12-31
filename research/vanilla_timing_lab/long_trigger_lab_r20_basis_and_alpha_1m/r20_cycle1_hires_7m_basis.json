@@ -1,0 +1,225 @@
+{
+  "lab": "long_trigger_lab_r20_basis_and_alpha_1m",
+  "cycle": "R20_CYCLE1_HIRES_7M_INDEX_BASIS_AND_BORROW_FREE_PERP",
+  "coins": 25,
+  "totalBars": 6626428,
+  "elapsedSec": 48.19,
+  "trialLedgerUpdate": {
+    "previousGlobal": 692,
+    "newMechanisms": 3,
+    "conservativeGlobal": 695,
+    "previousLong": 561,
+    "newLong": 564
+  },
+  "idxSynthCarryOOS_DIAGNOSTIC": {
+    "warning": "index1m is NOT tradable spot; tests whether R19 basis<-1% law generalizes across May15..Nov25 2026!",
+    "IDX_DN_CARRY_30BP": {
+      "OOS_May15_Nov25": {
+        "all": {
+          "n": 30,
+          "coins": 6,
+          "wr": 80,
+          "capNet": 2.962,
+          "med": 1.557,
+          "capFund": 3.62,
+          "capBasis": 0.109,
+          "worstWick": -27.72,
+          "dayT": 4.08
+        },
+        "basisLtM1": {
+          "n": 10,
+          "coins": 2,
+          "wr": 100,
+          "capNet": 5.717,
+          "med": 4.109,
+          "capFund": 5.94,
+          "capBasis": 0.52,
+          "worstWick": -25.86,
+          "dayT": 3.78
+        },
+        "basisGeM1": {
+          "n": 20,
+          "coins": 6,
+          "wr": 70,
+          "capNet": 1.584,
+          "med": 0.891,
+          "capFund": 2.461,
+          "capBasis": -0.097,
+          "worstWick": -27.72,
+          "dayT": 2.61
+        }
+      },
+      "R19Overlap_Nov26_Dec25": {
+        "all": {
+          "n": 8,
+          "coins": 2,
+          "wr": 75,
+          "capNet": 2.275,
+          "med": 1.808,
+          "capFund": 2.902,
+          "capBasis": 0.163,
+          "worstWick": -30.86,
+          "dayT": 2.11
+        },
+        "basisLtM1": {
+          "n": 2,
+          "coins": 1,
+          "wr": 100,
+          "capNet": 4.824,
+          "med": 4.824,
+          "capFund": 4.932,
+          "capBasis": 0.576,
+          "worstWick": -14.24,
+          "dayT": 1.18
+        }
+      }
+    },
+    "IDX_DN_CARRY_80BP": {
+      "OOS_May15_Nov25": {
+        "all": {
+          "n": 20,
+          "coins": 4,
+          "wr": 100,
+          "capNet": 4.851,
+          "med": 4.048,
+          "capFund": 4.86,
+          "capBasis": 0.741,
+          "worstWick": -26.21,
+          "dayT": 6.46
+        },
+        "basisLtM1": {
+          "n": 15,
+          "coins": 3,
+          "wr": 100,
+          "capNet": 5.921,
+          "med": 5.224,
+          "capFund": 5.784,
+          "capBasis": 0.879,
+          "worstWick": -26.21,
+          "dayT": 8.46
+        },
+        "basisGeM1": {
+          "n": 5,
+          "coins": 3,
+          "wr": 100,
+          "capNet": 1.638,
+          "med": 0.908,
+          "capFund": 2.085,
+          "capBasis": 0.33,
+          "worstWick": -13.97,
+          "dayT": 1.49
+        }
+      },
+      "R19Overlap_Nov26_Dec25": {
+        "all": {
+          "n": 6,
+          "coins": 1,
+          "wr": 100,
+          "capNet": 3.657,
+          "med": 2.868,
+          "capFund": 3.865,
+          "capBasis": 0.509,
+          "worstWick": -29.84,
+          "dayT": 4.94
+        },
+        "basisLtM1": {
+          "n": 4,
+          "coins": 1,
+          "wr": 100,
+          "capNet": 4.395,
+          "med": 4.34,
+          "capFund": 4.344,
+          "capBasis": 0.753,
+          "worstWick": -29.84,
+          "dayT": 4.91
+        }
+      }
+    }
+  },
+  "borrowFreePerpArms": {
+    "H1_PERP_BASIS_DISLOC_LONG": {
+      "raw": 9900,
+      "ep": 3317,
+      "cens": 0,
+      "fills": 106,
+      "coins": 5,
+      "days": 35,
+      "wrPct": 32.08,
+      "slPct": 57.55,
+      "avgTotPct": -1.381,
+      "avgDirPct": -4.043,
+      "avgFundPct": 2.662,
+      "medTotPct": -7.6,
+      "avg2xPct": -2.805,
+      "exTop3TotPct": -4.279,
+      "dayT_Tot": -1.18,
+      "oosMayNov": {
+        "n": 80,
+        "tot": -0.875,
+        "dir": -3.701
+      },
+      "ovlNovDec": {
+        "n": 26,
+        "tot": -2.938,
+        "dir": -5.095
+      },
+      "invertedSideTotPct": -0.385
+    },
+    "H2_PREMIUM_SPIKE_SHORT": {
+      "raw": 287,
+      "ep": 182,
+      "cens": 4,
+      "fills": 114,
+      "coins": 15,
+      "days": 75,
+      "wrPct": 37.72,
+      "slPct": 48.25,
+      "avgTotPct": -0.995,
+      "avgDirPct": -1.034,
+      "avgFundPct": 0.039,
+      "medTotPct": -6.55,
+      "avg2xPct": -2.462,
+      "exTop3TotPct": -3.144,
+      "dayT_Tot": -1.09,
+      "oosMayNov": {
+        "n": 94,
+        "tot": -0.774,
+        "dir": -0.798
+      },
+      "ovlNovDec": {
+        "n": 20,
+        "tot": -2.033,
+        "dir": -2.141
+      },
+      "invertedSideTotPct": -0.813
+    },
+    "H3_INDEX_LEAD_PERP_LAG": {
+      "raw": 20840,
+      "ep": 17221,
+      "cens": 661,
+      "fills": 9727,
+      "coins": 24,
+      "days": 224,
+      "wrPct": 38.03,
+      "slPct": 8.98,
+      "avgTotPct": -0.545,
+      "avgDirPct": -0.559,
+      "avgFundPct": 0.014,
+      "medTotPct": -0.477,
+      "avg2xPct": -1.115,
+      "exTop3TotPct": -0.546,
+      "dayT_Tot": -18.64,
+      "oosMayNov": {
+        "n": 8073,
+        "tot": -0.536,
+        "dir": -0.549
+      },
+      "ovlNovDec": {
+        "n": 1654,
+        "tot": -0.591,
+        "dir": -0.608
+      },
+      "invertedSideTotPct": -0.621
+    }
+  }
+}

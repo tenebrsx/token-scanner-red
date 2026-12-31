@@ -1,0 +1,7374 @@
+{
+  "generatedAt": "2026-12-29T16:56:31.040Z",
+  "preregId": "PREREG_SHORT_LAB_R2",
+  "cutoffMs": 1798547280000,
+  "archiveLabel": "DIAGNOSTIC_ONLY_PREVIOUSLY_MINED_NOT_FRESH",
+  "elapsedSec": 1812.7,
+  "universe": {
+    "totalNonEquitySymbols": 184,
+    "validBetaSymbols": 184,
+    "fundingMissingCoins": 0,
+    "macroOnBars15m": 1282,
+    "btcBarRegimes15m": {
+      "CRASH": 1407,
+      "FLAT": 49501,
+      "RALLY": 1220
+    },
+    "monthRegimes": {
+      "2025-06": {
+        "btcRetPct": -0.11,
+        "regime": "RANGE"
+      },
+      "2025-07": {
+        "btcRetPct": 7.85,
+        "regime": "BULL"
+      },
+      "2025-08": {
+        "btcRetPct": -6.11,
+        "regime": "BEAR"
+      },
+      "2025-09": {
+        "btcRetPct": 5.62,
+        "regime": "BULL"
+      },
+      "2025-10": {
+        "btcRetPct": -3.98,
+        "regime": "RANGE"
+      },
+      "2025-11": {
+        "btcRetPct": -17.46,
+        "regime": "BEAR"
+      },
+      "2025-12": {
+        "btcRetPct": -1.44,
+        "regime": "RANGE"
+      },
+      "2026-01": {
+        "btcRetPct": -10.26,
+        "regime": "BEAR"
+      },
+      "2026-02": {
+        "btcRetPct": -15.6,
+        "regime": "BEAR"
+      },
+      "2026-03": {
+        "btcRetPct": 2.03,
+        "regime": "RANGE"
+      },
+      "2026-04": {
+        "btcRetPct": 12.21,
+        "regime": "BULL"
+      },
+      "2026-05": {
+        "btcRetPct": -3.63,
+        "regime": "RANGE"
+      },
+      "2026-06": {
+        "btcRetPct": -20.57,
+        "regime": "BEAR"
+      },
+      "2026-07": {
+        "btcRetPct": 7.24,
+        "regime": "BULL"
+      },
+      "2026-08": {
+        "btcRetPct": 24.83,
+        "regime": "BULL"
+      },
+      "2026-09": {
+        "btcRetPct": 6.18,
+        "regime": "BULL"
+      },
+      "2026-10": {
+        "btcRetPct": -7.12,
+        "regime": "BEAR"
+      },
+      "2026-11": {
+        "btcRetPct": -23.11,
+        "regime": "BEAR"
+      },
+      "2026-12": {
+        "btcRetPct": -16.76,
+        "regime": "BEAR"
+      }
+    }
+  },
+  "trainFrozen": {
+    "b1": {
+      "key": "B1_TH_1.8",
+      "trainAvg": -0.504
+    },
+    "b2": {
+      "key": "B2_TH_2.6",
+      "trainAvg": -0.489
+    },
+    "bGrid": [
+      {
+        "armId": "B1_TH_1.8",
+        "trainE2N": 71632,
+        "trainE2Avg": -0.504,
+        "devE2Avg": -0.799,
+        "holdE2Avg": -0.786
+      },
+      {
+        "armId": "B1_TH_2.3",
+        "trainE2N": 62947,
+        "trainE2Avg": -0.504,
+        "devE2Avg": -0.821,
+        "holdE2Avg": -0.768
+      },
+      {
+        "armId": "B1_TH_2.8",
+        "trainE2N": 53222,
+        "trainE2Avg": -0.537,
+        "devE2Avg": -0.857,
+        "holdE2Avg": -0.805
+      },
+      {
+        "armId": "B2_TH_1.6",
+        "trainE2N": 71593,
+        "trainE2Avg": -0.514,
+        "devE2Avg": -0.756,
+        "holdE2Avg": -0.774
+      },
+      {
+        "armId": "B2_TH_2.1",
+        "trainE2N": 61786,
+        "trainE2Avg": -0.513,
+        "devE2Avg": -0.783,
+        "holdE2Avg": -0.795
+      },
+      {
+        "armId": "B2_TH_2.6",
+        "trainE2N": 50435,
+        "trainE2Avg": -0.489,
+        "devE2Avg": -0.8,
+        "holdE2Avg": -0.801
+      }
+    ]
+  },
+  "mcNullA1vsMacroRandE2": {
+    "draws": 200,
+    "a1MeanPct": -0.91,
+    "mcMeanPct": -0.669,
+    "mcP95Pct": -0.537,
+    "pBeatsMcPct": 0
+  },
+  "reportByExit": {
+    "E1_8H_SL6_TP9": [
+      {
+        "armId": "A1_MACRO_WEAK_PCTL",
+        "standalone": {
+          "emitted": 4452,
+          "executed": 4451,
+          "noFill": 0,
+          "censoredGap": 1,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 8.2,
+          "wrPct": 40.42,
+          "avgPriceRetPct": -0.432,
+          "avgFundingPct": -0.025,
+          "avgNetPct": -0.856,
+          "medianNetPct": -0.743,
+          "pctPF": 0.62,
+          "stress2xAvgPct": -1.599,
+          "stress2xPF": 0.44,
+          "top5Removed": {
+            "dropped": 223,
+            "remaining": 4228,
+            "avgNetPct": -1.355,
+            "pctPF": 0.43
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 5.98,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 54.07
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 904,
+          "skippedKill": 2973,
+          "skippedCap": 568,
+          "skippedSym": 6,
+          "finalEq": 874.45,
+          "ddMtmPct": 15.05,
+          "kill15": true,
+          "killAtIso": "2026-01-07T00:00:00.000Z",
+          "dollarPF": 0.83,
+          "ex10FinalEq": 851.62,
+          "ex10DD": 15.58,
+          "stress2xFinalEq": 845.89,
+          "stress2xDD": 15.41,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": -0.197,
+          "ci95": [
+            -0.398,
+            -0.033
+          ],
+          "pAlphaGt0Pct": 0.8,
+          "nDays": 152
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 2307,
+            "wrPct": 43.65,
+            "avgBasePct": -0.477,
+            "avgStressPct": -1.166
+          },
+          "DEV": {
+            "n": 819,
+            "wrPct": 40.78,
+            "avgBasePct": -1.085,
+            "avgStressPct": -1.845
+          },
+          "HOLDOUT_INT": {
+            "n": 1325,
+            "wrPct": 34.57,
+            "avgBasePct": -1.374,
+            "avgStressPct": -2.202
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 4451,
+            "wrPct": 40.42,
+            "avgBasePct": -0.856
+          },
+          "FLAT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          },
+          "RALLY": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 3093,
+            "avgPct": -1.138
+          },
+          "RANGE": {
+            "n": 1040,
+            "avgPct": 0.109
+          },
+          "BULL": {
+            "n": 318,
+            "avgPct": -1.266
+          }
+        },
+        "posMonths": "1/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 43,
+            "avgPct": -2.647
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 146,
+            "avgPct": -0.15
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 18,
+            "avgPct": -1.889
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 341,
+            "avgPct": 0.779
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 519,
+            "avgPct": -1.405
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 383,
+            "avgPct": -0.134
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 214,
+            "avgPct": -0.739
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 643,
+            "avgPct": -0.4
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 248,
+            "avgPct": -0.073
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 86,
+            "avgPct": -0.26
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 68,
+            "avgPct": -1.211
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 417,
+            "avgPct": -1.838
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 60,
+            "avgPct": -1.35
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 30,
+            "avgPct": -1.622
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 81,
+            "avgPct": -1.268
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 137,
+            "avgPct": -2.35
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 503,
+            "avgPct": -1.693
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 514,
+            "avgPct": -0.807
+          }
+        },
+        "alphaVsBroadBasket": {
+          "alphaPct": 0.076,
+          "ci95": [
+            -0.295,
+            0.437
+          ],
+          "pAlphaGt0Pct": 63.2,
+          "nDays": 152
+        }
+      },
+      {
+        "armId": "A1_NOREGIME",
+        "standalone": {
+          "emitted": 79289,
+          "executed": 79239,
+          "noFill": 0,
+          "censoredGap": 50,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 145.93,
+          "wrPct": 44.47,
+          "avgPriceRetPct": -0.22,
+          "avgFundingPct": -0.017,
+          "avgNetPct": -0.637,
+          "medianNetPct": -0.36,
+          "pctPF": 0.65,
+          "stress2xAvgPct": -1.298,
+          "stress2xPF": 0.43,
+          "top5Removed": {
+            "dropped": 3962,
+            "remaining": 75277,
+            "avgNetPct": -1.112,
+            "pctPF": 0.41
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 5.67,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 100
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 460,
+          "skippedKill": 78105,
+          "skippedCap": 585,
+          "skippedSym": 89,
+          "finalEq": 863.71,
+          "ddMtmPct": 16.28,
+          "kill15": true,
+          "killAtIso": "2025-07-09T05:45:00.000Z",
+          "dollarPF": 0.55,
+          "ex10FinalEq": 866.66,
+          "ex10DD": 15.63,
+          "stress2xFinalEq": 879.98,
+          "stress2xDD": 15.05,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": 0.022,
+          "ci95": [
+            -0.49,
+            0.531
+          ],
+          "pAlphaGt0Pct": 56.6,
+          "nDays": 539
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 36029,
+            "wrPct": 44.69,
+            "avgBasePct": -0.565,
+            "avgStressPct": -1.21
+          },
+          "DEV": {
+            "n": 17430,
+            "wrPct": 44.02,
+            "avgBasePct": -0.71,
+            "avgStressPct": -1.382
+          },
+          "HOLDOUT_INT": {
+            "n": 25780,
+            "wrPct": 44.46,
+            "avgBasePct": -0.689,
+            "avgStressPct": -1.364
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 2476,
+            "wrPct": 38.57,
+            "avgBasePct": -0.925
+          },
+          "FLAT": {
+            "n": 75745,
+            "wrPct": 44.61,
+            "avgBasePct": -0.629
+          },
+          "RALLY": {
+            "n": 1018,
+            "wrPct": 48.53,
+            "avgBasePct": -0.574
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 35153,
+            "avgPct": -0.529
+          },
+          "RANGE": {
+            "n": 17989,
+            "avgPct": -0.666
+          },
+          "BULL": {
+            "n": 26097,
+            "avgPct": -0.763
+          }
+        },
+        "posMonths": "0/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 4474,
+            "avgPct": -0.661
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 4480,
+            "avgPct": -0.604
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 4281,
+            "avgPct": -0.549
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 4487,
+            "avgPct": -0.595
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 4570,
+            "avgPct": -0.39
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 4798,
+            "avgPct": -0.699
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 4829,
+            "avgPct": -0.557
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 4110,
+            "avgPct": -0.445
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 4106,
+            "avgPct": -0.55
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 4417,
+            "avgPct": -0.832
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 4598,
+            "avgPct": -0.804
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 4309,
+            "avgPct": -0.636
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 3988,
+            "avgPct": -0.558
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 4332,
+            "avgPct": -0.968
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 4605,
+            "avgPct": -0.978
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 4716,
+            "avgPct": -0.541
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 4432,
+            "avgPct": -0.387
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 3707,
+            "avgPct": -0.698
+          }
+        },
+        "alphaVsBroadBasket": {
+          "alphaPct": 0.295,
+          "ci95": [
+            -0.125,
+            0.706
+          ],
+          "pAlphaGt0Pct": 91.6,
+          "nDays": 539
+        }
+      },
+      {
+        "armId": "A2_MACRO_FAIL_RECLAIM",
+        "standalone": {
+          "emitted": 465,
+          "executed": 465,
+          "noFill": 0,
+          "censoredGap": 0,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 0.86,
+          "wrPct": 40.43,
+          "avgPriceRetPct": -0.156,
+          "avgFundingPct": -0.023,
+          "avgNetPct": -0.579,
+          "medianNetPct": -0.601,
+          "pctPF": 0.72,
+          "stress2xAvgPct": -1.275,
+          "stress2xPF": 0.51,
+          "top5Removed": {
+            "dropped": 24,
+            "remaining": 441,
+            "avgNetPct": -1.079,
+            "pctPF": 0.5
+          },
+          "concentration": {
+            "nCoins": 164,
+            "top5TradeSharePct": 9.03,
+            "hhi": 0.009,
+            "top10PosCoinSharePct": 31.34
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 403,
+          "skippedKill": 53,
+          "skippedCap": 8,
+          "skippedSym": 1,
+          "finalEq": 874.61,
+          "ddMtmPct": 15.8,
+          "kill15": true,
+          "killAtIso": "2026-12-03T14:45:00.000Z",
+          "dollarPF": 0.69,
+          "ex10FinalEq": 855.49,
+          "ex10DD": 15.92,
+          "stress2xFinalEq": 863.15,
+          "stress2xDD": 16.04,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": 0.08,
+          "ci95": [
+            -0.582,
+            0.738
+          ],
+          "pAlphaGt0Pct": 55.6,
+          "nDays": 152
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 220,
+            "wrPct": 41.82,
+            "avgBasePct": -0.094,
+            "avgStressPct": -0.754
+          },
+          "DEV": {
+            "n": 119,
+            "wrPct": 47.06,
+            "avgBasePct": -0.947,
+            "avgStressPct": -1.649
+          },
+          "HOLDOUT_INT": {
+            "n": 126,
+            "wrPct": 31.75,
+            "avgBasePct": -1.079,
+            "avgStressPct": -1.832
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 465,
+            "wrPct": 40.43,
+            "avgBasePct": -0.579
+          },
+          "FLAT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          },
+          "RALLY": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 347,
+            "avgPct": -0.682
+          },
+          "RANGE": {
+            "n": 91,
+            "avgPct": 0.185
+          },
+          "BULL": {
+            "n": 27,
+            "avgPct": -1.838
+          }
+        },
+        "posMonths": "4/16",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 0,
+            "avgPct": null
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 21,
+            "avgPct": -0.626
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 0,
+            "avgPct": null
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 44,
+            "avgPct": 0.608
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 35,
+            "avgPct": -0.791
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 15,
+            "avgPct": -1.164
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 36,
+            "avgPct": -0.214
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 69,
+            "avgPct": 0.268
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 30,
+            "avgPct": 0.115
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 8,
+            "avgPct": -0.479
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 2,
+            "avgPct": 2.049
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 79,
+            "avgPct": -1.473
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 11,
+            "avgPct": -2.395
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 1,
+            "avgPct": -8.508
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 7,
+            "avgPct": -1.562
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 2,
+            "avgPct": -1.656
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 39,
+            "avgPct": -1.486
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 66,
+            "avgPct": -0.437
+          }
+        },
+        "alphaVsBroadBasket": {
+          "alphaPct": 0.353,
+          "ci95": [
+            -0.536,
+            1.191
+          ],
+          "pAlphaGt0Pct": 72.8,
+          "nDays": 150
+        }
+      },
+      {
+        "armId": "A2_NOREGIME",
+        "standalone": {
+          "emitted": 20189,
+          "executed": 20175,
+          "noFill": 0,
+          "censoredGap": 14,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 37.15,
+          "wrPct": 41.99,
+          "avgPriceRetPct": -0.241,
+          "avgFundingPct": -0.01,
+          "avgNetPct": -0.65,
+          "medianNetPct": -0.424,
+          "pctPF": 0.59,
+          "stress2xAvgPct": -1.244,
+          "stress2xPF": 0.39,
+          "top5Removed": {
+            "dropped": 1009,
+            "remaining": 19166,
+            "avgNetPct": -1.072,
+            "pctPF": 0.36
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 5.81,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 95.59
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 363,
+          "skippedKill": 19676,
+          "skippedCap": 123,
+          "skippedSym": 13,
+          "finalEq": 859.92,
+          "ddMtmPct": 16.47,
+          "kill15": true,
+          "killAtIso": "2025-07-14T02:45:00.000Z",
+          "dollarPF": 0.44,
+          "ex10FinalEq": 859.08,
+          "ex10DD": 15.89,
+          "stress2xFinalEq": 840.38,
+          "stress2xDD": 17.73,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": 0.009,
+          "ci95": [
+            -0.502,
+            0.512
+          ],
+          "pAlphaGt0Pct": 53.2,
+          "nDays": 539
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 9444,
+            "wrPct": 41.02,
+            "avgBasePct": -0.654,
+            "avgStressPct": -1.235
+          },
+          "DEV": {
+            "n": 4389,
+            "wrPct": 42.4,
+            "avgBasePct": -0.624,
+            "avgStressPct": -1.229
+          },
+          "HOLDOUT_INT": {
+            "n": 6342,
+            "wrPct": 43.16,
+            "avgBasePct": -0.663,
+            "avgStressPct": -1.269
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 512,
+            "wrPct": 43.16,
+            "avgBasePct": -0.268
+          },
+          "FLAT": {
+            "n": 19554,
+            "wrPct": 42.02,
+            "avgBasePct": -0.655
+          },
+          "RALLY": {
+            "n": 109,
+            "wrPct": 31.19,
+            "avgBasePct": -1.553
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 8764,
+            "avgPct": -0.552
+          },
+          "RANGE": {
+            "n": 4355,
+            "avgPct": -0.681
+          },
+          "BULL": {
+            "n": 7056,
+            "avgPct": -0.752
+          }
+        },
+        "posMonths": "0/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 1359,
+            "avgPct": -0.723
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 1239,
+            "avgPct": -0.814
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 1385,
+            "avgPct": -0.786
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 1024,
+            "avgPct": -0.775
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 984,
+            "avgPct": -0.518
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 1266,
+            "avgPct": -0.721
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 1287,
+            "avgPct": -0.211
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 900,
+            "avgPct": -0.672
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 941,
+            "avgPct": -0.556
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 1166,
+            "avgPct": -0.816
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 1124,
+            "avgPct": -0.656
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 1158,
+            "avgPct": -0.454
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 975,
+            "avgPct": -0.609
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 1068,
+            "avgPct": -0.675
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 1103,
+            "avgPct": -0.881
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 1044,
+            "avgPct": -0.716
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 1205,
+            "avgPct": -0.448
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 947,
+            "avgPct": -0.664
+          }
+        },
+        "alphaVsBroadBasket": {
+          "alphaPct": 0.282,
+          "ci95": [
+            -0.153,
+            0.693
+          ],
+          "pAlphaGt0Pct": 90.2,
+          "nDays": 539
+        }
+      },
+      {
+        "armId": "B1_TH_1.8",
+        "standalone": {
+          "emitted": 152251,
+          "executed": 152122,
+          "noFill": 2,
+          "censoredGap": 127,
+          "unverifiedFunding": 1,
+          "tradesPerDay": 280.15,
+          "wrPct": 43.47,
+          "avgPriceRetPct": -0.178,
+          "avgFundingPct": -0.006,
+          "avgNetPct": -0.584,
+          "medianNetPct": -0.375,
+          "pctPF": 0.64,
+          "stress2xAvgPct": -1.195,
+          "stress2xPF": 0.43,
+          "top5Removed": {
+            "dropped": 7607,
+            "remaining": 144515,
+            "avgNetPct": -1.031,
+            "pctPF": 0.4
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 5.12,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 100
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 494,
+          "skippedKill": 149836,
+          "skippedCap": 1577,
+          "skippedSym": 215,
+          "finalEq": 885.75,
+          "ddMtmPct": 15.1,
+          "kill15": true,
+          "killAtIso": "2025-07-09T13:15:00.000Z",
+          "dollarPF": 0.58,
+          "ex10FinalEq": 870.6,
+          "ex10DD": 15.28,
+          "stress2xFinalEq": 853.16,
+          "stress2xDD": 16.93,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": 0.008,
+          "ci95": [
+            -0.014,
+            0.03
+          ],
+          "pAlphaGt0Pct": 78.2,
+          "nDays": 539
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 71701,
+            "wrPct": 43.63,
+            "avgBasePct": -0.522,
+            "avgStressPct": -1.12
+          },
+          "DEV": {
+            "n": 32001,
+            "wrPct": 42.82,
+            "avgBasePct": -0.633,
+            "avgStressPct": -1.243
+          },
+          "HOLDOUT_INT": {
+            "n": 48420,
+            "wrPct": 43.66,
+            "avgBasePct": -0.644,
+            "avgStressPct": -1.273
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 5397,
+            "wrPct": 39.06,
+            "avgBasePct": -0.833
+          },
+          "FLAT": {
+            "n": 144857,
+            "wrPct": 43.62,
+            "avgBasePct": -0.572
+          },
+          "RALLY": {
+            "n": 1868,
+            "wrPct": 44.49,
+            "avgBasePct": -0.839
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 68378,
+            "avgPct": -0.476
+          },
+          "RANGE": {
+            "n": 34016,
+            "avgPct": -0.604
+          },
+          "BULL": {
+            "n": 49728,
+            "avgPct": -0.72
+          }
+        },
+        "posMonths": "0/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 9162,
+            "avgPct": -0.669
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 9039,
+            "avgPct": -0.557
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 8701,
+            "avgPct": -0.493
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 9212,
+            "avgPct": -0.596
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 9314,
+            "avgPct": -0.362
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 8967,
+            "avgPct": -0.588
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 9222,
+            "avgPct": -0.491
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 8084,
+            "avgPct": -0.413
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 7427,
+            "avgPct": -0.537
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 7980,
+            "avgPct": -0.739
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 8410,
+            "avgPct": -0.689
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 8184,
+            "avgPct": -0.559
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 7458,
+            "avgPct": -0.486
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 7901,
+            "avgPct": -0.898
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 8526,
+            "avgPct": -1.028
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 9061,
+            "avgPct": -0.457
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 8657,
+            "avgPct": -0.397
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 6817,
+            "avgPct": -0.602
+          }
+        }
+      },
+      {
+        "armId": "B2_TH_2.6",
+        "standalone": {
+          "emitted": 110735,
+          "executed": 110646,
+          "noFill": 0,
+          "censoredGap": 89,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 203.77,
+          "wrPct": 43.99,
+          "avgPriceRetPct": -0.189,
+          "avgFundingPct": 0,
+          "avgNetPct": -0.589,
+          "medianNetPct": -0.35,
+          "pctPF": 0.65,
+          "stress2xAvgPct": -1.21,
+          "stress2xPF": 0.43,
+          "top5Removed": {
+            "dropped": 5533,
+            "remaining": 105113,
+            "avgNetPct": -1.044,
+            "pctPF": 0.4
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 5.47,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 100
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 471,
+          "skippedKill": 109047,
+          "skippedCap": 1017,
+          "skippedSym": 111,
+          "finalEq": 866.86,
+          "ddMtmPct": 16.02,
+          "kill15": true,
+          "killAtIso": "2025-07-09T06:30:00.000Z",
+          "dollarPF": 0.54,
+          "ex10FinalEq": 875.97,
+          "ex10DD": 15.26,
+          "stress2xFinalEq": 860.07,
+          "stress2xDD": 16.18,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": 0.004,
+          "ci95": [
+            -0.025,
+            0.033
+          ],
+          "pAlphaGt0Pct": 62.2,
+          "nDays": 539
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 50467,
+            "wrPct": 44.41,
+            "avgBasePct": -0.527,
+            "avgStressPct": -1.137
+          },
+          "DEV": {
+            "n": 23676,
+            "wrPct": 43.54,
+            "avgBasePct": -0.627,
+            "avgStressPct": -1.249
+          },
+          "HOLDOUT_INT": {
+            "n": 36503,
+            "wrPct": 43.72,
+            "avgBasePct": -0.649,
+            "avgStressPct": -1.287
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 3491,
+            "wrPct": 39.9,
+            "avgBasePct": -0.735
+          },
+          "FLAT": {
+            "n": 105852,
+            "wrPct": 44.1,
+            "avgBasePct": -0.581
+          },
+          "RALLY": {
+            "n": 1303,
+            "wrPct": 46.35,
+            "avgBasePct": -0.798
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 48408,
+            "avgPct": -0.484
+          },
+          "RANGE": {
+            "n": 24419,
+            "avgPct": -0.573
+          },
+          "BULL": {
+            "n": 37819,
+            "avgPct": -0.732
+          }
+        },
+        "posMonths": "0/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 6765,
+            "avgPct": -0.691
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 6557,
+            "avgPct": -0.579
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 6517,
+            "avgPct": -0.518
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 6359,
+            "avgPct": -0.458
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 6259,
+            "avgPct": -0.393
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 6293,
+            "avgPct": -0.621
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 6480,
+            "avgPct": -0.485
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 5237,
+            "avgPct": -0.449
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 5344,
+            "avgPct": -0.545
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 6066,
+            "avgPct": -0.692
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 6423,
+            "avgPct": -0.664
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 5843,
+            "avgPct": -0.593
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 5615,
+            "avgPct": -0.52
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 6098,
+            "avgPct": -0.879
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 6758,
+            "avgPct": -1.062
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 6718,
+            "avgPct": -0.429
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 6242,
+            "avgPct": -0.335
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 5072,
+            "avgPct": -0.641
+          }
+        }
+      },
+      {
+        "armId": "C1_MACRO_MATCHED_RAND",
+        "standalone": {
+          "emitted": 4452,
+          "executed": 4202,
+          "noFill": 250,
+          "censoredGap": 0,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 7.74,
+          "wrPct": 40.65,
+          "avgPriceRetPct": -0.246,
+          "avgFundingPct": -0.012,
+          "avgNetPct": -0.659,
+          "medianNetPct": -0.702,
+          "pctPF": 0.66,
+          "stress2xAvgPct": -1.315,
+          "stress2xPF": 0.47,
+          "top5Removed": {
+            "dropped": 211,
+            "remaining": 3991,
+            "avgNetPct": -1.149,
+            "pctPF": 0.44
+          },
+          "concentration": {
+            "nCoins": 182,
+            "top5TradeSharePct": 6.76,
+            "hhi": 0.008,
+            "top10PosCoinSharePct": 43.22
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 789,
+          "skippedKill": 2749,
+          "skippedCap": 215,
+          "skippedSym": 449,
+          "finalEq": 881.62,
+          "ddMtmPct": 16.6,
+          "kill15": true,
+          "killAtIso": "2026-01-25T22:00:00.000Z",
+          "dollarPF": 0.82,
+          "ex10FinalEq": 893.39,
+          "ex10DD": 15,
+          "stress2xFinalEq": 859.21,
+          "stress2xDD": 15.24,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": null,
+        "bySplit": {
+          "TRAIN": {
+            "n": 2208,
+            "wrPct": 42.93,
+            "avgBasePct": -0.323,
+            "avgStressPct": -0.947
+          },
+          "DEV": {
+            "n": 764,
+            "wrPct": 39.4,
+            "avgBasePct": -1.027,
+            "avgStressPct": -1.674
+          },
+          "HOLDOUT_INT": {
+            "n": 1230,
+            "wrPct": 37.32,
+            "avgBasePct": -1.033,
+            "avgStressPct": -1.754
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 4202,
+            "wrPct": 40.65,
+            "avgBasePct": -0.659
+          },
+          "FLAT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          },
+          "RALLY": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 2913,
+            "avgPct": -0.878
+          },
+          "RANGE": {
+            "n": 978,
+            "avgPct": 0.181
+          },
+          "BULL": {
+            "n": 311,
+            "avgPct": -1.246
+          }
+        },
+        "posMonths": "3/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 43,
+            "avgPct": -3.486
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 143,
+            "avgPct": -0.163
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 18,
+            "avgPct": -1.88
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 311,
+            "avgPct": 0.772
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 484,
+            "avgPct": -0.837
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 364,
+            "avgPct": 0.147
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 207,
+            "avgPct": -1.151
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 638,
+            "avgPct": -0.246
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 239,
+            "avgPct": 0.031
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 84,
+            "avgPct": -0.369
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 64,
+            "avgPct": -1.932
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 377,
+            "avgPct": -1.69
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 58,
+            "avgPct": -0.38
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 30,
+            "avgPct": -2.522
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 78,
+            "avgPct": -0.964
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 127,
+            "avgPct": -2.059
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 479,
+            "avgPct": -1.314
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 458,
+            "avgPct": -0.451
+          }
+        }
+      },
+      {
+        "armId": "C2_MACRO_BROAD_BASKET",
+        "standalone": {
+          "emitted": 1560,
+          "executed": 1443,
+          "noFill": 116,
+          "censoredGap": 1,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 2.66,
+          "wrPct": 40.75,
+          "avgPriceRetPct": -0.508,
+          "avgFundingPct": -0.024,
+          "avgNetPct": -0.932,
+          "medianNetPct": -0.635,
+          "pctPF": 0.56,
+          "stress2xAvgPct": -1.648,
+          "stress2xPF": 0.38,
+          "top5Removed": {
+            "dropped": 73,
+            "remaining": 1370,
+            "avgNetPct": -1.44,
+            "pctPF": 0.35
+          },
+          "concentration": {
+            "nCoins": 167,
+            "top5TradeSharePct": 8.18,
+            "hhi": 0.01,
+            "top10PosCoinSharePct": 50.22
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 492,
+          "skippedKill": 951,
+          "skippedCap": 0,
+          "skippedSym": 0,
+          "finalEq": 864.02,
+          "ddMtmPct": 15.36,
+          "kill15": true,
+          "killAtIso": "2026-01-29T17:35:00.000Z",
+          "dollarPF": 0.69,
+          "ex10FinalEq": 842.13,
+          "ex10DD": 15.79,
+          "stress2xFinalEq": 846.03,
+          "stress2xDD": 15.4,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": null,
+        "bySplit": {
+          "TRAIN": {
+            "n": 716,
+            "wrPct": 42.04,
+            "avgBasePct": -0.653,
+            "avgStressPct": -1.311
+          },
+          "DEV": {
+            "n": 300,
+            "wrPct": 41,
+            "avgBasePct": -1.191,
+            "avgStressPct": -1.924
+          },
+          "HOLDOUT_INT": {
+            "n": 427,
+            "wrPct": 38.41,
+            "avgBasePct": -1.217,
+            "avgStressPct": -2.02
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 1443,
+            "wrPct": 40.75,
+            "avgBasePct": -0.932
+          },
+          "FLAT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          },
+          "RALLY": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 929,
+            "avgPct": -1.272
+          },
+          "RANGE": {
+            "n": 362,
+            "avgPct": 0.023
+          },
+          "BULL": {
+            "n": 152,
+            "avgPct": -1.127
+          }
+        },
+        "posMonths": "2/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 20,
+            "avgPct": -3.7
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 68,
+            "avgPct": -0.46
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 20,
+            "avgPct": -1.493
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 94,
+            "avgPct": 0.877
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 132,
+            "avgPct": -0.109
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 111,
+            "avgPct": -0.272
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 66,
+            "avgPct": -2.031
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 205,
+            "avgPct": -1.153
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 114,
+            "avgPct": -0.067
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 28,
+            "avgPct": -0.986
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 43,
+            "avgPct": -0.839
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 115,
+            "avgPct": -2.487
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 37,
+            "avgPct": 0.065
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 8,
+            "avgPct": -2.006
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 39,
+            "avgPct": -0.671
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 55,
+            "avgPct": -1.741
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 160,
+            "avgPct": -1.535
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 128,
+            "avgPct": -1.083
+          }
+        }
+      },
+      {
+        "armId": "C3_B1_MATCHED_RAND",
+        "standalone": {
+          "emitted": 152251,
+          "executed": 144177,
+          "noFill": 7970,
+          "censoredGap": 104,
+          "unverifiedFunding": 4,
+          "tradesPerDay": 265.52,
+          "wrPct": 44.25,
+          "avgPriceRetPct": -0.181,
+          "avgFundingPct": -0.012,
+          "avgNetPct": -0.592,
+          "medianNetPct": -0.333,
+          "pctPF": 0.65,
+          "stress2xAvgPct": -1.225,
+          "stress2xPF": 0.43,
+          "top5Removed": {
+            "dropped": 7209,
+            "remaining": 136968,
+            "avgNetPct": -1.051,
+            "pctPF": 0.41
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 5.15,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 100
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 349,
+          "skippedKill": 142551,
+          "skippedCap": 1054,
+          "skippedSym": 223,
+          "finalEq": 882.21,
+          "ddMtmPct": 15.21,
+          "kill15": true,
+          "killAtIso": "2025-07-06T22:30:00.000Z",
+          "dollarPF": 0.51,
+          "ex10FinalEq": 872.75,
+          "ex10DD": 15.45,
+          "stress2xFinalEq": 877.2,
+          "stress2xDD": 15.16,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": null,
+        "bySplit": {
+          "TRAIN": {
+            "n": 68796,
+            "wrPct": 44.26,
+            "avgBasePct": -0.531,
+            "avgStressPct": -1.148
+          },
+          "DEV": {
+            "n": 30009,
+            "wrPct": 43.95,
+            "avgBasePct": -0.673,
+            "avgStressPct": -1.316
+          },
+          "HOLDOUT_INT": {
+            "n": 45372,
+            "wrPct": 44.43,
+            "avgBasePct": -0.632,
+            "avgStressPct": -1.282
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 5070,
+            "wrPct": 39.47,
+            "avgBasePct": -0.866
+          },
+          "FLAT": {
+            "n": 137353,
+            "wrPct": 44.44,
+            "avgBasePct": -0.576
+          },
+          "RALLY": {
+            "n": 1754,
+            "wrPct": 42.7,
+            "avgBasePct": -1.087
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 64351,
+            "avgPct": -0.515
+          },
+          "RANGE": {
+            "n": 31980,
+            "avgPct": -0.612
+          },
+          "BULL": {
+            "n": 47846,
+            "avgPct": -0.683
+          }
+        },
+        "posMonths": "0/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 9164,
+            "avgPct": -0.662
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 8695,
+            "avgPct": -0.544
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 8479,
+            "avgPct": -0.467
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 8567,
+            "avgPct": -0.609
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 8770,
+            "avgPct": -0.448
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 8480,
+            "avgPct": -0.57
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 8636,
+            "avgPct": -0.519
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 8005,
+            "avgPct": -0.416
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 7125,
+            "avgPct": -0.561
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 7575,
+            "avgPct": -0.735
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 7808,
+            "avgPct": -0.71
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 7501,
+            "avgPct": -0.677
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 6853,
+            "avgPct": -0.469
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 7464,
+            "avgPct": -0.78
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 8311,
+            "avgPct": -0.968
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 8403,
+            "avgPct": -0.474
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 8194,
+            "avgPct": -0.387
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 6147,
+            "avgPct": -0.723
+          }
+        }
+      },
+      {
+        "armId": "C4_VANILLA_SS_PROXY",
+        "standalone": {
+          "emitted": 108,
+          "executed": 108,
+          "noFill": 0,
+          "censoredGap": 0,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 0.2,
+          "wrPct": 42.59,
+          "avgPriceRetPct": -0.66,
+          "avgFundingPct": 0.005,
+          "avgNetPct": -1.055,
+          "medianNetPct": -6.307,
+          "pctPF": 0.76,
+          "stress2xAvgPct": -2.515,
+          "stress2xPF": 0.56,
+          "top5Removed": {
+            "dropped": 6,
+            "remaining": 102,
+            "avgNetPct": -1.626,
+            "pctPF": 0.65
+          },
+          "concentration": {
+            "nCoins": 37,
+            "top5TradeSharePct": 34.26,
+            "hhi": 0.045,
+            "top10PosCoinSharePct": 99.61
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 108,
+          "skippedKill": 0,
+          "skippedCap": 0,
+          "skippedSym": 0,
+          "finalEq": 943.81,
+          "ddMtmPct": 6.64,
+          "kill15": false,
+          "killAtIso": null,
+          "dollarPF": 0.76,
+          "ex10FinalEq": 896.16,
+          "ex10DD": 10.46,
+          "stress2xFinalEq": 872,
+          "stress2xDD": 12.86,
+          "stress2xKill15": false
+        },
+        "alphaVsCtrl": null,
+        "bySplit": {
+          "TRAIN": {
+            "n": 35,
+            "wrPct": 48.57,
+            "avgBasePct": -0.04,
+            "avgStressPct": -1.227
+          },
+          "DEV": {
+            "n": 25,
+            "wrPct": 44,
+            "avgBasePct": -0.458,
+            "avgStressPct": -1.876
+          },
+          "HOLDOUT_INT": {
+            "n": 48,
+            "wrPct": 37.5,
+            "avgBasePct": -2.105,
+            "avgStressPct": -3.786
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 4,
+            "wrPct": 25,
+            "avgBasePct": -4.237
+          },
+          "FLAT": {
+            "n": 96,
+            "wrPct": 45.83,
+            "avgBasePct": -0.523
+          },
+          "RALLY": {
+            "n": 8,
+            "wrPct": 12.5,
+            "avgBasePct": -5.842
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 52,
+            "avgPct": -1.139
+          },
+          "RANGE": {
+            "n": 18,
+            "avgPct": -1.053
+          },
+          "BULL": {
+            "n": 38,
+            "avgPct": -0.94
+          }
+        },
+        "posMonths": "6/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 2,
+            "avgPct": -4.845
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 3,
+            "avgPct": -0.949
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 6,
+            "avgPct": 3.348
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 8,
+            "avgPct": -4.219
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 6,
+            "avgPct": 5.752
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 1,
+            "avgPct": 5.947
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 5,
+            "avgPct": -3.161
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 4,
+            "avgPct": 0.041
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 3,
+            "avgPct": -2.813
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 8,
+            "avgPct": -0.464
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 6,
+            "avgPct": 2.883
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 8,
+            "avgPct": -2.075
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 4,
+            "avgPct": 4.337
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 11,
+            "avgPct": -0.711
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 7,
+            "avgPct": -7.416
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 4,
+            "avgPct": -4.24
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 11,
+            "avgPct": -1.501
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 11,
+            "avgPct": -2.29
+          }
+        }
+      },
+      {
+        "armId": "C4_VANILLA_SS_MACRO",
+        "standalone": {
+          "emitted": 3,
+          "executed": 3,
+          "noFill": 0,
+          "censoredGap": 0,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 0.01,
+          "wrPct": 33.33,
+          "avgPriceRetPct": -2.413,
+          "avgFundingPct": 0.003,
+          "avgNetPct": -2.81,
+          "medianNetPct": -8.51,
+          "pctPF": 0.5,
+          "stress2xAvgPct": -4.623,
+          "stress2xPF": 0.37,
+          "top5Removed": {
+            "dropped": 1,
+            "remaining": 2,
+            "avgNetPct": -8.515,
+            "pctPF": 0
+          },
+          "concentration": {
+            "nCoins": 3,
+            "top5TradeSharePct": 100,
+            "hhi": 0.333,
+            "top10PosCoinSharePct": 100
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 3,
+          "skippedKill": 0,
+          "skippedCap": 0,
+          "skippedSym": 0,
+          "finalEq": 995.77,
+          "ddMtmPct": 0.58,
+          "kill15": false,
+          "killAtIso": null,
+          "dollarPF": 0.5,
+          "ex10FinalEq": 1000,
+          "ex10DD": 0,
+          "stress2xFinalEq": 993.05,
+          "stress2xDD": 0.72,
+          "stress2xKill15": false
+        },
+        "alphaVsCtrl": null,
+        "bySplit": {
+          "TRAIN": {
+            "n": 2,
+            "wrPct": 50,
+            "avgBasePct": 0.045,
+            "avgStressPct": -1.415
+          },
+          "DEV": {
+            "n": 1,
+            "wrPct": 0,
+            "avgBasePct": -8.52,
+            "avgStressPct": -11.04
+          },
+          "HOLDOUT_INT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null,
+            "avgStressPct": null
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 3,
+            "wrPct": 33.33,
+            "avgBasePct": -2.81
+          },
+          "FLAT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          },
+          "RALLY": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 1,
+            "avgPct": 8.6
+          },
+          "RANGE": {
+            "n": 1,
+            "avgPct": -8.51
+          },
+          "BULL": {
+            "n": 1,
+            "avgPct": -8.52
+          }
+        },
+        "posMonths": "1/3",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 0,
+            "avgPct": null
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 0,
+            "avgPct": null
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 0,
+            "avgPct": null
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 1,
+            "avgPct": -8.51
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 1,
+            "avgPct": 8.6
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 1,
+            "avgPct": -8.52
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 0,
+            "avgPct": null
+          }
+        },
+        "alphaVsMacroRand": {
+          "alphaPct": -2.151,
+          "ci95": [
+            -8.32,
+            9.534
+          ],
+          "pAlphaGt0Pct": 37.04,
+          "nDays": 152
+        }
+      }
+    ],
+    "E2_24H_SL8_TP16": [
+      {
+        "armId": "A1_MACRO_WEAK_PCTL",
+        "standalone": {
+          "emitted": 4452,
+          "executed": 4450,
+          "noFill": 0,
+          "censoredGap": 2,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 8.2,
+          "wrPct": 42.45,
+          "avgPriceRetPct": -0.45,
+          "avgFundingPct": -0.06,
+          "avgNetPct": -0.91,
+          "medianNetPct": -0.926,
+          "pctPF": 0.73,
+          "stress2xAvgPct": -1.821,
+          "stress2xPF": 0.56,
+          "top5Removed": {
+            "dropped": 223,
+            "remaining": 4227,
+            "avgNetPct": -1.782,
+            "pctPF": 0.5
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 5.98,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 45.12
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 140,
+          "skippedKill": 4261,
+          "skippedCap": 49,
+          "skippedSym": 0,
+          "finalEq": 845.86,
+          "ddMtmPct": 15.56,
+          "kill15": true,
+          "killAtIso": "2025-08-30T05:15:00.000Z",
+          "dollarPF": 0.3,
+          "ex10FinalEq": 851.5,
+          "ex10DD": 15.28,
+          "stress2xFinalEq": 832.54,
+          "stress2xDD": 16.75,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": -0.481,
+          "ci95": [
+            -0.773,
+            -0.213
+          ],
+          "pAlphaGt0Pct": 0,
+          "nDays": 152
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 2306,
+            "wrPct": 44.02,
+            "avgBasePct": -0.536,
+            "avgStressPct": -1.4
+          },
+          "DEV": {
+            "n": 819,
+            "wrPct": 47.99,
+            "avgBasePct": -0.723,
+            "avgStressPct": -1.553
+          },
+          "HOLDOUT_INT": {
+            "n": 1325,
+            "wrPct": 36.3,
+            "avgBasePct": -1.675,
+            "avgStressPct": -2.719
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 4450,
+            "wrPct": 42.45,
+            "avgBasePct": -0.91
+          },
+          "FLAT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          },
+          "RALLY": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 3092,
+            "avgPct": -1.141
+          },
+          "RANGE": {
+            "n": 1040,
+            "avgPct": 0.249
+          },
+          "BULL": {
+            "n": 318,
+            "avgPct": -2.446
+          }
+        },
+        "posMonths": "2/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 43,
+            "avgPct": -4.798
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 146,
+            "avgPct": -1.512
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 18,
+            "avgPct": -1.479
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 341,
+            "avgPct": 1.68
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 519,
+            "avgPct": -0.482
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 383,
+            "avgPct": -1.641
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 213,
+            "avgPct": -1.437
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 643,
+            "avgPct": -0.266
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 248,
+            "avgPct": 1.324
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 86,
+            "avgPct": -0.583
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 68,
+            "avgPct": -0.207
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 417,
+            "avgPct": -2.053
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 60,
+            "avgPct": -1.858
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 30,
+            "avgPct": -3.136
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 81,
+            "avgPct": -3.57
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 137,
+            "avgPct": -3.871
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 503,
+            "avgPct": -2.273
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 514,
+            "avgPct": -0.1
+          }
+        },
+        "alphaVsBroadBasket": {
+          "alphaPct": 0.117,
+          "ci95": [
+            -0.377,
+            0.714
+          ],
+          "pAlphaGt0Pct": 65,
+          "nDays": 152
+        }
+      },
+      {
+        "armId": "A1_NOREGIME",
+        "standalone": {
+          "emitted": 79289,
+          "executed": 79090,
+          "noFill": 0,
+          "censoredGap": 199,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 145.65,
+          "wrPct": 47.36,
+          "avgPriceRetPct": -0.301,
+          "avgFundingPct": -0.042,
+          "avgNetPct": -0.744,
+          "medianNetPct": -0.307,
+          "pctPF": 0.74,
+          "stress2xAvgPct": -1.573,
+          "stress2xPF": 0.56,
+          "top5Removed": {
+            "dropped": 3955,
+            "remaining": 75135,
+            "avgNetPct": -1.542,
+            "pctPF": 0.5
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 5.67,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 78.76
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 193,
+          "skippedKill": 77887,
+          "skippedCap": 859,
+          "skippedSym": 151,
+          "finalEq": 856.04,
+          "ddMtmPct": 17.56,
+          "kill15": true,
+          "killAtIso": "2025-07-09T22:27:00.000Z",
+          "dollarPF": 0.51,
+          "ex10FinalEq": 837.27,
+          "ex10DD": 18.71,
+          "stress2xFinalEq": 873.63,
+          "stress2xDD": 15.62,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": -0.315,
+          "ci95": [
+            -1.29,
+            0.596
+          ],
+          "pAlphaGt0Pct": 27.8,
+          "nDays": 539
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 36017,
+            "wrPct": 48.3,
+            "avgBasePct": -0.572,
+            "avgStressPct": -1.383
+          },
+          "DEV": {
+            "n": 17418,
+            "wrPct": 46.58,
+            "avgBasePct": -0.91,
+            "avgStressPct": -1.744
+          },
+          "HOLDOUT_INT": {
+            "n": 25655,
+            "wrPct": 46.58,
+            "avgBasePct": -0.871,
+            "avgStressPct": -1.723
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 2473,
+            "wrPct": 41.73,
+            "avgBasePct": -0.872
+          },
+          "FLAT": {
+            "n": 75600,
+            "wrPct": 47.53,
+            "avgBasePct": -0.737
+          },
+          "RALLY": {
+            "n": 1017,
+            "wrPct": 48.38,
+            "avgBasePct": -0.896
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 35033,
+            "avgPct": -0.463
+          },
+          "RANGE": {
+            "n": 17977,
+            "avgPct": -0.83
+          },
+          "BULL": {
+            "n": 26080,
+            "avgPct": -1.061
+          }
+        },
+        "posMonths": "1/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 4472,
+            "avgPct": -1.061
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 4479,
+            "avgPct": -0.711
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 4280,
+            "avgPct": -0.664
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 4484,
+            "avgPct": -0.54
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 4570,
+            "avgPct": 0.088
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 4796,
+            "avgPct": -0.943
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 4828,
+            "avgPct": -0.205
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 4108,
+            "avgPct": -0.563
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 4104,
+            "avgPct": -0.705
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 4416,
+            "avgPct": -1.119
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 4593,
+            "avgPct": -1.108
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 4305,
+            "avgPct": -0.68
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 3985,
+            "avgPct": -0.344
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 4332,
+            "avgPct": -1.47
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 4595,
+            "avgPct": -1.612
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 4715,
+            "avgPct": -0.464
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 4428,
+            "avgPct": -0.397
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 3600,
+            "avgPct": -0.905
+          }
+        },
+        "alphaVsBroadBasket": {
+          "alphaPct": 0.283,
+          "ci95": [
+            -0.449,
+            0.959
+          ],
+          "pAlphaGt0Pct": 77.6,
+          "nDays": 539
+        }
+      },
+      {
+        "armId": "A2_MACRO_FAIL_RECLAIM",
+        "standalone": {
+          "emitted": 465,
+          "executed": 465,
+          "noFill": 0,
+          "censoredGap": 0,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 0.86,
+          "wrPct": 53.12,
+          "avgPriceRetPct": 0.423,
+          "avgFundingPct": -0.049,
+          "avgNetPct": -0.026,
+          "medianNetPct": 0.372,
+          "pctPF": 0.99,
+          "stress2xAvgPct": -0.895,
+          "stress2xPF": 0.75,
+          "top5Removed": {
+            "dropped": 24,
+            "remaining": 441,
+            "avgNetPct": -0.877,
+            "pctPF": 0.71
+          },
+          "concentration": {
+            "nCoins": 164,
+            "top5TradeSharePct": 9.03,
+            "hhi": 0.009,
+            "top10PosCoinSharePct": 26.25
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 335,
+          "skippedKill": 108,
+          "skippedCap": 16,
+          "skippedSym": 6,
+          "finalEq": 1001.69,
+          "ddMtmPct": 15.74,
+          "kill15": true,
+          "killAtIso": "2026-09-04T20:15:00.000Z",
+          "dollarPF": 1,
+          "ex10FinalEq": 957.07,
+          "ex10DD": 16.4,
+          "stress2xFinalEq": 954,
+          "stress2xDD": 15.04,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": 0.403,
+          "ci95": [
+            -0.464,
+            1.293
+          ],
+          "pAlphaGt0Pct": 79.4,
+          "nDays": 152
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 220,
+            "wrPct": 56.36,
+            "avgBasePct": 0.599,
+            "avgStressPct": -0.243
+          },
+          "DEV": {
+            "n": 119,
+            "wrPct": 50.42,
+            "avgBasePct": -0.774,
+            "avgStressPct": -1.664
+          },
+          "HOLDOUT_INT": {
+            "n": 126,
+            "wrPct": 50,
+            "avgBasePct": -0.41,
+            "avgStressPct": -1.308
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 465,
+            "wrPct": 53.12,
+            "avgBasePct": -0.026
+          },
+          "FLAT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          },
+          "RALLY": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 347,
+            "avgPct": -0.378
+          },
+          "RANGE": {
+            "n": 91,
+            "avgPct": 2.182
+          },
+          "BULL": {
+            "n": 27,
+            "avgPct": -2.938
+          }
+        },
+        "posMonths": "6/16",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 0,
+            "avgPct": null
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 21,
+            "avgPct": 1.674
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 0,
+            "avgPct": null
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 44,
+            "avgPct": 4.294
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 35,
+            "avgPct": -1.908
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 15,
+            "avgPct": -1.91
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 36,
+            "avgPct": 0.762
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 69,
+            "avgPct": -0.353
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 30,
+            "avgPct": 0.929
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 8,
+            "avgPct": -1.975
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 2,
+            "avgPct": 5.218
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 79,
+            "avgPct": -1.45
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 11,
+            "avgPct": -2.33
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 1,
+            "avgPct": -10.548
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 7,
+            "avgPct": -3.907
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 2,
+            "avgPct": -6.009
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 39,
+            "avgPct": -0.961
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 66,
+            "avgPct": 0.929
+          }
+        },
+        "alphaVsBroadBasket": {
+          "alphaPct": 1.001,
+          "ci95": [
+            0.002,
+            1.937
+          ],
+          "pAlphaGt0Pct": 97.6,
+          "nDays": 150
+        }
+      },
+      {
+        "armId": "A2_NOREGIME",
+        "standalone": {
+          "emitted": 20189,
+          "executed": 20130,
+          "noFill": 0,
+          "censoredGap": 59,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 37.07,
+          "wrPct": 46.71,
+          "avgPriceRetPct": -0.274,
+          "avgFundingPct": -0.023,
+          "avgNetPct": -0.697,
+          "medianNetPct": -0.35,
+          "pctPF": 0.73,
+          "stress2xAvgPct": -1.432,
+          "stress2xPF": 0.54,
+          "top5Removed": {
+            "dropped": 1007,
+            "remaining": 19123,
+            "avgNetPct": -1.404,
+            "pctPF": 0.47
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 5.83,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 79.86
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 172,
+          "skippedKill": 19699,
+          "skippedCap": 230,
+          "skippedSym": 29,
+          "finalEq": 901.32,
+          "ddMtmPct": 15.5,
+          "kill15": true,
+          "killAtIso": "2025-07-11T18:15:00.000Z",
+          "dollarPF": 0.56,
+          "ex10FinalEq": 870.27,
+          "ex10DD": 16.79,
+          "stress2xFinalEq": 847.66,
+          "stress2xDD": 18.87,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": -0.269,
+          "ci95": [
+            -1.258,
+            0.649
+          ],
+          "pAlphaGt0Pct": 30,
+          "nDays": 539
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 9436,
+            "wrPct": 47.11,
+            "avgBasePct": -0.626,
+            "avgStressPct": -1.35
+          },
+          "DEV": {
+            "n": 4380,
+            "wrPct": 46.37,
+            "avgBasePct": -0.793,
+            "avgStressPct": -1.538
+          },
+          "HOLDOUT_INT": {
+            "n": 6314,
+            "wrPct": 46.34,
+            "avgBasePct": -0.738,
+            "avgStressPct": -1.481
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 511,
+            "wrPct": 54.01,
+            "avgBasePct": 0.025
+          },
+          "FLAT": {
+            "n": 19511,
+            "wrPct": 46.57,
+            "avgBasePct": -0.704
+          },
+          "RALLY": {
+            "n": 108,
+            "wrPct": 36.11,
+            "avgBasePct": -2.884
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 8741,
+            "avgPct": -0.348
+          },
+          "RANGE": {
+            "n": 4349,
+            "avgPct": -0.795
+          },
+          "BULL": {
+            "n": 7040,
+            "avgPct": -1.071
+          }
+        },
+        "posMonths": "2/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 1359,
+            "avgPct": -1.355
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 1239,
+            "avgPct": -0.83
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 1378,
+            "avgPct": -0.803
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 1023,
+            "avgPct": -0.564
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 984,
+            "avgPct": 0.019
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 1266,
+            "avgPct": -0.879
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 1287,
+            "avgPct": 0.431
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 900,
+            "avgPct": -0.906
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 940,
+            "avgPct": -0.604
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 1163,
+            "avgPct": -1.199
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 1120,
+            "avgPct": -1.074
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 1157,
+            "avgPct": -0.267
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 973,
+            "avgPct": -0.515
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 1068,
+            "avgPct": -1.083
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 1099,
+            "avgPct": -1.399
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 1044,
+            "avgPct": -0.323
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 1203,
+            "avgPct": -0.422
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 927,
+            "avgPct": -0.668
+          }
+        },
+        "alphaVsBroadBasket": {
+          "alphaPct": 0.329,
+          "ci95": [
+            -0.428,
+            1.023
+          ],
+          "pAlphaGt0Pct": 81.4,
+          "nDays": 539
+        }
+      },
+      {
+        "armId": "B1_TH_1.8",
+        "standalone": {
+          "emitted": 152251,
+          "executed": 151772,
+          "noFill": 2,
+          "censoredGap": 477,
+          "unverifiedFunding": 1,
+          "tradesPerDay": 279.51,
+          "wrPct": 47.25,
+          "avgPriceRetPct": -0.24,
+          "avgFundingPct": -0.016,
+          "avgNetPct": -0.655,
+          "medianNetPct": -0.294,
+          "pctPF": 0.75,
+          "stress2xAvgPct": -1.415,
+          "stress2xPF": 0.56,
+          "top5Removed": {
+            "dropped": 7589,
+            "remaining": 144183,
+            "avgNetPct": -1.409,
+            "pctPF": 0.49
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 5.13,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 100
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 199,
+          "skippedKill": 149375,
+          "skippedCap": 1967,
+          "skippedSym": 231,
+          "finalEq": 841.97,
+          "ddMtmPct": 19.44,
+          "kill15": true,
+          "killAtIso": "2025-07-10T03:30:00.000Z",
+          "dollarPF": 0.44,
+          "ex10FinalEq": 852.32,
+          "ex10DD": 18.4,
+          "stress2xFinalEq": 867.4,
+          "stress2xDD": 16.82,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": 0.012,
+          "ci95": [
+            -0.019,
+            0.047
+          ],
+          "pAlphaGt0Pct": 80,
+          "nDays": 539
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 71632,
+            "wrPct": 48.01,
+            "avgBasePct": -0.504,
+            "avgStressPct": -1.249
+          },
+          "DEV": {
+            "n": 31953,
+            "wrPct": 46.38,
+            "avgBasePct": -0.799,
+            "avgStressPct": -1.55
+          },
+          "HOLDOUT_INT": {
+            "n": 48187,
+            "wrPct": 46.69,
+            "avgBasePct": -0.786,
+            "avgStressPct": -1.571
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 5393,
+            "wrPct": 42.83,
+            "avgBasePct": -0.835
+          },
+          "FLAT": {
+            "n": 144513,
+            "wrPct": 47.37,
+            "avgBasePct": -0.649
+          },
+          "RALLY": {
+            "n": 1866,
+            "wrPct": 50.27,
+            "avgBasePct": -0.654
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 68145,
+            "avgPct": -0.337
+          },
+          "RANGE": {
+            "n": 33971,
+            "avgPct": -0.701
+          },
+          "BULL": {
+            "n": 49656,
+            "avgPct": -1.061
+          }
+        },
+        "posMonths": "1/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 9154,
+            "avgPct": -1.093
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 9036,
+            "avgPct": -0.755
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 8680,
+            "avgPct": -0.64
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 9199,
+            "avgPct": -0.402
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 9307,
+            "avgPct": 0.063
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 8959,
+            "avgPct": -0.832
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 9220,
+            "avgPct": -0.008
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 8077,
+            "avgPct": -0.377
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 7422,
+            "avgPct": -0.64
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 7970,
+            "avgPct": -1.136
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 8391,
+            "avgPct": -0.941
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 8170,
+            "avgPct": -0.471
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 7451,
+            "avgPct": -0.35
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 7899,
+            "avgPct": -1.411
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 8502,
+            "avgPct": -1.685
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 9052,
+            "avgPct": -0.391
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 8647,
+            "avgPct": -0.197
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 6636,
+            "avgPct": -0.685
+          }
+        }
+      },
+      {
+        "armId": "B2_TH_2.6",
+        "standalone": {
+          "emitted": 110735,
+          "executed": 110396,
+          "noFill": 0,
+          "censoredGap": 339,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 203.31,
+          "wrPct": 47.36,
+          "avgPriceRetPct": -0.258,
+          "avgFundingPct": 0,
+          "avgNetPct": -0.658,
+          "medianNetPct": -0.289,
+          "pctPF": 0.75,
+          "stress2xAvgPct": -1.432,
+          "stress2xPF": 0.56,
+          "top5Removed": {
+            "dropped": 5520,
+            "remaining": 104876,
+            "avgNetPct": -1.426,
+            "pctPF": 0.49
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 5.48,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 84.17
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 200,
+          "skippedKill": 108657,
+          "skippedCap": 1362,
+          "skippedSym": 177,
+          "finalEq": 840.13,
+          "ddMtmPct": 19.8,
+          "kill15": true,
+          "killAtIso": "2025-07-10T05:15:00.000Z",
+          "dollarPF": 0.48,
+          "ex10FinalEq": 833.8,
+          "ex10DD": 20.08,
+          "stress2xFinalEq": 837.31,
+          "stress2xDD": 19.63,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": 0.01,
+          "ci95": [
+            -0.037,
+            0.063
+          ],
+          "pAlphaGt0Pct": 65.8,
+          "nDays": 539
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 50435,
+            "wrPct": 48.37,
+            "avgBasePct": -0.489,
+            "avgStressPct": -1.247
+          },
+          "DEV": {
+            "n": 23645,
+            "wrPct": 46.32,
+            "avgBasePct": -0.8,
+            "avgStressPct": -1.567
+          },
+          "HOLDOUT_INT": {
+            "n": 36316,
+            "wrPct": 46.62,
+            "avgBasePct": -0.801,
+            "avgStressPct": -1.602
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 3488,
+            "wrPct": 44.47,
+            "avgBasePct": -0.581
+          },
+          "FLAT": {
+            "n": 105606,
+            "wrPct": 47.43,
+            "avgBasePct": -0.659
+          },
+          "RALLY": {
+            "n": 1302,
+            "wrPct": 48.69,
+            "avgBasePct": -0.792
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 48221,
+            "avgPct": -0.334
+          },
+          "RANGE": {
+            "n": 24396,
+            "avgPct": -0.683
+          },
+          "BULL": {
+            "n": 37779,
+            "avgPct": -1.055
+          }
+        },
+        "posMonths": "1/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 6761,
+            "avgPct": -1.115
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 6554,
+            "avgPct": -0.602
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 6506,
+            "avgPct": -0.625
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 6356,
+            "avgPct": -0.288
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 6256,
+            "avgPct": 0.089
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 6289,
+            "avgPct": -0.857
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 6479,
+            "avgPct": -0.032
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 5234,
+            "avgPct": -0.423
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 5341,
+            "avgPct": -0.621
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 6061,
+            "avgPct": -1.041
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 6410,
+            "avgPct": -0.954
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 5833,
+            "avgPct": -0.541
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 5611,
+            "avgPct": -0.362
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 6097,
+            "avgPct": -1.393
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 6743,
+            "avgPct": -1.694
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 6712,
+            "avgPct": -0.342
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 6236,
+            "avgPct": -0.181
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 4917,
+            "avgPct": -0.756
+          }
+        }
+      },
+      {
+        "armId": "C1_MACRO_MATCHED_RAND",
+        "standalone": {
+          "emitted": 4452,
+          "executed": 4201,
+          "noFill": 250,
+          "censoredGap": 1,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 7.74,
+          "wrPct": 44.37,
+          "avgPriceRetPct": 0,
+          "avgFundingPct": -0.028,
+          "avgNetPct": -0.428,
+          "medianNetPct": -0.607,
+          "pctPF": 0.85,
+          "stress2xAvgPct": -1.22,
+          "stress2xPF": 0.65,
+          "top5Removed": {
+            "dropped": 211,
+            "remaining": 3990,
+            "avgNetPct": -1.277,
+            "pctPF": 0.58
+          },
+          "concentration": {
+            "nCoins": 182,
+            "top5TradeSharePct": 6.76,
+            "hhi": 0.008,
+            "top10PosCoinSharePct": 37.31
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 638,
+          "skippedKill": 2777,
+          "skippedCap": 387,
+          "skippedSym": 399,
+          "finalEq": 969.45,
+          "ddMtmPct": 15.05,
+          "kill15": true,
+          "killAtIso": "2026-01-19T20:15:00.000Z",
+          "dollarPF": 0.96,
+          "ex10FinalEq": 920.58,
+          "ex10DD": 15.51,
+          "stress2xFinalEq": 836.68,
+          "stress2xDD": 16.33,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": null,
+        "bySplit": {
+          "TRAIN": {
+            "n": 2207,
+            "wrPct": 44.63,
+            "avgBasePct": -0.183,
+            "avgStressPct": -0.965
+          },
+          "DEV": {
+            "n": 764,
+            "wrPct": 48.43,
+            "avgBasePct": -0.585,
+            "avgStressPct": -1.285
+          },
+          "HOLDOUT_INT": {
+            "n": 1230,
+            "wrPct": 41.38,
+            "avgBasePct": -0.771,
+            "avgStressPct": -1.636
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 4201,
+            "wrPct": 44.37,
+            "avgBasePct": -0.428
+          },
+          "FLAT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          },
+          "RALLY": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 2912,
+            "avgPct": -0.498
+          },
+          "RANGE": {
+            "n": 978,
+            "avgPct": 0.335
+          },
+          "BULL": {
+            "n": 311,
+            "avgPct": -2.182
+          }
+        },
+        "posMonths": "5/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 43,
+            "avgPct": -5.115
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 143,
+            "avgPct": -0.593
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 18,
+            "avgPct": -2.293
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 311,
+            "avgPct": 1.725
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 484,
+            "avgPct": -0.255
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 364,
+            "avgPct": -1.063
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 207,
+            "avgPct": -1.347
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 637,
+            "avgPct": 0.304
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 239,
+            "avgPct": 1.365
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 84,
+            "avgPct": -0.718
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 64,
+            "avgPct": -2.317
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 377,
+            "avgPct": -1.497
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 58,
+            "avgPct": 0.3
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 30,
+            "avgPct": -4.229
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 78,
+            "avgPct": -3.176
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 127,
+            "avgPct": -2.794
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 479,
+            "avgPct": -1.133
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 458,
+            "avgPct": 0.669
+          }
+        }
+      },
+      {
+        "armId": "C2_MACRO_BROAD_BASKET",
+        "standalone": {
+          "emitted": 1560,
+          "executed": 1443,
+          "noFill": 116,
+          "censoredGap": 1,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 2.66,
+          "wrPct": 42.69,
+          "avgPriceRetPct": -0.566,
+          "avgFundingPct": -0.06,
+          "avgNetPct": -1.027,
+          "medianNetPct": -0.745,
+          "pctPF": 0.68,
+          "stress2xAvgPct": -1.889,
+          "stress2xPF": 0.52,
+          "top5Removed": {
+            "dropped": 73,
+            "remaining": 1370,
+            "avgNetPct": -1.912,
+            "pctPF": 0.44
+          },
+          "concentration": {
+            "nCoins": 167,
+            "top5TradeSharePct": 8.18,
+            "hhi": 0.01,
+            "top10PosCoinSharePct": 45.77
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 423,
+          "skippedKill": 1007,
+          "skippedCap": 0,
+          "skippedSym": 13,
+          "finalEq": 881.26,
+          "ddMtmPct": 16.88,
+          "kill15": true,
+          "killAtIso": "2025-12-26T19:00:00.000Z",
+          "dollarPF": 0.8,
+          "ex10FinalEq": 845,
+          "ex10DD": 15.5,
+          "stress2xFinalEq": 847.25,
+          "stress2xDD": 15.78,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": null,
+        "bySplit": {
+          "TRAIN": {
+            "n": 716,
+            "wrPct": 41.9,
+            "avgBasePct": -1.046,
+            "avgStressPct": -1.865
+          },
+          "DEV": {
+            "n": 300,
+            "wrPct": 53.67,
+            "avgBasePct": -0.098,
+            "avgStressPct": -0.858
+          },
+          "HOLDOUT_INT": {
+            "n": 427,
+            "wrPct": 36.3,
+            "avgBasePct": -1.647,
+            "avgStressPct": -2.654
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 1443,
+            "wrPct": 42.69,
+            "avgBasePct": -1.027
+          },
+          "FLAT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          },
+          "RALLY": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 929,
+            "avgPct": -1.26
+          },
+          "RANGE": {
+            "n": 362,
+            "avgPct": -0.012
+          },
+          "BULL": {
+            "n": 152,
+            "avgPct": -2.015
+          }
+        },
+        "posMonths": "4/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 20,
+            "avgPct": -6.171
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 68,
+            "avgPct": 0.108
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 20,
+            "avgPct": -2.625
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 94,
+            "avgPct": 2.242
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 132,
+            "avgPct": -0.705
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 111,
+            "avgPct": -2.085
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 66,
+            "avgPct": -2.845
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 205,
+            "avgPct": -1.36
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 114,
+            "avgPct": 0.156
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 28,
+            "avgPct": -0.818
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 43,
+            "avgPct": -0.034
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 115,
+            "avgPct": -0.199
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 37,
+            "avgPct": 0.451
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 8,
+            "avgPct": -2.118
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 39,
+            "avgPct": -2.747
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 55,
+            "avgPct": -3.365
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 160,
+            "avgPct": -1.586
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 128,
+            "avgPct": -1.227
+          }
+        }
+      },
+      {
+        "armId": "C3_B1_MATCHED_RAND",
+        "standalone": {
+          "emitted": 152251,
+          "executed": 143874,
+          "noFill": 7970,
+          "censoredGap": 407,
+          "unverifiedFunding": 2,
+          "tradesPerDay": 264.96,
+          "wrPct": 47.48,
+          "avgPriceRetPct": -0.24,
+          "avgFundingPct": -0.028,
+          "avgNetPct": -0.668,
+          "medianNetPct": -0.267,
+          "pctPF": 0.75,
+          "stress2xAvgPct": -1.442,
+          "stress2xPF": 0.56,
+          "top5Removed": {
+            "dropped": 7194,
+            "remaining": 136680,
+            "avgNetPct": -1.434,
+            "pctPF": 0.49
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 5.16,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 91.82
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 205,
+          "skippedKill": 141335,
+          "skippedCap": 2034,
+          "skippedSym": 300,
+          "finalEq": 851.45,
+          "ddMtmPct": 19.59,
+          "kill15": true,
+          "killAtIso": "2025-07-10T18:00:00.000Z",
+          "dollarPF": 0.52,
+          "ex10FinalEq": 877.69,
+          "ex10DD": 17.28,
+          "stress2xFinalEq": 864.1,
+          "stress2xDD": 18.88,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": null,
+        "bySplit": {
+          "TRAIN": {
+            "n": 68738,
+            "wrPct": 48.27,
+            "avgBasePct": -0.524,
+            "avgStressPct": -1.283
+          },
+          "DEV": {
+            "n": 29962,
+            "wrPct": 46.79,
+            "avgBasePct": -0.801,
+            "avgStressPct": -1.568
+          },
+          "HOLDOUT_INT": {
+            "n": 45174,
+            "wrPct": 46.74,
+            "avgBasePct": -0.798,
+            "avgStressPct": -1.601
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 5066,
+            "wrPct": 43.01,
+            "avgBasePct": -0.767
+          },
+          "FLAT": {
+            "n": 137058,
+            "wrPct": 47.63,
+            "avgBasePct": -0.661
+          },
+          "RALLY": {
+            "n": 1750,
+            "wrPct": 48.8,
+            "avgBasePct": -0.913
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 64142,
+            "avgPct": -0.373
+          },
+          "RANGE": {
+            "n": 31946,
+            "avgPct": -0.703
+          },
+          "BULL": {
+            "n": 47786,
+            "avgPct": -1.039
+          }
+        },
+        "posMonths": "0/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 9160,
+            "avgPct": -1.062
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 8691,
+            "avgPct": -0.743
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 8461,
+            "avgPct": -0.599
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 8559,
+            "avgPct": -0.389
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 8761,
+            "avgPct": -0.102
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 8473,
+            "avgPct": -0.83
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 8636,
+            "avgPct": -0.06
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 7997,
+            "avgPct": -0.374
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 7123,
+            "avgPct": -0.629
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 7560,
+            "avgPct": -1.09
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 7791,
+            "avgPct": -0.979
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 7488,
+            "avgPct": -0.488
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 6851,
+            "avgPct": -0.319
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 7462,
+            "avgPct": -1.377
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 8292,
+            "avgPct": -1.705
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 8400,
+            "avgPct": -0.379
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 8176,
+            "avgPct": -0.215
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 5993,
+            "avgPct": -0.752
+          }
+        }
+      },
+      {
+        "armId": "C4_VANILLA_SS_PROXY",
+        "standalone": {
+          "emitted": 108,
+          "executed": 108,
+          "noFill": 0,
+          "censoredGap": 0,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 0.2,
+          "wrPct": 39.81,
+          "avgPriceRetPct": -1.146,
+          "avgFundingPct": 0.03,
+          "avgNetPct": -1.517,
+          "medianNetPct": -10.479,
+          "pctPF": 0.75,
+          "stress2xAvgPct": -3.157,
+          "stress2xPF": 0.58,
+          "top5Removed": {
+            "dropped": 6,
+            "remaining": 102,
+            "avgNetPct": -2.53,
+            "pctPF": 0.61
+          },
+          "concentration": {
+            "nCoins": 37,
+            "top5TradeSharePct": 34.26,
+            "hhi": 0.045,
+            "top10PosCoinSharePct": 96.02
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 108,
+          "skippedKill": 0,
+          "skippedCap": 0,
+          "skippedSym": 0,
+          "finalEq": 919.72,
+          "ddMtmPct": 10.87,
+          "kill15": false,
+          "killAtIso": null,
+          "dollarPF": 0.75,
+          "ex10FinalEq": 855.39,
+          "ex10DD": 14.73,
+          "stress2xFinalEq": 852.81,
+          "stress2xDD": 15.24,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": null,
+        "bySplit": {
+          "TRAIN": {
+            "n": 35,
+            "wrPct": 57.14,
+            "avgBasePct": 0.921,
+            "avgStressPct": -0.343
+          },
+          "DEV": {
+            "n": 25,
+            "wrPct": 32,
+            "avgBasePct": -2.393,
+            "avgStressPct": -4.175
+          },
+          "HOLDOUT_INT": {
+            "n": 48,
+            "wrPct": 31.25,
+            "avgBasePct": -2.838,
+            "avgStressPct": -4.678
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 4,
+            "wrPct": 50,
+            "avgBasePct": -0.766
+          },
+          "FLAT": {
+            "n": 96,
+            "wrPct": 40.63,
+            "avgBasePct": -1.181
+          },
+          "RALLY": {
+            "n": 8,
+            "wrPct": 25,
+            "avgBasePct": -5.924
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 52,
+            "avgPct": -1.478
+          },
+          "RANGE": {
+            "n": 18,
+            "avgPct": -1.086
+          },
+          "BULL": {
+            "n": 38,
+            "avgPct": -1.773
+          }
+        },
+        "posMonths": "8/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 2,
+            "avgPct": -10.46
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 3,
+            "avgPct": 0.347
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 6,
+            "avgPct": 3.275
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 8,
+            "avgPct": -2.342
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 6,
+            "avgPct": 6.763
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 1,
+            "avgPct": 15.751
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 5,
+            "avgPct": -3.045
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 4,
+            "avgPct": 2.521
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 3,
+            "avgPct": -10.517
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 8,
+            "avgPct": 1.847
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 6,
+            "avgPct": 2.5
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 8,
+            "avgPct": -7.255
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 4,
+            "avgPct": 4.619
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 11,
+            "avgPct": -3.387
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 7,
+            "avgPct": -8.871
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 4,
+            "avgPct": -4.02
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 11,
+            "avgPct": -1.179
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 11,
+            "avgPct": -2.388
+          }
+        }
+      },
+      {
+        "armId": "C4_VANILLA_SS_MACRO",
+        "standalone": {
+          "emitted": 3,
+          "executed": 3,
+          "noFill": 0,
+          "censoredGap": 0,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 0.01,
+          "wrPct": 66.67,
+          "avgPriceRetPct": 2.891,
+          "avgFundingPct": 0.007,
+          "avgNetPct": 2.498,
+          "medianNetPct": 2.454,
+          "pctPF": 1.71,
+          "stress2xAvgPct": 1.378,
+          "stress2xPF": 1.32,
+          "top5Removed": {
+            "dropped": 1,
+            "remaining": 2,
+            "avgNetPct": -4.053,
+            "pctPF": 0.23
+          },
+          "concentration": {
+            "nCoins": 3,
+            "top5TradeSharePct": 100,
+            "hhi": 0.333,
+            "top10PosCoinSharePct": 100
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 3,
+          "skippedKill": 0,
+          "skippedCap": 0,
+          "skippedSym": 0,
+          "finalEq": 1003.71,
+          "ddMtmPct": 0.53,
+          "kill15": false,
+          "killAtIso": null,
+          "dollarPF": 1.7,
+          "ex10FinalEq": 1000,
+          "ex10DD": 0,
+          "stress2xFinalEq": 1002.02,
+          "stress2xDD": 0.66,
+          "stress2xKill15": false
+        },
+        "alphaVsCtrl": null,
+        "bySplit": {
+          "TRAIN": {
+            "n": 2,
+            "wrPct": 100,
+            "avgBasePct": 9.027,
+            "avgStressPct": 8.627
+          },
+          "DEV": {
+            "n": 1,
+            "wrPct": 0,
+            "avgBasePct": -10.56,
+            "avgStressPct": -13.12
+          },
+          "HOLDOUT_INT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null,
+            "avgStressPct": null
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 3,
+            "wrPct": 66.67,
+            "avgBasePct": 2.498
+          },
+          "FLAT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          },
+          "RALLY": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 1,
+            "avgPct": 15.6
+          },
+          "RANGE": {
+            "n": 1,
+            "avgPct": 2.454
+          },
+          "BULL": {
+            "n": 1,
+            "avgPct": -10.56
+          }
+        },
+        "posMonths": "2/3",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 0,
+            "avgPct": null
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 0,
+            "avgPct": null
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 0,
+            "avgPct": null
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 1,
+            "avgPct": 2.454
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 1,
+            "avgPct": 15.6
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 1,
+            "avgPct": -10.56
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 0,
+            "avgPct": null
+          }
+        },
+        "alphaVsMacroRand": {
+          "alphaPct": 2.926,
+          "ci95": [
+            -10.207,
+            16.546
+          ],
+          "pAlphaGt0Pct": 68.31,
+          "nDays": 152
+        }
+      }
+    ],
+    "E3_48H_SL15_NOTP": [
+      {
+        "armId": "A1_MACRO_WEAK_PCTL",
+        "standalone": {
+          "emitted": 4452,
+          "executed": 4424,
+          "noFill": 0,
+          "censoredGap": 28,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 8.15,
+          "wrPct": 49.3,
+          "avgPriceRetPct": -0.096,
+          "avgFundingPct": -0.128,
+          "avgNetPct": -0.624,
+          "medianNetPct": -0.153,
+          "pctPF": 0.85,
+          "stress2xAvgPct": -1.365,
+          "stress2xPF": 0.71,
+          "top5Removed": {
+            "dropped": 222,
+            "remaining": 4202,
+            "avgNetPct": -1.936,
+            "pctPF": 0.56
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 6.01,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 37.9
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 137,
+          "skippedKill": 4224,
+          "skippedCap": 62,
+          "skippedSym": 1,
+          "finalEq": 854.97,
+          "ddMtmPct": 15.26,
+          "kill15": true,
+          "killAtIso": "2025-09-05T21:45:00.000Z",
+          "dollarPF": 0.41,
+          "ex10FinalEq": 823.88,
+          "ex10DD": 18.42,
+          "stress2xFinalEq": 868.88,
+          "stress2xDD": 16.24,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": -0.619,
+          "ci95": [
+            -1.021,
+            -0.269
+          ],
+          "pAlphaGt0Pct": 0,
+          "nDays": 152
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 2305,
+            "wrPct": 51.71,
+            "avgBasePct": -0.31,
+            "avgStressPct": -1.024
+          },
+          "DEV": {
+            "n": 817,
+            "wrPct": 54.22,
+            "avgBasePct": -0.303,
+            "avgStressPct": -1.01
+          },
+          "HOLDOUT_INT": {
+            "n": 1302,
+            "wrPct": 41.94,
+            "avgBasePct": -1.381,
+            "avgStressPct": -2.192
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 4424,
+            "wrPct": 49.3,
+            "avgBasePct": -0.624
+          },
+          "FLAT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          },
+          "RALLY": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 3070,
+            "avgPct": -0.755
+          },
+          "RANGE": {
+            "n": 1040,
+            "avgPct": 0.676
+          },
+          "BULL": {
+            "n": 314,
+            "avgPct": -3.651
+          }
+        },
+        "posMonths": "5/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 43,
+            "avgPct": -5.743
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 146,
+            "avgPct": -1.747
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 18,
+            "avgPct": -2.215
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 341,
+            "avgPct": 3.366
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 519,
+            "avgPct": 0.444
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 383,
+            "avgPct": -2.399
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 212,
+            "avgPct": 2.805
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 643,
+            "avgPct": -1.91
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 248,
+            "avgPct": 1.492
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 84,
+            "avgPct": -2.201
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 68,
+            "avgPct": 1.523
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 417,
+            "avgPct": -1.287
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 58,
+            "avgPct": -0.919
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 30,
+            "avgPct": -5.55
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 81,
+            "avgPct": -5.614
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 137,
+            "avgPct": -3.926
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 503,
+            "avgPct": -1.012
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 493,
+            "avgPct": -0.154
+          }
+        },
+        "alphaVsBroadBasket": {
+          "alphaPct": -0.081,
+          "ci95": [
+            -0.794,
+            0.671
+          ],
+          "pAlphaGt0Pct": 41,
+          "nDays": 152
+        }
+      },
+      {
+        "armId": "A1_NOREGIME",
+        "standalone": {
+          "emitted": 79289,
+          "executed": 78849,
+          "noFill": 0,
+          "censoredGap": 440,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 145.21,
+          "wrPct": 50.69,
+          "avgPriceRetPct": -0.173,
+          "avgFundingPct": -0.087,
+          "avgNetPct": -0.659,
+          "medianNetPct": 0.126,
+          "pctPF": 0.83,
+          "stress2xAvgPct": -1.377,
+          "stress2xPF": 0.69,
+          "top5Removed": {
+            "dropped": 3943,
+            "remaining": 74906,
+            "avgNetPct": -1.792,
+            "pctPF": 0.56
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 5.68,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 56.56
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 105,
+          "skippedKill": 77537,
+          "skippedCap": 1021,
+          "skippedSym": 186,
+          "finalEq": 853.18,
+          "ddMtmPct": 19.52,
+          "kill15": true,
+          "killAtIso": "2025-07-10T23:00:00.000Z",
+          "dollarPF": 0.34,
+          "ex10FinalEq": 816.07,
+          "ex10DD": 22.61,
+          "stress2xFinalEq": 808.27,
+          "stress2xDD": 22.76,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": -0.654,
+          "ci95": [
+            -1.679,
+            0.426
+          ],
+          "pAlphaGt0Pct": 12.4,
+          "nDays": 539
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 35989,
+            "wrPct": 51.39,
+            "avgBasePct": -0.408,
+            "avgStressPct": -1.108
+          },
+          "DEV": {
+            "n": 17390,
+            "wrPct": 49.73,
+            "avgBasePct": -0.844,
+            "avgStressPct": -1.56
+          },
+          "HOLDOUT_INT": {
+            "n": 25470,
+            "wrPct": 50.36,
+            "avgBasePct": -0.888,
+            "avgStressPct": -1.632
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 2451,
+            "wrPct": 46.72,
+            "avgBasePct": -0.908
+          },
+          "FLAT": {
+            "n": 75396,
+            "wrPct": 50.84,
+            "avgBasePct": -0.645
+          },
+          "RALLY": {
+            "n": 1002,
+            "wrPct": 49.3,
+            "avgBasePct": -1.132
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 34862,
+            "avgPct": -0.135
+          },
+          "RANGE": {
+            "n": 17952,
+            "avgPct": -0.421
+          },
+          "BULL": {
+            "n": 26035,
+            "avgPct": -1.526
+          }
+        },
+        "posMonths": "5/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 4466,
+            "avgPct": -1.491
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 4479,
+            "avgPct": -1.059
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 4278,
+            "avgPct": -1.103
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 4474,
+            "avgPct": 0.564
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 4570,
+            "avgPct": 0.662
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 4792,
+            "avgPct": -0.875
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 4826,
+            "avgPct": 0.426
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 4104,
+            "avgPct": -0.485
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 4100,
+            "avgPct": -0.411
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 4409,
+            "avgPct": -1.539
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 4586,
+            "avgPct": -0.917
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 4295,
+            "avgPct": -0.467
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 3977,
+            "avgPct": -0.023
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 4332,
+            "avgPct": -2.315
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 4573,
+            "avgPct": -2.504
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 4712,
+            "avgPct": 0.16
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 4427,
+            "avgPct": 0.307
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 3449,
+            "avgPct": -0.916
+          }
+        },
+        "alphaVsBroadBasket": {
+          "alphaPct": -0.116,
+          "ci95": [
+            -0.958,
+            0.714
+          ],
+          "pAlphaGt0Pct": 41,
+          "nDays": 539
+        }
+      },
+      {
+        "armId": "A2_MACRO_FAIL_RECLAIM",
+        "standalone": {
+          "emitted": 465,
+          "executed": 463,
+          "noFill": 0,
+          "censoredGap": 2,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 0.85,
+          "wrPct": 53.35,
+          "avgPriceRetPct": 1.06,
+          "avgFundingPct": -0.107,
+          "avgNetPct": 0.553,
+          "medianNetPct": 0.833,
+          "pctPF": 1.14,
+          "stress2xAvgPct": -0.184,
+          "stress2xPF": 0.96,
+          "top5Removed": {
+            "dropped": 24,
+            "remaining": 439,
+            "avgNetPct": -0.703,
+            "pctPF": 0.83
+          },
+          "concentration": {
+            "nCoins": 163,
+            "top5TradeSharePct": 9.07,
+            "hhi": 0.009,
+            "top10PosCoinSharePct": 31.26
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 303,
+          "skippedKill": 107,
+          "skippedCap": 41,
+          "skippedSym": 12,
+          "finalEq": 1060.46,
+          "ddMtmPct": 17.05,
+          "kill15": true,
+          "killAtIso": "2026-09-05T08:00:00.000Z",
+          "dollarPF": 1.09,
+          "ex10FinalEq": 996.07,
+          "ex10DD": 16.27,
+          "stress2xFinalEq": 1022.99,
+          "stress2xDD": 15.41,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": 0.559,
+          "ci95": [
+            -1.407,
+            2.51
+          ],
+          "pAlphaGt0Pct": 69,
+          "nDays": 152
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 220,
+            "wrPct": 52.27,
+            "avgBasePct": 0.873,
+            "avgStressPct": 0.118
+          },
+          "DEV": {
+            "n": 119,
+            "wrPct": 53.78,
+            "avgBasePct": -0.65,
+            "avgStressPct": -1.418
+          },
+          "HOLDOUT_INT": {
+            "n": 124,
+            "wrPct": 54.84,
+            "avgBasePct": 1.141,
+            "avgStressPct": 0.463
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 463,
+            "wrPct": 53.35,
+            "avgBasePct": 0.553
+          },
+          "FLAT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          },
+          "RALLY": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 346,
+            "avgPct": 0.447
+          },
+          "RANGE": {
+            "n": 91,
+            "avgPct": 3.032
+          },
+          "BULL": {
+            "n": 26,
+            "avgPct": -6.713
+          }
+        },
+        "posMonths": "6/16",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 0,
+            "avgPct": null
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 21,
+            "avgPct": -1.505
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 0,
+            "avgPct": null
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 44,
+            "avgPct": 6.185
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 35,
+            "avgPct": -2.713
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 15,
+            "avgPct": -4.356
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 36,
+            "avgPct": 10.419
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 69,
+            "avgPct": -3.815
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 30,
+            "avgPct": 1.84
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 8,
+            "avgPct": -9.114
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 2,
+            "avgPct": 6.981
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 79,
+            "avgPct": -0.932
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 10,
+            "avgPct": -2.342
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 1,
+            "avgPct": -17.688
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 7,
+            "avgPct": -8.645
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 2,
+            "avgPct": -8.059
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 39,
+            "avgPct": 1.028
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 65,
+            "avgPct": 3.371
+          }
+        },
+        "alphaVsBroadBasket": {
+          "alphaPct": 1.096,
+          "ci95": [
+            -0.819,
+            3.179
+          ],
+          "pAlphaGt0Pct": 81.4,
+          "nDays": 149
+        }
+      },
+      {
+        "armId": "A2_NOREGIME",
+        "standalone": {
+          "emitted": 20189,
+          "executed": 20057,
+          "noFill": 0,
+          "censoredGap": 132,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 36.94,
+          "wrPct": 50.14,
+          "avgPriceRetPct": -0.116,
+          "avgFundingPct": -0.049,
+          "avgNetPct": -0.565,
+          "medianNetPct": 0.019,
+          "pctPF": 0.83,
+          "stress2xAvgPct": -1.197,
+          "stress2xPF": 0.68,
+          "top5Removed": {
+            "dropped": 1003,
+            "remaining": 19054,
+            "avgNetPct": -1.537,
+            "pctPF": 0.56
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 5.84,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 41.13
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 99,
+          "skippedKill": 19636,
+          "skippedCap": 297,
+          "skippedSym": 25,
+          "finalEq": 850.67,
+          "ddMtmPct": 20.12,
+          "kill15": true,
+          "killAtIso": "2025-07-10T23:15:00.000Z",
+          "dollarPF": 0.29,
+          "ex10FinalEq": 850.34,
+          "ex10DD": 19.09,
+          "stress2xFinalEq": 821.55,
+          "stress2xDD": 22.74,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": -0.56,
+          "ci95": [
+            -1.604,
+            0.547
+          ],
+          "pAlphaGt0Pct": 16.2,
+          "nDays": 539
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 9419,
+            "wrPct": 50.26,
+            "avgBasePct": -0.442,
+            "avgStressPct": -1.065
+          },
+          "DEV": {
+            "n": 4368,
+            "wrPct": 49.57,
+            "avgBasePct": -0.629,
+            "avgStressPct": -1.261
+          },
+          "HOLDOUT_INT": {
+            "n": 6270,
+            "wrPct": 50.37,
+            "avgBasePct": -0.707,
+            "avgStressPct": -1.351
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 503,
+            "wrPct": 53.28,
+            "avgBasePct": 0.87
+          },
+          "FLAT": {
+            "n": 19446,
+            "wrPct": 50.16,
+            "avgBasePct": -0.575
+          },
+          "RALLY": {
+            "n": 108,
+            "wrPct": 31.48,
+            "avgBasePct": -5.585
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 8702,
+            "avgPct": -0.013
+          },
+          "RANGE": {
+            "n": 4342,
+            "avgPct": -0.183
+          },
+          "BULL": {
+            "n": 7013,
+            "avgPct": -1.487
+          }
+        },
+        "posMonths": "6/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 1357,
+            "avgPct": -1.762
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 1239,
+            "avgPct": -1.264
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 1373,
+            "avgPct": -1.114
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 1019,
+            "avgPct": 1.01
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 981,
+            "avgPct": 0.549
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 1265,
+            "avgPct": -0.489
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 1286,
+            "avgPct": 1.033
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 899,
+            "avgPct": -1.058
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 940,
+            "avgPct": -0.33
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 1155,
+            "avgPct": -1.621
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 1118,
+            "avgPct": -0.801
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 1155,
+            "avgPct": 0.286
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 968,
+            "avgPct": -0.049
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 1068,
+            "avgPct": -1.914
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 1092,
+            "avgPct": -2.328
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 1042,
+            "avgPct": 0.527
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 1200,
+            "avgPct": 0.34
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 900,
+            "avgPct": -0.838
+          }
+        },
+        "alphaVsBroadBasket": {
+          "alphaPct": -0.022,
+          "ci95": [
+            -0.882,
+            0.854
+          ],
+          "pAlphaGt0Pct": 49.2,
+          "nDays": 539
+        }
+      },
+      {
+        "armId": "B1_TH_1.8",
+        "standalone": {
+          "emitted": 152251,
+          "executed": 151284,
+          "noFill": 2,
+          "censoredGap": 965,
+          "unverifiedFunding": 1,
+          "tradesPerDay": 278.61,
+          "wrPct": 50.35,
+          "avgPriceRetPct": -0.117,
+          "avgFundingPct": -0.035,
+          "avgNetPct": -0.552,
+          "medianNetPct": 0.048,
+          "pctPF": 0.84,
+          "stress2xAvgPct": -1.207,
+          "stress2xPF": 0.69,
+          "top5Removed": {
+            "dropped": 7565,
+            "remaining": 143719,
+            "avgNetPct": -1.602,
+            "pctPF": 0.56
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 5.14,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 54.34
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 102,
+          "skippedKill": 148729,
+          "skippedCap": 2229,
+          "skippedSym": 224,
+          "finalEq": 828.25,
+          "ddMtmPct": 20.62,
+          "kill15": true,
+          "killAtIso": "2025-07-10T20:30:00.000Z",
+          "dollarPF": 0.26,
+          "ex10FinalEq": 810.24,
+          "ex10DD": 22.06,
+          "stress2xFinalEq": 797.49,
+          "stress2xDD": 23.26,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": 0.027,
+          "ci95": [
+            -0.024,
+            0.077
+          ],
+          "pAlphaGt0Pct": 83.8,
+          "nDays": 539
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 71533,
+            "wrPct": 51.1,
+            "avgBasePct": -0.348,
+            "avgStressPct": -0.989
+          },
+          "DEV": {
+            "n": 31888,
+            "wrPct": 48.96,
+            "avgBasePct": -0.726,
+            "avgStressPct": -1.372
+          },
+          "HOLDOUT_INT": {
+            "n": 47863,
+            "wrPct": 50.15,
+            "avgBasePct": -0.742,
+            "avgStressPct": -1.422
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 5365,
+            "wrPct": 47.57,
+            "avgBasePct": -0.757
+          },
+          "FLAT": {
+            "n": 144082,
+            "wrPct": 50.46,
+            "avgBasePct": -0.544
+          },
+          "RALLY": {
+            "n": 1837,
+            "wrPct": 49.81,
+            "avgBasePct": -0.611
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 67824,
+            "avgPct": -0.017
+          },
+          "RANGE": {
+            "n": 33908,
+            "avgPct": -0.248
+          },
+          "BULL": {
+            "n": 49552,
+            "avgPct": -1.492
+          }
+        },
+        "posMonths": "5/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 9142,
+            "avgPct": -1.524
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 9032,
+            "avgPct": -1.174
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 8665,
+            "avgPct": -1.038
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 9174,
+            "avgPct": 0.901
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 9294,
+            "avgPct": 0.69
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 8946,
+            "avgPct": -0.78
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 9217,
+            "avgPct": 0.604
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 8063,
+            "avgPct": -0.573
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 7416,
+            "avgPct": -0.316
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 7947,
+            "avgPct": -1.454
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 8372,
+            "avgPct": -0.88
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 8153,
+            "avgPct": -0.23
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 7434,
+            "avgPct": -0.136
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 7899,
+            "avgPct": -2.122
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 8465,
+            "avgPct": -2.563
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 9038,
+            "avgPct": 0.183
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 8613,
+            "avgPct": 0.565
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 6414,
+            "avgPct": -0.399
+          }
+        }
+      },
+      {
+        "armId": "B2_TH_2.6",
+        "standalone": {
+          "emitted": 110735,
+          "executed": 110031,
+          "noFill": 0,
+          "censoredGap": 704,
+          "unverifiedFunding": 1,
+          "tradesPerDay": 202.64,
+          "wrPct": 50.68,
+          "avgPriceRetPct": -0.162,
+          "avgFundingPct": -0.003,
+          "avgNetPct": -0.565,
+          "medianNetPct": 0.1,
+          "pctPF": 0.84,
+          "stress2xAvgPct": -1.239,
+          "stress2xPF": 0.69,
+          "top5Removed": {
+            "dropped": 5502,
+            "remaining": 104529,
+            "avgNetPct": -1.64,
+            "pctPF": 0.56
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 5.49,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 46.14
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 103,
+          "skippedKill": 108265,
+          "skippedCap": 1533,
+          "skippedSym": 130,
+          "finalEq": 811.75,
+          "ddMtmPct": 22.68,
+          "kill15": true,
+          "killAtIso": "2025-07-10T08:30:00.000Z",
+          "dollarPF": 0.27,
+          "ex10FinalEq": 812.25,
+          "ex10DD": 23.05,
+          "stress2xFinalEq": 800.11,
+          "stress2xDD": 23.75,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": {
+          "alphaPct": 0.015,
+          "ci95": [
+            -0.06,
+            0.087
+          ],
+          "pAlphaGt0Pct": 65.8,
+          "nDays": 539
+        },
+        "bySplit": {
+          "TRAIN": {
+            "n": 50378,
+            "wrPct": 51.58,
+            "avgBasePct": -0.307,
+            "avgStressPct": -0.965
+          },
+          "DEV": {
+            "n": 23603,
+            "wrPct": 49.07,
+            "avgBasePct": -0.736,
+            "avgStressPct": -1.401
+          },
+          "HOLDOUT_INT": {
+            "n": 36050,
+            "wrPct": 50.49,
+            "avgBasePct": -0.813,
+            "avgStressPct": -1.515
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 3463,
+            "wrPct": 49.49,
+            "avgBasePct": -0.433
+          },
+          "FLAT": {
+            "n": 105290,
+            "wrPct": 50.74,
+            "avgBasePct": -0.565
+          },
+          "RALLY": {
+            "n": 1278,
+            "wrPct": 49.22,
+            "avgBasePct": -0.902
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 47977,
+            "avgPct": 0.03
+          },
+          "RANGE": {
+            "n": 24355,
+            "avgPct": -0.219
+          },
+          "BULL": {
+            "n": 37699,
+            "avgPct": -1.545
+          }
+        },
+        "posMonths": "5/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 6753,
+            "avgPct": -1.616
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 6551,
+            "avgPct": -1.029
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 6494,
+            "avgPct": -1.055
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 6340,
+            "avgPct": 1.05
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 6253,
+            "avgPct": 0.819
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 6281,
+            "avgPct": -0.71
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 6477,
+            "avgPct": 0.644
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 5229,
+            "avgPct": -0.47
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 5336,
+            "avgPct": -0.285
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 6047,
+            "avgPct": -1.426
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 6398,
+            "avgPct": -0.939
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 5822,
+            "avgPct": -0.211
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 5600,
+            "avgPct": -0.159
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 6097,
+            "avgPct": -2.143
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 6708,
+            "avgPct": -2.669
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 6704,
+            "avgPct": 0.321
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 6221,
+            "avgPct": 0.528
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 4720,
+            "avgPct": -0.609
+          }
+        }
+      },
+      {
+        "armId": "C1_MACRO_MATCHED_RAND",
+        "standalone": {
+          "emitted": 4452,
+          "executed": 4169,
+          "noFill": 250,
+          "censoredGap": 33,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 7.68,
+          "wrPct": 51.43,
+          "avgPriceRetPct": 0.457,
+          "avgFundingPct": -0.063,
+          "avgNetPct": -0.005,
+          "medianNetPct": 0.213,
+          "pctPF": 1,
+          "stress2xAvgPct": -0.639,
+          "stress2xPF": 0.84,
+          "top5Removed": {
+            "dropped": 209,
+            "remaining": 3960,
+            "avgNetPct": -1.274,
+            "pctPF": 0.65
+          },
+          "concentration": {
+            "nCoins": 182,
+            "top5TradeSharePct": 6.76,
+            "hhi": 0.008,
+            "top10PosCoinSharePct": 33.3
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 642,
+          "skippedKill": 2175,
+          "skippedCap": 938,
+          "skippedSym": 414,
+          "finalEq": 1467.13,
+          "ddMtmPct": 15.27,
+          "kill15": true,
+          "killAtIso": "2026-02-16T11:30:00.000Z",
+          "dollarPF": 1.39,
+          "ex10FinalEq": 1238.37,
+          "ex10DD": 15.25,
+          "stress2xFinalEq": 879.04,
+          "stress2xDD": 16.3,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": null,
+        "bySplit": {
+          "TRAIN": {
+            "n": 2203,
+            "wrPct": 53.93,
+            "avgBasePct": 0.185,
+            "avgStressPct": -0.431
+          },
+          "DEV": {
+            "n": 763,
+            "wrPct": 51.77,
+            "avgBasePct": -0.344,
+            "avgStressPct": -0.967
+          },
+          "HOLDOUT_INT": {
+            "n": 1203,
+            "wrPct": 46.63,
+            "avgBasePct": -0.139,
+            "avgStressPct": -0.812
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 4169,
+            "wrPct": 51.43,
+            "avgBasePct": -0.005
+          },
+          "FLAT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          },
+          "RALLY": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 2887,
+            "avgPct": 0.044
+          },
+          "RANGE": {
+            "n": 976,
+            "avgPct": 1.162
+          },
+          "BULL": {
+            "n": 306,
+            "avgPct": -4.194
+          }
+        },
+        "posMonths": "6/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 43,
+            "avgPct": -6.571
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 143,
+            "avgPct": 0.067
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 18,
+            "avgPct": -3.826
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 309,
+            "avgPct": 4.567
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 484,
+            "avgPct": 1.3
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 364,
+            "avgPct": -1.353
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 206,
+            "avgPct": 2.361
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 636,
+            "avgPct": -2.022
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 239,
+            "avgPct": 1.524
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 83,
+            "avgPct": -3.243
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 64,
+            "avgPct": -2.324
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 377,
+            "avgPct": -0.552
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 54,
+            "avgPct": -1.586
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 30,
+            "avgPct": -4.582
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 78,
+            "avgPct": -5.637
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 127,
+            "avgPct": -2.249
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 477,
+            "avgPct": -0.154
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 437,
+            "avgPct": 1.957
+          }
+        }
+      },
+      {
+        "armId": "C2_MACRO_BROAD_BASKET",
+        "standalone": {
+          "emitted": 1560,
+          "executed": 1433,
+          "noFill": 116,
+          "censoredGap": 11,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 2.64,
+          "wrPct": 49.48,
+          "avgPriceRetPct": -0.002,
+          "avgFundingPct": -0.141,
+          "avgNetPct": -0.543,
+          "medianNetPct": -0.065,
+          "pctPF": 0.86,
+          "stress2xAvgPct": -1.24,
+          "stress2xPF": 0.71,
+          "top5Removed": {
+            "dropped": 72,
+            "remaining": 1361,
+            "avgNetPct": -1.801,
+            "pctPF": 0.55
+          },
+          "concentration": {
+            "nCoins": 167,
+            "top5TradeSharePct": 8.23,
+            "hhi": 0.01,
+            "top10PosCoinSharePct": 38.8
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 326,
+          "skippedKill": 1061,
+          "skippedCap": 29,
+          "skippedSym": 17,
+          "finalEq": 1071.56,
+          "ddMtmPct": 15.78,
+          "kill15": true,
+          "killAtIso": "2025-12-09T18:15:00.000Z",
+          "dollarPF": 1.13,
+          "ex10FinalEq": 923.19,
+          "ex10DD": 16.02,
+          "stress2xFinalEq": 966.97,
+          "stress2xDD": 17.33,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": null,
+        "bySplit": {
+          "TRAIN": {
+            "n": 716,
+            "wrPct": 50,
+            "avgBasePct": -0.547,
+            "avgStressPct": -1.211
+          },
+          "DEV": {
+            "n": 299,
+            "wrPct": 55.52,
+            "avgBasePct": -0.038,
+            "avgStressPct": -0.714
+          },
+          "HOLDOUT_INT": {
+            "n": 418,
+            "wrPct": 44.26,
+            "avgBasePct": -0.897,
+            "avgStressPct": -1.666
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 1433,
+            "wrPct": 49.48,
+            "avgBasePct": -0.543
+          },
+          "FLAT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          },
+          "RALLY": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 920,
+            "avgPct": -0.467
+          },
+          "RANGE": {
+            "n": 362,
+            "avgPct": 0.403
+          },
+          "BULL": {
+            "n": 151,
+            "avgPct": -3.276
+          }
+        },
+        "posMonths": "7/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 20,
+            "avgPct": -6.022
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 68,
+            "avgPct": 0.18
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 20,
+            "avgPct": -3.302
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 94,
+            "avgPct": 4.353
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 132,
+            "avgPct": 1.184
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 111,
+            "avgPct": -2.85
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 66,
+            "avgPct": -0.23
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 205,
+            "avgPct": -2.203
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 114,
+            "avgPct": 0.018
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 27,
+            "avgPct": -2.11
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 43,
+            "avgPct": 1.186
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 115,
+            "avgPct": -0.063
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 37,
+            "avgPct": 0.94
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 8,
+            "avgPct": -3.964
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 39,
+            "avgPct": -6.52
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 55,
+            "avgPct": -2.321
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 159,
+            "avgPct": 0.991
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 120,
+            "avgPct": -1.281
+          }
+        }
+      },
+      {
+        "armId": "C3_B1_MATCHED_RAND",
+        "standalone": {
+          "emitted": 152251,
+          "executed": 143399,
+          "noFill": 7970,
+          "censoredGap": 882,
+          "unverifiedFunding": 1,
+          "tradesPerDay": 264.09,
+          "wrPct": 50.62,
+          "avgPriceRetPct": -0.116,
+          "avgFundingPct": -0.063,
+          "avgNetPct": -0.58,
+          "medianNetPct": 0.09,
+          "pctPF": 0.84,
+          "stress2xAvgPct": -1.25,
+          "stress2xPF": 0.69,
+          "top5Removed": {
+            "dropped": 7170,
+            "remaining": 136229,
+            "avgNetPct": -1.663,
+            "pctPF": 0.56
+          },
+          "concentration": {
+            "nCoins": 184,
+            "top5TradeSharePct": 5.17,
+            "hhi": 0.007,
+            "top10PosCoinSharePct": 55.48
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 99,
+          "skippedKill": 141056,
+          "skippedCap": 1990,
+          "skippedSym": 254,
+          "finalEq": 806.27,
+          "ddMtmPct": 23.85,
+          "kill15": true,
+          "killAtIso": "2025-07-09T21:15:00.000Z",
+          "dollarPF": 0.23,
+          "ex10FinalEq": 785.78,
+          "ex10DD": 26.74,
+          "stress2xFinalEq": 782.34,
+          "stress2xDD": 26.11,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": null,
+        "bySplit": {
+          "TRAIN": {
+            "n": 68647,
+            "wrPct": 51.1,
+            "avgBasePct": -0.405,
+            "avgStressPct": -1.059
+          },
+          "DEV": {
+            "n": 29890,
+            "wrPct": 49.72,
+            "avgBasePct": -0.697,
+            "avgStressPct": -1.359
+          },
+          "HOLDOUT_INT": {
+            "n": 44862,
+            "wrPct": 50.47,
+            "avgBasePct": -0.769,
+            "avgStressPct": -1.469
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 5041,
+            "wrPct": 48.07,
+            "avgBasePct": -0.729
+          },
+          "FLAT": {
+            "n": 136630,
+            "wrPct": 50.75,
+            "avgBasePct": -0.569
+          },
+          "RALLY": {
+            "n": 1728,
+            "wrPct": 47.57,
+            "avgBasePct": -1.008
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 63840,
+            "avgPct": -0.063
+          },
+          "RANGE": {
+            "n": 31874,
+            "avgPct": -0.278
+          },
+          "BULL": {
+            "n": 47685,
+            "avgPct": -1.473
+          }
+        },
+        "posMonths": "5/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 9152,
+            "avgPct": -1.44
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 8689,
+            "avgPct": -1.168
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 8445,
+            "avgPct": -0.982
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 8535,
+            "avgPct": 0.748
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 8751,
+            "avgPct": 0.548
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 8456,
+            "avgPct": -0.736
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 8634,
+            "avgPct": 0.349
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 7985,
+            "avgPct": -0.518
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 7119,
+            "avgPct": -0.349
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 7536,
+            "avgPct": -1.381
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 7764,
+            "avgPct": -0.84
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 7471,
+            "avgPct": -0.189
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 6836,
+            "avgPct": -0.05
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 7459,
+            "avgPct": -2.173
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 8257,
+            "avgPct": -2.641
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 8388,
+            "avgPct": 0.153
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 8138,
+            "avgPct": 0.607
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 5784,
+            "avgPct": -0.41
+          }
+        }
+      },
+      {
+        "armId": "C4_VANILLA_SS_PROXY",
+        "standalone": {
+          "emitted": 108,
+          "executed": 108,
+          "noFill": 0,
+          "censoredGap": 0,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 0.2,
+          "wrPct": 30.56,
+          "avgPriceRetPct": -6.502,
+          "avgFundingPct": 0.148,
+          "avgNetPct": -6.754,
+          "medianNetPct": -17.569,
+          "pctPF": 0.42,
+          "stress2xAvgPct": -8.645,
+          "stress2xPF": 0.36,
+          "top5Removed": {
+            "dropped": 6,
+            "remaining": 102,
+            "avgNetPct": -9.511,
+            "pctPF": 0.23
+          },
+          "concentration": {
+            "nCoins": 37,
+            "top5TradeSharePct": 34.26,
+            "hhi": 0.045,
+            "top10PosCoinSharePct": 99.22
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 69,
+          "skippedKill": 38,
+          "skippedCap": 0,
+          "skippedSym": 1,
+          "finalEq": 869.4,
+          "ddMtmPct": 15.27,
+          "kill15": true,
+          "killAtIso": "2026-08-09T15:45:00.000Z",
+          "dollarPF": 0.62,
+          "ex10FinalEq": 846.28,
+          "ex10DD": 15.41,
+          "stress2xFinalEq": 862.36,
+          "stress2xDD": 15.16,
+          "stress2xKill15": true
+        },
+        "alphaVsCtrl": null,
+        "bySplit": {
+          "TRAIN": {
+            "n": 35,
+            "wrPct": 45.71,
+            "avgBasePct": 1.156,
+            "avgStressPct": -0.229
+          },
+          "DEV": {
+            "n": 25,
+            "wrPct": 24,
+            "avgBasePct": -9.723,
+            "avgStressPct": -11.779
+          },
+          "HOLDOUT_INT": {
+            "n": 48,
+            "wrPct": 22.92,
+            "avgBasePct": -10.976,
+            "avgStressPct": -13.149
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 4,
+            "wrPct": 25,
+            "avgBasePct": -6.681
+          },
+          "FLAT": {
+            "n": 96,
+            "wrPct": 31.25,
+            "avgBasePct": -6.393
+          },
+          "RALLY": {
+            "n": 8,
+            "wrPct": 25,
+            "avgBasePct": -11.122
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 52,
+            "avgPct": -6.788
+          },
+          "RANGE": {
+            "n": 18,
+            "avgPct": -7.034
+          },
+          "BULL": {
+            "n": 38,
+            "avgPct": -6.576
+          }
+        },
+        "posMonths": "4/18",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 2,
+            "avgPct": -17.567
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 3,
+            "avgPct": -0.312
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 6,
+            "avgPct": -3.306
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 8,
+            "avgPct": -0.408
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 6,
+            "avgPct": 6.329
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 1,
+            "avgPct": 26.873
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 5,
+            "avgPct": -2.508
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 4,
+            "avgPct": 11.836
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 3,
+            "avgPct": -17.576
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 8,
+            "avgPct": 2.02
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 6,
+            "avgPct": -16.248
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 8,
+            "avgPct": -13.628
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 4,
+            "avgPct": -5.448
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 11,
+            "avgPct": -8.149
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 7,
+            "avgPct": -14.234
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 4,
+            "avgPct": -8.948
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 11,
+            "avgPct": -13.662
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 11,
+            "avgPct": -11.791
+          }
+        }
+      },
+      {
+        "armId": "C4_VANILLA_SS_MACRO",
+        "standalone": {
+          "emitted": 3,
+          "executed": 3,
+          "noFill": 0,
+          "censoredGap": 0,
+          "unverifiedFunding": 0,
+          "tradesPerDay": 0.01,
+          "wrPct": 33.33,
+          "avgPriceRetPct": -2.7,
+          "avgFundingPct": 0.092,
+          "avgNetPct": -3.008,
+          "medianNetPct": -6.575,
+          "pctPF": 0.63,
+          "stress2xAvgPct": -4.175,
+          "stress2xPF": 0.54,
+          "top5Removed": {
+            "dropped": 1,
+            "remaining": 2,
+            "avgNetPct": -12.117,
+            "pctPF": 0
+          },
+          "concentration": {
+            "nCoins": 3,
+            "top5TradeSharePct": 100,
+            "hhi": 0.333,
+            "top10PosCoinSharePct": 100
+          }
+        },
+        "portfolio": {
+          "executedBeforeKill": 3,
+          "skippedKill": 0,
+          "skippedCap": 0,
+          "skippedSym": 0,
+          "finalEq": 995.42,
+          "ddMtmPct": 1.87,
+          "kill15": false,
+          "killAtIso": null,
+          "dollarPF": 0.62,
+          "ex10FinalEq": 1000,
+          "ex10DD": 0,
+          "stress2xFinalEq": 993.67,
+          "stress2xDD": 2.02,
+          "stress2xKill15": false
+        },
+        "alphaVsCtrl": null,
+        "bySplit": {
+          "TRAIN": {
+            "n": 2,
+            "wrPct": 0,
+            "avgBasePct": -12.117,
+            "avgStressPct": -13.667
+          },
+          "DEV": {
+            "n": 1,
+            "wrPct": 100,
+            "avgBasePct": 15.209,
+            "avgStressPct": 14.809
+          },
+          "HOLDOUT_INT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null,
+            "avgStressPct": null
+          }
+        },
+        "byBtc4hRegime": {
+          "CRASH": {
+            "n": 3,
+            "wrPct": 33.33,
+            "avgBasePct": -3.008
+          },
+          "FLAT": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          },
+          "RALLY": {
+            "n": 0,
+            "wrPct": null,
+            "avgBasePct": null
+          }
+        },
+        "byMonthRegime": {
+          "BEAR": {
+            "n": 1,
+            "avgPct": -17.659
+          },
+          "RANGE": {
+            "n": 1,
+            "avgPct": -6.575
+          },
+          "BULL": {
+            "n": 1,
+            "avgPct": 15.209
+          }
+        },
+        "posMonths": "1/3",
+        "byMonth": {
+          "2025-07": {
+            "reg": "BULL",
+            "btcPct": 7.85,
+            "n": 0,
+            "avgPct": null
+          },
+          "2025-08": {
+            "reg": "BEAR",
+            "btcPct": -6.11,
+            "n": 0,
+            "avgPct": null
+          },
+          "2025-09": {
+            "reg": "BULL",
+            "btcPct": 5.62,
+            "n": 0,
+            "avgPct": null
+          },
+          "2025-10": {
+            "reg": "RANGE",
+            "btcPct": -3.98,
+            "n": 1,
+            "avgPct": -6.575
+          },
+          "2025-11": {
+            "reg": "BEAR",
+            "btcPct": -17.46,
+            "n": 1,
+            "avgPct": -17.659
+          },
+          "2025-12": {
+            "reg": "RANGE",
+            "btcPct": -1.44,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-01": {
+            "reg": "BEAR",
+            "btcPct": -10.26,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-02": {
+            "reg": "BEAR",
+            "btcPct": -15.6,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-03": {
+            "reg": "RANGE",
+            "btcPct": 2.03,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-04": {
+            "reg": "BULL",
+            "btcPct": 12.21,
+            "n": 1,
+            "avgPct": 15.209
+          },
+          "2026-05": {
+            "reg": "RANGE",
+            "btcPct": -3.63,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-06": {
+            "reg": "BEAR",
+            "btcPct": -20.57,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-07": {
+            "reg": "BULL",
+            "btcPct": 7.24,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-08": {
+            "reg": "BULL",
+            "btcPct": 24.83,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-09": {
+            "reg": "BULL",
+            "btcPct": 6.18,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-10": {
+            "reg": "BEAR",
+            "btcPct": -7.12,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-11": {
+            "reg": "BEAR",
+            "btcPct": -23.11,
+            "n": 0,
+            "avgPct": null
+          },
+          "2026-12": {
+            "reg": "BEAR",
+            "btcPct": -16.76,
+            "n": 0,
+            "avgPct": null
+          }
+        },
+        "alphaVsMacroRand": {
+          "alphaPct": -3.003,
+          "ci95": [
+            -17.739,
+            15.82
+          ],
+          "pAlphaGt0Pct": 31.91,
+          "nDays": 152
+        }
+      }
+    ]
+  }
+}

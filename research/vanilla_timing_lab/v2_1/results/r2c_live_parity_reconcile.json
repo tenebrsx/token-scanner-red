@@ -1,0 +1,660 @@
+{
+  "generatedAt": "2026-12-29T11:16:19.843Z",
+  "liveTapeSpan": {
+    "minIso": "2026-12-27T04:02:28.120Z",
+    "maxIso": "2026-12-29T11:15:37.076Z",
+    "hours": 55.22,
+    "cycles": 10980,
+    "totalEntries": 188743
+  },
+  "liveTradesReconciliation": {
+    "totalLiveSL": 57,
+    "closedSL": 53,
+    "openSL": 4,
+    "beforeTapeStart": 5,
+    "insideTapeWindow": 52,
+    "matchedTotal": 52,
+    "unmatchedInsideTape": 0,
+    "exactStateMatches": 41,
+    "exactScoreMatches": 35,
+    "exactBothMatches": 35,
+    "matchedByVenue": {
+      "MEXC": 39,
+      "BINANCE": 2,
+      "GATE": 11
+    },
+    "unmatchedOrMismatch": [
+      {
+        "id": "ORCAUSDT-1798312512918",
+        "sym": "ORCAUSDT",
+        "venue": "BINANCE",
+        "entryTime": "2026-12-26T19:15:12.918Z",
+        "cause": "BEFORE_LIVE_TAPE_START"
+      },
+      {
+        "id": "TAOUSDT-1798312633004",
+        "sym": "TAOUSDT",
+        "venue": "BINANCE",
+        "entryTime": "2026-12-26T19:17:13.004Z",
+        "cause": "BEFORE_LIVE_TAPE_START"
+      },
+      {
+        "id": "INITUSDT-1798313043712",
+        "sym": "INITUSDT",
+        "venue": "MEXC",
+        "entryTime": "2026-12-26T19:24:03.712Z",
+        "cause": "BEFORE_LIVE_TAPE_START"
+      },
+      {
+        "id": "TAOUSDT-1798314780980",
+        "sym": "TAOUSDT",
+        "venue": "BINANCE",
+        "entryTime": "2026-12-26T19:53:00.980Z",
+        "cause": "BEFORE_LIVE_TAPE_START"
+      },
+      {
+        "id": "MAGMAUSDT-1798340567349",
+        "sym": "MAGMAUSDT",
+        "venue": "BINANCE",
+        "entryTime": "2026-12-27T03:02:47.349Z",
+        "cause": "BEFORE_LIVE_TAPE_START"
+      },
+      {
+        "id": "BEATUSDT-1798348707333",
+        "sym": "BEATUSDT",
+        "venue": "MEXC",
+        "entryTime": "2026-12-27T05:18:27.333Z",
+        "dtMs": 8,
+        "cause": "STATE_OR_SCORE_MISMATCH",
+        "tradeState": "STRONG_LONG",
+        "liveEval": "STRONG_LONG",
+        "replayState": "HOLD_TRAIL",
+        "tradeScore": 77,
+        "replayScore": 74
+      },
+      {
+        "id": "STRKUSDT-1798353359816",
+        "sym": "STRKUSDT",
+        "venue": "MEXC",
+        "entryTime": "2026-12-27T06:35:59.816Z",
+        "dtMs": 36,
+        "cause": "STATE_OR_SCORE_MISMATCH",
+        "tradeState": "STRONG_LONG",
+        "liveEval": "STRONG_LONG",
+        "replayState": "HOLD_TRAIL",
+        "tradeScore": 77,
+        "replayScore": 74
+      },
+      {
+        "id": "HOMEUSDT-1798423788541",
+        "sym": "HOMEUSDT",
+        "venue": "GATE",
+        "entryTime": "2026-12-28T02:09:48.541Z",
+        "dtMs": 15,
+        "cause": "STATE_OR_SCORE_MISMATCH",
+        "tradeState": "STRONG_LONG",
+        "liveEval": "STRONG_LONG",
+        "replayState": "STRONG_LONG",
+        "tradeScore": 79,
+        "replayScore": 82
+      },
+      {
+        "id": "VTHOUSDT-1798423800410",
+        "sym": "VTHOUSDT",
+        "venue": "MEXC",
+        "entryTime": "2026-12-28T02:10:00.410Z",
+        "dtMs": 16,
+        "cause": "STATE_OR_SCORE_MISMATCH",
+        "tradeState": "STRONG_LONG",
+        "liveEval": "STRONG_LONG",
+        "replayState": "STRONG_LONG",
+        "tradeScore": 80,
+        "replayScore": 77
+      },
+      {
+        "id": "AIOTUSDT-1798425708661",
+        "sym": "AIOTUSDT",
+        "venue": "GATE",
+        "entryTime": "2026-12-28T02:41:48.661Z",
+        "dtMs": 16,
+        "cause": "STATE_OR_SCORE_MISMATCH",
+        "tradeState": "STRONG_LONG",
+        "liveEval": "STRONG_LONG",
+        "replayState": "HOLD_TRAIL",
+        "tradeScore": 77,
+        "replayScore": 74
+      },
+      {
+        "id": "BANUSDT-1798445010672",
+        "sym": "BANUSDT",
+        "venue": "GATE",
+        "entryTime": "2026-12-28T08:03:30.672Z",
+        "dtMs": 802,
+        "cause": "STATE_OR_SCORE_MISMATCH",
+        "tradeState": "STRONG_LONG",
+        "liveEval": "HOLD_TRAIL",
+        "replayState": "STRONG_LONG",
+        "tradeScore": 77,
+        "replayScore": 77
+      },
+      {
+        "id": "MAGMAUSDT-1798446739781",
+        "sym": "MAGMAUSDT",
+        "venue": "MEXC",
+        "entryTime": "2026-12-28T08:32:19.781Z",
+        "dtMs": 9,
+        "cause": "STATE_OR_SCORE_MISMATCH",
+        "tradeState": "STRONG_LONG",
+        "liveEval": "STRONG_LONG",
+        "replayState": "STRONG_LONG",
+        "tradeScore": 79,
+        "replayScore": 82
+      },
+      {
+        "id": "ICNTUSDT-1798474499479",
+        "sym": "ICNTUSDT",
+        "venue": "MEXC",
+        "entryTime": "2026-12-28T16:14:59.479Z",
+        "dtMs": 5,
+        "cause": "STATE_OR_SCORE_MISMATCH",
+        "tradeState": "STRONG_LONG",
+        "liveEval": "STRONG_LONG",
+        "replayState": "HOLD_TRAIL",
+        "tradeScore": 77,
+        "replayScore": 74
+      },
+      {
+        "id": "FRAXUSDT-1798475579203",
+        "sym": "FRAXUSDT",
+        "venue": "MEXC",
+        "entryTime": "2026-12-28T16:32:59.203Z",
+        "dtMs": 5,
+        "cause": "STATE_OR_SCORE_MISMATCH",
+        "tradeState": "STRONG_LONG",
+        "liveEval": "STRONG_LONG",
+        "replayState": "STRONG_LONG",
+        "tradeScore": 79,
+        "replayScore": 82
+      },
+      {
+        "id": "BTWUSDT-1798501655333",
+        "sym": "BTWUSDT",
+        "venue": "MEXC",
+        "entryTime": "2026-12-28T23:47:35.333Z",
+        "dtMs": 14848,
+        "cause": "STATE_OR_SCORE_MISMATCH",
+        "tradeState": "STRONG_LONG",
+        "liveEval": "HOLD_TRAIL",
+        "replayState": "HOLD_TRAIL",
+        "tradeScore": 79,
+        "replayScore": 71
+      },
+      {
+        "id": "KMNOUSDT-1798514620016",
+        "sym": "KMNOUSDT",
+        "venue": "MEXC",
+        "entryTime": "2026-12-29T03:23:40.016Z",
+        "dtMs": 14641,
+        "cause": "STATE_OR_SCORE_MISMATCH",
+        "tradeState": "STRONG_LONG",
+        "liveEval": "HOLD_TRAIL",
+        "replayState": "HOLD_TRAIL",
+        "tradeScore": 79,
+        "replayScore": 74
+      },
+      {
+        "id": "AEVOUSDT-1798525219485",
+        "sym": "AEVOUSDT",
+        "venue": "MEXC",
+        "entryTime": "2026-12-29T06:20:19.485Z",
+        "dtMs": 3208,
+        "cause": "STATE_OR_SCORE_MISMATCH",
+        "tradeState": "STRONG_LONG",
+        "liveEval": "HOLD_TRAIL",
+        "replayState": "HOLD_TRAIL",
+        "tradeScore": 79,
+        "replayScore": 70
+      },
+      {
+        "id": "AEVOUSDT-1798526440189",
+        "sym": "AEVOUSDT",
+        "venue": "MEXC",
+        "entryTime": "2026-12-29T06:40:40.189Z",
+        "dtMs": 512,
+        "cause": "STATE_OR_SCORE_MISMATCH",
+        "tradeState": "STRONG_LONG",
+        "liveEval": "STRONG_LONG",
+        "replayState": "HOLD_TRAIL",
+        "tradeScore": 77,
+        "replayScore": 74
+      },
+      {
+        "id": "BANANAUSDT-1798531660180",
+        "sym": "BANANAUSDT",
+        "venue": "GATE",
+        "entryTime": "2026-12-29T08:07:40.180Z",
+        "dtMs": 97,
+        "cause": "STATE_OR_SCORE_MISMATCH",
+        "tradeState": "STRONG_LONG",
+        "liveEval": "STRONG_LONG",
+        "replayState": "STRONG_LONG",
+        "tradeScore": 82,
+        "replayScore": 79
+      },
+      {
+        "id": "VVVUSDT-1798534731817",
+        "sym": "VVVUSDT",
+        "venue": "GATE",
+        "entryTime": "2026-12-29T08:58:51.817Z",
+        "dtMs": 112,
+        "cause": "STATE_OR_SCORE_MISMATCH",
+        "tradeState": "STRONG_LONG",
+        "liveEval": "STRONG_LONG",
+        "replayState": "STRONG_LONG",
+        "tradeScore": 82,
+        "replayScore": 79
+      },
+      {
+        "id": "MAGMAUSDT-1798536412816",
+        "sym": "MAGMAUSDT",
+        "venue": "GATE",
+        "entryTime": "2026-12-29T09:26:52.816Z",
+        "dtMs": 467,
+        "cause": "STATE_OR_SCORE_MISMATCH",
+        "tradeState": "STRONG_LONG",
+        "liveEval": "STRONG_LONG",
+        "replayState": "HOLD_TRAIL",
+        "tradeScore": 76,
+        "replayScore": 73
+      },
+      {
+        "id": "MAGMAUSDT-1798541209085",
+        "sym": "MAGMAUSDT",
+        "venue": "MEXC",
+        "entryTime": "2026-12-29T10:46:49.085Z",
+        "dtMs": 7931,
+        "cause": "STATE_OR_SCORE_MISMATCH",
+        "tradeState": "STRONG_LONG",
+        "liveEval": "HOLD_TRAIL",
+        "replayState": "HOLD_TRAIL",
+        "tradeScore": 76,
+        "replayScore": 65
+      }
+    ]
+  },
+  "unique15mBarLiveSL": 91,
+  "fieldAudit": {
+    "all": {
+      "n": 188743,
+      "noOB": 58562,
+      "obiGe15": 29094,
+      "noOi": 14,
+      "noSpot": 47309,
+      "spotEqPerp": 578,
+      "spotGtPerp": 94807,
+      "whaleEq1": 165149,
+      "retailEq50": 295,
+      "byVenue": {
+        "BINANCE": 4436,
+        "MEXC": 150033,
+        "GATE": 19159,
+        "OKX": 15093,
+        "BITGET": 1,
+        "HYPERLIQUID": 21
+      }
+    },
+    "liveSL": {
+      "n": 192,
+      "noOB": 24,
+      "obiGe15": 111,
+      "noOi": 0,
+      "noSpot": 32,
+      "spotEqPerp": 0,
+      "spotGtPerp": 131,
+      "whaleEq1": 149,
+      "retailEq50": 1,
+      "byVenue": {
+        "MEXC": 149,
+        "BINANCE": 4,
+        "GATE": 39
+      },
+      "longScoreHist": {
+        "76": 19,
+        "77": 87,
+        "79": 60,
+        "80": 12,
+        "82": 14
+      },
+      "lastRule": {}
+    },
+    "liveSL_BINANCE": {
+      "n": 4,
+      "noOB": 0,
+      "obiGe15": 3,
+      "noOi": 0,
+      "noSpot": 0,
+      "spotEqPerp": 0,
+      "spotGtPerp": 1,
+      "whaleEq1": 0,
+      "retailEq50": 0
+    }
+  },
+  "ablations": {
+    "A0_EXACT_LIVE_TAPE": {
+      "rawBars": 188743,
+      "byVenue": {
+        "BINANCE": 4436,
+        "MEXC": 150033,
+        "GATE": 19159,
+        "OKX": 15093,
+        "BITGET": 1,
+        "HYPERLIQUID": 21
+      },
+      "scoreGe75": 424,
+      "condPrePriority": 315,
+      "blockedBy": {
+        "SQUEEZE_TRAP": 111,
+        "NEAR_EXHAUSTION": 11,
+        "CAPITULATION_FLIP": 1
+      },
+      "fired_SL_raw": 192,
+      "fired_byVenue": {
+        "MEXC": 149,
+        "BINANCE": 4,
+        "GATE": 39
+      },
+      "fired_uniqueSymVenues": 40,
+      "fired_cd4h": 46,
+      "fired_cd4h_byVenue": {
+        "MEXC": 34,
+        "BINANCE": 2,
+        "GATE": 10
+      },
+      "fired_openGate8h": 42,
+      "fired_openGate8h_byVenue": {
+        "MEXC": 31,
+        "BINANCE": 2,
+        "GATE": 9
+      }
+    },
+    "A1_DROP_ORDERBOOK": {
+      "rawBars": 188743,
+      "byVenue": {
+        "BINANCE": 4436,
+        "MEXC": 150033,
+        "GATE": 19159,
+        "OKX": 15093,
+        "BITGET": 1,
+        "HYPERLIQUID": 21
+      },
+      "scoreGe75": 285,
+      "condPrePriority": 205,
+      "blockedBy": {
+        "SQUEEZE_TRAP": 101,
+        "NEAR_EXHAUSTION": 3
+      },
+      "fired_SL_raw": 101,
+      "fired_byVenue": {
+        "MEXC": 79,
+        "BINANCE": 1,
+        "GATE": 21
+      },
+      "fired_uniqueSymVenues": 27,
+      "fired_cd4h": 27,
+      "fired_cd4h_byVenue": {
+        "MEXC": 22,
+        "BINANCE": 1,
+        "GATE": 4
+      },
+      "fired_openGate8h": 27,
+      "fired_openGate8h_byVenue": {
+        "MEXC": 21,
+        "BINANCE": 1,
+        "GATE": 5
+      }
+    },
+    "A2_SPOT_EQ_PERP": {
+      "rawBars": 188743,
+      "byVenue": {
+        "BINANCE": 4436,
+        "MEXC": 150033,
+        "GATE": 19159,
+        "OKX": 15093,
+        "BITGET": 1,
+        "HYPERLIQUID": 21
+      },
+      "scoreGe75": 411,
+      "condPrePriority": 307,
+      "blockedBy": {
+        "SQUEEZE_TRAP": 179,
+        "NEAR_EXHAUSTION": 7,
+        "CAPITULATION_FLIP": 1
+      },
+      "fired_SL_raw": 120,
+      "fired_byVenue": {
+        "MEXC": 76,
+        "BINANCE": 11,
+        "GATE": 33
+      },
+      "fired_uniqueSymVenues": 30,
+      "fired_cd4h": 33,
+      "fired_cd4h_byVenue": {
+        "MEXC": 20,
+        "BINANCE": 2,
+        "GATE": 11
+      },
+      "fired_openGate8h": 30,
+      "fired_openGate8h_byVenue": {
+        "MEXC": 18,
+        "BINANCE": 2,
+        "GATE": 10
+      }
+    },
+    "A3_DROP_OB_AND_SPOT": {
+      "rawBars": 188743,
+      "byVenue": {
+        "BINANCE": 4436,
+        "MEXC": 150033,
+        "GATE": 19159,
+        "OKX": 15093,
+        "BITGET": 1,
+        "HYPERLIQUID": 21
+      },
+      "scoreGe75": 250,
+      "condPrePriority": 180,
+      "blockedBy": {
+        "SQUEEZE_TRAP": 167
+      },
+      "fired_SL_raw": 13,
+      "fired_byVenue": {
+        "MEXC": 5,
+        "GATE": 8
+      },
+      "fired_uniqueSymVenues": 5,
+      "fired_cd4h": 4,
+      "fired_cd4h_byVenue": {
+        "MEXC": 1,
+        "GATE": 3
+      },
+      "fired_openGate8h": 4,
+      "fired_openGate8h_byVenue": {
+        "MEXC": 1,
+        "GATE": 3
+      }
+    },
+    "A4_CANDLE_CVD_NO_AGGTRADES": {
+      "rawBars": 188743,
+      "byVenue": {
+        "BINANCE": 4436,
+        "MEXC": 150033,
+        "GATE": 19159,
+        "OKX": 15093,
+        "BITGET": 1,
+        "HYPERLIQUID": 21
+      },
+      "scoreGe75": 520,
+      "condPrePriority": 404,
+      "blockedBy": {
+        "SQUEEZE_TRAP": 195,
+        "NEAR_EXHAUSTION": 22
+      },
+      "fired_SL_raw": 187,
+      "fired_byVenue": {
+        "MEXC": 100,
+        "BINANCE": 22,
+        "GATE": 65
+      },
+      "fired_uniqueSymVenues": 30,
+      "fired_cd4h": 36,
+      "fired_cd4h_byVenue": {
+        "MEXC": 23,
+        "BINANCE": 3,
+        "GATE": 10
+      },
+      "fired_openGate8h": 32,
+      "fired_openGate8h_byVenue": {
+        "MEXC": 21,
+        "BINANCE": 3,
+        "GATE": 8
+      }
+    },
+    "A5_SYNTH_WHALE_RETAIL": {
+      "rawBars": 188743,
+      "byVenue": {
+        "BINANCE": 4436,
+        "MEXC": 150033,
+        "GATE": 19159,
+        "OKX": 15093,
+        "BITGET": 1,
+        "HYPERLIQUID": 21
+      },
+      "scoreGe75": 424,
+      "condPrePriority": 315,
+      "blockedBy": {
+        "SQUEEZE_TRAP": 111,
+        "NEAR_EXHAUSTION": 11,
+        "CAPITULATION_FLIP": 1
+      },
+      "fired_SL_raw": 192,
+      "fired_byVenue": {
+        "MEXC": 149,
+        "BINANCE": 4,
+        "GATE": 39
+      },
+      "fired_uniqueSymVenues": 40,
+      "fired_cd4h": 46,
+      "fired_cd4h_byVenue": {
+        "MEXC": 34,
+        "BINANCE": 2,
+        "GATE": 10
+      },
+      "fired_openGate8h": 42,
+      "fired_openGate8h_byVenue": {
+        "MEXC": 31,
+        "BINANCE": 2,
+        "GATE": 9
+      }
+    },
+    "A6_ZERO_OI": {
+      "rawBars": 188743,
+      "byVenue": {
+        "BINANCE": 4436,
+        "MEXC": 150033,
+        "GATE": 19159,
+        "OKX": 15093,
+        "BITGET": 1,
+        "HYPERLIQUID": 21
+      },
+      "scoreGe75": 0,
+      "condPrePriority": 0,
+      "blockedBy": {},
+      "fired_SL_raw": 0,
+      "fired_byVenue": {},
+      "fired_uniqueSymVenues": 0,
+      "fired_cd4h": 0,
+      "fired_cd4h_byVenue": {},
+      "fired_openGate8h": 0,
+      "fired_openGate8h_byVenue": {}
+    },
+    "A7_FULL_HIST_PROXY_ON_TAPE": {
+      "rawBars": 188743,
+      "byVenue": {
+        "BINANCE": 4436,
+        "MEXC": 150033,
+        "GATE": 19159,
+        "OKX": 15093,
+        "BITGET": 1,
+        "HYPERLIQUID": 21
+      },
+      "scoreGe75": 267,
+      "condPrePriority": 193,
+      "blockedBy": {
+        "SQUEEZE_TRAP": 178
+      },
+      "fired_SL_raw": 15,
+      "fired_byVenue": {
+        "MEXC": 2,
+        "GATE": 13
+      },
+      "fired_uniqueSymVenues": 4,
+      "fired_cd4h": 4,
+      "fired_cd4h_byVenue": {
+        "MEXC": 2,
+        "GATE": 2
+      },
+      "fired_openGate8h": 4,
+      "fired_openGate8h_byVenue": {
+        "MEXC": 2,
+        "GATE": 2
+      }
+    },
+    "A8_CLOSED_15M_SNAP_ONLY": {
+      "rawBars": 3797,
+      "byVenue": {
+        "BINANCE": 108,
+        "MEXC": 2851,
+        "GATE": 447,
+        "OKX": 391
+      },
+      "scoreGe75": 11,
+      "condPrePriority": 5,
+      "blockedBy": {
+        "SQUEEZE_TRAP": 2
+      },
+      "fired_SL_raw": 3,
+      "fired_byVenue": {
+        "MEXC": 3
+      },
+      "fired_uniqueSymVenues": 2,
+      "fired_cd4h": 3,
+      "fired_cd4h_byVenue": {
+        "MEXC": 3
+      },
+      "fired_openGate8h": 3,
+      "fired_openGate8h_byVenue": {
+        "MEXC": 3
+      }
+    },
+    "A9_HIST_PROXY_AND_15M_ONLY": {
+      "rawBars": 3797,
+      "byVenue": {
+        "BINANCE": 108,
+        "MEXC": 2851,
+        "GATE": 447,
+        "OKX": 391
+      },
+      "scoreGe75": 8,
+      "condPrePriority": 3,
+      "blockedBy": {
+        "SQUEEZE_TRAP": 3
+      },
+      "fired_SL_raw": 0,
+      "fired_byVenue": {},
+      "fired_uniqueSymVenues": 0,
+      "fired_cd4h": 0,
+      "fired_cd4h_byVenue": {},
+      "fired_openGate8h": 0,
+      "fired_openGate8h_byVenue": {}
+    }
+  }
+}

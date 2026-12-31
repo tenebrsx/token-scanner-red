@@ -1,0 +1,1530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper Trial Leaderboard v2 — Vanilla vs C1 / C2</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-raised: #171d2b;
+      --line: #232c3f;
+      --ink: #e6edf7;
+      --ink-muted: #8b9bb4;
+      --sky: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --live-surface: rgba(56, 189, 248, 0.055);
+      --live-line: rgba(56, 189, 248, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .shell { max-width: 1340px; margin: 0 auto; padding: 16px 20px 44px; }
+
+    .masthead {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+      flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+    }
+    .masthead h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+    .masthead .sub { margin: 4px 0 0; color: var(--ink-muted); font-size: 12.5px; max-width: 72ch; }
+    .status-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--ink-muted); }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px;
+      border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    }
+    .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-muted); }
+    .pill.live { border-color: rgba(16, 185, 129, 0.45); color: var(--emerald); }
+    .pill.live .dot { background: var(--emerald); }
+    .pill.stale { border-color: rgba(245, 158, 11, 0.45); color: var(--amber); }
+    .pill.stale .dot { background: var(--amber); }
+    .pill.offline, .pill.missing { border-color: rgba(244, 63, 94, 0.45); color: var(--rose); }
+    .pill.offline .dot, .pill.missing .dot { background: var(--rose); }
+    .pill.ws-live { border-color: var(--live-line); color: var(--sky); }
+    .pill.ws-live .dot { background: var(--sky); }
+
+    .banner {
+      margin-top: 12px; padding: 9px 14px; border-radius: 6px;
+      border: 1px solid rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.08);
+      color: var(--ink); font-size: 12.5px;
+    }
+    .banner.critical { border-color: rgba(244, 63, 94, 0.5); background: rgba(244, 63, 94, 0.09); }
+    .banner ul { margin: 4px 0 0 18px; padding: 0; }
+    .hidden { display: none !important; }
+
+    .section-head {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      margin: 20px 0 10px; flex-wrap: wrap;
+    }
+    .section-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
+    .section-head p { margin: 0; font-size: 12px; color: var(--ink-muted); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+    .acct {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .acct.secondary { background: #0f141e; padding: 12px; }
+    .acct.acct-c1 { border-top: 2px solid var(--sky); }
+    .acct.acct-c2 { border-top: 2px solid var(--amber); }
+    .acct.acct-ctrl { border-top: 2px solid var(--ink-muted); }
+    .acct.killed { border-color: rgba(244, 63, 94, 0.55); }
+
+    .acct-title { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .acct-title h3 { margin: 0; font-size: 14.5px; font-weight: 600; }
+    .acct-title .desc { margin: 2px 0 0; font-size: 11.5px; color: var(--ink-muted); }
+
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px;
+      border-radius: 4px; border: 1px solid var(--line); background: var(--surface-raised);
+      color: var(--ink-muted); white-space: nowrap;
+    }
+    .badge.ok { border-color: rgba(16, 185, 129, 0.45); color: var(--emerald); background: rgba(16, 185, 129, 0.08); }
+    .badge.warn { border-color: rgba(245, 158, 11, 0.45); color: var(--amber); background: rgba(245, 158, 11, 0.08); }
+    .badge.bad { border-color: rgba(244, 63, 94, 0.45); color: var(--rose); background: rgba(244, 63, 94, 0.08); }
+    .badge.sky { border-color: rgba(56, 189, 248, 0.45); color: var(--sky); background: rgba(56, 189, 248, 0.08); }
+
+    .eq-block { padding: 9px 11px; border-radius: 6px; background: var(--surface-raised); border: 1px solid var(--line); }
+    .eq-main { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .eq-value { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; }
+    .eq-basis { font-size: 11px; color: var(--ink-muted); }
+    .pnl-split { margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 11.5px; }
+    .pnl-split .k { color: var(--ink-muted); display: block; font-size: 11px; }
+    .pnl-split .v { font-weight: 600; }
+
+    .pos { color: var(--emerald); }
+    .neg { color: var(--rose); }
+    .muted { color: var(--ink-muted); }
+    .stale-ink { color: var(--amber); }
+
+    .progress-track { height: 4px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); overflow: hidden; margin-top: 4px; }
+    .progress-fill { height: 100%; width: 0%; background: var(--sky); }
+
+    dl.metrics { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; font-size: 12px; }
+    dl.metrics dt { color: var(--ink-muted); }
+    dl.metrics dd { margin: 0; text-align: right; font-weight: 500; }
+
+    .health-strip {
+      margin-top: 14px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 8px; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 12px;
+    }
+    .health-strip .cell .k { color: var(--ink-muted); margin-right: 5px; }
+    .health-strip .cell .v { font-weight: 600; }
+
+    /* Ledger / Tabs Panel */
+    .ledger-panel {
+      margin-top: 22px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: 8px; overflow: hidden;
+    }
+    .tab-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+      background: var(--surface-raised);
+    }
+    .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .tab-btn {
+      appearance: none; background: transparent; color: var(--ink-muted);
+      border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0;
+      padding: 8px 13px; min-block-size: 36px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--surface); color: var(--ink); border-color: var(--line);
+      position: relative; top: 1px;
+    }
+    .tab-count {
+      display: inline-block; margin-left: 6px; padding: 0 6px; font-size: 11px;
+      border-radius: 999px; background: var(--bg); color: var(--ink-muted); border: 1px solid var(--line);
+    }
+
+    .filters {
+      display: flex; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line);
+      flex-wrap: wrap; align-items: center;
+    }
+    .filters label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--ink-muted); }
+    .filters select, .filters input {
+      background: var(--bg); color: var(--ink); border: 1px solid var(--line);
+      border-radius: 5px; padding: 5px 8px; min-block-size: 30px; font-size: 12.5px; min-width: 120px;
+    }
+    .filters input { min-width: 140px; }
+    .filters select:focus-visible, .filters input:focus-visible, .tab-btn:focus-visible, .btn:focus-visible, .table-wrap:focus-visible {
+      outline: 2px solid var(--sky); outline-offset: 2px;
+    }
+
+    /* Indicative live quotes status bar (Positions tab only) */
+    .live-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px 16px;
+      padding: 9px 14px; border-bottom: 1px solid var(--live-line);
+      background: var(--live-surface); flex-wrap: wrap; font-size: 12px;
+    }
+    .live-bar-main { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .live-venues { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .venue-chip {
+      display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px;
+      border-radius: 4px; border: 1px solid var(--line); background: var(--bg);
+      color: var(--ink-muted); font-size: 11.5px;
+    }
+    .venue-chip.ok { border-color: rgba(56, 189, 248, 0.4); color: var(--ink); }
+    .venue-chip.warn { border-color: rgba(245, 158, 11, 0.45); color: var(--amber); }
+    .venue-chip.bad { border-color: rgba(244, 63, 94, 0.45); color: var(--rose); }
+    .live-disclaimer { color: var(--ink-muted); font-size: 11.5px; max-width: 68ch; }
+    .live-actions { display: flex; align-items: center; gap: 8px; }
+
+    .table-wrap { overflow-x: auto; max-inline-size: 100%; }
+    table.ledger {
+      width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12px; min-width: 820px;
+    }
+    table.ledger.pos-table { min-width: 1060px; }
+    table.ledger th, table.ledger td {
+      padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top;
+    }
+    table.ledger th {
+      color: var(--ink-muted); font-weight: 600; background: #0f141e; white-space: nowrap;
+    }
+    table.ledger thead th { position: sticky; inset-block-start: 0; z-index: 1; }
+    table.ledger th.indicative-col {
+      background: #101929;
+      color: var(--sky);
+      border-inline-start: 1px dashed var(--live-line);
+    }
+    table.ledger th.indicative-col + th.indicative-col { border-inline-start: 0; }
+    table.ledger td.indicative-cell {
+      background: var(--live-surface);
+      border-inline-start: 1px dashed rgba(56, 189, 248, 0.18);
+    }
+    table.ledger td.indicative-cell + td.indicative-cell { border-inline-start: 0; }
+    table.ledger td.num, table.ledger th.num { text-align: right; white-space: nowrap; }
+    table.ledger tbody tr:hover td { background: rgba(56, 189, 248, 0.04); }
+    table.ledger tbody tr:hover td.indicative-cell { background: rgba(56, 189, 248, 0.09); }
+    .th-sub { display: block; font-size: 10.5px; font-weight: 500; color: var(--ink-muted); }
+
+    .stack { display: flex; flex-direction: column; gap: 3px; }
+    .subline { color: var(--ink-muted); font-size: 11px; }
+    .tick-tag { display: inline-block; font-size: 10.5px; font-weight: 600; }
+    .tick-tag.live { color: var(--sky); }
+    .tick-tag.stale { color: var(--amber); }
+    .tick-tag.bad { color: var(--rose); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      td.indicative-cell { transition: background-color 180ms ease-out; }
+      td.indicative-cell.flash-up { background: rgba(16, 185, 129, 0.14); }
+      td.indicative-cell.flash-dn { background: rgba(244, 63, 94, 0.14); }
+    }
+
+    .empty-state {
+      padding: 28px 16px; text-align: center; color: var(--ink-muted); font-size: 13px;
+    }
+
+    .pager {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 14px; font-size: 12px; color: var(--ink-muted); flex-wrap: wrap;
+    }
+    .pager-btns { display: flex; gap: 6px; align-items: center; }
+    .btn {
+      background: var(--surface-raised); color: var(--ink); border: 1px solid var(--line);
+      border-radius: 5px; padding: 5px 11px; min-block-size: 28px; font-size: 12px; cursor: pointer;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--sky); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn[aria-pressed="true"] { border-color: var(--amber); color: var(--amber); }
+
+    .footnote { margin-top: 14px; font-size: 11.5px; color: var(--ink-muted); max-width: 88ch; }
+
+    @media (max-width: 900px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .shell { padding: 12px 12px 32px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <h1>Strong-signal paper trial</h1>
+        <p class="sub">Read-only view of competing $1,000 paper accounts, active positions, pending signals, and trade history (127.0.0.1:3043).</p>
+      </div>
+      <div class="status-group">
+        <span id="health-pill" class="pill missing"><span class="dot"></span><span id="health-label">Loading</span></span>
+        <span id="last-update">Last update: N/A</span>
+        <button id="refresh-btn" class="btn" type="button">Refresh now</button>
+      </div>
+    </header>
+
+    <section id="warning-banner" class="banner hidden" role="alert" aria-live="polite"></section>
+
+    <section aria-labelledby="long-heading">
+      <div class="section-head">
+        <h2 id="long-heading">Long accounts</h2>
+        <p>Start $1,000 each. No verdict until 100 strict full-bar verified closed trades per account.</p>
+      </div>
+      <div id="long-grid" class="grid-3"></div>
+    </section>
+
+    <section class="health-strip" aria-label="Run health and coverage">
+      <div class="cell"><span class="k">Trial start</span><span class="v" id="st-start">N/A</span></div>
+      <div class="cell"><span class="k">Cycles</span><span class="v" id="st-cycles">N/A</span></div>
+      <div class="cell"><span class="k">Pre-start skipped</span><span class="v" id="st-skipped">N/A</span></div>
+      <div class="cell"><span class="k">Unmapped rows</span><span class="v" id="st-unmapped">N/A</span></div>
+      <div class="cell"><span class="k">API req/60s</span><span class="v" id="st-reqs">N/A</span></div>
+      <div class="cell"><span class="k">Runner RSS</span><span class="v" id="st-rss">N/A</span></div>
+      <div class="cell"><span class="k">Last cycle</span><span class="v" id="st-hb">N/A</span></div>
+    </section>
+
+    <section class="ledger-panel" aria-label="Individual trades and observations">
+      <div class="tab-bar">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn" type="button" role="tab" data-tab="positions" aria-selected="true">Positions <span class="tab-count" id="cnt-positions">N/A</span></button>
+          <button class="tab-btn" type="button" role="tab" data-tab="signals" aria-selected="false">Pending / Signals <span class="tab-count" id="cnt-signals">N/A</span></button>
+          <button class="tab-btn" type="button" role="tab" data-tab="history" aria-selected="false">Trade History <span class="tab-count" id="cnt-history">N/A</span></button>
+        </div>
+        <span id="records-note" class="subline"></span>
+      </div>
+
+      <div class="filters">
+        <label for="f-arm">Account
+          <select id="f-arm">
+            <option value="ALL">All 5 accounts</option>
+            <option value="CTRL_LIVE_VANILLA_SL">Vanilla Long</option>
+            <option value="C1_SL_SCORE72_EARLY">C1 Early Score</option>
+            <option value="C2_HOLD_PRE_BOS_68">C2 Pre-breakout</option>
+            <option value="CTRL_LIVE_VANILLA_SS">Vanilla Short</option>
+            <option value="S1_SS_SCORE72_EARLY">S1 Short 72</option>
+          </select>
+        </label>
+        <label for="f-coin">Coin
+          <input id="f-coin" type="search" placeholder="e.g. PENGU" autocomplete="off">
+        </label>
+        <label for="f-venue">Venue
+          <select id="f-venue">
+            <option value="ALL">All venues</option>
+            <option value="BINANCE">BINANCE</option>
+            <option value="MEXC">MEXC</option>
+            <option value="GATE">GATE</option>
+            <option value="OKX">OKX</option>
+          </select>
+        </label>
+        <label for="f-side">Side
+          <select id="f-side">
+            <option value="ALL">All sides</option>
+            <option value="LONG">Long</option>
+            <option value="SHORT">Short</option>
+          </select>
+        </label>
+        <label style="align-self: flex-end;">
+          <button id="f-reset" class="btn" type="button">Reset filters</button>
+        </label>
+      </div>
+
+      <div id="live-bar" class="live-bar" role="status" aria-live="polite" aria-atomic="false">
+        <div class="live-bar-main">
+          <span id="live-pill" class="pill"><span class="dot"></span><span id="live-summary">Live quotes: Idle</span></span>
+          <div id="live-venues" class="live-venues"></div>
+          <span class="live-disclaimer">Same-venue public WebSocket last prices only. Indicative P&amp;L is gross (no funding/fees, fixed qty, TP1 half locked) and not official 1m settlement.</span>
+        </div>
+        <div class="live-actions">
+          <button id="live-toggle-btn" class="btn" type="button" aria-pressed="false">Pause live</button>
+        </div>
+      </div>
+
+      <div id="records-body" class="table-wrap" tabindex="0" role="region" aria-label="Ledger records table"></div>
+
+      <div class="pager">
+        <span id="pager-info">Showing N/A</span>
+        <div class="pager-btns">
+          <button id="pg-prev" class="btn" type="button" disabled>Previous</button>
+          <span id="pg-label">Page 1 / 1</span>
+          <button id="pg-next" class="btn" type="button" disabled>Next</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="short-heading">
+      <div class="section-head">
+        <h2 id="short-heading">Shorts diagnostic</h2>
+        <p>Tracked separately from long comparison; no tuning active.</p>
+      </div>
+      <div id="short-grid" class="grid-2"></div>
+    </section>
+
+    <p class="footnote">
+      Shows 0 when files loaded cleanly with zero rows; shows N/A when data is missing, unverified, or censored. Official Open P&amp;L uses verified closed 1m marks only; censored trades never carry invented P&amp;L. Live quote columns connect directly to each position's native public futures WebSocket ticker stream (no cross-venue fallback, no private keys, paused when hidden or off the Positions tab) and are strictly indicative only. Auto-refreshes every 15s while keeping active tab, page, and filters.
+    </p>
+  </main>
+
+  <script>
+    /* === LIVE_QUOTES_CORE_START === */
+    const LIVE_CONSTANTS = Object.freeze({
+      MAX_SYMS_PER_VENUE: 30,
+      STALE_AFTER_MS: 15000,
+      NO_QUOTE_AFTER_MS: 15000,
+      DROP_STALE_PNL_AFTER_MS: 120000,
+      SILENCE_TIMEOUT_MS: 60000,
+      PASSIVE_SILENCE_TIMEOUT_MS: 180000,
+      RECONNECT_BASE_MS: 1000,
+      RECONNECT_MAX_MS: 30000,
+      STABLE_RESET_MS: 5000,
+      HEARTBEAT_MS: Object.freeze({
+        MEXC: 15000,
+        BINANCE: 0,
+        GATE: 20000,
+        OKX: 20000,
+      }),
+    });
+
+    function parsePosNum(val) {
+      if (typeof val === 'number') return Number.isFinite(val) && val > 0 ? val : null;
+      if (typeof val === 'string') {
+        const t = val.trim();
+        if (!t) return null;
+        const n = Number(t);
+        return Number.isFinite(n) && n > 0 ? n : null;
+      }
+      return null;
+    }
+
+    function parseValidTs(val) {
+      if (typeof val === 'number' || typeof val === 'string') {
+        if (typeof val === 'string' && !val.trim()) return null;
+        const n = Number(val);
+        if (Number.isFinite(n) && n > 1000000000000 && n < 4102444800000) return Math.trunc(n);
+      }
+      return null;
+    }
+
+    function extractUsdtBase(rawSym) {
+      if (typeof rawSym !== 'string') return null;
+      const s = rawSym.trim().toUpperCase();
+      if (!/^[A-Z0-9]{1,24}USDT$/.test(s)) return null;
+      const base = s.slice(0, -4);
+      return base.length >= 1 ? base : null;
+    }
+
+    const VENUE_SPECS = Object.freeze({
+      MEXC: Object.freeze({
+        venue: 'MEXC',
+        url: 'wss://contract.mexc.com/edge',
+        toWireSym(sym) {
+          const base = extractUsdtBase(sym);
+          return base ? `${base}_USDT` : null;
+        },
+        buildHeartbeat() {
+          return JSON.stringify({ method: 'ping' });
+        },
+        buildSubFrames(wireSyms) {
+          return wireSyms.map((symbol) => JSON.stringify({ method: 'sub.ticker', param: { symbol } }));
+        },
+        buildUnsubFrames(wireSyms) {
+          return wireSyms.map((symbol) => JSON.stringify({ method: 'unsub.ticker', param: { symbol } }));
+        },
+        parseMessage(raw) {
+          if (typeof raw !== 'string') return { kind: 'ignore' };
+          let msg;
+          try { msg = JSON.parse(raw); } catch { return { kind: 'malformed' }; }
+          if (!msg || typeof msg !== 'object') return { kind: 'malformed' };
+          if (msg.channel === 'pong') return { kind: 'pong' };
+          if (msg.channel === 'rs.sub.ticker' || msg.channel === 'rs.unsub.ticker') return { kind: 'ack' };
+          if (msg.channel === 'rs.error') {
+            const text = typeof msg.data === 'string' ? msg.data : 'MEXC_ERROR';
+            const m = /\[([A-Z0-9_]+)\]/.exec(text);
+            return { kind: 'error', message: text, wireSym: m ? m[1] : null };
+          }
+          if (msg.channel === 'push.ticker') {
+            const sym = typeof msg.symbol === 'string' ? msg.symbol.trim() : '';
+            const d = msg.data;
+            if (!sym || !d || typeof d !== 'object') return { kind: 'malformed' };
+            if (typeof d.symbol === 'string' && d.symbol.trim() && d.symbol.trim() !== sym) return { kind: 'malformed' };
+            const price = parsePosNum(d.lastPrice);
+            if (price === null) return { kind: 'malformed' };
+            return {
+              kind: 'quotes',
+              items: [{
+                wireSym: sym,
+                price,
+                bid: parsePosNum(d.bid1),
+                ask: parsePosNum(d.ask1),
+                exchangeTs: parseValidTs(d.timestamp !== undefined ? d.timestamp : msg.ts),
+                sourceField: 'lastPrice',
+              }],
+            };
+          }
+          return { kind: 'ignore' };
+        },
+      }),
+      BINANCE: Object.freeze({
+        venue: 'BINANCE',
+        url: 'wss://fstream.binance.com/market/stream',
+        toWireSym(sym) {
+          const base = extractUsdtBase(sym);
+          return base ? `${base}USDT`.toLowerCase() : null;
+        },
+        buildHeartbeat() {
+          return null;
+        },
+        buildSubFrames(wireSyms, nextId) {
+          if (!wireSyms.length) return [];
+          return [JSON.stringify({ method: 'SUBSCRIBE', params: wireSyms.map((w) => `${w}@ticker`), id: nextId() })];
+        },
+        buildUnsubFrames(wireSyms, nextId) {
+          if (!wireSyms.length) return [];
+          return [JSON.stringify({ method: 'UNSUBSCRIBE', params: wireSyms.map((w) => `${w}@ticker`), id: nextId() })];
+        },
+        parseMessage(raw) {
+          if (typeof raw !== 'string') return { kind: 'ignore' };
+          let msg;
+          try { msg = JSON.parse(raw); } catch { return { kind: 'malformed' }; }
+          if (!msg || typeof msg !== 'object') return { kind: 'malformed' };
+          if (msg.result === null && (typeof msg.id === 'number' || typeof msg.id === 'string')) return { kind: 'ack' };
+          if (msg.error && typeof msg.error === 'object') {
+            return { kind: 'error', message: String(msg.error.msg || msg.error.code || 'BINANCE_ERROR'), wireSym: null };
+          }
+          let d = msg;
+          let streamWire = null;
+          if (typeof msg.stream === 'string') {
+            const m = /^([a-z0-9]+)@ticker$/.exec(msg.stream);
+            if (!m) return { kind: 'ignore' };
+            streamWire = m[1];
+            d = msg.data;
+          }
+          if (!d || typeof d !== 'object') return { kind: 'malformed' };
+          if (d.e !== '24hrTicker') return streamWire ? { kind: 'malformed' } : { kind: 'ignore' };
+          const s = typeof d.s === 'string' ? d.s.trim().toLowerCase() : '';
+          if (!s) return { kind: 'malformed' };
+          if (streamWire && s !== streamWire) return { kind: 'malformed' };
+          const price = parsePosNum(d.c);
+          if (price === null) return { kind: 'malformed' };
+          return {
+            kind: 'quotes',
+            items: [{
+              wireSym: s,
+              price,
+              bid: null,
+              ask: null,
+              exchangeTs: parseValidTs(d.E),
+              sourceField: '24hrTicker.c',
+            }],
+          };
+        },
+      }),
+      GATE: Object.freeze({
+        venue: 'GATE',
+        url: 'wss://fx-ws.gateio.ws/v4/ws/usdt',
+        toWireSym(sym) {
+          const base = extractUsdtBase(sym);
+          return base ? `${base}_USDT` : null;
+        },
+        buildHeartbeat(nowMs) {
+          return JSON.stringify({ time: Math.floor(nowMs / 1000), channel: 'futures.ping' });
+        },
+        buildSubFrames(wireSyms, _nextId, nowMs) {
+          if (!wireSyms.length) return [];
+          return [JSON.stringify({ time: Math.floor(nowMs / 1000), channel: 'futures.tickers', event: 'subscribe', payload: wireSyms })];
+        },
+        buildUnsubFrames(wireSyms, _nextId, nowMs) {
+          if (!wireSyms.length) return [];
+          return [JSON.stringify({ time: Math.floor(nowMs / 1000), channel: 'futures.tickers', event: 'unsubscribe', payload: wireSyms })];
+        },
+        parseMessage(raw) {
+          if (typeof raw !== 'string') return { kind: 'ignore' };
+          let msg;
+          try { msg = JSON.parse(raw); } catch { return { kind: 'malformed' }; }
+          if (!msg || typeof msg !== 'object') return { kind: 'malformed' };
+          if (msg.channel === 'futures.pong') return { kind: 'pong' };
+          if (msg.event === 'subscribe' || msg.event === 'unsubscribe') {
+            if (msg.error) return { kind: 'error', message: String(msg.error.message || msg.error.code || 'GATE_ERROR'), wireSym: null };
+            return { kind: 'ack' };
+          }
+          if (msg.channel === 'futures.tickers' && msg.event === 'update') {
+            if (!Array.isArray(msg.result)) return { kind: 'malformed' };
+            const exTs = parseValidTs(msg.time_ms !== undefined ? msg.time_ms : (Number.isFinite(Number(msg.time)) ? Number(msg.time) * 1000 : null));
+            const items = [];
+            for (const row of msg.result) {
+              if (!row || typeof row !== 'object') continue;
+              const contract = typeof row.contract === 'string' ? row.contract.trim() : '';
+              const price = parsePosNum(row.last);
+              if (!contract || price === null) continue;
+              items.push({ wireSym: contract, price, bid: null, ask: null, exchangeTs: exTs, sourceField: 'last' });
+            }
+            return items.length ? { kind: 'quotes', items } : { kind: 'malformed' };
+          }
+          return { kind: 'ignore' };
+        },
+      }),
+      OKX: Object.freeze({
+        venue: 'OKX',
+        url: 'wss://ws.okx.com/ws/v5/public',
+        toWireSym(sym) {
+          const base = extractUsdtBase(sym);
+          return base ? `${base}-USDT-SWAP` : null;
+        },
+        buildHeartbeat() {
+          return 'ping';
+        },
+        buildSubFrames(wireSyms) {
+          if (!wireSyms.length) return [];
+          return [JSON.stringify({ op: 'subscribe', args: wireSyms.map((instId) => ({ channel: 'tickers', instId })) })];
+        },
+        buildUnsubFrames(wireSyms) {
+          if (!wireSyms.length) return [];
+          return [JSON.stringify({ op: 'unsubscribe', args: wireSyms.map((instId) => ({ channel: 'tickers', instId })) })];
+        },
+        parseMessage(raw) {
+          if (typeof raw !== 'string') return { kind: 'ignore' };
+          if (raw === 'pong') return { kind: 'pong' };
+          let msg;
+          try { msg = JSON.parse(raw); } catch { return { kind: 'malformed' }; }
+          if (!msg || typeof msg !== 'object') return { kind: 'malformed' };
+          if (msg.event === 'error') {
+            const inst = msg.arg && typeof msg.arg.instId === 'string' ? msg.arg.instId : null;
+            return { kind: 'error', message: String(msg.msg || msg.code || 'OKX_ERROR'), wireSym: inst };
+          }
+          if (msg.event === 'subscribe' || msg.event === 'unsubscribe' || msg.event === 'notice') return { kind: 'ack' };
+          if (msg.arg && msg.arg.channel === 'tickers') {
+            if (!Array.isArray(msg.data)) return { kind: 'malformed' };
+            const items = [];
+            for (const row of msg.data) {
+              if (!row || typeof row !== 'object') continue;
+              if (row.instType !== 'SWAP') continue;
+              const instId = typeof row.instId === 'string' ? row.instId.trim() : '';
+              const price = parsePosNum(row.last);
+              if (!instId || price === null) continue;
+              items.push({
+                wireSym: instId,
+                price,
+                bid: parsePosNum(row.bidPx),
+                ask: parsePosNum(row.askPx),
+                exchangeTs: parseValidTs(row.ts),
+                sourceField: 'last',
+              });
+            }
+            return items.length ? { kind: 'quotes', items } : { kind: 'malformed' };
+          }
+          return { kind: 'ignore' };
+        },
+      }),
+    });
+
+    function computeIndicativePnl(pos, livePx) {
+      if (!pos || typeof livePx !== 'number' || !Number.isFinite(livePx) || livePx <= 0) return null;
+      const isL = pos.side === 'LONG' ? true : (pos.side === 'SHORT' ? false : null);
+      if (isL === null) return null;
+      const qty = parsePosNum(pos.qty);
+      const entryPx = parsePosNum(pos.entryPx);
+      if (qty === null || entryPx === null) return null;
+      const tp1Filled = Boolean(pos.tp1Filled);
+      let lockedUsd = 0;
+      let remFrac = 1.0;
+      if (tp1Filled) {
+        const tp1 = parsePosNum(pos.tp1);
+        if (tp1 === null) return null;
+        lockedUsd = 0.5 * qty * (isL ? tp1 - entryPx : entryPx - tp1);
+        remFrac = 0.5;
+      }
+      const openLegUsd = remFrac * qty * (isL ? livePx - entryPx : entryPx - livePx);
+      const pnlUsd = lockedUsd + openLegUsd;
+      if (!Number.isFinite(pnlUsd)) return null;
+      const notional = parsePosNum(pos.notionalUsd);
+      const pnlPct = notional !== null ? (pnlUsd / notional) * 100 : null;
+      return { pnlUsd, pnlPct, lockedUsd, remQty: remFrac * qty, tp1Locked: tp1Filled };
+    }
+
+    function createLiveQuoteManager(opts = {}) {
+      const WebSocketCtor = opts.WebSocketCtor || (typeof WebSocket === 'function' ? WebSocket : null);
+      const nowFn = opts.nowFn || (() => Date.now());
+      const randFn = opts.randFn || (() => Math.random());
+      const setTimeoutFn = opts.setTimeoutFn || ((fn, ms) => setTimeout(fn, ms));
+      const clearTimeoutFn = opts.clearTimeoutFn || ((id) => clearTimeout(id));
+      const setIntervalFn = opts.setIntervalFn || ((fn, ms) => setInterval(fn, ms));
+      const clearIntervalFn = opts.clearIntervalFn || ((id) => clearInterval(id));
+      const isHiddenFn = opts.isHiddenFn || (() => false);
+      const onChange = opts.onChange || (() => {});
+      const maxPerVenue = opts.maxPerVenue || LIVE_CONSTANTS.MAX_SYMS_PER_VENUE;
+
+      let reqSeq = 1;
+      const nextId = () => reqSeq++;
+      let active = false;
+      let paused = false;
+      let destroyed = false;
+      let lastRows = [];
+      let desiredByVenue = new Map(); // venue -> Map<wireSym, { sym, qkey }>
+      let cappedPairs = new Set();    // qkey
+      let unmappedPairs = new Map();  // qkey -> reason
+      const conns = new Map();        // venue -> connObj
+      const quotes = new Map();       // qkey -> { venue, sym, wireSym, price, prevPrice, bid, ask, exchangeTs, recvAt, sourceField, subAt }
+      const subAtByKey = new Map();   // qkey -> ms
+      const symErrors = new Map();    // qkey -> reason
+
+      function notify(reason, changedKeys) {
+        if (destroyed) return;
+        try { onChange({ reason, changedKeys: changedKeys || null }); } catch { /* ignore UI observer errors */ }
+      }
+
+      function computeReconnectDelay(attempt) {
+        const exp = Math.min(LIVE_CONSTANTS.RECONNECT_MAX_MS, LIVE_CONSTANTS.RECONNECT_BASE_MS * Math.pow(2, Math.min(attempt, 5)));
+        const jitter = 0.8 + 0.4 * randFn();
+        return Math.round(exp * jitter);
+      }
+
+      function clearConnTimers(c) {
+        if (c.hbTimer !== null) { clearIntervalFn(c.hbTimer); c.hbTimer = null; }
+        if (c.wdTimer !== null) { clearIntervalFn(c.wdTimer); c.wdTimer = null; }
+        if (c.rcTimer !== null) { clearTimeoutFn(c.rcTimer); c.rcTimer = null; }
+        if (c.stableTimer !== null) { clearTimeoutFn(c.stableTimer); c.stableTimer = null; }
+      }
+
+      function sendFrames(c, frames) {
+        if (!c.ws || c.ws.readyState !== 1) return;
+        for (const f of frames) {
+          try { c.ws.send(f); } catch { /* ignore send error on closing socket */ }
+        }
+      }
+
+      function getConn(venue) {
+        let c = conns.get(venue);
+        if (!c) {
+          c = {
+            venue,
+            ws: null,
+            status: 'idle', // idle | connecting | live | reconnecting | offline | unavailable | paused
+            lastError: null,
+            attempt: 0,
+            lastActivityAt: 0,
+            lastMsgAt: 0,
+            openedAt: 0,
+            subscribed: new Set(), // wireSyms
+            wanted: new Map(),     // wireSym -> { sym, qkey }
+            hbTimer: null,
+            wdTimer: null,
+            rcTimer: null,
+            stableTimer: null,
+            intentionalClose: false,
+            malformedCount: 0,
+            receivedAnyOk: false,
+          };
+          conns.set(venue, c);
+        }
+        return c;
+      }
+
+      function closeVenueSocket(c, nextStatus, keepWanted) {
+        clearConnTimers(c);
+        c.intentionalClose = true;
+        if (c.ws && c.ws.readyState === 1 && c.subscribed.size > 0) {
+          const spec = VENUE_SPECS[c.venue];
+          if (spec) sendFrames(c, spec.buildUnsubFrames([...c.subscribed], nextId, nowFn()));
+        }
+        const prevWs = c.ws;
+        c.ws = null;
+        c.subscribed.clear();
+        if (!keepWanted) {
+          for (const info of c.wanted.values()) {
+            quotes.delete(info.qkey);
+            subAtByKey.delete(info.qkey);
+          }
+          c.wanted.clear();
+        }
+        c.status = nextStatus;
+        if (prevWs) {
+          try { prevWs.close(); } catch { /* ignore close error */ }
+        }
+      }
+
+      function scheduleReconnect(c, errText) {
+        if (destroyed || paused || !active || isHiddenFn() || c.wanted.size === 0) return;
+        clearConnTimers(c);
+        if (errText) c.lastError = errText;
+        c.status = 'reconnecting';
+        const delay = computeReconnectDelay(c.attempt);
+        c.attempt = Math.min(c.attempt + 1, 10);
+        c.rcTimer = setTimeoutFn(() => {
+          c.rcTimer = null;
+          openVenue(c);
+        }, delay);
+        notify('status', null);
+      }
+
+      function openVenue(c) {
+        const spec = VENUE_SPECS[c.venue];
+        if (!spec || destroyed || paused || !active || isHiddenFn() || c.wanted.size === 0) return;
+        if (c.ws && (c.ws.readyState === 0 || c.ws.readyState === 1)) return;
+        if (!WebSocketCtor) {
+          c.status = 'unavailable';
+          c.lastError = 'WebSocket unsupported';
+          notify('status', null);
+          return;
+        }
+        clearConnTimers(c);
+        c.intentionalClose = false;
+        c.receivedAnyOk = false;
+        c.status = 'connecting';
+        let ws;
+        try {
+          ws = new WebSocketCtor(spec.url);
+        } catch (err) {
+          scheduleReconnect(c, err && err.message ? err.message : 'Connection blocked');
+          return;
+        }
+        c.ws = ws;
+        const onOpen = () => {
+          if (c.ws !== ws || destroyed || paused || !active || isHiddenFn()) {
+            try { ws.close(); } catch { /* ignore */ }
+            return;
+          }
+          const tNow = nowFn();
+          c.openedAt = tNow;
+          c.lastActivityAt = tNow;
+          c.status = 'live';
+          c.lastError = null;
+          const wireList = [...c.wanted.keys()].sort();
+          if (wireList.length) {
+            sendFrames(c, spec.buildSubFrames(wireList, nextId, tNow));
+            for (const w of wireList) {
+              c.subscribed.add(w);
+              const info = c.wanted.get(w);
+              if (info && !subAtByKey.has(info.qkey)) subAtByKey.set(info.qkey, tNow);
+            }
+          }
+          const hbMs = LIVE_CONSTANTS.HEARTBEAT_MS[c.venue] || 0;
+          const silenceMs = hbMs > 0 ? LIVE_CONSTANTS.SILENCE_TIMEOUT_MS : LIVE_CONSTANTS.PASSIVE_SILENCE_TIMEOUT_MS;
+          if (hbMs > 0) {
+            c.hbTimer = setIntervalFn(() => {
+              if (c.ws === ws && ws.readyState === 1) {
+                const payload = spec.buildHeartbeat(nowFn());
+                if (payload !== null) sendFrames(c, [payload]);
+              }
+            }, hbMs);
+          }
+          c.wdTimer = setIntervalFn(() => {
+            if (c.ws === ws && ws.readyState === 1) {
+              if (nowFn() - c.lastActivityAt > silenceMs) {
+                c.intentionalClose = false;
+                c.ws = null;
+                clearConnTimers(c);
+                c.subscribed.clear();
+                try { ws.close(); } catch { /* ignore */ }
+                scheduleReconnect(c, `Stream silent >${Math.round(silenceMs / 1000)}s`);
+              }
+            }
+          }, 10000);
+          c.stableTimer = setTimeoutFn(() => {
+            if (c.ws === ws && ws.readyState === 1) c.attempt = 0;
+          }, LIVE_CONSTANTS.STABLE_RESET_MS);
+          notify('status', null);
+        };
+
+        const onMessage = (ev) => {
+          if (c.ws !== ws || destroyed) return;
+          const raw = ev && typeof ev.data === 'string' ? ev.data : null;
+          if (raw === null) { c.malformedCount++; return; }
+          const parsed = spec.parseMessage(raw);
+          const tNow = nowFn();
+          if (parsed.kind === 'malformed') {
+            c.malformedCount++;
+            return;
+          }
+          if (parsed.kind === 'ignore') return;
+          c.lastActivityAt = tNow;
+          c.lastMsgAt = tNow;
+          if (parsed.kind === 'pong' || parsed.kind === 'ack') {
+            c.receivedAnyOk = true;
+            c.attempt = 0;
+            return;
+          }
+          if (parsed.kind === 'error') {
+            if (parsed.wireSym && c.wanted.has(parsed.wireSym)) {
+              const info = c.wanted.get(parsed.wireSym);
+              symErrors.set(info.qkey, parsed.message || 'Contract unavailable');
+              notify('quote', [info.qkey]);
+            } else {
+              c.lastError = parsed.message || 'Stream error';
+              notify('status', null);
+            }
+            return;
+          }
+          if (parsed.kind === 'quotes') {
+            c.receivedAnyOk = true;
+            c.attempt = 0;
+            const changed = [];
+            for (const item of parsed.items) {
+              const info = c.wanted.get(item.wireSym);
+              if (!info) continue; // strict exact-symbol allowlist
+              symErrors.delete(info.qkey);
+              const prev = quotes.get(info.qkey);
+              quotes.set(info.qkey, {
+                venue: c.venue,
+                sym: info.sym,
+                wireSym: item.wireSym,
+                price: item.price,
+                prevPrice: prev ? prev.price : null,
+                bid: item.bid,
+                ask: item.ask,
+                exchangeTs: item.exchangeTs,
+                recvAt: tNow,
+                sourceField: item.sourceField,
+                subAt: subAtByKey.get(info.qkey) || tNow,
+              });
+              changed.push(info.qkey);
+            }
+            if (changed.length) notify('quote', changed);
+          }
+        };
+
+        const onError = () => {
+          if (c.ws !== ws || destroyed) return;
+          c.lastError = c.receivedAnyOk ? 'Socket error' : 'Blocked or unreachable';
+          notify('status', null);
+        };
+
+        const onClose = (ev) => {
+          if (c.ws !== ws) return;
+          c.ws = null;
+          clearConnTimers(c);
+          c.subscribed.clear();
+          if (c.intentionalClose || destroyed || paused || !active || isHiddenFn() || c.wanted.size === 0) {
+            if (c.status !== 'paused' && c.status !== 'idle') c.status = 'offline';
+            notify('status', null);
+            return;
+          }
+          const reason = !c.receivedAnyOk
+            ? (ev && ev.code ? `Closed (${ev.code}) — unreachable or blocked` : 'Unreachable or blocked')
+            : (ev && ev.code ? `Disconnected (${ev.code})` : 'Disconnected');
+          scheduleReconnect(c, reason);
+        };
+
+        ws.addEventListener('open', onOpen);
+        ws.addEventListener('message', onMessage);
+        ws.addEventListener('error', onError);
+        ws.addEventListener('close', onClose);
+        notify('status', null);
+      }
+
+      function syncSubscriptions() {
+        if (destroyed) return;
+        if (!active || paused || isHiddenFn()) {
+          const st = paused ? 'paused' : 'idle';
+          for (const c of conns.values()) {
+            if (c.ws || c.rcTimer !== null || c.wanted.size > 0) closeVenueSocket(c, st, false);
+            else c.status = st;
+          }
+          notify('status', null);
+          return;
+        }
+        const tNow = nowFn();
+        // Close venues no longer needed
+        for (const [venue, c] of conns.entries()) {
+          if (!desiredByVenue.has(venue)) {
+            if (c.ws || c.rcTimer !== null || c.wanted.size > 0) closeVenueSocket(c, 'idle', false);
+            else c.status = 'idle';
+          }
+        }
+        // Diff desired symbols per active venue
+        for (const [venue, map] of desiredByVenue.entries()) {
+          const spec = VENUE_SPECS[venue];
+          if (!spec) continue;
+          const c = getConn(venue);
+          const nextWireSet = new Set(map.keys());
+          const removed = [...c.subscribed].filter((w) => !nextWireSet.has(w));
+          const added = [...nextWireSet].filter((w) => !c.subscribed.has(w)).sort();
+
+          // Clean quote cache for dropped symbols
+          for (const [oldWire, info] of [...c.wanted.entries()]) {
+            if (!map.has(oldWire)) {
+              quotes.delete(info.qkey);
+              subAtByKey.delete(info.qkey);
+              symErrors.delete(info.qkey);
+            }
+          }
+          c.wanted = new Map(map);
+          for (const info of c.wanted.values()) {
+            if (!subAtByKey.has(info.qkey)) subAtByKey.set(info.qkey, tNow);
+          }
+
+          if (c.ws && c.ws.readyState === 1) {
+            if (removed.length) {
+              sendFrames(c, spec.buildUnsubFrames(removed, nextId, tNow));
+              for (const w of removed) c.subscribed.delete(w);
+            }
+            if (added.length) {
+              sendFrames(c, spec.buildSubFrames(added, nextId, tNow));
+              for (const w of added) c.subscribed.add(w);
+            }
+          } else if (!c.ws && c.rcTimer === null) {
+            openVenue(c);
+          }
+        }
+        notify('status', null);
+      }
+
+      function updateVisiblePositions(rows, isPositionsTab) {
+        lastRows = Array.isArray(rows) ? rows : [];
+        active = Boolean(isPositionsTab);
+        desiredByVenue = new Map();
+        cappedPairs = new Set();
+        unmappedPairs = new Map();
+
+        if (active) {
+          const byVenueRaw = new Map();
+          for (const r of lastRows) {
+            if (!r || typeof r.venue !== 'string' || typeof r.sym !== 'string') continue;
+            const venue = r.venue.trim().toUpperCase();
+            const sym = r.sym.trim().toUpperCase();
+            const qkey = `${venue}:${sym}`;
+            const spec = VENUE_SPECS[venue];
+            if (!spec) {
+              unmappedPairs.set(qkey, 'Venue unsupported');
+              continue;
+            }
+            const wireSym = spec.toWireSym(sym);
+            if (!wireSym) {
+              unmappedPairs.set(qkey, 'Symbol unmapped');
+              continue;
+            }
+            if (!byVenueRaw.has(venue)) byVenueRaw.set(venue, new Map());
+            byVenueRaw.get(venue).set(wireSym, { sym, qkey });
+          }
+          for (const [venue, map] of byVenueRaw.entries()) {
+            const sortedEntries = [...map.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+            const bounded = new Map();
+            for (let i = 0; i < sortedEntries.length; i++) {
+              const [w, info] = sortedEntries[i];
+              if (i < maxPerVenue) bounded.set(w, info);
+              else cappedPairs.add(info.qkey);
+            }
+            if (bounded.size) desiredByVenue.set(venue, bounded);
+          }
+        }
+        syncSubscriptions();
+      }
+
+      function getQuoteState(venue, sym, nowMs = nowFn()) {
+        const v = String(venue || '').trim().toUpperCase();
+        const s = String(sym || '').trim().toUpperCase();
+        const qkey = `${v}:${s}`;
+        if (unmappedPairs.has(qkey)) return { status: 'unavailable', reason: unmappedPairs.get(qkey), quote: null, ageMs: null, pnlAllowed: false };
+        if (cappedPairs.has(qkey)) return { status: 'capped', reason: `Capped (>${maxPerVenue}/venue)`, quote: null, ageMs: null, pnlAllowed: false };
+        if (symErrors.has(qkey)) return { status: 'unavailable', reason: symErrors.get(qkey), quote: null, ageMs: null, pnlAllowed: false };
+        const q = quotes.get(qkey);
+        const c = conns.get(v);
+        if (!q) {
+          if (paused) return { status: 'paused', reason: 'Paused', quote: null, ageMs: null, pnlAllowed: false };
+          if (!active || isHiddenFn()) return { status: 'idle', reason: 'Inactive', quote: null, ageMs: null, pnlAllowed: false };
+          if (c && c.status === 'unavailable') return { status: 'unavailable', reason: c.lastError || 'Unavailable', quote: null, ageMs: null, pnlAllowed: false };
+          if (c && c.status === 'reconnecting') return { status: 'offline', reason: c.lastError || 'Reconnecting', quote: null, ageMs: null, pnlAllowed: false };
+          const subAt = subAtByKey.get(qkey);
+          if (subAt !== undefined && nowMs - subAt >= LIVE_CONSTANTS.NO_QUOTE_AFTER_MS) {
+            return { status: 'no_quote', reason: 'No quote yet', quote: null, ageMs: nowMs - subAt, pnlAllowed: false };
+          }
+          return { status: 'waiting', reason: 'Connecting', quote: null, ageMs: null, pnlAllowed: false };
+        }
+        const ageMs = Math.max(0, nowMs - q.recvAt);
+        const disconnected = !c || c.status !== 'live';
+        if (ageMs > LIVE_CONSTANTS.DROP_STALE_PNL_AFTER_MS) {
+          return { status: 'stale', reason: 'Quote >2m old', quote: q, ageMs, pnlAllowed: false };
+        }
+        if (disconnected || ageMs > LIVE_CONSTANTS.STALE_AFTER_MS) {
+          return { status: 'stale', reason: disconnected ? (c && c.lastError ? c.lastError : 'Reconnecting') : 'Stale', quote: q, ageMs, pnlAllowed: true };
+        }
+        return { status: 'live', reason: null, quote: q, ageMs, pnlAllowed: true };
+      }
+
+      function getVenueSummary(nowMs = nowFn()) {
+        const venues = [];
+        let totalWanted = 0;
+        let totalLive = 0;
+        let totalStale = 0;
+        for (const [venue, map] of desiredByVenue.entries()) {
+          const c = conns.get(venue);
+          let live = 0;
+          let stale = 0;
+          for (const info of map.values()) {
+            const st = getQuoteState(venue, info.sym, nowMs);
+            if (st.status === 'live') live++;
+            else if (st.status === 'stale') stale++;
+          }
+          totalWanted += map.size;
+          totalLive += live;
+          totalStale += stale;
+          venues.push({
+            venue,
+            status: c ? c.status : 'idle',
+            syms: map.size,
+            live,
+            stale,
+            lastError: c ? c.lastError : null,
+            attempt: c ? c.attempt : 0,
+            malformedCount: c ? c.malformedCount : 0,
+          });
+        }
+        venues.sort((a, b) => a.venue.localeCompare(b.venue));
+        return { active, paused, hidden: Boolean(isHiddenFn()), totalWanted, totalLive, totalStale, venues, unmappedCount: unmappedPairs.size, cappedCount: cappedPairs.size };
+      }
+
+      function setPaused(next) {
+        paused = Boolean(next);
+        syncSubscriptions();
+      }
+
+      function handleVisibilityChange() {
+        syncSubscriptions();
+      }
+
+      function destroy() {
+        destroyed = true;
+        active = false;
+        for (const c of conns.values()) closeVenueSocket(c, 'idle', false);
+        conns.clear();
+        quotes.clear();
+        subAtByKey.clear();
+        symErrors.clear();
+        desiredByVenue.clear();
+      }
+
+      return {
+        updateVisiblePositions,
+        getQuoteState,
+        getVenueSummary,
+        setPaused,
+        handleVisibilityChange,
+        destroy,
+        isPaused: () => paused,
+      };
+    }
+    /* === LIVE_QUOTES_CORE_END === */
+
+    const REFRESH_MS = 15000;
+    const state = { tab: 'positions', page: 1, limit: 50, totalPages: 1, lastPositionRows: [] };
+
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmtPx = (v) => {
+      if (typeof v !== 'number' || !Number.isFinite(v)) return 'N/A';
+      if (v >= 100) return v.toFixed(2);
+      if (v >= 1) return v.toFixed(4);
+      return v.toPrecision(5);
+    };
+    const fmtUsd = (v) => (typeof v === 'number' && Number.isFinite(v) ? '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : 'N/A');
+    const fmtSignedUsd = (v) => {
+      if (typeof v !== 'number' || !Number.isFinite(v)) return 'N/A';
+      return `${v > 0 ? '+' : (v < 0 ? '-' : '')}$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    };
+    const fmtSignedPct = (v, d = 2) => (typeof v === 'number' && Number.isFinite(v) ? `${v > 0 ? '+' : ''}${v.toFixed(d)}%` : 'N/A');
+    const fmtQty = (v) => (typeof v === 'number' && Number.isFinite(v) ? (v >= 100 ? v.toFixed(2) : v.toPrecision(4)) : 'N/A');
+    const tone = (v) => (typeof v === 'number' && Number.isFinite(v) ? (v > 0 ? 'pos' : (v < 0 ? 'neg' : '')) : 'muted');
+    const fmtAge = (ms) => {
+      if (!Number.isFinite(ms)) return '';
+      const sec = Math.max(0, Math.floor(ms / 1000));
+      return sec < 60 ? `${sec}s ago` : `${Math.floor(sec / 60)}m ${sec % 60}s ago`;
+    };
+
+    let paintTimer = null;
+    let pendingFlashKeys = new Set();
+    let lastLiveBarKey = '';
+
+    const liveQuotes = createLiveQuoteManager({
+      isHiddenFn: () => document.hidden,
+      onChange: ({ reason, changedKeys }) => {
+        if (reason === 'quote' && Array.isArray(changedKeys)) {
+          for (const k of changedKeys) pendingFlashKeys.add(k);
+        }
+        if (paintTimer === null) {
+          paintTimer = setTimeout(() => {
+            paintTimer = null;
+            const flash = pendingFlashKeys;
+            pendingFlashKeys = new Set();
+            paintLiveOverlay(flash);
+          }, 200);
+        }
+      },
+    });
+
+    function buildLiveQuoteCellHtml(qState) {
+      if (qState.status === 'live' && qState.quote) {
+        return `<div class="stack"><strong>${fmtPx(qState.quote.price)}</strong><span class="subline"><span class="tick-tag live">Live</span> ${esc(fmtAge(qState.ageMs))} · ${esc(qState.quote.sourceField)}</span></div>`;
+      }
+      if (qState.status === 'stale' && qState.quote) {
+        return `<div class="stack"><span class="stale-ink"><strong>${fmtPx(qState.quote.price)}</strong></span><span class="subline"><span class="tick-tag stale">Stale</span> ${esc(fmtAge(qState.ageMs))} (${esc(qState.reason || 'stale')})</span></div>`;
+      }
+      if (qState.status === 'unavailable' || qState.status === 'capped') {
+        return `<div class="stack"><span class="muted">N/A</span><span class="subline"><span class="tick-tag bad">${esc(qState.reason || 'Unavailable')}</span></span></div>`;
+      }
+      if (qState.status === 'no_quote') {
+        return `<div class="stack"><span class="muted">N/A</span><span class="subline"><span class="tick-tag stale">No quote</span> ${esc(fmtAge(qState.ageMs))}</span></div>`;
+      }
+      if (qState.status === 'paused') return `<span class="muted">Paused</span>`;
+      if (qState.status === 'offline') return `<div class="stack"><span class="muted">N/A</span><span class="subline"><span class="tick-tag stale">${esc(qState.reason || 'Offline')}</span></span></div>`;
+      return `<span class="muted">Waiting…</span>`;
+    }
+
+    function buildIndicativePnlCellHtml(pos, qState) {
+      if (!qState.quote || !qState.pnlAllowed) {
+        if (qState.status === 'stale' && qState.quote && !qState.pnlAllowed) {
+          return `<div class="stack"><span class="muted">N/A</span><span class="subline">quote &gt;2m old</span></div>`;
+        }
+        return `<span class="muted">N/A</span>`;
+      }
+      const calc = computeIndicativePnl(pos, qState.quote.price);
+      if (!calc) return `<div class="stack"><span class="muted">N/A</span><span class="subline">missing qty/entry/tp1</span></div>`;
+      const cls = qState.status === 'stale' ? 'stale-ink' : tone(calc.pnlUsd);
+      const tag = qState.status === 'stale' ? 'stale · gross' : (calc.tp1Locked ? 'gross · TP1 locked' : 'gross, no fees');
+      return `<div class="stack"><span class="${cls}"><strong>${fmtSignedUsd(calc.pnlUsd)}</strong></span><span class="subline">${calc.pnlPct === null ? 'pct N/A' : fmtSignedPct(calc.pnlPct)} · ${esc(tag)}</span></div>`;
+    }
+
+    function paintLiveBar() {
+      const bar = document.getElementById('live-bar');
+      if (!bar) return;
+      const show = state.tab === 'positions';
+      bar.classList.toggle('hidden', !show);
+      if (!show) return;
+
+      const sum = liveQuotes.getVenueSummary();
+      const pill = document.getElementById('live-pill');
+      const summaryEl = document.getElementById('live-summary');
+      const venuesEl = document.getElementById('live-venues');
+      const toggleBtn = document.getElementById('live-toggle-btn');
+
+      toggleBtn.setAttribute('aria-pressed', String(sum.paused));
+      toggleBtn.textContent = sum.paused ? 'Resume live' : 'Pause live';
+
+      let pillCls = 'pill';
+      let summaryText = 'Live quotes: Idle';
+      if (sum.paused) {
+        pillCls = 'pill stale';
+        summaryText = 'Live quotes: Paused';
+      } else if (sum.totalWanted === 0) {
+        summaryText = sum.unmappedCount ? `Live quotes: Unavailable (${sum.unmappedCount})` : 'Live quotes: No open symbols';
+      } else if (sum.totalLive === sum.totalWanted) {
+        pillCls = 'pill ws-live';
+        summaryText = `Live quotes: ${sum.totalLive}/${sum.totalWanted}`;
+      } else if (sum.totalLive > 0) {
+        pillCls = 'pill stale';
+        summaryText = `Live quotes: ${sum.totalLive}/${sum.totalWanted} live`;
+      } else if (sum.venues.some((v) => v.status === 'reconnecting' || v.status === 'unavailable' || v.status === 'offline' || v.lastError)) {
+        pillCls = 'pill offline';
+        summaryText = `Live quotes: 0/${sum.totalWanted} (offline/blocked)`;
+      } else {
+        summaryText = `Live quotes: Connecting (${sum.totalWanted})`;
+      }
+
+      const venueParts = sum.venues.map((v) => {
+        const cls = v.status === 'live' && v.live > 0 ? 'venue-chip ok' : (v.status === 'reconnecting' || v.status === 'unavailable' || v.status === 'offline' ? 'venue-chip bad' : (v.stale > 0 ? 'venue-chip warn' : 'venue-chip'));
+        const detail = v.status === 'live' ? `${v.live}/${v.syms} live` : (v.status === 'reconnecting' ? `reconnecting${v.lastError ? ': ' + v.lastError : ''}` : (v.lastError || v.status));
+        return `<span class="${cls}">${esc(v.venue)}: ${esc(detail)}</span>`;
+      });
+      if (sum.cappedCount > 0) venueParts.push(`<span class="venue-chip warn">${sum.cappedCount} capped</span>`);
+      if (sum.unmappedCount > 0) venueParts.push(`<span class="venue-chip bad">${sum.unmappedCount} unmapped</span>`);
+      const nextKey = `${pillCls}|${summaryText}|${venueParts.join('')}`;
+      if (nextKey !== lastLiveBarKey) {
+        lastLiveBarKey = nextKey;
+        pill.className = pillCls;
+        summaryEl.textContent = summaryText;
+        venuesEl.innerHTML = venueParts.join('');
+      }
+    }
+
+    function paintLiveOverlay(flashKeys) {
+      paintLiveBar();
+      if (state.tab !== 'positions') return;
+      const body = document.getElementById('records-body');
+      const trs = body.querySelectorAll('tbody tr[data-pos-idx]');
+      const nowMs = Date.now();
+      for (const tr of trs) {
+        const idx = Number(tr.dataset.posIdx);
+        const pos = state.lastPositionRows[idx];
+        if (!pos) continue;
+        const qkey = tr.dataset.qkey;
+        const qState = liveQuotes.getQuoteState(pos.venue, pos.sym, nowMs);
+        const qCell = tr.querySelector('td[data-cell="live-quote"]');
+        const pCell = tr.querySelector('td[data-cell="ind-pnl"]');
+        if (qCell) {
+          qCell.innerHTML = buildLiveQuoteCellHtml(qState);
+          if (flashKeys && flashKeys.has(qkey) && qState.quote && qState.quote.prevPrice !== null && qState.quote.price !== qState.quote.prevPrice) {
+            const cls = qState.quote.price > qState.quote.prevPrice ? 'flash-up' : 'flash-dn';
+            qCell.classList.remove('flash-up', 'flash-dn');
+            qCell.classList.add(cls);
+            setTimeout(() => qCell.classList.remove(cls), 260);
+          }
+        }
+        if (pCell) pCell.innerHTML = buildIndicativePnlCellHtml(pos, qState);
+      }
+    }
+
+    function renderAccountCard(a, isSecondary) {
+      const roleClass = a.id.includes('C1') ? 'acct-c1' : (a.id.includes('C2') ? 'acct-c2' : 'acct-ctrl');
+      const pct = typeof a.tradesClosedStrict === 'number' ? Math.min(100, (a.tradesClosedStrict / a.minTradesForVerdict) * 100) : 0;
+      const badgeClass = a.riskKillTriggered ? 'badge bad' : (a.verdict?.startsWith('Sample reached') ? 'badge ok' : 'badge');
+      const basisLabel = a.equityBasis === 'verified' ? 'verified incl. funding' : (a.equityBasis === 'initial' ? 'initial equity' : (a.equityBasis === 'price-only' ? 'price-only' : 'missing'));
+      const ddText = (a.maxDdClosePct === null && a.maxDdWorstPct === null) ? 'N/A' : `${a.maxDdClosePct?.toFixed(2) ?? 'N/A'}% / ${a.maxDdWorstPct?.toFixed(2) ?? 'N/A'}%`;
+      const leadText = a.matching ? (a.matching.medianLeadMin === null ? 'N/A' : `${a.matching.medianLeadMin > 0 ? '+' : ''}${a.matching.medianLeadMin.toFixed(2)}m`) : (a.id.startsWith('CTRL_') ? 'baseline' : 'N/A');
+
+      return `
+        <article class="acct ${isSecondary ? 'secondary' : ''} ${roleClass} ${a.riskKillTriggered ? 'killed' : ''}">
+          <div class="acct-title">
+            <div><h3>${esc(a.label)}</h3><p class="desc">${esc(a.subtitle)}</p></div>
+            <span class="${badgeClass}">${esc(a.riskKillTriggered ? '15% kill hit' : a.verdict)}</span>
+          </div>
+          <div class="eq-block">
+            <div class="eq-main"><span class="eq-value">${fmtUsd(a.equityUsd)}</span><span class="eq-basis">${esc(basisLabel)}</span></div>
+            <div class="pnl-split">
+              <div><span class="k">Verified P&amp;L</span><span class="v ${tone(a.pnlVerifiedUsd)}">${fmtSignedUsd(a.pnlVerifiedUsd)} <span class="muted">(${fmtSignedPct(a.pnlVerifiedPct)})</span></span></div>
+              <div><span class="k">Price-only</span><span class="v ${tone(a.pnlPriceOnlyUsd)}">${fmtSignedUsd(a.pnlPriceOnlyUsd)} <span class="muted">(${fmtSignedPct(a.pnlPriceOnlyPct)})</span></span></div>
+            </div>
+          </div>
+          <div>
+            <div class="subline" style="display:flex;justify-content:space-between;"><span>Verified closed</span><span>${a.tradesClosedStrict === null ? 'N/A' : `${a.tradesClosedStrict} / ${a.minTradesForVerdict}`}</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct.toFixed(1)}%"></div></div>
+          </div>
+          <dl class="metrics">
+            <dt>Signals / open / censored</dt><dd>${a.signalsCount ?? 'N/A'} / ${a.tradesOpen ?? 'N/A'} / ${a.tradesCensored ?? 'N/A'}</dd>
+            <dt>Win rate / PF</dt><dd>${a.winRatePct === null ? 'N/A' : a.winRatePct.toFixed(1) + '%'} / ${a.profitFactor === null ? 'N/A' : a.profitFactor.toFixed(2)}</dd>
+            <dt>Max DD (close / worst)</dt><dd>${esc(ddText)}</dd>
+            <dt>Matches / lead vs Vanilla</dt><dd>${a.matching ? `${a.matching.matched} (${a.matching.chalOnly} only)` : '—'} / ${esc(leadText)}</dd>
+          </dl>
+        </article>
+      `;
+    }
+
+    function renderRecordsTable(data) {
+      const box = document.getElementById('records-body');
+      const note = document.getElementById('records-note');
+      note.textContent = data.warning || '';
+      if (!data.dataAvailable) {
+        state.lastPositionRows = [];
+        liveQuotes.updateVisiblePositions([], false);
+        paintLiveBar();
+        box.innerHTML = `<div class="empty-state">${esc(data.warning || 'Observer checkpoint data unavailable.')}</div>`;
+        return;
+      }
+      const rows = data.rows || [];
+      if (!rows.length) {
+        state.lastPositionRows = [];
+        liveQuotes.updateVisiblePositions([], state.tab === 'positions');
+        paintLiveBar();
+        const msg = state.tab === 'positions'
+          ? 'No open positions match these filters. Pending signals appear in the Pending / Signals tab.'
+          : (state.tab === 'signals' ? 'No pending fills or observed signals match these filters.' : 'No closed or censored trades recorded yet for these filters.');
+        box.innerHTML = `<div class="empty-state">${esc(msg)}</div>`;
+        return;
+      }
+
+      if (state.tab === 'positions') {
+        state.lastPositionRows = rows;
+        box.innerHTML = `<table class="ledger pos-table"><caption class="visually-hidden">Open paper positions with official verified 1m marks and separate indicative same-venue live WebSocket quotes</caption><thead><tr>
+          <th scope="col">Account</th><th scope="col">Coin / Venue</th><th scope="col">Side</th><th scope="col">Entered (AST)</th>
+          <th scope="col" class="num">Sim Entry</th><th scope="col" class="num">Notional / Qty</th>
+          <th scope="col" class="num">Verified 1m Mark<span class="th-sub">official</span></th>
+          <th scope="col" class="num">Open P&amp;L<span class="th-sub">official 1m</span></th>
+          <th scope="col" class="num indicative-col">Live quote (WS)<span class="th-sub">not official</span></th>
+          <th scope="col" class="num indicative-col">Indicative P&amp;L<span class="th-sub">gross, no fees</span></th>
+          <th scope="col">Stop / TP1 / TP2</th>
+        </tr></thead><tbody>${rows.map((r, i) => {
+          const qkey = `${String(r.venue || '').trim().toUpperCase()}:${String(r.sym || '').trim().toUpperCase()}`;
+          return `<tr data-pos-idx="${i}" data-qkey="${esc(qkey)}">
+          <td><div class="stack"><strong>${esc(r.armLabel)}</strong><span class="subline">${esc(r.entryMethod || 'N/A')}</span></div></td>
+          <td><div class="stack"><strong>${esc(r.sym)}</strong><span class="subline">${esc(r.venue)}</span></div></td>
+          <td><span class="badge ${r.side === 'LONG' ? 'ok' : 'bad'}">${esc(r.side)}</span></td>
+          <td><div class="stack"><span>${esc(r.entryAst || 'N/A')}</span>${r.entryMidBarRemainder ? '<span class="badge warn">Mid-bar partial</span>' : ''}</div></td>
+          <td class="num">${fmtPx(r.entryPx)}</td>
+          <td class="num"><div class="stack"><span>${fmtUsd(r.notionalUsd)}</span><span class="subline">${fmtQty(r.qty)} qty</span></div></td>
+          <td class="num">${r.openPnlSupported ? `<div class="stack"><span>${fmtPx(r.verifiedMarkPx)}</span><span class="subline">${esc(r.verifiedMarkAst || '')}</span></div>` : '<span class="muted">N/A (no 1m mark)</span>'}</td>
+          <td class="num">${r.openPnlSupported ? `<span class="${tone(r.openPnlUsd)}"><strong>${fmtSignedUsd(r.openPnlUsd)}</strong><br><span class="subline">${fmtSignedPct(r.openPnlPct)}</span></span>` : '<span class="muted">N/A</span>'}</td>
+          <td class="num indicative-cell" data-cell="live-quote"><span class="muted">Waiting…</span></td>
+          <td class="num indicative-cell" data-cell="ind-pnl"><span class="muted">N/A</span></td>
+          <td><div class="stack"><span>SL ${fmtPx(r.stopLoss)}${r.tp1Filled ? ' (BE)' : ''}</span><span class="subline">TP1 ${fmtPx(r.tp1)} · TP2 ${fmtPx(r.tp2)}</span></div></td>
+        </tr>`;
+        }).join('')}</tbody></table>`;
+        liveQuotes.updateVisiblePositions(rows, true);
+        paintLiveOverlay(null);
+      } else if (state.tab === 'signals') {
+        state.lastPositionRows = [];
+        liveQuotes.updateVisiblePositions([], false);
+        paintLiveBar();
+        box.innerHTML = `<table class="ledger"><caption class="visually-hidden">Pending fills and observed signals</caption><thead><tr>
+          <th scope="col">Account</th><th scope="col">Coin / Venue</th><th scope="col">Side</th><th scope="col">Status</th>
+          <th scope="col">Signal (AST)</th><th scope="col">Precommit Fill</th><th scope="col" class="num">Ref Last (not fill)</th><th scope="col">Planned SL / TP1 / TP2</th><th scope="col">Note</th>
+        </tr></thead><tbody>${rows.map((r) => `<tr>
+          <td><strong>${esc(r.armLabel)}</strong></td>
+          <td><div class="stack"><strong>${esc(r.sym)}</strong><span class="subline">${esc(r.venue)}</span></div></td>
+          <td><span class="badge ${r.side === 'LONG' ? 'ok' : 'bad'}">${esc(r.side)}</span></td>
+          <td><span class="badge ${r.rowType === 'PENDING_FILL' ? 'sky' : (r.status === 'Censored' ? 'bad' : '')}">${esc(r.status)}</span></td>
+          <td>${esc(r.sigAst || 'N/A')}</td>
+          <td>${esc(r.firstFullOpenAst || 'N/A')}</td>
+          <td class="num">${fmtPx(r.refLastPx)}</td>
+          <td>${r.stopLoss === null ? '<span class="muted">N/A</span>' : `<div class="stack"><span>SL ${fmtPx(r.stopLoss)}</span><span class="subline">TP1 ${fmtPx(r.tp1)} · TP2 ${fmtPx(r.tp2)}</span></div>`}</td>
+          <td class="subline">${esc(r.note || '')}</td>
+        </tr>`).join('')}</tbody></table>`;
+      } else {
+        state.lastPositionRows = [];
+        liveQuotes.updateVisiblePositions([], false);
+        paintLiveBar();
+        box.innerHTML = `<table class="ledger"><caption class="visually-hidden">Closed and censored trade history</caption><thead><tr>
+          <th scope="col">Account</th><th scope="col">Coin / Venue</th><th scope="col">Side</th><th scope="col">Closed (AST)</th>
+          <th scope="col" class="num">Entry / Exit</th><th scope="col" class="num">Notional / Qty</th>
+          <th scope="col">Exit Reason</th><th scope="col">Badges (Path / Cost / Funding)</th><th scope="col" class="num">Net P&amp;L</th>
+        </tr></thead><tbody>${rows.map((r) => {
+          const pnlCell = r.censored
+            ? '<span class="badge bad">Censored — no P&amp;L</span>'
+            : (r.fundingVerified
+              ? `<span class="${tone(r.netVerifiedUsd)}"><strong>${fmtSignedUsd(r.netVerifiedUsd)}</strong><br><span class="subline">verified incl. ${fmtSignedUsd(r.fundingCashUsd)} fund</span></span>`
+              : `<span class="${tone(r.netPriceOnlyUsd)}"><strong>${fmtSignedUsd(r.netPriceOnlyUsd)}</strong><br><span class="subline">price-only (${fmtSignedPct(r.netPriceOnlyPct)})</span></span>`);
+          return `<tr>
+            <td><strong>${esc(r.armLabel)}</strong></td>
+            <td><div class="stack"><strong>${esc(r.sym)}</strong><span class="subline">${esc(r.venue)}</span></div></td>
+            <td><span class="badge ${r.side === 'LONG' ? 'ok' : 'bad'}">${esc(r.side)}</span></td>
+            <td><div class="stack"><span>${esc(r.exitAst || 'N/A')}</span><span class="subline">in: ${esc(r.entryAst || 'N/A')}</span></div></td>
+            <td class="num"><div class="stack"><span>${fmtPx(r.entryPx)}</span><span class="subline">→ ${r.censored ? 'N/A' : fmtPx(r.exitPx)}</span></div></td>
+            <td class="num"><div class="stack"><span>${fmtUsd(r.notionalUsd)}</span><span class="subline">${fmtQty(r.qty)} qty</span></div></td>
+            <td>${esc(r.exitReason || 'N/A')}</td>
+            <td><div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <span class="badge ${r.censored ? 'bad' : (r.strictFullBarVerified ? 'ok' : 'warn')}">${r.censored ? 'Censored' : (r.strictFullBarVerified ? 'Strict 1m' : 'Mid-bar partial')}</span>
+              <span class="badge">${esc(r.costBadge)}</span>
+              <span class="badge ${r.fundingVerified ? 'ok' : 'warn'}">${r.fundingVerified ? 'Funding verified' : esc(r.fundingStatus)}</span>
+            </div></td>
+            <td class="num">${pnlCell}</td>
+          </tr>`;
+        }).join('')}</tbody></table>`;
+      }
+    }
+
+    function applySummary(data) {
+      const h = data.health || {}, t = data.trial || {}, c = data.counts || {};
+      const pill = document.getElementById('health-pill');
+      pill.className = 'pill ' + (h.state === 'LIVE' ? 'live' : (h.state === 'STALE' ? 'stale' : (h.state === 'OFFLINE' ? 'offline' : 'missing')));
+      document.getElementById('health-label').textContent = h.state === 'LIVE' ? 'Live' : (h.state === 'STALE' ? 'Stale' : (h.state === 'OFFLINE' ? 'Offline' : 'Missing data'));
+      document.getElementById('last-update').textContent = `Last update: ${data.generatedAtAst || 'N/A'}`;
+
+      const warns = [...(h.warnings || [])];
+      if (typeof t.totalUnmappedVenueRows === 'number' && t.totalUnmappedVenueRows > 0) {
+        warns.push(`Unmapped venue telemetry recorded (${t.totalUnmappedVenueRows} Gate/OKX rows excluded, never proxied to Binance).`);
+      }
+      const banner = document.getElementById('warning-banner');
+      if (warns.length) {
+        banner.className = 'banner' + ((h.state === 'OFFLINE' || h.state === 'MISSING_DATA') ? ' critical' : '');
+        banner.innerHTML = `<strong>Status notes</strong><ul>${warns.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>`;
+      } else { banner.className = 'banner hidden'; banner.innerHTML = ''; }
+
+      document.getElementById('long-grid').innerHTML = (data.longAccounts || []).map((a) => renderAccountCard(a, false)).join('');
+      document.getElementById('short-grid').innerHTML = (data.shortAccounts || []).map((a) => renderAccountCard(a, true)).join('');
+      document.getElementById('st-start').textContent = t.startAst || 'N/A';
+      document.getElementById('st-cycles').textContent = t.cyclesProcessed ?? 'N/A';
+      document.getElementById('st-skipped').textContent = t.cyclesBeforeStartSkipped ?? 'N/A';
+      document.getElementById('st-unmapped').textContent = t.totalUnmappedVenueRows ?? 'N/A';
+      document.getElementById('st-reqs').textContent = h.rollingUsed60s === null ? 'N/A' : `${h.rollingUsed60s} / 32`;
+      document.getElementById('st-rss').textContent = h.rssMiB === null ? 'N/A' : `${h.rssMiB.toFixed(1)} MiB`;
+      document.getElementById('st-hb').textContent = h.lastCycleOkAst ? `${h.lastCycleOkAst} (${h.heartbeatAgeSec ?? 'N/A'}s ago)` : 'N/A';
+      document.getElementById('cnt-positions').textContent = c.positions ?? 'N/A';
+      document.getElementById('cnt-signals').textContent = c.signals ?? 'N/A';
+      document.getElementById('cnt-history').textContent = c.history ?? 'N/A';
+    }
+
+    async function loadRecords() {
+      const params = new URLSearchParams({
+        tab: state.tab,
+        arm: document.getElementById('f-arm').value,
+        q: document.getElementById('f-coin').value.trim(),
+        venue: document.getElementById('f-venue').value,
+        side: document.getElementById('f-side').value,
+        page: String(state.page),
+        limit: String(state.limit),
+      });
+      const res = await fetch(`/api/records?${params}`, { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+      if (!res.ok) throw new Error(`Records HTTP ${res.status}`);
+      const data = await res.json();
+      state.page = data.page || 1;
+      state.totalPages = data.totalPages || 1;
+      renderRecordsTable(data);
+      const total = data.total;
+      const start = total ? (state.page - 1) * state.limit + 1 : 0;
+      const end = total ? Math.min(total, state.page * state.limit) : 0;
+      document.getElementById('pager-info').textContent = total === null ? 'Showing N/A' : `Showing ${start}–${end} of ${total}`;
+      document.getElementById('pg-label').textContent = `Page ${state.page} / ${state.totalPages}`;
+      document.getElementById('pg-prev').disabled = state.page <= 1;
+      document.getElementById('pg-next').disabled = state.page >= state.totalPages;
+    }
+
+    async function refreshAll() {
+      try {
+        const res = await fetch('/api/leaderboard', { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        applySummary(await res.json());
+        await loadRecords();
+      } catch (err) {
+        const pill = document.getElementById('health-pill');
+        pill.className = 'pill offline';
+        document.getElementById('health-label').textContent = 'Offline';
+        const banner = document.getElementById('warning-banner');
+        banner.className = 'banner critical';
+        banner.innerHTML = `<strong>Unable to reach local leaderboard API</strong><ul><li>${esc(err?.message || 'Request failed')}. Retrying every 15s.</li></ul>`;
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab;
+        state.page = 1;
+        document.querySelectorAll('.tab-btn').forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+        loadRecords().catch(() => {});
+      });
+    });
+    ['f-arm', 'f-venue', 'f-side'].forEach((id) => {
+      document.getElementById(id).addEventListener('change', () => { state.page = 1; loadRecords().catch(() => {}); });
+    });
+    let coinTimer;
+    document.getElementById('f-coin').addEventListener('input', () => {
+      clearTimeout(coinTimer);
+      coinTimer = setTimeout(() => { state.page = 1; loadRecords().catch(() => {}); }, 150);
+    });
+    document.getElementById('f-reset').addEventListener('click', () => {
+      document.getElementById('f-arm').value = 'ALL';
+      document.getElementById('f-coin').value = '';
+      document.getElementById('f-venue').value = 'ALL';
+      document.getElementById('f-side').value = 'ALL';
+      state.page = 1;
+      loadRecords().catch(() => {});
+    });
+    document.getElementById('pg-prev').addEventListener('click', () => { if (state.page > 1) { state.page--; loadRecords().catch(() => {}); } });
+    document.getElementById('pg-next').addEventListener('click', () => { if (state.page < state.totalPages) { state.page++; loadRecords().catch(() => {}); } });
+    document.getElementById('refresh-btn').addEventListener('click', refreshAll);
+    document.getElementById('live-toggle-btn').addEventListener('click', () => {
+      liveQuotes.setPaused(!liveQuotes.isPaused());
+      paintLiveOverlay(null);
+    });
+    document.addEventListener('visibilitychange', () => {
+      liveQuotes.handleVisibilityChange();
+      paintLiveOverlay(null);
+    });
+    window.addEventListener('pagehide', () => liveQuotes.destroy());
+    window.addEventListener('beforeunload', () => liveQuotes.destroy());
+
+    setInterval(() => {
+      if (state.tab === 'positions' && !document.hidden && !liveQuotes.isPaused()) paintLiveOverlay(null);
+    }, 1000);
+
+    refreshAll();
+    setInterval(refreshAll, REFRESH_MS);
+  </script>
+</body>
+</html>

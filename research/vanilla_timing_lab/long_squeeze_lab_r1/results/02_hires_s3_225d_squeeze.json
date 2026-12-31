@@ -1,0 +1,3431 @@
+{
+  "generatedAtUtc": "2026-12-29T13:42:37.104Z",
+  "tier": "HIRES_S3_225D_BINANCE_USDM",
+  "priorMiningNote": "DIAGNOSTIC ONLY (previously cached historical archive, small 25-alt universe).",
+  "nTrials": 54,
+  "altCoinsCount": 25,
+  "totalFundingConflicts": 0,
+  "atrCuts": [
+    0.509770381590409,
+    0.964238737167342
+  ],
+  "sqzEpisodesCount": 752,
+  "randPoolSize": 77739,
+  "fieldCov": {
+    "eligBars": 325978,
+    "hasFund": 317991,
+    "hasOiBase4h": 325852,
+    "hasOiBase1h": 325852,
+    "hasTopPos": 325851,
+    "hasTopAcct": 325851,
+    "hasGlobAcct": 325852,
+    "hasTakerLS": 325851,
+    "hasPrem15": 319960,
+    "hasObi02": 323234,
+    "hasObi1": 323235,
+    "hasObi2": 323235,
+    "hasTakerFlow1h": 325856,
+    "oiMirageUsdUpBaseFlat": 11552,
+    "posVsAcctDisagree": 85647
+  },
+  "coinStats": [
+    {
+      "sym": "AXSUSDT",
+      "days": 225,
+      "eligBars": 13762,
+      "fundOkBars": 13420,
+      "fundConflicts": 0,
+      "fundSpan": "2020-11-20..2026-11-30"
+    },
+    {
+      "sym": "BLESSUSDT",
+      "days": 225,
+      "eligBars": 12678,
+      "fundOkBars": 12678,
+      "fundConflicts": 0,
+      "fundSpan": "2025-09-23..2026-12-26"
+    },
+    {
+      "sym": "BNBUSDT",
+      "days": 225,
+      "eligBars": 21550,
+      "fundOkBars": 21550,
+      "fundConflicts": 0,
+      "fundSpan": "2020-02-10..2026-12-26"
+    },
+    {
+      "sym": "BTWUSDT",
+      "days": 30,
+      "eligBars": 2830,
+      "fundOkBars": 2830,
+      "fundConflicts": 0,
+      "fundSpan": "2026-06-04..2026-12-26"
+    },
+    {
+      "sym": "DOGEUSDT",
+      "days": 225,
+      "eligBars": 21550,
+      "fundOkBars": 21550,
+      "fundConflicts": 0,
+      "fundSpan": "2020-07-10..2026-12-26"
+    },
+    {
+      "sym": "DYDXUSDT",
+      "days": 194,
+      "eligBars": 6950,
+      "fundOkBars": 5404,
+      "fundConflicts": 0,
+      "fundSpan": "2021-09-09..2026-11-30"
+    },
+    {
+      "sym": "EIGENUSDT",
+      "days": 225,
+      "eligBars": 19778,
+      "fundOkBars": 19778,
+      "fundConflicts": 0,
+      "fundSpan": "2024-10-01..2026-12-26"
+    },
+    {
+      "sym": "EPICUSDT",
+      "days": 225,
+      "eligBars": 9652,
+      "fundOkBars": 9606,
+      "fundConflicts": 0,
+      "fundSpan": "2025-03-13..2026-10-20"
+    },
+    {
+      "sym": "ETHUSDT",
+      "days": 225,
+      "eligBars": 21550,
+      "fundOkBars": 21550,
+      "fundConflicts": 0,
+      "fundSpan": "2020-01-01..2026-12-26"
+    },
+    {
+      "sym": "HYPEUSDT",
+      "days": 225,
+      "eligBars": 21550,
+      "fundOkBars": 21550,
+      "fundConflicts": 0,
+      "fundSpan": "2025-06-29..2026-12-26"
+    },
+    {
+      "sym": "LABUSDT",
+      "days": 225,
+      "eligBars": 19965,
+      "fundOkBars": 19965,
+      "fundConflicts": 0,
+      "fundSpan": "2025-12-30..2026-12-26"
+    },
+    {
+      "sym": "LINKUSDT",
+      "days": 30,
+      "eligBars": 2830,
+      "fundOkBars": 2830,
+      "fundConflicts": 0,
+      "fundSpan": "2020-01-17..2026-12-26"
+    },
+    {
+      "sym": "NEARUSDT",
+      "days": 225,
+      "eligBars": 21550,
+      "fundOkBars": 21550,
+      "fundConflicts": 0,
+      "fundSpan": "2020-10-14..2026-12-26"
+    },
+    {
+      "sym": "OPGUSDT",
+      "days": 225,
+      "eligBars": 9491,
+      "fundOkBars": 8335,
+      "fundConflicts": 0,
+      "fundSpan": "2026-04-22..2026-11-30"
+    },
+    {
+      "sym": "PIPPINUSDT",
+      "days": 30,
+      "eligBars": 611,
+      "fundOkBars": 243,
+      "fundConflicts": 0,
+      "fundSpan": "2025-01-24..2026-11-30"
+    },
+    {
+      "sym": "SIRENUSDT",
+      "days": 30,
+      "eligBars": 817,
+      "fundOkBars": 817,
+      "fundConflicts": 0,
+      "fundSpan": "2026-09-25..2026-12-26"
+    },
+    {
+      "sym": "SLXUSDT",
+      "days": 225,
+      "eligBars": 9557,
+      "fundOkBars": 9309,
+      "fundConflicts": 0,
+      "fundSpan": "2026-06-01..2026-11-30"
+    },
+    {
+      "sym": "SOLUSDT",
+      "days": 225,
+      "eligBars": 21550,
+      "fundOkBars": 21550,
+      "fundConflicts": 0,
+      "fundSpan": "2020-09-13..2026-12-26"
+    },
+    {
+      "sym": "STGUSDT",
+      "days": 225,
+      "eligBars": 5007,
+      "fundOkBars": 1850,
+      "fundConflicts": 0,
+      "fundSpan": "2022-08-25..2026-09-24"
+    },
+    {
+      "sym": "TACUSDT",
+      "days": 225,
+      "eligBars": 5790,
+      "fundOkBars": 5385,
+      "fundConflicts": 0,
+      "fundSpan": "2025-07-15..2026-11-30"
+    },
+    {
+      "sym": "TRBUSDT",
+      "days": 30,
+      "eligBars": 666,
+      "fundOkBars": 150,
+      "fundConflicts": 0,
+      "fundSpan": "2020-09-03..2026-11-30"
+    },
+    {
+      "sym": "UBUSDT",
+      "days": 225,
+      "eligBars": 11644,
+      "fundOkBars": 11441,
+      "fundConflicts": 0,
+      "fundSpan": "2025-09-12..2026-11-30"
+    },
+    {
+      "sym": "WLDUSDT",
+      "days": 225,
+      "eligBars": 21550,
+      "fundOkBars": 21550,
+      "fundConflicts": 0,
+      "fundSpan": "2023-07-24..2026-12-26"
+    },
+    {
+      "sym": "XRPUSDT",
+      "days": 225,
+      "eligBars": 21550,
+      "fundOkBars": 21550,
+      "fundConflicts": 0,
+      "fundSpan": "2020-01-06..2026-12-26"
+    },
+    {
+      "sym": "ZECUSDT",
+      "days": 225,
+      "eligBars": 21550,
+      "fundOkBars": 21550,
+      "fundConflicts": 0,
+      "fundSpan": "2020-02-04..2026-12-26"
+    }
+  ],
+  "summary": {
+    "SETUP_A_CROWD": {
+      "candidates": 62,
+      "filled": 62,
+      "censored": 0,
+      "censorReasons": {},
+      "uniqueCoins": 9,
+      "avgStageLeadMin": 0,
+      "sqz12Pct": 6.45,
+      "sqz12Ci95": [
+        2.54,
+        15.45
+      ],
+      "sqz15Pct": 8.06,
+      "sqzExBtc10Pct": 4.84,
+      "trap12Pct": 30.65,
+      "avgMfe24Pct": 7.106,
+      "avgMae24Pct": -10.407,
+      "avgExBtc24Pct": -2.604,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 1.99,
+        "earlyPct": 2.13,
+        "medLeadMin": 360
+      },
+      "h24Signal": {
+        "avgPxPct": -2.237,
+        "medPxPct": -1.773,
+        "avgFundPct": 1.311,
+        "avgNetPct": -1.326,
+        "exTop5PxPct": -3.795,
+        "exTop5NetPct": -2.872,
+        "tPx": {
+          "n": 62,
+          "nClusters": 23,
+          "meanRaw": -2.237,
+          "meanCluster": -2.932,
+          "ci95": [
+            -5.782,
+            -0.082
+          ],
+          "tStat": -2.02,
+          "pTwo": 0.0438
+        },
+        "tNet": {
+          "n": 62,
+          "nClusters": 23,
+          "meanRaw": -1.326,
+          "meanCluster": -1.641,
+          "ci95": [
+            -4.193,
+            0.912
+          ],
+          "tStat": -1.26,
+          "pTwo": 0.2077
+        },
+        "slCount": 21,
+        "slSlipTailPct": {
+          "p50": 1.8,
+          "p95": 1.8,
+          "max": 1.8
+        }
+      },
+      "h24_2xAvgNetPct": -2.336,
+      "h24_tail5AvgNetPct": -2.241,
+      "h48AvgPxNet": {
+        "n": 62,
+        "px": -4.311,
+        "fund": 2.02,
+        "net": -2.691
+      },
+      "h12AvgPxNet": {
+        "n": 62,
+        "px": -1.938,
+        "fund": 0.663,
+        "net": -1.675
+      },
+      "portPrimaryMtm15": {
+        "n": 51,
+        "finalEq": 865.77,
+        "noFundEq": 804.83,
+        "cumPriceUsd": -174.77,
+        "cumFundUsd": 60.95,
+        "cumFeeUsd": -20.4,
+        "pfNet": 0.4,
+        "pfPx": 0.32,
+        "maxMtmDdPct": 15.01,
+        "srAnn": -3.1,
+        "srPxFeeAnn": -4.06,
+        "dsrPct": 0,
+        "killed": true,
+        "killReason": "MTM_TRAIL_15",
+        "killedAtIso": "2026-12-22T04:04:00.000Z",
+        "exTop10Eq": 1000,
+        "stress2xEq": 858.98,
+        "h48Eq": 886.97,
+        "h12Eq": 896.15,
+        "accountingErrUsd": 1.14e-13
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 53,
+        "finalEq": 859.04,
+        "noFundEq": 780.43,
+        "cumPriceUsd": -198.37,
+        "cumFundUsd": 78.62,
+        "cumFeeUsd": -21.2,
+        "pfNet": 0.41,
+        "maxMtmDdPct": 16.41,
+        "srAnn": -3.05,
+        "dsrPct": 0,
+        "exTop10Eq": 1000,
+        "hhi": 0.223,
+        "top1Coin": {
+          "sym": "ZECUSDT",
+          "usd": 8.55
+        },
+        "accountingErrUsd": 0
+      },
+      "matchedRand": {
+        "reps": 200,
+        "randAvgPxPct": -0.307,
+        "pBeatRandPx": 7,
+        "randAvgNetPct": -0.491,
+        "pBeatRandNet": 32,
+        "randSqz12Pct": 9.85,
+        "randTrap12Pct": 17.82
+      },
+      "bootVsMomMtm": {
+        "pMeanGt": 14.5,
+        "pSrGt": 2.9,
+        "meanDiffBpsCi95": [
+          -30.34,
+          7.21
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 34.8,
+        "pSrGt": 16.25,
+        "meanDiffBpsCi95": [
+          -11.47,
+          9.22
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 13.3,
+        "pSrGt": 1.15,
+        "meanDiffBpsCi95": [
+          -30.12,
+          7.19
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 53,
+          "pxPct": -1.307,
+          "fundPct": 0.953,
+          "netPct": -0.754
+        },
+        "H_LATE": {
+          "n": 9,
+          "pxPct": -7.716,
+          "fundPct": 3.421,
+          "netPct": -4.694
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 26,
+          "px": 0.688,
+          "net": 1.295
+        },
+        "dn": {
+          "n": 36,
+          "px": -4.35,
+          "net": -3.219
+        }
+      }
+    },
+    "SETUP_A_NO_FUND": {
+      "candidates": 193,
+      "filled": 182,
+      "censored": 11,
+      "censorReasons": {
+        "MISSING_FUNDING_COVERAGE": 11
+      },
+      "uniqueCoins": 18,
+      "avgStageLeadMin": 0,
+      "sqz12Pct": 6.04,
+      "sqz12Ci95": [
+        3.41,
+        10.5
+      ],
+      "sqz15Pct": 8.79,
+      "sqzExBtc10Pct": 6.04,
+      "trap12Pct": 29.67,
+      "avgMfe24Pct": 7.769,
+      "avgMae24Pct": -8.633,
+      "avgExBtc24Pct": -0.695,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 4.92,
+        "earlyPct": 5.19,
+        "medLeadMin": 225
+      },
+      "h24Signal": {
+        "avgPxPct": -0.766,
+        "medPxPct": -0.995,
+        "avgFundPct": 0.424,
+        "avgNetPct": -0.742,
+        "exTop5PxPct": -2.479,
+        "exTop5NetPct": -2.424,
+        "tPx": {
+          "n": 182,
+          "nClusters": 41,
+          "meanRaw": -0.766,
+          "meanCluster": -1.571,
+          "ci95": [
+            -3.002,
+            -0.14
+          ],
+          "tStat": -2.15,
+          "pTwo": 0.0314
+        },
+        "tNet": {
+          "n": 182,
+          "nClusters": 41,
+          "meanRaw": -0.742,
+          "meanCluster": -1.291,
+          "ci95": [
+            -2.668,
+            0.086
+          ],
+          "tStat": -1.84,
+          "pTwo": 0.0661
+        },
+        "slCount": 47,
+        "slSlipTailPct": {
+          "p50": 1.8,
+          "p95": 1.8,
+          "max": 1.8
+        }
+      },
+      "h24_2xAvgNetPct": -1.607,
+      "h24_tail5AvgNetPct": -1.439,
+      "h48AvgPxNet": {
+        "n": 182,
+        "px": -0.756,
+        "fund": 0.652,
+        "net": -0.504
+      },
+      "h12AvgPxNet": {
+        "n": 182,
+        "px": -1.677,
+        "fund": 0.213,
+        "net": -1.864
+      },
+      "portPrimaryMtm15": {
+        "n": 79,
+        "finalEq": 889.57,
+        "noFundEq": 845.39,
+        "cumPriceUsd": -123.01,
+        "cumFundUsd": 44.18,
+        "cumFeeUsd": -31.6,
+        "pfNet": 0.66,
+        "pfPx": 0.64,
+        "maxMtmDdPct": 15.38,
+        "srAnn": -1.61,
+        "srPxFeeAnn": -2.18,
+        "dsrPct": 0.07,
+        "killed": true,
+        "killReason": "MTM_TRAIL_15",
+        "killedAtIso": "2026-07-13T07:00:00.000Z",
+        "exTop10Eq": 864.78,
+        "stress2xEq": 870.73,
+        "h48Eq": 906.99,
+        "h12Eq": 850.13,
+        "accountingErrUsd": 4.55e-13
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 150,
+        "finalEq": 693.55,
+        "noFundEq": 618.51,
+        "cumPriceUsd": -321.49,
+        "cumFundUsd": 75.04,
+        "cumFeeUsd": -60,
+        "pfNet": 0.53,
+        "maxMtmDdPct": 34.74,
+        "srAnn": -3.46,
+        "dsrPct": 0,
+        "exTop10Eq": 683.55,
+        "hhi": 0.134,
+        "top1Coin": {
+          "sym": "HYPEUSDT",
+          "usd": 17.59
+        },
+        "accountingErrUsd": 6.82e-13
+      },
+      "matchedRand": {
+        "reps": 200,
+        "randAvgPxPct": -0.273,
+        "pBeatRandPx": 31.5,
+        "randAvgNetPct": -0.499,
+        "pBeatRandNet": 40,
+        "randSqz12Pct": 9.51,
+        "randTrap12Pct": 17.42
+      },
+      "bootVsMomMtm": {
+        "pMeanGt": 18.9,
+        "pSrGt": 13.3,
+        "meanDiffBpsCi95": [
+          -29.69,
+          9.71
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 41.7,
+        "pSrGt": 45.2,
+        "meanDiffBpsCi95": [
+          -12.02,
+          12.9
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 19.2,
+        "pSrGt": 10.4,
+        "meanDiffBpsCi95": [
+          -28.86,
+          10.16
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 135,
+          "pxPct": -0.242,
+          "fundPct": 0.352,
+          "netPct": -0.29
+        },
+        "H_LATE": {
+          "n": 44,
+          "pxPct": -2.045,
+          "fundPct": 0.676,
+          "netPct": -1.769
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 80,
+          "px": -0.547,
+          "net": -0.652
+        },
+        "dn": {
+          "n": 102,
+          "px": -0.938,
+          "net": -0.812
+        }
+      }
+    },
+    "SETUP_A_DISC_HIRES": {
+      "candidates": 124,
+      "filled": 118,
+      "censored": 6,
+      "censorReasons": {
+        "MISSING_FUNDING_COVERAGE": 6
+      },
+      "uniqueCoins": 17,
+      "avgStageLeadMin": 0,
+      "sqz12Pct": 3.39,
+      "sqz12Ci95": [
+        1.33,
+        8.39
+      ],
+      "sqz15Pct": 4.24,
+      "sqzExBtc10Pct": 2.54,
+      "trap12Pct": 24.58,
+      "avgMfe24Pct": 5.857,
+      "avgMae24Pct": -7.305,
+      "avgExBtc24Pct": -0.974,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 2.79,
+        "earlyPct": 2.93,
+        "medLeadMin": 300
+      },
+      "h24Signal": {
+        "avgPxPct": -1.434,
+        "medPxPct": -0.21,
+        "avgFundPct": 0.659,
+        "avgNetPct": -1.174,
+        "exTop5PxPct": -2.189,
+        "exTop5NetPct": -1.939,
+        "tPx": {
+          "n": 118,
+          "nClusters": 34,
+          "meanRaw": -1.434,
+          "meanCluster": -1.935,
+          "ci95": [
+            -3.66,
+            -0.211
+          ],
+          "tStat": -2.2,
+          "pTwo": 0.0279
+        },
+        "tNet": {
+          "n": 118,
+          "nClusters": 34,
+          "meanRaw": -1.174,
+          "meanCluster": -1.306,
+          "ci95": [
+            -2.796,
+            0.183
+          ],
+          "tStat": -1.72,
+          "pTwo": 0.0856
+        },
+        "slCount": 24,
+        "slSlipTailPct": {
+          "p50": 1.8,
+          "p95": 1.8,
+          "max": 1.8
+        }
+      },
+      "h24_2xAvgNetPct": -1.94,
+      "h24_tail5AvgNetPct": -1.723,
+      "h48AvgPxNet": {
+        "n": 118,
+        "px": -1.379,
+        "fund": 1.036,
+        "net": -0.743
+      },
+      "h12AvgPxNet": {
+        "n": 118,
+        "px": -1.695,
+        "fund": 0.319,
+        "net": -1.776
+      },
+      "portPrimaryMtm15": {
+        "n": 65,
+        "finalEq": 875.04,
+        "noFundEq": 831.33,
+        "cumPriceUsd": -142.67,
+        "cumFundUsd": 43.72,
+        "cumFeeUsd": -26,
+        "pfNet": 0.48,
+        "pfPx": 0.44,
+        "maxMtmDdPct": 15.04,
+        "srAnn": -2.83,
+        "srPxFeeAnn": -3.57,
+        "dsrPct": 0,
+        "killed": true,
+        "killReason": "MTM_TRAIL_15",
+        "killedAtIso": "2026-07-31T14:00:00.000Z",
+        "exTop10Eq": 861.72,
+        "stress2xEq": 865.5,
+        "h48Eq": 908.85,
+        "h12Eq": 852.04,
+        "accountingErrUsd": 1.14e-13
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 98,
+        "finalEq": 811.14,
+        "noFundEq": 736.06,
+        "cumPriceUsd": -224.74,
+        "cumFundUsd": 75.09,
+        "cumFeeUsd": -39.2,
+        "pfNet": 0.47,
+        "maxMtmDdPct": 21.98,
+        "srAnn": -3.58,
+        "dsrPct": 0,
+        "exTop10Eq": 794.75,
+        "hhi": 0.143,
+        "top1Coin": {
+          "sym": "HYPEUSDT",
+          "usd": 11.3
+        },
+        "accountingErrUsd": 2.27e-13
+      },
+      "matchedRand": {
+        "reps": 200,
+        "randAvgPxPct": -0.307,
+        "pBeatRandPx": 9.5,
+        "randAvgNetPct": -0.547,
+        "pBeatRandNet": 28.5,
+        "randSqz12Pct": 8.33,
+        "randTrap12Pct": 15.56
+      },
+      "bootVsMomMtm": {
+        "pMeanGt": 13.65,
+        "pSrGt": 0.6,
+        "meanDiffBpsCi95": [
+          -29.61,
+          7.1
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 33.2,
+        "pSrGt": 13.3,
+        "meanDiffBpsCi95": [
+          -11.33,
+          9.75
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 14,
+        "pSrGt": 0.25,
+        "meanDiffBpsCi95": [
+          -29.22,
+          7.81
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 90,
+          "pxPct": -1.2,
+          "fundPct": 0.526,
+          "netPct": -1.075
+        },
+        "H_LATE": {
+          "n": 26,
+          "pxPct": -2.161,
+          "fundPct": 1.175,
+          "netPct": -1.386
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 55,
+          "px": -0.92,
+          "net": -0.865
+        },
+        "dn": {
+          "n": 63,
+          "px": -1.882,
+          "net": -1.445
+        }
+      }
+    },
+    "SETUP_A_ACCT_DIAG_HIRES": {
+      "candidates": 93,
+      "filled": 93,
+      "censored": 0,
+      "censorReasons": {},
+      "uniqueCoins": 13,
+      "avgStageLeadMin": 0,
+      "sqz12Pct": 6.45,
+      "sqz12Ci95": [
+        2.99,
+        13.37
+      ],
+      "sqz15Pct": 6.45,
+      "sqzExBtc10Pct": 4.3,
+      "trap12Pct": 21.51,
+      "avgMfe24Pct": 6.474,
+      "avgMae24Pct": -8.845,
+      "avgExBtc24Pct": -2.297,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 2.13,
+        "earlyPct": 2.53,
+        "medLeadMin": 412.5
+      },
+      "h24Signal": {
+        "avgPxPct": -1.983,
+        "medPxPct": -1.258,
+        "avgFundPct": 0.861,
+        "avgNetPct": -1.522,
+        "exTop5PxPct": -3.257,
+        "exTop5NetPct": -2.785,
+        "tPx": {
+          "n": 93,
+          "nClusters": 25,
+          "meanRaw": -1.983,
+          "meanCluster": -2.669,
+          "ci95": [
+            -4.971,
+            -0.367
+          ],
+          "tStat": -2.27,
+          "pTwo": 0.023
+        },
+        "tNet": {
+          "n": 93,
+          "nClusters": 25,
+          "meanRaw": -1.522,
+          "meanCluster": -1.69,
+          "ci95": [
+            -3.731,
+            0.352
+          ],
+          "tStat": -1.62,
+          "pTwo": 0.1048
+        },
+        "slCount": 26,
+        "slSlipTailPct": {
+          "p50": 1.8,
+          "p95": 1.8,
+          "max": 1.8
+        }
+      },
+      "h24_2xAvgNetPct": -2.426,
+      "h24_tail5AvgNetPct": -2.277,
+      "h48AvgPxNet": {
+        "n": 93,
+        "px": -3.625,
+        "fund": 1.35,
+        "net": -2.675
+      },
+      "h12AvgPxNet": {
+        "n": 93,
+        "px": -1.934,
+        "fund": 0.406,
+        "net": -1.928
+      },
+      "portPrimaryMtm15": {
+        "n": 77,
+        "finalEq": 860.17,
+        "noFundEq": 800.03,
+        "cumPriceUsd": -169.17,
+        "cumFundUsd": 60.14,
+        "cumFeeUsd": -30.8,
+        "pfNet": 0.56,
+        "pfPx": 0.51,
+        "maxMtmDdPct": 15.94,
+        "srAnn": -2.22,
+        "srPxFeeAnn": -3.01,
+        "dsrPct": 0,
+        "killed": true,
+        "killReason": "MTM_TRAIL_15",
+        "killedAtIso": "2026-12-22T14:00:00.000Z",
+        "exTop10Eq": 882.27,
+        "stress2xEq": 864.8,
+        "h48Eq": 879.09,
+        "h12Eq": 853.89,
+        "accountingErrUsd": 1.14e-13
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 78,
+        "finalEq": 865.23,
+        "noFundEq": 787.83,
+        "cumPriceUsd": -180.97,
+        "cumFundUsd": 77.39,
+        "cumFeeUsd": -31.2,
+        "pfNet": 0.58,
+        "maxMtmDdPct": 16.19,
+        "srAnn": -2.13,
+        "dsrPct": 0,
+        "exTop10Eq": 882.27,
+        "hhi": 0.187,
+        "top1Coin": {
+          "sym": "EPICUSDT",
+          "usd": 8.68
+        },
+        "accountingErrUsd": 1.14e-13
+      },
+      "matchedRand": {
+        "reps": 200,
+        "randAvgPxPct": -0.243,
+        "pBeatRandPx": 5,
+        "randAvgNetPct": -0.528,
+        "pBeatRandNet": 19.5,
+        "randSqz12Pct": 10.55,
+        "randTrap12Pct": 18.16
+      },
+      "bootVsMomMtm": {
+        "pMeanGt": 15.6,
+        "pSrGt": 8.25,
+        "meanDiffBpsCi95": [
+          -30.13,
+          7.48
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 35.6,
+        "pSrGt": 35.1,
+        "meanDiffBpsCi95": [
+          -10.99,
+          8.92
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 13.4,
+        "pSrGt": 5.65,
+        "meanDiffBpsCi95": [
+          -29.96,
+          8.23
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 84,
+          "pxPct": -1.085,
+          "fundPct": 0.595,
+          "netPct": -0.89
+        },
+        "H_LATE": {
+          "n": 9,
+          "pxPct": -10.364,
+          "fundPct": 3.335,
+          "netPct": -7.43
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 41,
+          "px": -0.489,
+          "net": -0.224
+        },
+        "dn": {
+          "n": 52,
+          "px": -3.161,
+          "net": -2.546
+        }
+      }
+    },
+    "B1_SQZ_COVERING": {
+      "candidates": 2,
+      "filled": 2,
+      "censored": 0,
+      "censorReasons": {},
+      "uniqueCoins": 2,
+      "avgStageLeadMin": 22.5,
+      "sqz12Pct": 0,
+      "sqz12Ci95": [
+        0,
+        65.76
+      ],
+      "sqz15Pct": 0,
+      "sqzExBtc10Pct": 0,
+      "trap12Pct": 0,
+      "avgMfe24Pct": 4.684,
+      "avgMae24Pct": -6.115,
+      "avgExBtc24Pct": 0.892,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 0,
+        "earlyPct": 0,
+        "medLeadMin": null
+      },
+      "h24Signal": {
+        "avgPxPct": 1.005,
+        "medPxPct": 1.005,
+        "avgFundPct": 0.065,
+        "avgNetPct": 0.67,
+        "exTop5PxPct": null,
+        "exTop5NetPct": null,
+        "tPx": {
+          "n": 2,
+          "nClusters": 2,
+          "meanRaw": 1.005,
+          "meanCluster": 1.005,
+          "ci95": [
+            -7.107,
+            9.117
+          ],
+          "tStat": 0.24,
+          "pTwo": 0.8082
+        },
+        "tNet": {
+          "n": 2,
+          "nClusters": 2,
+          "meanRaw": 0.67,
+          "meanCluster": 0.67,
+          "ci95": [
+            -7.607,
+            8.947
+          ],
+          "tStat": 0.16,
+          "pTwo": 0.8739
+        },
+        "slCount": 0,
+        "slSlipTailPct": null
+      },
+      "h24_2xAvgNetPct": 0.27,
+      "h24_tail5AvgNetPct": 0.67,
+      "h48AvgPxNet": {
+        "n": 2,
+        "px": -7.556,
+        "fund": 0.271,
+        "net": -7.686
+      },
+      "h12AvgPxNet": {
+        "n": 2,
+        "px": -1.78,
+        "fund": 0.014,
+        "net": -2.166
+      },
+      "portPrimaryMtm15": {
+        "n": 2,
+        "finalEq": 1001.34,
+        "noFundEq": 1001.21,
+        "cumPriceUsd": 2.01,
+        "cumFundUsd": 0.13,
+        "cumFeeUsd": -0.8,
+        "pfNet": 1.38,
+        "pfPx": 1.64,
+        "maxMtmDdPct": 0.9,
+        "srAnn": 0.28,
+        "srPxFeeAnn": 0.26,
+        "dsrPct": 1.42,
+        "killed": false,
+        "killReason": null,
+        "killedAtIso": null,
+        "exTop10Eq": 1000,
+        "stress2xEq": 1000.54,
+        "h48Eq": 984.63,
+        "h12Eq": 995.67,
+        "accountingErrUsd": 0
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 2,
+        "finalEq": 1001.34,
+        "noFundEq": 1001.21,
+        "cumPriceUsd": 2.01,
+        "cumFundUsd": 0.13,
+        "cumFeeUsd": -0.8,
+        "pfNet": 1.38,
+        "maxMtmDdPct": 0.9,
+        "srAnn": 0.28,
+        "dsrPct": 1.42,
+        "exTop10Eq": 1000,
+        "hhi": 0.513,
+        "top1Coin": {
+          "sym": "SLXUSDT",
+          "usd": 4.89
+        },
+        "accountingErrUsd": 0
+      },
+      "matchedRand": null,
+      "bootVsMomMtm": {
+        "pMeanGt": 34.9,
+        "pSrGt": 49.8,
+        "meanDiffBpsCi95": [
+          -23.14,
+          11.75
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 71.95,
+        "pSrGt": 68.1,
+        "meanDiffBpsCi95": [
+          -1.96,
+          14.2
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 43,
+        "pSrGt": 52.05,
+        "meanDiffBpsCi95": [
+          -20.34,
+          14.64
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 2,
+          "pxPct": 1.005,
+          "fundPct": 0.065,
+          "netPct": 0.67
+        },
+        "H_LATE": {
+          "n": 0
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 1,
+          "px": 5.144,
+          "net": 4.893
+        },
+        "dn": {
+          "n": 1,
+          "px": -3.134,
+          "net": -3.553
+        }
+      }
+    },
+    "B2_SQZ_MOM_BUILD": {
+      "candidates": 5,
+      "filled": 5,
+      "censored": 0,
+      "censorReasons": {},
+      "uniqueCoins": 2,
+      "avgStageLeadMin": 63,
+      "sqz12Pct": 20,
+      "sqz12Ci95": [
+        3.62,
+        62.45
+      ],
+      "sqz15Pct": 0,
+      "sqzExBtc10Pct": 20,
+      "trap12Pct": 40,
+      "avgMfe24Pct": 6.717,
+      "avgMae24Pct": -10.938,
+      "avgExBtc24Pct": -3.55,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 0.13,
+        "earlyPct": 0.13,
+        "medLeadMin": 255
+      },
+      "h24Signal": {
+        "avgPxPct": -0.261,
+        "medPxPct": -0.129,
+        "avgFundPct": 0.425,
+        "avgNetPct": -0.236,
+        "exTop5PxPct": null,
+        "exTop5NetPct": null,
+        "tPx": {
+          "n": 5,
+          "nClusters": 3,
+          "meanRaw": -0.261,
+          "meanCluster": -0.507,
+          "ci95": [
+            -12.954,
+            11.94
+          ],
+          "tStat": -0.08,
+          "pTwo": 0.9364
+        },
+        "tNet": {
+          "n": 5,
+          "nClusters": 3,
+          "meanRaw": -0.236,
+          "meanCluster": -0.402,
+          "ci95": [
+            -12.311,
+            11.507
+          ],
+          "tStat": -0.07,
+          "pTwo": 0.9472
+        },
+        "slCount": 1,
+        "slSlipTailPct": {
+          "p50": 1.8,
+          "p95": 1.8,
+          "max": 1.8
+        }
+      },
+      "h24_2xAvgNetPct": -0.996,
+      "h24_tail5AvgNetPct": -0.776,
+      "h48AvgPxNet": {
+        "n": 5,
+        "px": 1.34,
+        "fund": 0.637,
+        "net": 1.577
+      },
+      "h12AvgPxNet": {
+        "n": 5,
+        "px": -0.82,
+        "fund": 0.317,
+        "net": -0.902
+      },
+      "portPrimaryMtm15": {
+        "n": 5,
+        "finalEq": 998.82,
+        "noFundEq": 996.69,
+        "cumPriceUsd": -1.31,
+        "cumFundUsd": 2.13,
+        "cumFeeUsd": -2,
+        "pfNet": 0.92,
+        "pfPx": 0.92,
+        "maxMtmDdPct": 2.01,
+        "srAnn": -0.09,
+        "srPxFeeAnn": -0.25,
+        "dsrPct": 0.77,
+        "killed": false,
+        "killReason": null,
+        "killedAtIso": null,
+        "exTop10Eq": 1000,
+        "stress2xEq": 995.02,
+        "h48Eq": 981.45,
+        "h12Eq": 995.49,
+        "accountingErrUsd": 0
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 5,
+        "finalEq": 998.82,
+        "noFundEq": 996.69,
+        "cumPriceUsd": -1.31,
+        "cumFundUsd": 2.13,
+        "cumFeeUsd": -2,
+        "pfNet": 0.92,
+        "maxMtmDdPct": 2.01,
+        "srAnn": -0.09,
+        "dsrPct": 0.77,
+        "exTop10Eq": 1000,
+        "hhi": 0.502,
+        "top1Coin": {
+          "sym": "ZECUSDT",
+          "usd": 5.92
+        },
+        "accountingErrUsd": 0
+      },
+      "matchedRand": {
+        "reps": 200,
+        "randAvgPxPct": -0.371,
+        "pBeatRandPx": 59.5,
+        "randAvgNetPct": -0.652,
+        "pBeatRandNet": 61,
+        "randSqz12Pct": 11.1,
+        "randTrap12Pct": 22.5
+      },
+      "bootVsMomMtm": {
+        "pMeanGt": 31.65,
+        "pSrGt": 22.5,
+        "meanDiffBpsCi95": [
+          -23.78,
+          10.47
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 76.65,
+        "pSrGt": 79.1,
+        "meanDiffBpsCi95": [
+          -1.35,
+          12.4
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 40.6,
+        "pSrGt": 20.7,
+        "meanDiffBpsCi95": [
+          -20.46,
+          12.93
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 5,
+          "pxPct": -0.261,
+          "fundPct": 0.425,
+          "netPct": -0.236
+        },
+        "H_LATE": {
+          "n": 0
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 1,
+          "px": 4.395,
+          "net": 4.379
+        },
+        "dn": {
+          "n": 4,
+          "px": -1.426,
+          "net": -1.39
+        }
+      }
+    },
+    "B3_SQZ_CONFIRM_NOOI": {
+      "candidates": 15,
+      "filled": 15,
+      "censored": 0,
+      "censorReasons": {},
+      "uniqueCoins": 6,
+      "avgStageLeadMin": 68,
+      "sqz12Pct": 6.67,
+      "sqz12Ci95": [
+        1.19,
+        29.82
+      ],
+      "sqz15Pct": 6.67,
+      "sqzExBtc10Pct": 13.33,
+      "trap12Pct": 13.33,
+      "avgMfe24Pct": 6.527,
+      "avgMae24Pct": -7.546,
+      "avgExBtc24Pct": -0.328,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 0.27,
+        "earlyPct": 0.27,
+        "medLeadMin": 345
+      },
+      "h24Signal": {
+        "avgPxPct": 0.009,
+        "medPxPct": -1.833,
+        "avgFundPct": 0.377,
+        "avgNetPct": -0.014,
+        "exTop5PxPct": null,
+        "exTop5NetPct": null,
+        "tPx": {
+          "n": 15,
+          "nClusters": 9,
+          "meanRaw": 0.009,
+          "meanCluster": -2.044,
+          "ci95": [
+            -6.939,
+            2.851
+          ],
+          "tStat": -0.82,
+          "pTwo": 0.4131
+        },
+        "tNet": {
+          "n": 15,
+          "nClusters": 9,
+          "meanRaw": -0.014,
+          "meanCluster": -1.955,
+          "ci95": [
+            -6.537,
+            2.626
+          ],
+          "tStat": -0.84,
+          "pTwo": 0.4029
+        },
+        "slCount": 2,
+        "slSlipTailPct": {
+          "p50": 1.8,
+          "p95": 1.8,
+          "max": 1.8
+        }
+      },
+      "h24_2xAvgNetPct": -0.654,
+      "h24_tail5AvgNetPct": -0.374,
+      "h48AvgPxNet": {
+        "n": 15,
+        "px": 0.685,
+        "fund": 0.526,
+        "net": 0.812
+      },
+      "h12AvgPxNet": {
+        "n": 15,
+        "px": -1.091,
+        "fund": 0.276,
+        "net": -1.216
+      },
+      "portPrimaryMtm15": {
+        "n": 14,
+        "finalEq": 1003.78,
+        "noFundEq": 998.48,
+        "cumPriceUsd": 4.08,
+        "cumFundUsd": 5.3,
+        "cumFeeUsd": -5.6,
+        "pfNet": 1.1,
+        "pfPx": 1.1,
+        "maxMtmDdPct": 2.54,
+        "srAnn": 0.15,
+        "srPxFeeAnn": -0.06,
+        "dsrPct": 1.13,
+        "killed": false,
+        "killReason": null,
+        "killedAtIso": null,
+        "exTop10Eq": 1000,
+        "stress2xEq": 994.58,
+        "h48Eq": 996.79,
+        "h12Eq": 981.76,
+        "accountingErrUsd": 1.14e-13
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 14,
+        "finalEq": 1003.78,
+        "noFundEq": 998.48,
+        "cumPriceUsd": 4.08,
+        "cumFundUsd": 5.3,
+        "cumFeeUsd": -5.6,
+        "pfNet": 1.1,
+        "maxMtmDdPct": 2.54,
+        "srAnn": 0.15,
+        "dsrPct": 1.13,
+        "exTop10Eq": 1000,
+        "hhi": 0.228,
+        "top1Coin": {
+          "sym": "ZECUSDT",
+          "usd": 11.15
+        },
+        "accountingErrUsd": 1.14e-13
+      },
+      "matchedRand": {
+        "reps": 200,
+        "randAvgPxPct": 0.138,
+        "pBeatRandPx": 55.5,
+        "randAvgNetPct": -0.047,
+        "pBeatRandNet": 59,
+        "randSqz12Pct": 12.2,
+        "randTrap12Pct": 20.57
+      },
+      "bootVsMomMtm": {
+        "pMeanGt": 30.35,
+        "pSrGt": 27.2,
+        "meanDiffBpsCi95": [
+          -23.08,
+          11.41
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 73.65,
+        "pSrGt": 63.7,
+        "meanDiffBpsCi95": [
+          -1.89,
+          13.4
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 38.65,
+        "pSrGt": 26,
+        "meanDiffBpsCi95": [
+          -20.16,
+          13.73
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 14,
+          "pxPct": 0.852,
+          "fundPct": 0.235,
+          "netPct": 0.687
+        },
+        "H_LATE": {
+          "n": 1,
+          "pxPct": -11.8,
+          "fundPct": 2.369,
+          "netPct": -9.831
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 5,
+          "px": 1.789,
+          "net": 1.615
+        },
+        "dn": {
+          "n": 10,
+          "px": -0.881,
+          "net": -0.828
+        }
+      }
+    },
+    "B4_CONFIRM_UNSTAGED": {
+      "candidates": 542,
+      "filled": 514,
+      "censored": 28,
+      "censorReasons": {
+        "MISSING_FUNDING_COVERAGE": 25,
+        "INSUFFICIENT_1M_PATH": 3
+      },
+      "uniqueCoins": 23,
+      "avgStageLeadMin": 0,
+      "sqz12Pct": 8.56,
+      "sqz12Ci95": [
+        6.44,
+        11.3
+      ],
+      "sqz15Pct": 9.53,
+      "sqzExBtc10Pct": 5.84,
+      "trap12Pct": 14.01,
+      "avgMfe24Pct": 7.295,
+      "avgMae24Pct": -5.842,
+      "avgExBtc24Pct": 0.16,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 9.71,
+        "earlyPct": 14.49,
+        "medLeadMin": 390
+      },
+      "h24Signal": {
+        "avgPxPct": 0.13,
+        "medPxPct": -0.451,
+        "avgFundPct": 0.107,
+        "avgNetPct": -0.163,
+        "exTop5PxPct": -1.259,
+        "exTop5NetPct": -1.592,
+        "tPx": {
+          "n": 514,
+          "nClusters": 46,
+          "meanRaw": 0.13,
+          "meanCluster": 0.089,
+          "ci95": [
+            -0.953,
+            1.131
+          ],
+          "tStat": 0.17,
+          "pTwo": 0.8673
+        },
+        "tNet": {
+          "n": 514,
+          "nClusters": 46,
+          "meanRaw": -0.163,
+          "meanCluster": -0.205,
+          "ci95": [
+            -1.303,
+            0.894
+          ],
+          "tStat": -0.36,
+          "pTwo": 0.7152
+        },
+        "slCount": 78,
+        "slSlipTailPct": {
+          "p50": 1.8,
+          "p95": 1.8,
+          "max": 1.8
+        }
+      },
+      "h24_2xAvgNetPct": -0.837,
+      "h24_tail5AvgNetPct": -0.573,
+      "h48AvgPxNet": {
+        "n": 510,
+        "px": -0.355,
+        "fund": 0.214,
+        "net": -0.542
+      },
+      "h12AvgPxNet": {
+        "n": 514,
+        "px": 0.055,
+        "fund": 0.051,
+        "net": -0.294
+      },
+      "portPrimaryMtm15": {
+        "n": 78,
+        "finalEq": 919.24,
+        "noFundEq": 900.51,
+        "cumPriceUsd": -68.29,
+        "cumFundUsd": 18.73,
+        "cumFeeUsd": -31.2,
+        "pfNet": 0.78,
+        "pfPx": 0.81,
+        "maxMtmDdPct": 16.62,
+        "srAnn": -0.66,
+        "srPxFeeAnn": -0.89,
+        "dsrPct": 0.66,
+        "killed": true,
+        "killReason": "MTM_TRAIL_15",
+        "killedAtIso": "2026-06-10T03:00:00.000Z",
+        "exTop10Eq": 851.69,
+        "stress2xEq": 899.59,
+        "h48Eq": 950.45,
+        "h12Eq": 877.79,
+        "accountingErrUsd": 1.14e-13
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 453,
+        "finalEq": 985.7,
+        "noFundEq": 937.38,
+        "cumPriceUsd": 118.58,
+        "cumFundUsd": 48.32,
+        "cumFeeUsd": -181.2,
+        "pfNet": 0.99,
+        "maxMtmDdPct": 19.15,
+        "srAnn": -0.07,
+        "dsrPct": 0.86,
+        "exTop10Eq": 662.82,
+        "hhi": 0.075,
+        "top1Coin": {
+          "sym": "LABUSDT",
+          "usd": 112.84
+        },
+        "accountingErrUsd": 1.25e-12
+      },
+      "matchedRand": {
+        "reps": 200,
+        "randAvgPxPct": -0.256,
+        "pBeatRandPx": 79,
+        "randAvgNetPct": -0.555,
+        "pBeatRandNet": 78.5,
+        "randSqz12Pct": 8.04,
+        "randTrap12Pct": 15.55
+      },
+      "bootVsMomMtm": {
+        "pMeanGt": 12.2,
+        "pSrGt": 2.55,
+        "meanDiffBpsCi95": [
+          -18.56,
+          2.44
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 57.6,
+        "pSrGt": 63.4,
+        "meanDiffBpsCi95": [
+          -6.02,
+          11.69
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 15.95,
+        "pSrGt": 3.05,
+        "meanDiffBpsCi95": [
+          -17.54,
+          3.49
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 286,
+          "pxPct": 0.377,
+          "fundPct": 0.17,
+          "netPct": 0.147
+        },
+        "H_LATE": {
+          "n": 222,
+          "pxPct": -0.015,
+          "fundPct": 0.029,
+          "netPct": -0.386
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 323,
+          "px": 0.651,
+          "net": 0.289
+        },
+        "dn": {
+          "n": 191,
+          "px": -0.752,
+          "net": -0.929
+        }
+      }
+    },
+    "B5_NOFUND_COVERING": {
+      "candidates": 11,
+      "filled": 10,
+      "censored": 1,
+      "censorReasons": {
+        "MISSING_FUNDING_COVERAGE": 1
+      },
+      "uniqueCoins": 6,
+      "avgStageLeadMin": 91.5,
+      "sqz12Pct": 0,
+      "sqz12Ci95": [
+        0,
+        27.75
+      ],
+      "sqz15Pct": 0,
+      "sqzExBtc10Pct": 0,
+      "trap12Pct": 10,
+      "avgMfe24Pct": 6.169,
+      "avgMae24Pct": -9.518,
+      "avgExBtc24Pct": -2.513,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 0.53,
+        "earlyPct": 0.53,
+        "medLeadMin": 247.5
+      },
+      "h24Signal": {
+        "avgPxPct": -2.819,
+        "medPxPct": -1.876,
+        "avgFundPct": 0.012,
+        "avgNetPct": -3.207,
+        "exTop5PxPct": null,
+        "exTop5NetPct": null,
+        "tPx": {
+          "n": 10,
+          "nClusters": 8,
+          "meanRaw": -2.819,
+          "meanCluster": -2.593,
+          "ci95": [
+            -7.587,
+            2.401
+          ],
+          "tStat": -1.02,
+          "pTwo": 0.3088
+        },
+        "tNet": {
+          "n": 10,
+          "nClusters": 8,
+          "meanRaw": -3.207,
+          "meanCluster": -2.991,
+          "ci95": [
+            -7.985,
+            2.004
+          ],
+          "tStat": -1.17,
+          "pTwo": 0.2406
+        },
+        "slCount": 4,
+        "slSlipTailPct": {
+          "p50": 1.8,
+          "p95": 1.8,
+          "max": 1.8
+        }
+      },
+      "h24_2xAvgNetPct": -4.327,
+      "h24_tail5AvgNetPct": -4.287,
+      "h48AvgPxNet": {
+        "n": 10,
+        "px": 1.509,
+        "fund": 0.071,
+        "net": 1.179
+      },
+      "h12AvgPxNet": {
+        "n": 10,
+        "px": -2.329,
+        "fund": 0.006,
+        "net": -2.723
+      },
+      "portPrimaryMtm15": {
+        "n": 10,
+        "finalEq": 967.93,
+        "noFundEq": 967.81,
+        "cumPriceUsd": -28.19,
+        "cumFundUsd": 0.12,
+        "cumFeeUsd": -4,
+        "pfNet": 0.4,
+        "pfPx": 0.45,
+        "maxMtmDdPct": 3.41,
+        "srAnn": -1.51,
+        "srPxFeeAnn": -1.52,
+        "dsrPct": 0,
+        "killed": false,
+        "killReason": null,
+        "killedAtIso": null,
+        "exTop10Eq": 1000,
+        "stress2xEq": 956.73,
+        "h48Eq": 1011.79,
+        "h12Eq": 972.77,
+        "accountingErrUsd": 1.14e-13
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 10,
+        "finalEq": 967.93,
+        "noFundEq": 967.81,
+        "cumPriceUsd": -28.19,
+        "cumFundUsd": 0.12,
+        "cumFeeUsd": -4,
+        "pfNet": 0.4,
+        "maxMtmDdPct": 3.41,
+        "srAnn": -1.51,
+        "dsrPct": 0,
+        "exTop10Eq": 1000,
+        "hhi": 0.233,
+        "top1Coin": {
+          "sym": "HYPEUSDT",
+          "usd": 7.57
+        },
+        "accountingErrUsd": 1.14e-13
+      },
+      "matchedRand": {
+        "reps": 200,
+        "randAvgPxPct": -0.447,
+        "pBeatRandPx": 29,
+        "randAvgNetPct": -0.662,
+        "pBeatRandNet": 28.5,
+        "randSqz12Pct": 11.9,
+        "randTrap12Pct": 21.5
+      },
+      "bootVsMomMtm": {
+        "pMeanGt": 26.35,
+        "pSrGt": 9.7,
+        "meanDiffBpsCi95": [
+          -23.65,
+          10.15
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 69.3,
+        "pSrGt": 53.2,
+        "meanDiffBpsCi95": [
+          -3.15,
+          12.67
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 34.85,
+        "pSrGt": 12.3,
+        "meanDiffBpsCi95": [
+          -21.02,
+          12.9
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 9,
+          "pxPct": -3.063,
+          "fundPct": 0.016,
+          "netPct": -3.447
+        },
+        "H_LATE": {
+          "n": 1,
+          "pxPct": -0.618,
+          "fundPct": -0.027,
+          "netPct": -1.044
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 5,
+          "px": -2.604,
+          "net": -2.983
+        },
+        "dn": {
+          "n": 5,
+          "px": -3.033,
+          "net": -3.431
+        }
+      }
+    },
+    "B6_NOFUND_MOM_BUILD": {
+      "candidates": 19,
+      "filled": 16,
+      "censored": 3,
+      "censorReasons": {
+        "MISSING_FUNDING_COVERAGE": 3
+      },
+      "uniqueCoins": 7,
+      "avgStageLeadMin": 62.81,
+      "sqz12Pct": 18.75,
+      "sqz12Ci95": [
+        6.59,
+        43.01
+      ],
+      "sqz15Pct": 0,
+      "sqzExBtc10Pct": 6.25,
+      "trap12Pct": 12.5,
+      "avgMfe24Pct": 6.702,
+      "avgMae24Pct": -5.407,
+      "avgExBtc24Pct": 0.025,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 0.27,
+        "earlyPct": 0.4,
+        "medLeadMin": 442.5
+      },
+      "h24Signal": {
+        "avgPxPct": 1.773,
+        "medPxPct": 1.78,
+        "avgFundPct": 0.091,
+        "avgNetPct": 1.464,
+        "exTop5PxPct": null,
+        "exTop5NetPct": null,
+        "tPx": {
+          "n": 16,
+          "nClusters": 10,
+          "meanRaw": 1.773,
+          "meanCluster": 1.213,
+          "ci95": [
+            -2.424,
+            4.85
+          ],
+          "tStat": 0.65,
+          "pTwo": 0.5133
+        },
+        "tNet": {
+          "n": 16,
+          "nClusters": 10,
+          "meanRaw": 1.464,
+          "meanCluster": 0.89,
+          "ci95": [
+            -2.562,
+            4.342
+          ],
+          "tStat": 0.51,
+          "pTwo": 0.6133
+        },
+        "slCount": 1,
+        "slSlipTailPct": {
+          "p50": 1.8,
+          "p95": 1.8,
+          "max": 1.8
+        }
+      },
+      "h24_2xAvgNetPct": 0.951,
+      "h24_tail5AvgNetPct": 1.295,
+      "h48AvgPxNet": {
+        "n": 16,
+        "px": 4.792,
+        "fund": 0.117,
+        "net": 4.51
+      },
+      "h12AvgPxNet": {
+        "n": 16,
+        "px": 1.075,
+        "fund": 0.074,
+        "net": 0.748
+      },
+      "portPrimaryMtm15": {
+        "n": 15,
+        "finalEq": 1021.81,
+        "noFundEq": 1020.39,
+        "cumPriceUsd": 26.39,
+        "cumFundUsd": 1.42,
+        "cumFeeUsd": -6,
+        "pfNet": 2.04,
+        "pfPx": 2.33,
+        "maxMtmDdPct": 1.98,
+        "srAnn": 1.32,
+        "srPxFeeAnn": 1.19,
+        "dsrPct": 9.1,
+        "killed": false,
+        "killReason": null,
+        "killedAtIso": null,
+        "exTop10Eq": 1000,
+        "stress2xEq": 1014.01,
+        "h48Eq": 1028.45,
+        "h12Eq": 1011.97,
+        "accountingErrUsd": 2.27e-13
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 15,
+        "finalEq": 1021.81,
+        "noFundEq": 1020.39,
+        "cumPriceUsd": 26.39,
+        "cumFundUsd": 1.42,
+        "cumFeeUsd": -6,
+        "pfNet": 2.04,
+        "maxMtmDdPct": 1.98,
+        "srAnn": 1.32,
+        "dsrPct": 9.1,
+        "exTop10Eq": 1000,
+        "hhi": 0.221,
+        "top1Coin": {
+          "sym": "ZECUSDT",
+          "usd": 11.12
+        },
+        "accountingErrUsd": 2.27e-13
+      },
+      "matchedRand": {
+        "reps": 200,
+        "randAvgPxPct": -0.98,
+        "pBeatRandPx": 85.5,
+        "randAvgNetPct": -1.199,
+        "pBeatRandNet": 85.5,
+        "randSqz12Pct": 12.16,
+        "randTrap12Pct": 20.34
+      },
+      "bootVsMomMtm": {
+        "pMeanGt": 50.9,
+        "pSrGt": 72.75,
+        "meanDiffBpsCi95": [
+          -22.35,
+          11.34
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 95.4,
+        "pSrGt": 98.5,
+        "meanDiffBpsCi95": [
+          -0.31,
+          13.2
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 59,
+        "pSrGt": 73.85,
+        "meanDiffBpsCi95": [
+          -19.09,
+          13.66
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 13,
+          "pxPct": 2.016,
+          "fundPct": 0.133,
+          "netPct": 1.749
+        },
+        "H_LATE": {
+          "n": 3,
+          "pxPct": 0.717,
+          "fundPct": -0.09,
+          "netPct": 0.227
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 5,
+          "px": 4.407,
+          "net": 4.015
+        },
+        "dn": {
+          "n": 11,
+          "px": 0.575,
+          "net": 0.304
+        }
+      }
+    },
+    "C1_SWEEP_RECLAIM_FLOW": {
+      "candidates": 241,
+      "filled": 230,
+      "censored": 11,
+      "censorReasons": {
+        "MISSING_FUNDING_COVERAGE": 11
+      },
+      "uniqueCoins": 24,
+      "avgStageLeadMin": 0,
+      "sqz12Pct": 5.65,
+      "sqz12Ci95": [
+        3.33,
+        9.43
+      ],
+      "sqz15Pct": 6.96,
+      "sqzExBtc10Pct": 4.78,
+      "trap12Pct": 18.26,
+      "avgMfe24Pct": 5.852,
+      "avgMae24Pct": -5.89,
+      "avgExBtc24Pct": -0.195,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 3.32,
+        "earlyPct": 4.52,
+        "medLeadMin": 420
+      },
+      "h24Signal": {
+        "avgPxPct": -0.391,
+        "medPxPct": -0.436,
+        "avgFundPct": 0.093,
+        "avgNetPct": -0.698,
+        "exTop5PxPct": -1.548,
+        "exTop5NetPct": -1.914,
+        "tPx": {
+          "n": 230,
+          "nClusters": 43,
+          "meanRaw": -0.391,
+          "meanCluster": -0.261,
+          "ci95": [
+            -1.235,
+            0.712
+          ],
+          "tStat": -0.53,
+          "pTwo": 0.5988
+        },
+        "tNet": {
+          "n": 230,
+          "nClusters": 43,
+          "meanRaw": -0.698,
+          "meanCluster": -0.597,
+          "ci95": [
+            -1.565,
+            0.371
+          ],
+          "tStat": -1.21,
+          "pTwo": 0.2265
+        },
+        "slCount": 34,
+        "slSlipTailPct": {
+          "p50": 1.8,
+          "p95": 1.8,
+          "max": 1.8
+        }
+      },
+      "h24_2xAvgNetPct": -1.364,
+      "h24_tail5AvgNetPct": -1.098,
+      "h48AvgPxNet": {
+        "n": 228,
+        "px": 0.754,
+        "fund": 0.169,
+        "net": 0.522
+      },
+      "h12AvgPxNet": {
+        "n": 230,
+        "px": -0.39,
+        "fund": 0.04,
+        "net": -0.75
+      },
+      "portPrimaryMtm15": {
+        "n": 158,
+        "finalEq": 884.64,
+        "noFundEq": 868.82,
+        "cumPriceUsd": -67.98,
+        "cumFundUsd": 15.82,
+        "cumFeeUsd": -63.2,
+        "pfNet": 0.76,
+        "pfPx": 0.85,
+        "maxMtmDdPct": 15.71,
+        "srAnn": -1.31,
+        "srPxFeeAnn": -1.5,
+        "dsrPct": 0.14,
+        "killed": true,
+        "killReason": "MTM_TRAIL_15",
+        "killedAtIso": "2026-10-30T00:00:00.000Z",
+        "exTop10Eq": 846.98,
+        "stress2xEq": 868.56,
+        "h48Eq": 1114.58,
+        "h12Eq": 866.43,
+        "accountingErrUsd": 4.55e-13
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 225,
+        "finalEq": 852.69,
+        "noFundEq": 831.54,
+        "cumPriceUsd": -78.46,
+        "cumFundUsd": 21.15,
+        "cumFeeUsd": -90,
+        "pfNet": 0.78,
+        "maxMtmDdPct": 21.62,
+        "srAnn": -1.44,
+        "dsrPct": 0.07,
+        "exTop10Eq": 747.9,
+        "hhi": 0.072,
+        "top1Coin": {
+          "sym": "NEARUSDT",
+          "usd": 26.88
+        },
+        "accountingErrUsd": 3.41e-13
+      },
+      "matchedRand": {
+        "reps": 200,
+        "randAvgPxPct": -0.304,
+        "pBeatRandPx": 47,
+        "randAvgNetPct": -0.637,
+        "pBeatRandNet": 48.5,
+        "randSqz12Pct": 6.75,
+        "randTrap12Pct": 13.85
+      },
+      "bootVsMomMtm": {
+        "pMeanGt": 12.45,
+        "pSrGt": 5.45,
+        "meanDiffBpsCi95": [
+          -24.94,
+          5.02
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 38.35,
+        "pSrGt": 48.75,
+        "meanDiffBpsCi95": [
+          -10.42,
+          9.9
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 15,
+        "pSrGt": 4.35,
+        "meanDiffBpsCi95": [
+          -23.06,
+          6.75
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 114,
+          "pxPct": -0.446,
+          "fundPct": 0.15,
+          "netPct": -0.696
+        },
+        "H_LATE": {
+          "n": 114,
+          "pxPct": -0.341,
+          "fundPct": 0.038,
+          "netPct": -0.703
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 61,
+          "px": -1.05,
+          "net": -1.191
+        },
+        "dn": {
+          "n": 169,
+          "px": -0.154,
+          "net": -0.521
+        }
+      }
+    },
+    "C2_SWEEP_RECLAIM_OBI_PERSIST": {
+      "candidates": 60,
+      "filled": 57,
+      "censored": 3,
+      "censorReasons": {
+        "MISSING_FUNDING_COVERAGE": 3
+      },
+      "uniqueCoins": 18,
+      "avgStageLeadMin": 0,
+      "sqz12Pct": 7.02,
+      "sqz12Ci95": [
+        2.76,
+        16.7
+      ],
+      "sqz15Pct": 7.02,
+      "sqzExBtc10Pct": 1.75,
+      "trap12Pct": 14.04,
+      "avgMfe24Pct": 5.348,
+      "avgMae24Pct": -4.726,
+      "avgExBtc24Pct": -0.334,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 0.8,
+        "earlyPct": 1.06,
+        "medLeadMin": 495
+      },
+      "h24Signal": {
+        "avgPxPct": -1.203,
+        "medPxPct": -1.018,
+        "avgFundPct": -0.021,
+        "avgNetPct": -1.623,
+        "exTop5PxPct": -2.055,
+        "exTop5NetPct": -2.469,
+        "tPx": {
+          "n": 57,
+          "nClusters": 33,
+          "meanRaw": -1.203,
+          "meanCluster": -0.783,
+          "ci95": [
+            -2.266,
+            0.701
+          ],
+          "tStat": -1.03,
+          "pTwo": 0.3009
+        },
+        "tNet": {
+          "n": 57,
+          "nClusters": 33,
+          "meanRaw": -1.623,
+          "meanCluster": -1.202,
+          "ci95": [
+            -2.683,
+            0.278
+          ],
+          "tStat": -1.59,
+          "pTwo": 0.1115
+        },
+        "slCount": 8,
+        "slSlipTailPct": {
+          "p50": 1.8,
+          "p95": 1.8,
+          "max": 1.8
+        }
+      },
+      "h24_2xAvgNetPct": -2.276,
+      "h24_tail5AvgNetPct": -2.002,
+      "h48AvgPxNet": {
+        "n": 56,
+        "px": 0.019,
+        "fund": -0.032,
+        "net": -0.414
+      },
+      "h12AvgPxNet": {
+        "n": 57,
+        "px": -0.417,
+        "fund": -0.012,
+        "net": -0.829
+      },
+      "portPrimaryMtm15": {
+        "n": 56,
+        "finalEq": 919.69,
+        "noFundEq": 920.85,
+        "cumPriceUsd": -56.75,
+        "cumFundUsd": -1.16,
+        "cumFeeUsd": -22.4,
+        "pfNet": 0.5,
+        "pfPx": 0.62,
+        "maxMtmDdPct": 10.42,
+        "srAnn": -2.13,
+        "srPxFeeAnn": -2.09,
+        "dsrPct": 0,
+        "killed": false,
+        "killReason": null,
+        "killedAtIso": null,
+        "exTop10Eq": 876.03,
+        "stress2xEq": 884.69,
+        "h48Eq": 990.12,
+        "h12Eq": 952.72,
+        "accountingErrUsd": 1.14e-13
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 56,
+        "finalEq": 919.69,
+        "noFundEq": 920.85,
+        "cumPriceUsd": -56.75,
+        "cumFundUsd": -1.16,
+        "cumFeeUsd": -22.4,
+        "pfNet": 0.5,
+        "maxMtmDdPct": 10.42,
+        "srAnn": -2.13,
+        "dsrPct": 0,
+        "exTop10Eq": 876.03,
+        "hhi": 0.108,
+        "top1Coin": {
+          "sym": "BLESSUSDT",
+          "usd": 39.01
+        },
+        "accountingErrUsd": 1.14e-13
+      },
+      "matchedRand": {
+        "reps": 200,
+        "randAvgPxPct": -0.346,
+        "pBeatRandPx": 17.5,
+        "randAvgNetPct": -0.735,
+        "pBeatRandNet": 16.5,
+        "randSqz12Pct": 4.96,
+        "randTrap12Pct": 10.26
+      },
+      "bootVsMomMtm": {
+        "pMeanGt": 18.7,
+        "pSrGt": 4.9,
+        "meanDiffBpsCi95": [
+          -26.5,
+          8.24
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 49.3,
+        "pSrGt": 28.45,
+        "meanDiffBpsCi95": [
+          -7.07,
+          10.3
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 24.2,
+        "pSrGt": 6.55,
+        "meanDiffBpsCi95": [
+          -23.34,
+          10.23
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 33,
+          "pxPct": -1.923,
+          "fundPct": -0.011,
+          "netPct": -2.334
+        },
+        "H_LATE": {
+          "n": 23,
+          "pxPct": -0.177,
+          "fundPct": -0.034,
+          "netPct": -0.61
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 12,
+          "px": -0.01,
+          "net": -0.455
+        },
+        "dn": {
+          "n": 45,
+          "px": -1.521,
+          "net": -1.935
+        }
+      }
+    },
+    "C3_SWEEP_CROWD_OBI": {
+      "candidates": 37,
+      "filled": 35,
+      "censored": 2,
+      "censorReasons": {
+        "MISSING_FUNDING_COVERAGE": 2
+      },
+      "uniqueCoins": 10,
+      "avgStageLeadMin": 0,
+      "sqz12Pct": 0,
+      "sqz12Ci95": [
+        0,
+        9.89
+      ],
+      "sqz15Pct": 0,
+      "sqzExBtc10Pct": 0,
+      "trap12Pct": 11.43,
+      "avgMfe24Pct": 2.76,
+      "avgMae24Pct": -3.707,
+      "avgExBtc24Pct": -0.583,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 0,
+        "earlyPct": 0,
+        "medLeadMin": null
+      },
+      "h24Signal": {
+        "avgPxPct": -1.002,
+        "medPxPct": -0.567,
+        "avgFundPct": -0.004,
+        "avgNetPct": -1.406,
+        "exTop5PxPct": -1.519,
+        "exTop5NetPct": -1.922,
+        "tPx": {
+          "n": 35,
+          "nClusters": 26,
+          "meanRaw": -1.002,
+          "meanCluster": -0.701,
+          "ci95": [
+            -2.226,
+            0.825
+          ],
+          "tStat": -0.9,
+          "pTwo": 0.368
+        },
+        "tNet": {
+          "n": 35,
+          "nClusters": 26,
+          "meanRaw": -1.406,
+          "meanCluster": -1.106,
+          "ci95": [
+            -2.628,
+            0.415
+          ],
+          "tStat": -1.43,
+          "pTwo": 0.1541
+        },
+        "slCount": 2,
+        "slSlipTailPct": {
+          "p50": 1.8,
+          "p95": 1.8,
+          "max": 1.8
+        }
+      },
+      "h24_2xAvgNetPct": -1.908,
+      "h24_tail5AvgNetPct": -1.56,
+      "h48AvgPxNet": {
+        "n": 34,
+        "px": 0.33,
+        "fund": 0.001,
+        "net": -0.068
+      },
+      "h12AvgPxNet": {
+        "n": 35,
+        "px": -0.976,
+        "fund": -0.002,
+        "net": -1.379
+      },
+      "portPrimaryMtm15": {
+        "n": 35,
+        "finalEq": 950.81,
+        "noFundEq": 950.93,
+        "cumPriceUsd": -35.07,
+        "cumFundUsd": -0.13,
+        "cumFeeUsd": -14,
+        "pfNet": 0.38,
+        "pfPx": 0.5,
+        "maxMtmDdPct": 5.59,
+        "srAnn": -2.41,
+        "srPxFeeAnn": -2.4,
+        "dsrPct": 0,
+        "killed": false,
+        "killReason": null,
+        "killedAtIso": null,
+        "exTop10Eq": 1000,
+        "stress2xEq": 933.21,
+        "h48Eq": 993.88,
+        "h12Eq": 951.75,
+        "accountingErrUsd": 1.14e-13
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 35,
+        "finalEq": 950.81,
+        "noFundEq": 950.93,
+        "cumPriceUsd": -35.07,
+        "cumFundUsd": -0.13,
+        "cumFeeUsd": -14,
+        "pfNet": 0.38,
+        "maxMtmDdPct": 5.59,
+        "srAnn": -2.41,
+        "dsrPct": 0,
+        "exTop10Eq": 1000,
+        "hhi": 0.198,
+        "top1Coin": {
+          "sym": "NEARUSDT",
+          "usd": 12.62
+        },
+        "accountingErrUsd": 1.14e-13
+      },
+      "matchedRand": {
+        "reps": 200,
+        "randAvgPxPct": -0.314,
+        "pBeatRandPx": 22,
+        "randAvgNetPct": -0.696,
+        "pBeatRandNet": 21.5,
+        "randSqz12Pct": 2.46,
+        "randTrap12Pct": 6.5
+      },
+      "bootVsMomMtm": {
+        "pMeanGt": 22.3,
+        "pSrGt": 3.3,
+        "meanDiffBpsCi95": [
+          -24.73,
+          8.54
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 63.05,
+        "pSrGt": 19.8,
+        "meanDiffBpsCi95": [
+          -4.28,
+          10.6
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 29.4,
+        "pSrGt": 3.8,
+        "meanDiffBpsCi95": [
+          -22.22,
+          10.79
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 20,
+          "pxPct": -1.203,
+          "fundPct": 0.003,
+          "netPct": -1.6
+        },
+        "H_LATE": {
+          "n": 14,
+          "pxPct": -0.714,
+          "fundPct": -0.01,
+          "netPct": -1.123
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 5,
+          "px": -0.188,
+          "net": -0.585
+        },
+        "dn": {
+          "n": 30,
+          "px": -1.138,
+          "net": -1.542
+        }
+      }
+    },
+    "C2_SENS_OBI02_HIRES": {
+      "candidates": 31,
+      "filled": 29,
+      "censored": 2,
+      "censorReasons": {
+        "MISSING_FUNDING_COVERAGE": 2
+      },
+      "uniqueCoins": 15,
+      "avgStageLeadMin": 0,
+      "sqz12Pct": 6.9,
+      "sqz12Ci95": [
+        1.91,
+        21.96
+      ],
+      "sqz15Pct": 10.34,
+      "sqzExBtc10Pct": 6.9,
+      "trap12Pct": 17.24,
+      "avgMfe24Pct": 6.921,
+      "avgMae24Pct": -5.025,
+      "avgExBtc24Pct": 1.475,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 0.53,
+        "earlyPct": 0.8,
+        "medLeadMin": 390
+      },
+      "h24Signal": {
+        "avgPxPct": -0.344,
+        "medPxPct": -1.236,
+        "avgFundPct": -0.021,
+        "avgNetPct": -0.765,
+        "exTop5PxPct": -2.394,
+        "exTop5NetPct": -2.81,
+        "tPx": {
+          "n": 29,
+          "nClusters": 23,
+          "meanRaw": -0.344,
+          "meanCluster": -0.593,
+          "ci95": [
+            -3.332,
+            2.145
+          ],
+          "tStat": -0.42,
+          "pTwo": 0.6712
+        },
+        "tNet": {
+          "n": 29,
+          "nClusters": 23,
+          "meanRaw": -0.765,
+          "meanCluster": -1.015,
+          "ci95": [
+            -3.75,
+            1.721
+          ],
+          "tStat": -0.73,
+          "pTwo": 0.4672
+        },
+        "slCount": 6,
+        "slSlipTailPct": {
+          "p50": 1.8,
+          "p95": 1.8,
+          "max": 1.8
+        }
+      },
+      "h24_2xAvgNetPct": -1.537,
+      "h24_tail5AvgNetPct": -1.324,
+      "h48AvgPxNet": {
+        "n": 29,
+        "px": 9.176,
+        "fund": -0.05,
+        "net": 8.726
+      },
+      "h12AvgPxNet": {
+        "n": 29,
+        "px": -0.785,
+        "fund": -0.008,
+        "net": -1.193
+      },
+      "portPrimaryMtm15": {
+        "n": 29,
+        "finalEq": 977.82,
+        "noFundEq": 978.43,
+        "cumPriceUsd": -9.97,
+        "cumFundUsd": -0.62,
+        "cumFeeUsd": -11.6,
+        "pfNet": 0.79,
+        "pfPx": 0.9,
+        "maxMtmDdPct": 6.64,
+        "srAnn": -0.5,
+        "srPxFeeAnn": -0.48,
+        "dsrPct": 0.64,
+        "killed": false,
+        "killReason": null,
+        "killedAtIso": null,
+        "exTop10Eq": 912.29,
+        "stress2xEq": 955.42,
+        "h48Eq": 1253.04,
+        "h12Eq": 965.41,
+        "accountingErrUsd": 1.14e-13
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 29,
+        "finalEq": 977.82,
+        "noFundEq": 978.43,
+        "cumPriceUsd": -9.97,
+        "cumFundUsd": -0.62,
+        "cumFeeUsd": -11.6,
+        "pfNet": 0.79,
+        "maxMtmDdPct": 6.64,
+        "srAnn": -0.5,
+        "dsrPct": 0.64,
+        "exTop10Eq": 912.29,
+        "hhi": 0.158,
+        "top1Coin": {
+          "sym": "SLXUSDT",
+          "usd": 49.41
+        },
+        "accountingErrUsd": 1.14e-13
+      },
+      "matchedRand": {
+        "reps": 200,
+        "randAvgPxPct": -0.33,
+        "pBeatRandPx": 54.5,
+        "randAvgNetPct": -0.715,
+        "pBeatRandNet": 53,
+        "randSqz12Pct": 8.1,
+        "randTrap12Pct": 16.07
+      },
+      "bootVsMomMtm": {
+        "pMeanGt": 31.65,
+        "pSrGt": 22.1,
+        "meanDiffBpsCi95": [
+          -24.08,
+          10.18
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 72.75,
+        "pSrGt": 62.7,
+        "meanDiffBpsCi95": [
+          -3.78,
+          12.8
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 40.3,
+        "pSrGt": 26.85,
+        "meanDiffBpsCi95": [
+          -21.01,
+          12.21
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 16,
+          "pxPct": -1.386,
+          "fundPct": -0.023,
+          "netPct": -1.809
+        },
+        "H_LATE": {
+          "n": 13,
+          "pxPct": 0.939,
+          "fundPct": -0.019,
+          "netPct": 0.52
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 8,
+          "px": -3.984,
+          "net": -4.392
+        },
+        "dn": {
+          "n": 21,
+          "px": 1.043,
+          "net": 0.617
+        }
+      }
+    },
+    "C2_SENS_OBI2_HIRES": {
+      "candidates": 110,
+      "filled": 104,
+      "censored": 6,
+      "censorReasons": {
+        "MISSING_FUNDING_COVERAGE": 6
+      },
+      "uniqueCoins": 20,
+      "avgStageLeadMin": 0,
+      "sqz12Pct": 4.81,
+      "sqz12Ci95": [
+        2.07,
+        10.76
+      ],
+      "sqz15Pct": 5.77,
+      "sqzExBtc10Pct": 5.77,
+      "trap12Pct": 21.15,
+      "avgMfe24Pct": 5.521,
+      "avgMae24Pct": -5.124,
+      "avgExBtc24Pct": 0.106,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 1.2,
+        "earlyPct": 1.86,
+        "medLeadMin": 585
+      },
+      "h24Signal": {
+        "avgPxPct": -0.016,
+        "medPxPct": -0.736,
+        "avgFundPct": 0.015,
+        "avgNetPct": -0.401,
+        "exTop5PxPct": -1.564,
+        "exTop5NetPct": -1.953,
+        "tPx": {
+          "n": 104,
+          "nClusters": 40,
+          "meanRaw": -0.016,
+          "meanCluster": 1.132,
+          "ci95": [
+            -2.013,
+            4.277
+          ],
+          "tStat": 0.71,
+          "pTwo": 0.4806
+        },
+        "tNet": {
+          "n": 104,
+          "nClusters": 40,
+          "meanRaw": -0.401,
+          "meanCluster": 0.747,
+          "ci95": [
+            -2.425,
+            3.918
+          ],
+          "tStat": 0.46,
+          "pTwo": 0.6444
+        },
+        "slCount": 13,
+        "slSlipTailPct": {
+          "p50": 1.8,
+          "p95": 1.8,
+          "max": 1.8
+        }
+      },
+      "h24_2xAvgNetPct": -1.026,
+      "h24_tail5AvgNetPct": -0.739,
+      "h48AvgPxNet": {
+        "n": 104,
+        "px": 2.907,
+        "fund": 0.008,
+        "net": 2.515
+      },
+      "h12AvgPxNet": {
+        "n": 104,
+        "px": -0.813,
+        "fund": 0.017,
+        "net": -1.196
+      },
+      "portPrimaryMtm15": {
+        "n": 103,
+        "finalEq": 970.45,
+        "noFundEq": 968.9,
+        "cumPriceUsd": 10.1,
+        "cumFundUsd": 1.55,
+        "cumFeeUsd": -41.2,
+        "pfNet": 0.9,
+        "pfPx": 1.04,
+        "maxMtmDdPct": 10.25,
+        "srAnn": -0.41,
+        "srPxFeeAnn": -0.43,
+        "dsrPct": 0.54,
+        "killed": false,
+        "killReason": null,
+        "killedAtIso": null,
+        "exTop10Eq": 849.4,
+        "stress2xEq": 903.44,
+        "h48Eq": 1269.54,
+        "h12Eq": 883.13,
+        "accountingErrUsd": 9.09e-13
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 103,
+        "finalEq": 970.45,
+        "noFundEq": 968.9,
+        "cumPriceUsd": 10.1,
+        "cumFundUsd": 1.55,
+        "cumFeeUsd": -41.2,
+        "pfNet": 0.9,
+        "maxMtmDdPct": 10.25,
+        "srAnn": -0.41,
+        "dsrPct": 0.54,
+        "exTop10Eq": 824.59,
+        "hhi": 0.08,
+        "top1Coin": {
+          "sym": "LABUSDT",
+          "usd": 48.16
+        },
+        "accountingErrUsd": 9.09e-13
+      },
+      "matchedRand": {
+        "reps": 200,
+        "randAvgPxPct": -0.269,
+        "pBeatRandPx": 66.5,
+        "randAvgNetPct": -0.613,
+        "pBeatRandNet": 63,
+        "randSqz12Pct": 6.05,
+        "randTrap12Pct": 12.32
+      },
+      "bootVsMomMtm": {
+        "pMeanGt": 24.55,
+        "pSrGt": 21.45,
+        "meanDiffBpsCi95": [
+          -20.16,
+          9.18
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 64.95,
+        "pSrGt": 66.2,
+        "meanDiffBpsCi95": [
+          -6.49,
+          14.8
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 32.65,
+        "pSrGt": 26.2,
+        "meanDiffBpsCi95": [
+          -17.65,
+          11.96
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 63,
+          "pxPct": 0.174,
+          "fundPct": 0.04,
+          "netPct": -0.186
+        },
+        "H_LATE": {
+          "n": 41,
+          "pxPct": -0.308,
+          "fundPct": -0.024,
+          "netPct": -0.732
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 28,
+          "px": -1.411,
+          "net": -1.742
+        },
+        "dn": {
+          "n": 76,
+          "px": 0.498,
+          "net": 0.093
+        }
+      }
+    },
+    "CTRL_SIMPLE_MOM": {
+      "candidates": 2938,
+      "filled": 2811,
+      "censored": 127,
+      "censorReasons": {
+        "MISSING_FUNDING_COVERAGE": 117,
+        "INSUFFICIENT_1M_PATH": 10
+      },
+      "uniqueCoins": 25,
+      "avgStageLeadMin": 0,
+      "sqz12Pct": 8.19,
+      "sqz12Ci95": [
+        7.23,
+        9.26
+      ],
+      "sqz15Pct": 10.46,
+      "sqzExBtc10Pct": 6.55,
+      "trap12Pct": 15.62,
+      "avgMfe24Pct": 7.352,
+      "avgMae24Pct": -6.349,
+      "avgExBtc24Pct": 0.251,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 58.24,
+        "earlyPct": 78.46,
+        "medLeadMin": 435
+      },
+      "h24Signal": {
+        "avgPxPct": -0.042,
+        "medPxPct": -0.623,
+        "avgFundPct": 0.08,
+        "avgNetPct": -0.363,
+        "exTop5PxPct": -1.511,
+        "exTop5NetPct": -1.846,
+        "tPx": {
+          "n": 2811,
+          "nClusters": 46,
+          "meanRaw": -0.042,
+          "meanCluster": -0.22,
+          "ci95": [
+            -0.662,
+            0.223
+          ],
+          "tStat": -0.97,
+          "pTwo": 0.3309
+        },
+        "tNet": {
+          "n": 2811,
+          "nClusters": 46,
+          "meanRaw": -0.363,
+          "meanCluster": -0.555,
+          "ci95": [
+            -0.996,
+            -0.115
+          ],
+          "tStat": -2.47,
+          "pTwo": 0.0134
+        },
+        "slCount": 475,
+        "slSlipTailPct": {
+          "p50": 1.8,
+          "p95": 1.8,
+          "max": 1.8
+        }
+      },
+      "h24_2xAvgNetPct": -1.067,
+      "h24_tail5AvgNetPct": -0.819,
+      "h48AvgPxNet": {
+        "n": 2790,
+        "px": -0.073,
+        "fund": 0.139,
+        "net": -0.334
+      },
+      "h12AvgPxNet": {
+        "n": 2811,
+        "px": -0.332,
+        "fund": 0.045,
+        "net": -0.687
+      },
+      "portPrimaryMtm15": {
+        "n": 169,
+        "finalEq": 1068.69,
+        "noFundEq": 1034.85,
+        "cumPriceUsd": 102.45,
+        "cumFundUsd": 33.84,
+        "cumFeeUsd": -67.6,
+        "pfNet": 1.11,
+        "pfPx": 1.17,
+        "maxMtmDdPct": 19.57,
+        "srAnn": 0.34,
+        "srPxFeeAnn": 0.18,
+        "dsrPct": 1.71,
+        "killed": true,
+        "killReason": "MTM_TRAIL_15",
+        "killedAtIso": "2026-06-05T14:00:00.000Z",
+        "exTop10Eq": 830.66,
+        "stress2xEq": 1012.33,
+        "h48Eq": 1238.13,
+        "h12Eq": 949.89,
+        "accountingErrUsd": 2.27e-13
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 1628,
+        "finalEq": 531.91,
+        "noFundEq": 401.56,
+        "cumPriceUsd": 52.76,
+        "cumFundUsd": 130.35,
+        "cumFeeUsd": -651.2,
+        "pfNet": 0.91,
+        "maxMtmDdPct": 60.82,
+        "srAnn": -1.07,
+        "dsrPct": 0.1,
+        "exTop10Eq": 147.9,
+        "hhi": 0.076,
+        "top1Coin": {
+          "sym": "ZECUSDT",
+          "usd": 150.27
+        },
+        "accountingErrUsd": 2.01e-11
+      },
+      "matchedRand": {
+        "reps": 200,
+        "randAvgPxPct": -0.242,
+        "pBeatRandPx": 84.5,
+        "randAvgNetPct": -0.566,
+        "pBeatRandNet": 85.5,
+        "randSqz12Pct": 7.94,
+        "randTrap12Pct": 15.17
+      },
+      "bootVsMomMtm": {
+        "pMeanGt": 0,
+        "pSrGt": 0,
+        "meanDiffBpsCi95": [
+          0,
+          0
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 74.4,
+        "pSrGt": 80.4,
+        "meanDiffBpsCi95": [
+          -5.1,
+          26.37
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 0,
+        "pSrGt": 0,
+        "meanDiffBpsCi95": [
+          0,
+          0
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 1517,
+          "pxPct": 0.132,
+          "fundPct": 0.134,
+          "netPct": -0.133
+        },
+        "H_LATE": {
+          "n": 1248,
+          "pxPct": -0.203,
+          "fundPct": 0.017,
+          "netPct": -0.586
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 1673,
+          "px": -0.032,
+          "net": -0.379
+        },
+        "dn": {
+          "n": 1138,
+          "px": -0.058,
+          "net": -0.339
+        }
+      }
+    },
+    "CTRL_NEG_FUND_CARRY": {
+      "candidates": 267,
+      "filled": 265,
+      "censored": 2,
+      "censorReasons": {
+        "INSUFFICIENT_1M_PATH": 2
+      },
+      "uniqueCoins": 14,
+      "avgStageLeadMin": 0,
+      "sqz12Pct": 13.21,
+      "sqz12Ci95": [
+        9.65,
+        17.81
+      ],
+      "sqz15Pct": 13.21,
+      "sqzExBtc10Pct": 6.42,
+      "trap12Pct": 29.43,
+      "avgMfe24Pct": 9.887,
+      "avgMae24Pct": -10.403,
+      "avgExBtc24Pct": -1.484,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 9.18,
+        "earlyPct": 10.51,
+        "medLeadMin": 255
+      },
+      "h24Signal": {
+        "avgPxPct": -1.525,
+        "medPxPct": -1.85,
+        "avgFundPct": 1.325,
+        "avgNetPct": -0.6,
+        "exTop5PxPct": -3.407,
+        "exTop5NetPct": -2.488,
+        "tPx": {
+          "n": 265,
+          "nClusters": 36,
+          "meanRaw": -1.525,
+          "meanCluster": -1.25,
+          "ci95": [
+            -2.994,
+            0.493
+          ],
+          "tStat": -1.41,
+          "pTwo": 0.1598
+        },
+        "tNet": {
+          "n": 265,
+          "nClusters": 36,
+          "meanRaw": -0.6,
+          "meanCluster": -0.795,
+          "ci95": [
+            -2.485,
+            0.896
+          ],
+          "tStat": -0.92,
+          "pTwo": 0.3569
+        },
+        "slCount": 89,
+        "slSlipTailPct": {
+          "p50": 1.8,
+          "p95": 1.8,
+          "max": 1.8
+        }
+      },
+      "h24_2xAvgNetPct": -1.604,
+      "h24_tail5AvgNetPct": -1.507,
+      "h48AvgPxNet": {
+        "n": 264,
+        "px": -1.147,
+        "fund": 2.494,
+        "net": 0.947
+      },
+      "h12AvgPxNet": {
+        "n": 265,
+        "px": -1.252,
+        "fund": 0.818,
+        "net": -0.834
+      },
+      "portPrimaryMtm15": {
+        "n": 40,
+        "finalEq": 923.03,
+        "noFundEq": 876.71,
+        "cumPriceUsd": -107.29,
+        "cumFundUsd": 46.32,
+        "cumFeeUsd": -16,
+        "pfNet": 0.62,
+        "pfPx": 0.54,
+        "maxMtmDdPct": 15.19,
+        "srAnn": -1.32,
+        "srPxFeeAnn": -1.83,
+        "dsrPct": 0.01,
+        "killed": true,
+        "killReason": "MTM_TRAIL_15",
+        "killedAtIso": "2026-06-06T14:24:00.000Z",
+        "exTop10Eq": 986.91,
+        "stress2xEq": 881.25,
+        "h48Eq": 1103.34,
+        "h12Eq": 843.57,
+        "accountingErrUsd": 1.14e-13
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 178,
+        "finalEq": 977.63,
+        "noFundEq": 734.97,
+        "cumPriceUsd": -193.83,
+        "cumFundUsd": 242.65,
+        "cumFeeUsd": -71.2,
+        "pfNet": 0.97,
+        "maxMtmDdPct": 15.19,
+        "srAnn": -0.15,
+        "dsrPct": 0.78,
+        "exTop10Eq": 766.04,
+        "hhi": 0.169,
+        "top1Coin": {
+          "sym": "LABUSDT",
+          "usd": 165.08
+        },
+        "accountingErrUsd": 6.82e-13
+      },
+      "matchedRand": {
+        "reps": 200,
+        "randAvgPxPct": -0.284,
+        "pBeatRandPx": 5,
+        "randAvgNetPct": -0.509,
+        "pBeatRandNet": 48,
+        "randSqz12Pct": 11.93,
+        "randTrap12Pct": 21.17
+      },
+      "bootVsMomMtm": {
+        "pMeanGt": 13.35,
+        "pSrGt": 6.8,
+        "meanDiffBpsCi95": [
+          -26.37,
+          4.89
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 0,
+        "pSrGt": 0,
+        "meanDiffBpsCi95": [
+          0,
+          0
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 11.25,
+        "pSrGt": 4.7,
+        "meanDiffBpsCi95": [
+          -27.31,
+          4.27
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 207,
+          "pxPct": -1.475,
+          "fundPct": 1.301,
+          "netPct": -0.574
+        },
+        "H_LATE": {
+          "n": 58,
+          "pxPct": -1.705,
+          "fundPct": 1.413,
+          "netPct": -0.692
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 131,
+          "px": -1.674,
+          "net": -0.736
+        },
+        "dn": {
+          "n": 134,
+          "px": -1.38,
+          "net": -0.467
+        }
+      }
+    },
+    "CTRL_FUND_EXTREME_CARRY": {
+      "candidates": 117,
+      "filled": 115,
+      "censored": 2,
+      "censorReasons": {
+        "INSUFFICIENT_1M_PATH": 2
+      },
+      "uniqueCoins": 7,
+      "avgStageLeadMin": 0,
+      "sqz12Pct": 16.52,
+      "sqz12Ci95": [
+        10.84,
+        24.37
+      ],
+      "sqz15Pct": 16.52,
+      "sqzExBtc10Pct": 4.35,
+      "trap12Pct": 43.48,
+      "avgMfe24Pct": 12.261,
+      "avgMae24Pct": -16.284,
+      "avgExBtc24Pct": -3.9,
+      "recall": {
+        "episodes": 752,
+        "strictPct": 5.45,
+        "earlyPct": 6.38,
+        "medLeadMin": 315
+      },
+      "h24Signal": {
+        "avgPxPct": -4.735,
+        "medPxPct": -11.8,
+        "avgFundPct": 2.774,
+        "avgNetPct": -2.361,
+        "exTop5PxPct": -6.873,
+        "exTop5NetPct": -4.537,
+        "tPx": {
+          "n": 115,
+          "nClusters": 25,
+          "meanRaw": -4.735,
+          "meanCluster": -3.794,
+          "ci95": [
+            -6.326,
+            -1.262
+          ],
+          "tStat": -2.94,
+          "pTwo": 0.0033
+        },
+        "tNet": {
+          "n": 115,
+          "nClusters": 25,
+          "meanRaw": -2.361,
+          "meanCluster": -2.608,
+          "ci95": [
+            -5.083,
+            -0.134
+          ],
+          "tStat": -2.07,
+          "pTwo": 0.0388
+        },
+        "slCount": 67,
+        "slSlipTailPct": {
+          "p50": 1.8,
+          "p95": 1.8,
+          "max": 1.8
+        }
+      },
+      "h24_2xAvgNetPct": -3.81,
+      "h24_tail5AvgNetPct": -3.934,
+      "h48AvgPxNet": {
+        "n": 115,
+        "px": -7.305,
+        "fund": 5.083,
+        "net": -2.622
+      },
+      "h12AvgPxNet": {
+        "n": 115,
+        "px": -2.505,
+        "fund": 1.648,
+        "net": -1.257
+      },
+      "portPrimaryMtm15": {
+        "n": 82,
+        "finalEq": 884.46,
+        "noFundEq": 658.47,
+        "cumPriceUsd": -308.73,
+        "cumFundUsd": 225.98,
+        "cumFeeUsd": -32.8,
+        "pfNet": 0.74,
+        "pfPx": 0.46,
+        "maxMtmDdPct": 15.92,
+        "srAnn": -0.97,
+        "srPxFeeAnn": -2.62,
+        "dsrPct": 0.42,
+        "killed": true,
+        "killReason": "MTM_TRAIL_15",
+        "killedAtIso": "2026-12-22T16:00:00.000Z",
+        "exTop10Eq": 1000,
+        "stress2xEq": 843.2,
+        "h48Eq": 927.28,
+        "h12Eq": 855.44,
+        "accountingErrUsd": 4.55e-13
+      },
+      "DIAGNOSTIC_UNCAPPED": {
+        "n": 85,
+        "finalEq": 863.69,
+        "noFundEq": 621.87,
+        "cumPriceUsd": -344.13,
+        "cumFundUsd": 241.81,
+        "cumFeeUsd": -34,
+        "pfNet": 0.71,
+        "maxMtmDdPct": 17.96,
+        "srAnn": -1.14,
+        "dsrPct": 0.37,
+        "exTop10Eq": 1000,
+        "hhi": 0.288,
+        "top1Coin": {
+          "sym": "LABUSDT",
+          "usd": 92.75
+        },
+        "accountingErrUsd": 2.27e-13
+      },
+      "matchedRand": {
+        "reps": 200,
+        "randAvgPxPct": -0.37,
+        "pBeatRandPx": 0,
+        "randAvgNetPct": -0.503,
+        "pBeatRandNet": 4,
+        "randSqz12Pct": 13.6,
+        "randTrap12Pct": 23.92
+      },
+      "bootVsMomMtm": {
+        "pMeanGt": 24.15,
+        "pSrGt": 20,
+        "meanDiffBpsCi95": [
+          -32.78,
+          9.48
+        ]
+      },
+      "bootVsNegFundMtm": {
+        "pMeanGt": 47.45,
+        "pSrGt": 54.95,
+        "meanDiffBpsCi95": [
+          -8.76,
+          8.58
+        ]
+      },
+      "bootPxVsMomMtm": {
+        "pMeanGt": 5.15,
+        "pSrGt": 3.7,
+        "meanDiffBpsCi95": [
+          -39.8,
+          2.09
+        ]
+      },
+      "splits": {
+        "H_EARLY": {
+          "n": 87,
+          "pxPct": -4.143,
+          "fundPct": 2.774,
+          "netPct": -1.769
+        },
+        "H_LATE": {
+          "n": 28,
+          "pxPct": -6.576,
+          "fundPct": 2.775,
+          "netPct": -4.201
+        }
+      },
+      "btcRegime": {
+        "up": {
+          "n": 49,
+          "px": -5.501,
+          "net": -2.878
+        },
+        "dn": {
+          "n": 66,
+          "px": -4.167,
+          "net": -1.978
+        }
+      }
+    }
+  }
+}

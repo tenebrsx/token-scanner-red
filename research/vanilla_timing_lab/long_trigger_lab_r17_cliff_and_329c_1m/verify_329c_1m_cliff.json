@@ -1,0 +1,436 @@
+{
+  "audit": {
+    "files": 329,
+    "excluded": [],
+    "noEnriched": 0,
+    "postCut": 0,
+    "zeroVolPerp": 131890,
+    "wick2xPerp": 2,
+    "totalPerpRows": 14262150,
+    "totalSpotRows": 8448050,
+    "fundConflicts": 0,
+    "spotOverlapEvents": 30999
+  },
+  "buckets": {
+    "NEG_EXTREME_20bp": {
+      "n": 1054,
+      "coins": 97,
+      "days": 31,
+      "negCoins": 77,
+      "perp1m": {
+        "m30_m10": -0.101,
+        "m10_m5": -0.005,
+        "m5_m1": 0.108,
+        "m1_0": -0.105,
+        "p0_p1": -0.417,
+        "p1_p2": -0.029,
+        "p2_p5": -0.043,
+        "p5_p15": -0.069,
+        "p15_p30": -0.125,
+        "m30_p1": -0.517,
+        "m5_p1": -0.414,
+        "fundProxyLong": 0.467,
+        "net0_p1_afterFundProxy": 0.051,
+        "dayT_0_p1": -10.76,
+        "exTop5WorstCoins_0_p1": -0.377,
+        "half1_Nov26_Dec10": {
+          "n": 606,
+          "r01": -0.4
+        },
+        "half2_Dec11_Dec26": {
+          "n": 448,
+          "r01": -0.44
+        },
+        "byInterval": {
+          "h1": {
+            "n": 583,
+            "r01": -0.465
+          },
+          "h4": {
+            "n": 401,
+            "r01": -0.379
+          },
+          "h8": {
+            "n": 70,
+            "r01": -0.23
+          }
+        }
+      },
+      "spotPaired": {
+        "sn": 907,
+        "spot_m1_0": -0.115,
+        "spot_0_p1": 0.003,
+        "perp_0_p1_same": -0.379,
+        "perpMinusSpot_0_p1": -0.381,
+        "spot_p1_p5": -0.004,
+        "perp_p1_p5_same": -0.007,
+        "spot_p1_p15": -0.132,
+        "perp_p1_p15_same": -0.054,
+        "perp_p1_p60_same": -0.041
+      },
+      "worst5Coins": [
+        {
+          "sym": "RIVERUSDT",
+          "n": 1,
+          "r01": -2.104
+        },
+        {
+          "sym": "EVAAUSDT",
+          "n": 17,
+          "r01": -1.612
+        },
+        {
+          "sym": "INITUSDT",
+          "n": 3,
+          "r01": -1.458
+        },
+        {
+          "sym": "EDENUSDT",
+          "n": 7,
+          "r01": -1.314
+        },
+        {
+          "sym": "ZETAUSDT",
+          "n": 11,
+          "r01": -1.224
+        }
+      ]
+    },
+    "NEG_MOD_5_20bp": {
+      "n": 1960,
+      "coins": 162,
+      "days": 31,
+      "negCoins": 103,
+      "perp1m": {
+        "m30_m10": -0.05,
+        "m10_m5": -0.014,
+        "m5_m1": 0.024,
+        "m1_0": -0.033,
+        "p0_p1": -0.081,
+        "p1_p2": 0.014,
+        "p2_p5": -0.012,
+        "p5_p15": -0.016,
+        "p15_p30": 0.057,
+        "m30_p1": -0.154,
+        "m5_p1": -0.09,
+        "fundProxyLong": 0.102,
+        "net0_p1_afterFundProxy": 0.021,
+        "dayT_0_p1": -4.63,
+        "exTop5WorstCoins_0_p1": -0.075,
+        "half1_Nov26_Dec10": {
+          "n": 1077,
+          "r01": -0.065
+        },
+        "half2_Dec11_Dec26": {
+          "n": 883,
+          "r01": -0.1
+        },
+        "byInterval": {
+          "h1": {
+            "n": 754,
+            "r01": -0.12
+          },
+          "h4": {
+            "n": 1038,
+            "r01": -0.052
+          },
+          "h8": {
+            "n": 168,
+            "r01": -0.081
+          }
+        }
+      },
+      "spotPaired": {
+        "sn": 1640,
+        "spot_m1_0": -0.035,
+        "spot_0_p1": 0.003,
+        "perp_0_p1_same": -0.073,
+        "perpMinusSpot_0_p1": -0.076,
+        "spot_p1_p5": 0.021,
+        "perp_p1_p5_same": 0.012,
+        "spot_p1_p15": 0.042,
+        "perp_p1_p15_same": 0.01,
+        "perp_p1_p60_same": -0.03
+      },
+      "worst5Coins": [
+        {
+          "sym": "ATUSDT",
+          "n": 1,
+          "r01": -3.213
+        },
+        {
+          "sym": "JELLYJELLYUSDT",
+          "n": 5,
+          "r01": -0.537
+        },
+        {
+          "sym": "ALLOUSDT",
+          "n": 1,
+          "r01": -0.516
+        },
+        {
+          "sym": "FRAXUSDT",
+          "n": 14,
+          "r01": -0.453
+        },
+        {
+          "sym": "SSVUSDT",
+          "n": 2,
+          "r01": -0.427
+        }
+      ]
+    },
+    "NEG_MILD_1_5bp": {
+      "n": 4173,
+      "coins": 245,
+      "days": 31,
+      "negCoins": 125,
+      "perp1m": {
+        "m30_m10": -0.025,
+        "m10_m5": 0.011,
+        "m5_m1": 0.007,
+        "m1_0": -0.01,
+        "p0_p1": 0.005,
+        "p1_p2": 0.013,
+        "p2_p5": 0.016,
+        "p5_p15": -0.03,
+        "p15_p30": 0.017,
+        "m30_p1": -0.013,
+        "m5_p1": 0.002,
+        "fundProxyLong": 0.023,
+        "net0_p1_afterFundProxy": 0.028,
+        "dayT_0_p1": 0.98,
+        "exTop5WorstCoins_0_p1": 0.008,
+        "half1_Nov26_Dec10": {
+          "n": 2411,
+          "r01": -0.006
+        },
+        "half2_Dec11_Dec26": {
+          "n": 1762,
+          "r01": 0.022
+        },
+        "byInterval": {
+          "h1": {
+            "n": 557,
+            "r01": -0.021
+          },
+          "h4": {
+            "n": 3042,
+            "r01": 0.009
+          },
+          "h8": {
+            "n": 571,
+            "r01": 0.012
+          }
+        }
+      },
+      "spotPaired": {
+        "sn": 3491,
+        "spot_m1_0": -0.008,
+        "spot_0_p1": 0.021,
+        "perp_0_p1_same": 0,
+        "perpMinusSpot_0_p1": -0.02,
+        "spot_p1_p5": 0.031,
+        "perp_p1_p5_same": 0.025,
+        "spot_p1_p15": 0.004,
+        "perp_p1_p15_same": -0.007,
+        "perp_p1_p60_same": 0.006
+      },
+      "worst5Coins": [
+        {
+          "sym": "RVNUSDT",
+          "n": 4,
+          "r01": -1.476
+        },
+        {
+          "sym": "UBUSDT",
+          "n": 1,
+          "r01": -0.93
+        },
+        {
+          "sym": "TOWNSUSDT",
+          "n": 4,
+          "r01": -0.772
+        },
+        {
+          "sym": "PARTIUSDT",
+          "n": 1,
+          "r01": -0.485
+        },
+        {
+          "sym": "FOGOUSDT",
+          "n": 2,
+          "r01": -0.473
+        }
+      ]
+    },
+    "NEUTRAL_1bp": {
+      "n": 40683,
+      "coins": 326,
+      "days": 31,
+      "negCoins": 85,
+      "perp1m": {
+        "m30_m10": 0.041,
+        "m10_m5": 0.014,
+        "m5_m1": 0.003,
+        "m1_0": -0.013,
+        "p0_p1": 0.012,
+        "p1_p2": 0.018,
+        "p2_p5": 0.006,
+        "p5_p15": -0.024,
+        "p15_p30": 0.01,
+        "m30_p1": 0.057,
+        "m5_p1": 0.002,
+        "fundProxyLong": -0.003,
+        "net0_p1_afterFundProxy": 0.009,
+        "dayT_0_p1": 1.37,
+        "exTop5WorstCoins_0_p1": 0.013,
+        "half1_Nov26_Dec10": {
+          "n": 20941,
+          "r01": 0.006
+        },
+        "half2_Dec11_Dec26": {
+          "n": 19742,
+          "r01": 0.019
+        },
+        "byInterval": {
+          "h1": {
+            "n": 142,
+            "r01": -0.001
+          },
+          "h4": {
+            "n": 39191,
+            "r01": 0.012
+          },
+          "h8": {
+            "n": 1346,
+            "r01": 0.015
+          }
+        }
+      },
+      "spotPaired": {
+        "sn": 24757,
+        "spot_m1_0": -0.015,
+        "spot_0_p1": 0.016,
+        "perp_0_p1_same": 0.01,
+        "perpMinusSpot_0_p1": -0.006,
+        "spot_p1_p5": 0.019,
+        "perp_p1_p5_same": 0.023,
+        "spot_p1_p15": -0.009,
+        "perp_p1_p15_same": -0.005,
+        "perp_p1_p60_same": 0.006
+      },
+      "worst5Coins": [
+        {
+          "sym": "CKBUSDT",
+          "n": 13,
+          "r01": -0.096
+        },
+        {
+          "sym": "MANTRAUSDT",
+          "n": 74,
+          "r01": -0.073
+        },
+        {
+          "sym": "RIVERUSDT",
+          "n": 109,
+          "r01": -0.068
+        },
+        {
+          "sym": "ARPAUSDT",
+          "n": 16,
+          "r01": -0.064
+        },
+        {
+          "sym": "WLFIUSDT",
+          "n": 68,
+          "r01": -0.064
+        }
+      ]
+    },
+    "POS_3bp": {
+      "n": 3168,
+      "coins": 140,
+      "days": 31,
+      "negCoins": 45,
+      "perp1m": {
+        "m30_m10": 0.038,
+        "m10_m5": -0.003,
+        "m5_m1": -0.011,
+        "m1_0": -0.02,
+        "p0_p1": 0.046,
+        "p1_p2": 0.003,
+        "p2_p5": 0.011,
+        "p5_p15": -0.029,
+        "p15_p30": -0.007,
+        "m30_p1": 0.047,
+        "m5_p1": 0.015,
+        "fundProxyLong": -0.046,
+        "net0_p1_afterFundProxy": 0,
+        "dayT_0_p1": 2.9,
+        "exTop5WorstCoins_0_p1": 0.052,
+        "half1_Nov26_Dec10": {
+          "n": 1226,
+          "r01": 0.065
+        },
+        "half2_Dec11_Dec26": {
+          "n": 1942,
+          "r01": 0.034
+        },
+        "byInterval": {
+          "h1": {
+            "n": 85,
+            "r01": 0.617
+          },
+          "h4": {
+            "n": 3050,
+            "r01": 0.03
+          },
+          "h8": {
+            "n": 33,
+            "r01": 0.042
+          }
+        }
+      },
+      "spotPaired": {
+        "sn": 204,
+        "spot_m1_0": -0.005,
+        "spot_0_p1": 0.02,
+        "perp_0_p1_same": 0.038,
+        "perpMinusSpot_0_p1": 0.017,
+        "spot_p1_p5": -0.003,
+        "perp_p1_p5_same": -0.011,
+        "spot_p1_p15": -0.132,
+        "perp_p1_p15_same": -0.107,
+        "perp_p1_p60_same": -0.073
+      },
+      "worst5Coins": [
+        {
+          "sym": "EDGEUSDT",
+          "n": 8,
+          "r01": -0.228
+        },
+        {
+          "sym": "POWERUSDT",
+          "n": 54,
+          "r01": -0.225
+        },
+        {
+          "sym": "RIVERUSDT",
+          "n": 11,
+          "r01": -0.194
+        },
+        {
+          "sym": "USELESSUSDT",
+          "n": 1,
+          "r01": -0.156
+        },
+        {
+          "sym": "KITEUSDT",
+          "n": 1,
+          "r01": -0.129
+        }
+      ]
+    }
+  }
+}

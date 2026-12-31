@@ -1,0 +1,799 @@
+--- research/vanilla_timing_lab/v3_4/orig/liveTape.js	2026-12-29 07:53:16
++++ research/vanilla_timing_lab/v3_4/patched/liveTape.js	2026-12-29 07:54:59
+@@ -11,7 +11,9 @@
+ import os from 'node:os';
+ import path from 'node:path';
+ import zlib from 'node:zlib';
++import crypto from 'node:crypto';
+ import { analyzeOrderBook } from './microstructure.js';
++import { isProviderCoolingDown } from '../exchanges/http.js';
+ 
+ export const DEFAULT_LIVE_TAPE_DIR =
+   process.env.LIVE_TAPE_DIR || path.join(os.homedir(), 'token_scanner_cache', 'live_tape');
+@@ -46,10 +48,20 @@
+   evaluated = [],
+   dir = DEFAULT_LIVE_TAPE_DIR,
+   nowMs = Date.now(),
+-  bypassDedupe = false
++  bypassDedupe = false,
++  ...v22Extras
+ } = {}) {
+   if (process.env.LIVE_TAPE_ENABLED === '0') return { recorded: false, reason: 'DISABLED' };
+   if (!snapshots.length || source === 'sim') return { recorded: false, reason: 'SKIP_NON_LIVE' };
++  if (process.env.LIVE_TAPE_VERSION === 'v2_2') {
++    const targetDir = v22Extras.v22Dir || (dir !== DEFAULT_LIVE_TAPE_DIR ? dir : resolveV22Dir());
++    const r = getDefaultV22Writer(targetDir).enqueue({
++      source, snapshots, evaluated, ...v22Extras,
++      evaluatedAtMs: v22Extras.evaluatedAtMs ?? nowMs,
++      observedWallMs: v22Extras.observedWallMs ?? nowMs,
++    });
++    return { recorded: r.enqueued, version: 'v2_2', dir: targetDir, ...r };
++  }
+ 
+   const lastAt = lastRecordedBySource.get(source) || 0;
+   if (!bypassDedupe && nowMs - lastAt < DEDUPE_MS) {
+@@ -194,4 +206,564 @@
+   } catch {
+     return [];
+   }
++}
++
++// ============================================================================
++// ADDITIVE v2.2 EXPORTS (Active ONLY when process.env.LIVE_TAPE_VERSION === 'v2_2')
++// Original v1 functions & exports above remain 100% byte-for-byte unchanged!
++// Writes to an independent sibling archive (default ~/token_scanner_cache/live_tape_v2_2)
++// so v1 readers, listLiveTapeDays(), and existing logs stay completely untouched.
++// ============================================================================
++
++export const DEFAULT_LIVE_TAPE_V22_DIR =
++  process.env.LIVE_TAPE_V22_DIR || path.join(os.homedir(), 'token_scanner_cache', 'live_tape_v2_2');
++
++function resolveV22Dir() {
++  return process.env.LIVE_TAPE_V22_DIR || path.join(os.homedir(), 'token_scanner_cache', 'live_tape_v2_2');
++}
++
++const V22_ACTIONABLE = new Set([
++  'FORCE_EXIT', 'SQUEEZE_TRAP', 'CAPITULATION_FLIP',
++  'STRONG_SHORT', 'FLIP_SHORT', 'STRONG_LONG', 'NEAR_EXHAUSTION',
++]);
++const V22_BINANCE_SOFT_WEIGHT = Number(process.env.LIVE_TAPE_V22_BN_WEIGHT_CAP || 1500);
++const V22_WEIGHT_WINDOW_MS = 60_000;
++const v22NumOrNull = (v) => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? null : Number(v));
++const v22WritersByDir = new Map();
++
++const defaultRateGuard = {
++  binanceUsedWeight1m: null,
++  binanceWeightAtMs: 0,
++  binanceBackoffUntilMs: 0,
++  mexcBackoffUntilMs: 0,
++  lastRateLimitReason: null,
++};
++
++function parseRetryAfterMs(res, fallbackMs) {
++  const raw = res?.headers?.get?.('retry-after');
++  if (!raw) return fallbackMs;
++  const secs = Number(raw);
++  if (Number.isFinite(secs) && secs > 0) return Math.min(300_000, Math.max(5_000, Math.round(secs * 1000)));
++  return fallbackMs;
++}
++
++function observeVenueHeaders(venue, res, rateGuard, nowMs) {
++  if (!res) return;
++  if (venue === 'BINANCE') {
++    const wRaw = res.headers?.get?.('x-mbx-used-weight-1m');
++    if (wRaw !== null && wRaw !== undefined && wRaw !== '' && Number.isFinite(Number(wRaw))) {
++      rateGuard.binanceUsedWeight1m = Number(wRaw);
++      rateGuard.binanceWeightAtMs = nowMs;
++      if (rateGuard.binanceUsedWeight1m >= V22_BINANCE_SOFT_WEIGHT) {
++        rateGuard.binanceBackoffUntilMs = Math.max(rateGuard.binanceBackoffUntilMs, nowMs + 30_000);
++        rateGuard.lastRateLimitReason = `BINANCE_WEIGHT_${rateGuard.binanceUsedWeight1m}`;
++      }
++    }
++    if (res.status === 429 || res.status === 418) {
++      const pauseMs = parseRetryAfterMs(res, 60_000);
++      rateGuard.binanceBackoffUntilMs = Math.max(rateGuard.binanceBackoffUntilMs, nowMs + pauseMs);
++      rateGuard.lastRateLimitReason = `BINANCE_HTTP_${res.status}`;
++    }
++  } else if (venue === 'MEXC' && (res.status === 429 || res.status >= 500)) {
++    const pauseMs = parseRetryAfterMs(res, 30_000);
++    rateGuard.mexcBackoffUntilMs = Math.max(rateGuard.mexcBackoffUntilMs, nowMs + pauseMs);
++    rateGuard.lastRateLimitReason = `MEXC_HTTP_${res.status}`;
++  }
++}
++
++function checkVenueRateGuard(venue, rateGuard, nowMs, coolingDownFn = isProviderCoolingDown) {
++  if (venue === 'BINANCE') {
++    if (coolingDownFn('binance', nowMs)) return { allowed: false, reason: 'SHARED_HTTP_COOLDOWN_BINANCE' };
++    if (rateGuard.binanceBackoffUntilMs > nowMs) return { allowed: false, reason: rateGuard.lastRateLimitReason || 'BINANCE_BACKOFF' };
++    if (
++      rateGuard.binanceUsedWeight1m !== null &&
++      nowMs - rateGuard.binanceWeightAtMs < V22_WEIGHT_WINDOW_MS &&
++      rateGuard.binanceUsedWeight1m >= V22_BINANCE_SOFT_WEIGHT
++    ) {
++      return { allowed: false, reason: `BINANCE_WEIGHT_${rateGuard.binanceUsedWeight1m}` };
++    }
++  } else if (venue === 'MEXC') {
++    if (coolingDownFn('mexc', nowMs)) return { allowed: false, reason: 'SHARED_HTTP_COOLDOWN_MEXC' };
++    if (rateGuard.mexcBackoffUntilMs > nowMs) return { allowed: false, reason: rateGuard.lastRateLimitReason || 'MEXC_BACKOFF' };
++  }
++  return { allowed: true, reason: null };
++}
++
++export function getV22RateGuardState(nowMs = Date.now(), rateGuard = defaultRateGuard) {
++  return {
++    binanceUsedWeight1m: rateGuard.binanceUsedWeight1m,
++    binanceWeightAgeMs: rateGuard.binanceWeightAtMs ? nowMs - rateGuard.binanceWeightAtMs : null,
++    binanceBackoffRemainingMs: Math.max(0, rateGuard.binanceBackoffUntilMs - nowMs),
++    mexcBackoffRemainingMs: Math.max(0, rateGuard.mexcBackoffUntilMs - nowMs),
++    binanceSharedCooldown: isProviderCoolingDown('binance', nowMs),
++    mexcSharedCooldown: isProviderCoolingDown('mexc', nowMs),
++    lastRateLimitReason: rateGuard.lastRateLimitReason,
++  };
++}
++
++export function makeDecisionId(cycleId, venue, symbol) {
++  return crypto.createHash('sha1').update(`${cycleId}|${venue}|${symbol}`).digest('hex').slice(0, 16);
++}
++
++/**
++ * Independent read-only same-venue open-position telemetry fetcher.
++ * Returns FULL closed 1m OHLCV bars (`open, high, low, close, volume, bar1mOpenTs, bar1mCloseTs`)
++ * + `observedWallMs`, `fundingRate`, `fundingProvenance`, and explicit `status`.
++ * NEVER silently substitutes Binance for MEXC/GATE/OKX or mutates shared circuit breakers!
++ */
++export async function fetchSameVenueOpenTelemetryReadOnly(openTrades = [], {
++  maxPerCycle = 8,
++  timeoutMs = 3500,
++  fetchImpl = fetch,
++  nowMs = Date.now(),
++  rateGuard = defaultRateGuard,
++  coolingDownFn = isProviderCoolingDown,
++} = {}) {
++  const out = [];
++  const slice = openTrades.slice(0, maxPerCycle);
++  for (const t of slice) {
++    const venue = (t.exchange || 'UNKNOWN').toUpperCase();
++    const sym = t.symbol;
++    const contract = sym.endsWith('USDT') ? `${sym.slice(0, -4)}_USDT` : sym;
++    const rec = {
++      tradeId: t.id,
++      decisionId: t.decisionId || null,
++      symbol: sym,
++      tradeVenue: venue,
++      telemetryVenue: venue,
++      observedWallMs: nowMs,
++      bars1m: [],
++      fundingRate: null,
++      fundingProvenance: 'UNAVAILABLE',
++      status: 'SKIPPED',
++    };
++    if (venue !== 'BINANCE' && venue !== 'MEXC') {
++      // Explicit gap: NEVER silently proxy GATE/OKX/other to Binance!
++      rec.telemetryVenue = null;
++      rec.status = `${venue}_UNAVAILABLE_OR_UNWIRED`;
++      out.push(rec);
++      continue;
++    }
++    const guard = checkVenueRateGuard(venue, rateGuard, nowMs, coolingDownFn);
++    if (!guard.allowed) {
++      rec.status = `SKIPPED_RATE_GUARD:${guard.reason}`;
++      out.push(rec);
++      continue;
++    }
++    try {
++      if (venue === 'BINANCE') {
++        const [kR, pR] = await Promise.all([
++          fetchImpl(`https://fapi.binance.com/fapi/v1/klines?symbol=${sym}&interval=1m&limit=5`, { signal: AbortSignal.timeout(timeoutMs) }),
++          fetchImpl(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${sym}`, { signal: AbortSignal.timeout(timeoutMs) }),
++        ]);
++        observeVenueHeaders('BINANCE', kR, rateGuard, nowMs);
++        observeVenueHeaders('BINANCE', pR, rateGuard, nowMs);
++        if (kR?.ok) {
++          const k = await kR.json();
++          if (Array.isArray(k)) {
++            rec.bars1m = k
++              .filter((b) => Array.isArray(b) && Number(b[0]) + 60_000 <= nowMs)
++              .map((b) => ({
++                bar1mOpenTs: Number(b[0]), bar1mCloseTs: Number(b[0]) + 60_000,
++                open: v22NumOrNull(b[1]), high: v22NumOrNull(b[2]), low: v22NumOrNull(b[3]),
++                close: v22NumOrNull(b[4]), volume: v22NumOrNull(b[5]) ?? 0,
++              }))
++              .filter((b) => b.open !== null && b.high !== null && b.low !== null && b.close !== null)
++              .sort((a, b) => a.bar1mOpenTs - b.bar1mOpenTs);
++            rec.status = rec.bars1m.length ? 'OK_SAME_VENUE' : 'EMPTY_CLOSED_BARS';
++          }
++        } else {
++          rec.status = `ERR_HTTP_${kR?.status ?? 'NET'}`;
++        }
++        if (pR?.ok) {
++          const pm = await pR.json();
++          const fr = v22NumOrNull(pm?.lastFundingRate);
++          if (fr !== null) {
++            rec.fundingRate = fr;
++            rec.fundingProvenance = 'BINANCE_PREMIUM_INDEX_LIVE';
++          }
++        }
++      } else if (venue === 'MEXC') {
++        const endSec = Math.floor(nowMs / 1000);
++        const startSec = endSec - 360;
++        const kR = await fetchImpl(`https://contract.mexc.com/api/v1/contract/kline/${contract}?interval=Min1&start=${startSec}&end=${endSec}`, { signal: AbortSignal.timeout(timeoutMs) });
++        observeVenueHeaders('MEXC', kR, rateGuard, nowMs);
++        if (kR?.ok) {
++          const payload = await kR.json();
++          const d = payload?.data;
++          if (payload?.success !== false && Array.isArray(d?.time) && d.time.length) {
++            for (let i = 0; i < d.time.length; i++) {
++              const otSec = v22NumOrNull(d.time[i]);
++              const open = v22NumOrNull(d.open?.[i]);
++              const high = v22NumOrNull(d.high?.[i]);
++              const low = v22NumOrNull(d.low?.[i]);
++              const close = v22NumOrNull(d.close?.[i]);
++              if (otSec === null || open === null || high === null || low === null || close === null) continue;
++              const ot = otSec * 1000;
++              if (ot + 60_000 <= nowMs) {
++                rec.bars1m.push({
++                  bar1mOpenTs: ot, bar1mCloseTs: ot + 60_000,
++                  open, high, low, close, volume: v22NumOrNull(d.vol?.[i]) ?? 0,
++                });
++              }
++            }
++            rec.bars1m.sort((a, b) => a.bar1mOpenTs - b.bar1mOpenTs);
++            rec.status = rec.bars1m.length ? 'OK_SAME_VENUE' : 'EMPTY_CLOSED_BARS';
++          } else {
++            rec.status = 'EMPTY_OR_UNLISTED';
++          }
++        } else {
++          rec.status = `ERR_HTTP_${kR?.status ?? 'NET'}`;
++        }
++        rec.fundingProvenance = 'MEXC_NOT_FETCHED_IN_LIGHT_POLL';
++      }
++    } catch (e) {
++      rec.status = `ERR_${e?.code || e?.name || 'FETCH'}`;
++    }
++    out.push(rec);
++  }
++  for (const t of openTrades.slice(maxPerCycle)) {
++    const venue = (t.exchange || 'UNKNOWN').toUpperCase();
++    out.push({
++      tradeId: t.id, decisionId: t.decisionId || null, symbol: t.symbol,
++      tradeVenue: venue, telemetryVenue: null, observedWallMs: nowMs,
++      bars1m: [], fundingRate: null, fundingProvenance: 'UNAVAILABLE',
++      status: 'CAP_TRUNCATED',
++    });
++  }
++  return out;
++}
++
++export function buildV22Record({
++  source,
++  snapshots = [],
++  evaluated = [],
++  stateMap = new Map(),
++  entryExitEvents = [],
++  openPosTelemetry = [],
++  telemetryMeta = null,
++  evaluatedAtMs = Date.now(),
++  observedWallMs = Date.now(),
++  maxObLevels = 20,
++}) {
++  const cycleId = `${source}:${evaluatedAtMs}`;
++  const evalBySym = new Map(evaluated.map((e) => [e.symbol, e]));
++  let hasActionableOrTransition = entryExitEvents.length > 0;
++  const transitions = [];
++
++  const entries = snapshots.map((s) => {
++    const ev = evalBySym.get(s.symbol);
++    const venue = (s.exchange || 'UNKNOWN').toUpperCase();
++    const vKey = `${venue}::${s.symbol}`;
++    const stateCode = ev?.state?.code ?? null;
++    const prevState = stateMap.has(vKey) ? stateMap.get(vKey) : null;
++    if (prevState !== null && stateCode !== prevState) {
++      transitions.push({ venue, symbol: s.symbol, from: prevState, to: stateCode });
++      hasActionableOrTransition = true;
++    }
++    stateMap.set(vKey, stateCode);
++    if (V22_ACTIONABLE.has(stateCode) || (ev?.vetoes?.length || 0) > 0) hasActionableOrTransition = true;
++
++    const rawB = Array.isArray(s.orderBook?.bids) ? s.orderBook.bids : [];
++    const rawA = Array.isArray(s.orderBook?.asks) ? s.orderBook.asks : [];
++    const bids = rawB.slice(0, maxObLevels).map(([p, q]) => [Number(p), Number(q)]);
++    const asks = rawA.slice(0, maxObLevels).map(([p, q]) => [Number(p), Number(q)]);
++    const obSummary = bids.length && asks.length ? analyzeOrderBook(bids, asks, s.price) : null;
++    const lastBar = Array.isArray(s.candles) && s.candles.length ? s.candles.at(-1) : null;
++    const decisionId = makeDecisionId(cycleId, venue, s.symbol);
++
++    return {
++      decisionId,
++      snapshot: {
++        symbol: s.symbol, exchange: venue,
++        price: v22NumOrNull(s.price), change24hPct: v22NumOrNull(s.change24hPct),
++        quoteVolume24h: v22NumOrNull(s.quoteVolume24h), fundingRate: v22NumOrNull(s.fundingRate),
++        fundingVelocity: v22NumOrNull(s.fundingVelocity), nextFundingTimeMs: v22NumOrNull(s.nextFundingTimeMs),
++        oiUsd: v22NumOrNull(s.oiUsd), oiChangePct: v22NumOrNull(s.oiChangePct),
++        oiDivergenceBearish: s.oiDivergenceBearish == null ? null : Boolean(s.oiDivergenceBearish),
++        perpSpotBasisPct: v22NumOrNull(s.perpSpotBasisPct),
++        topTraderLongShortRatio: v22NumOrNull(s.topTraderLongShortRatio),
++        retailLongRatioPct: v22NumOrNull(s.retailLongRatioPct),
++        spotCvdSlope: v22NumOrNull(s.spotCvdSlope), perpCvdSlope: v22NumOrNull(s.perpCvdSlope),
++        spoofFlipDetected: s.spoofFlipDetected == null ? null : Boolean(s.spoofFlipDetected),
++        liqFlushDetected: s.liqFlushDetected == null ? null : Boolean(s.liqFlushDetected),
++        hasOnChainData: s.hasOnChainData == null ? null : Boolean(s.hasOnChainData),
++        cexNetInflowScore: v22NumOrNull(s.cexNetInflowScore),
++        mmWalletDepositAlert: s.mmWalletDepositAlert == null ? null : Boolean(s.mmWalletDepositAlert),
++        btcRelativeStrengthPct: v22NumOrNull(s.btcRelativeStrengthPct),
++        sectorLaggardAlert: s.sectorLaggardAlert == null ? null : Boolean(s.sectorLaggardAlert),
++        pumpAgeLegs: v22NumOrNull(s.pumpAgeLegs),
++        orderBook: { bids, asks },
++        candles: (s.candles || []).slice(-60).map(compactCandle),
++      },
++      provenance: {
++        evaluatedAtMs, observedWallMs,
++        lastCandleOpenTs: lastBar?.time ?? null,
++        lastCandleClosed: lastBar?.time != null ? observedWallMs >= lastBar.time + 900_000 : null,
++        obLevelsStored: Math.max(bids.length, asks.length),
++        hasOrderBook: bids.length > 0 && asks.length > 0,
++        hasOiData: v22NumOrNull(s.oiUsd) !== null && Number(s.oiUsd) > 0,
++        hasSpotData: s.hasSpotData == null ? null : Boolean(s.hasSpotData),
++        dataSources: s.dataSources || null,
++      },
++      obSummary,
++      liveEval: ev ? {
++        decisionId, stateCode,
++        convictionScore: v22NumOrNull(ev.convictionScore), longScore: v22NumOrNull(ev.longScore), shortScore: v22NumOrNull(ev.shortScore),
++        vetoes: (ev.vetoes || []).map((v) => v.code),
++        quadrant: ev.quadrant?.code ?? null,
++        vwapZ: v22NumOrNull(ev.metrics?.zScore),
++        tradePlan: ev.tradePlan ? {
++          direction: ev.tradePlan.direction,
++          stopLoss: v22NumOrNull(ev.tradePlan.stopLoss),
++          tp1: v22NumOrNull(ev.tradePlan.tp1),
++          tp2: v22NumOrNull(ev.tradePlan.tp2),
++        } : null,
++      } : null,
++    };
++  });
++
++  return {
++    v: '2.2', cycleId, evaluatedAtMs, observedWallMs, iso: new Date(observedWallMs).toISOString(),
++    source, count: entries.length, hasActionableOrTransition, transitions, entryExitEvents, telemetryMeta, openPosTelemetry, entries,
++  };
+ }
++
++export function createV22TapeWriter({
++  dir = resolveV22Dir(), idleDedupeMs = DEDUPE_MS,
++  maxQueueItems = 64, maxQueueBytes = 4 * 1024 * 1024, maxRecordBytes = 512 * 1024,
++  appendFn = (fp, buf) => fs.appendFile(fp, buf),
++  mkdirFn = (d) => fs.mkdir(d, { recursive: true }),
++} = {}) {
++  const queue = [];
++  let queueBytes = 0, flushing = false;
++  const lastIdleAt = new Map();
++  const stateMap = new Map();
++  const gapLog = [];
++  const stats = { enqueued: 0, written: 0, idleDeduped: 0, trimmedOversized: 0, droppedOversized: 0, droppedIdleBp: 0, droppedActionableBp: 0, diskErrors: 0, lastError: null };
++
++  const recordGap = (kind, cycleId, reason, count = 1) => {
++    const gap = { kind, ts: Date.now(), cycleId, reason, count };
++    gapLog.push(gap);
++    if (gapLog.length > 500) gapLog.shift();
++    Promise.resolve(mkdirFn(dir)).then(() => appendFn(path.join(dir, 'data_quality_gaps.jsonl'), `${JSON.stringify(gap)}\n`)).catch(() => {});
++  };
++
++  const evict = (incomingBytes, important, cycleId) => {
++    while ((queue.length >= maxQueueItems || queueBytes + incomingBytes > maxQueueBytes) && queue.length > 0) {
++      const iIdx = queue.findIndex((q) => !q.important);
++      if (iIdx >= 0) { const [rm] = queue.splice(iIdx, 1); queueBytes -= rm.buf.length; stats.droppedIdleBp++; }
++      else if (!important) { stats.droppedIdleBp++; return false; }
++      else { const rm = queue.shift(); queueBytes -= rm.buf.length; stats.droppedActionableBp++; recordGap('ACTIONABLE_DROPPED_BACKPRESSURE', rm.cycleId, 'QUEUE_FULL'); }
++    }
++    if (incomingBytes > maxQueueBytes) { if (important) recordGap('ACTIONABLE_DROPPED_BACKPRESSURE', cycleId, 'EXCEEDS_QUEUE_BYTES'); return false; }
++    return true;
++  };
++
++  const flush = async () => {
++    if (flushing) return;
++    flushing = true;
++    try {
++      while (queue.length > 0) {
++        const item = queue.shift();
++        queueBytes -= item.buf.length;
++        try { await mkdirFn(dir); await appendFn(item.fp, item.buf); stats.written++; }
++        catch (err) { stats.diskErrors++; stats.lastError = err?.code || err?.message || 'DISK_ERR'; recordGap('DISK_WRITE_ERROR', item.cycleId, stats.lastError); }
++      }
++    } finally { flushing = false; }
++  };
++
++  return {
++    dir,
++    enqueue(args) {
++      const rec = buildV22Record({ ...args, stateMap });
++      const last = lastIdleAt.has(rec.source) ? lastIdleAt.get(rec.source) : -Infinity;
++      if (!rec.hasActionableOrTransition && rec.observedWallMs - last < idleDedupeMs) { stats.idleDeduped++; return { enqueued: false, reason: 'IDLE_DEDUPED', cycleId: rec.cycleId }; }
++      let line = `${JSON.stringify(rec)}\n`;
++      if (Buffer.byteLength(line) > maxRecordBytes) {
++        for (const e of rec.entries) e.snapshot.candles = e.snapshot.candles.slice(-10);
++        line = `${JSON.stringify(rec)}\n`;
++        if (Buffer.byteLength(line) <= maxRecordBytes) { stats.trimmedOversized++; recordGap('RECORD_TRIMMED_CANDLES', rec.cycleId, 'GT_MAX_RECORD_BYTES'); }
++        else { stats.droppedOversized++; recordGap('OVERSIZED_RECORD_DROPPED', rec.cycleId, `BYTES_${Buffer.byteLength(line)}`); return { enqueued: false, reason: 'OVERSIZED_RECORD_DROPPED', cycleId: rec.cycleId }; }
++      }
++      const gz = zlib.gzipSync(line);
++      const fp = path.join(dir, `${rec.iso.slice(0, 10)}.v2_2.jsonl.gz`);
++      if (!evict(gz.length, rec.hasActionableOrTransition, rec.cycleId)) return { enqueued: false, reason: 'BACKPRESSURE_DROP', cycleId: rec.cycleId };
++      queue.push({ fp, buf: gz, important: rec.hasActionableOrTransition, cycleId: rec.cycleId });
++      queueBytes += gz.length; stats.enqueued++;
++      if (!rec.hasActionableOrTransition) lastIdleAt.set(rec.source, rec.observedWallMs);
++      void flush();
++      return { enqueued: true, cycleId: rec.cycleId, rawBytes: Buffer.byteLength(line), gzBytes: gz.length, important: rec.hasActionableOrTransition, decisionIds: rec.entries.map((e) => e.decisionId) };
++    },
++    async enqueueSyncEvent(evt) {
++      const line = `${JSON.stringify({ v: '2.2', type: 'SYNC_EVENT', observedWallMs: Date.now(), ...evt })}\n`;
++      const gz = zlib.gzipSync(line);
++      const fp = path.join(dir, `${dayKey(evt.ts || evt.evaluatedAtMs || Date.now())}.v2_2_sync.jsonl.gz`);
++      if (!evict(gz.length, true, `SYNC:${evt.tradeId || evt.cycleId || evt.symbol || 'UNKNOWN'}`)) return { enqueued: false };
++      queue.push({ fp, buf: gz, important: true, cycleId: `SYNC:${evt.tradeId || evt.cycleId || evt.symbol || 'UNKNOWN'}` });
++      queueBytes += gz.length; stats.enqueued++;
++      void flush();
++      return { enqueued: true };
++    },
++    async drain() { while (flushing || queue.length > 0) await new Promise((r) => setTimeout(r, 10)); },
++    getCaptureIntegrity() {
++      const complete = stats.droppedActionableBp === 0 && stats.droppedOversized === 0 && stats.diskErrors === 0;
++      return { complete, failClosedReason: complete ? null : 'DATA_QUALITY_GAPS_PRESENT', gapCount: gapLog.length, stats: { ...stats } };
++    },
++  };
++}
++
++export function getDefaultV22Writer(dir = resolveV22Dir()) {
++  let w = v22WritersByDir.get(dir);
++  if (!w) { w = createV22TapeWriter({ dir }); v22WritersByDir.set(dir, w); }
++  return w;
++}
++
++/**
++ * Single-flight, non-blocking, zero-queue open-position telemetry dispatcher.
++ * - Snapshot capture NEVER waits for telemetry.
++ * - At most 1 background telemetry cycle is ever in flight; overlapping cycles are
++ *   skipped immediately and recorded explicitly as `SKIPPED_IN_FLIGHT` in v2_2_sync.
++ * - Bounded by a hard outer deadline timer so a hung socket cannot wedge `inFlight`.
++ * - Shares `rateGuard` and passively reads `isProviderCoolingDown` from `exchanges/http.js`.
++ */
++export function createV22TelemetryController({
++  rateGuard = defaultRateGuard,
++  fetchFn = fetchSameVenueOpenTelemetryReadOnly,
++  coolingDownFn = isProviderCoolingDown,
++  timeoutMs = 3500,
++  hardDeadlineMs = 4500,
++  maxPerCycle = 8,
++} = {}) {
++  let inFlight = false;
++  let activeCycleId = null;
++  let activeStartedWallMs = null;
++  let lastCompletedWallMs = null;
++  let seq = 0;
++  let activePromise = null;
++  const stats = { dispatched: 0, completed: 0, skippedInFlight: 0, skippedRateGuard: 0, timedOut: 0, errors: 0 };
++
++  const emitSync = (dir, evt) => {
++    getDefaultV22Writer(dir).enqueueSyncEvent(evt).catch(() => {});
++  };
++
++  return {
++    dispatch(openTrades = [], { cycleId = null, evaluatedAtMs = Date.now(), dir = resolveV22Dir(), fetchImpl = fetch, nowMs = Date.now() } = {}) {
++      const lastAgeMs = lastCompletedWallMs === null ? null : Math.max(0, nowMs - lastCompletedWallMs);
++      if (!Array.isArray(openTrades) || !openTrades.length) {
++        return { status: 'NONE_OPEN', openCount: 0, inFlight, activeCycleId, lastTelemetryWallMs: lastCompletedWallMs, lastTelemetryAgeMs: lastAgeMs, usedWeight1m: rateGuard.binanceUsedWeight1m };
++      }
++      if (inFlight) {
++        stats.skippedInFlight++;
++        emitSync(dir, {
++          type: 'TELEMETRY_STATUS', status: 'SKIPPED_IN_FLIGHT', cycleId, evaluatedAtMs, ts: nowMs,
++          openCount: openTrades.length, activeCycleId, activeAgeMs: activeStartedWallMs ? nowMs - activeStartedWallMs : null,
++          lastTelemetryWallMs: lastCompletedWallMs, lastTelemetryAgeMs: lastAgeMs,
++        });
++        return { status: 'SKIPPED_IN_FLIGHT', openCount: openTrades.length, inFlight: true, activeCycleId, lastTelemetryWallMs: lastCompletedWallMs, lastTelemetryAgeMs: lastAgeMs, usedWeight1m: rateGuard.binanceUsedWeight1m };
++      }
++      // Check if every supported venue in this batch is currently rate-guarded
++      const supportedVenues = [...new Set(openTrades.slice(0, maxPerCycle).map((t) => (t.exchange || 'UNKNOWN').toUpperCase()).filter((v) => v === 'BINANCE' || v === 'MEXC'))];
++      if (supportedVenues.length > 0 && supportedVenues.every((v) => !checkVenueRateGuard(v, rateGuard, nowMs, coolingDownFn).allowed)) {
++        const reasons = supportedVenues.map((v) => `${v}:${checkVenueRateGuard(v, rateGuard, nowMs, coolingDownFn).reason}`);
++        stats.skippedRateGuard++;
++        emitSync(dir, {
++          type: 'TELEMETRY_STATUS', status: 'SKIPPED_RATE_GUARD', reasons, cycleId, evaluatedAtMs, ts: nowMs,
++          openCount: openTrades.length, lastTelemetryWallMs: lastCompletedWallMs, lastTelemetryAgeMs: lastAgeMs,
++          usedWeight1m: rateGuard.binanceUsedWeight1m,
++        });
++        return { status: 'SKIPPED_RATE_GUARD', reasons, openCount: openTrades.length, inFlight: false, activeCycleId: null, lastTelemetryWallMs: lastCompletedWallMs, lastTelemetryAgeMs: lastAgeMs, usedWeight1m: rateGuard.binanceUsedWeight1m };
++      }
++
++      const mySeq = ++seq;
++      const startedWallMs = nowMs;
++      inFlight = true;
++      activeCycleId = cycleId;
++      activeStartedWallMs = startedWallMs;
++      stats.dispatched++;
++
++      let deadlineTimer = null;
++      const work = Promise.resolve().then(() => fetchFn(openTrades, { maxPerCycle, timeoutMs, fetchImpl, nowMs: startedWallMs, rateGuard, coolingDownFn }));
++      const deadline = new Promise((_, reject) => {
++        deadlineTimer = setTimeout(() => reject(Object.assign(new Error('TELEMETRY_HARD_TIMEOUT'), { code: 'HARD_TIMEOUT' })), hardDeadlineMs);
++      });
++      activePromise = Promise.race([work, deadline])
++        .then((rows) => {
++          const finishedWallMs = Date.now();
++          lastCompletedWallMs = finishedWallMs;
++          stats.completed++;
++          emitSync(dir, {
++            type: 'OPEN_POS_TELEMETRY', status: 'COMPLETED', cycleId, evaluatedAtMs,
++            ts: finishedWallMs, startedWallMs, finishedWallMs,
++            openPosTelemetry: rows, usedWeight1m: rateGuard.binanceUsedWeight1m,
++          });
++        })
++        .catch((err) => {
++          const finishedWallMs = Date.now();
++          const isTimeout = err?.code === 'HARD_TIMEOUT';
++          if (isTimeout) stats.timedOut++; else stats.errors++;
++          emitSync(dir, {
++            type: 'TELEMETRY_STATUS', status: isTimeout ? 'TIMED_OUT' : 'ERR_DISPATCH',
++            reason: err?.code || err?.message || 'ERR', cycleId, evaluatedAtMs,
++            ts: finishedWallMs, startedWallMs, finishedWallMs,
++            openCount: openTrades.length, lastTelemetryWallMs: lastCompletedWallMs,
++          });
++        })
++        .finally(() => {
++          if (deadlineTimer) clearTimeout(deadlineTimer);
++          if (seq === mySeq) {
++            inFlight = false;
++            activeCycleId = null;
++            activeStartedWallMs = null;
++          }
++        });
++      // Prevent unhandled rejection if late work rejects after hard deadline wins race
++      work.catch(() => {});
++
++      return { status: 'DISPATCHED_ASYNC', openCount: openTrades.length, inFlight: true, activeCycleId: cycleId, lastTelemetryWallMs: lastCompletedWallMs, lastTelemetryAgeMs: lastAgeMs, usedWeight1m: rateGuard.binanceUsedWeight1m };
++    },
++    async waitIdle() {
++      if (activePromise) await activePromise;
++    },
++    getState() {
++      return { inFlight, activeCycleId, activeStartedWallMs, lastCompletedWallMs, stats: { ...stats }, rateGuard: getV22RateGuardState(Date.now(), rateGuard) };
++    },
++  };
++}
++
++let defaultTelemetryCtrl = createV22TelemetryController();
++
++export function dispatchV22OpenPosTelemetry(openTrades, opts = {}) {
++  return defaultTelemetryCtrl.dispatch(openTrades, opts);
++}
++
++export function getV22TelemetryState() {
++  return defaultTelemetryCtrl.getState();
++}
++
++export async function waitV22TelemetryIdle() {
++  return defaultTelemetryCtrl.waitIdle();
++}
++
++export function resetV22TelemetryForTests() {
++  defaultRateGuard.binanceUsedWeight1m = null;
++  defaultRateGuard.binanceWeightAtMs = 0;
++  defaultRateGuard.binanceBackoffUntilMs = 0;
++  defaultRateGuard.mexcBackoffUntilMs = 0;
++  defaultRateGuard.lastRateLimitReason = null;
++  defaultTelemetryCtrl = createV22TelemetryController();
++}
++
++export async function recordV22SyncEvent(evt, { dir } = {}) {
++  if (process.env.LIVE_TAPE_VERSION !== 'v2_2') return { enqueued: false, reason: 'DISABLED' };
++  const targetDir = dir || resolveV22Dir();
++  return getDefaultV22Writer(targetDir).enqueueSyncEvent(evt);
++}
++
++export function getLiveTapeCaptureIntegrity(dir = resolveV22Dir()) {
++  return {
++    ...getDefaultV22Writer(dir).getCaptureIntegrity(),
++    telemetry: defaultTelemetryCtrl.getState(),
++    dir,
++  };
++}
+--- research/vanilla_timing_lab/v3_4/orig/paperLogger.js	2026-12-29 07:53:16
++++ research/vanilla_timing_lab/v3_4/patched/paperLogger.js	2026-12-29 07:53:58
+@@ -9,6 +9,7 @@
+   loadWalletAMonV2,
+   loadMarketBreadthFromCore25
+ } from '../engine/walletAMlMonitor.js';
++import { recordV22SyncEvent } from '../engine/liveTape.js';
+ 
+ const __dirname = path.dirname(fileURLToPath(import.meta.url));
+ const ROOT_DIR = path.resolve(__dirname, '../..');
+@@ -74,7 +75,9 @@
+   monModel = null,
+   liveTelemetryBySym = new Map(),
+   flPct = NaN,
+-  brPct = NaN
++  brPct = NaN,
++  decisionIdBySym = null,
++  onPaperEvent = null
+ } = {}) {
+   const priceBySymbol = new Map();
+   for (const t of tokens) {
+@@ -231,6 +234,9 @@
+         exitReason,
+         netPnlPct
+       });
++      if (onPaperEvent) {
++        onPaperEvent({ kind: 'EXIT', tradeId: trade.id, decisionId: trade.decisionId || null, symbol: trade.symbol, exchange: trade.exchange, reason: exitReason, price: exitPrice, ts: nowMs });
++      }
+       closed++;
+       if (enableMl) {
+         store.mlBrain = fitOnlineWalletABrain(store.closedTrades, { nowMs });
+@@ -270,6 +276,9 @@
+           reason: token.vetoes[0].reason
+         });
+         vetoesAdded++;
++        if (onPaperEvent) {
++          onPaperEvent({ kind: 'VETO', decisionId: decisionIdBySym?.get(token.symbol) || null, symbol: token.symbol, exchange: token.exchange, reason: token.vetoes[0].code, price: token.price, ts: nowMs });
++        }
+       }
+       continue;
+     }
+@@ -290,6 +299,7 @@
+         : rawSl;
+       store.openTrades.push({
+         id: `${token.symbol}-${nowMs}`,
++        ...(decisionIdBySym?.get(token.symbol) ? { decisionId: decisionIdBySym.get(token.symbol) } : {}),
+         symbol: token.symbol,
+         exchange: token.exchange,
+         state: code,
+@@ -320,6 +330,9 @@
+       });
+       openSymbols.add(token.symbol);
+       opened++;
++      if (onPaperEvent) {
++        onPaperEvent({ kind: 'ENTRY', tradeId: `${token.symbol}-${nowMs}`, decisionId: decisionIdBySym?.get(token.symbol) || null, symbol: token.symbol, exchange: token.exchange, state: code, price: token.price, ts: nowMs });
++      }
+     }
+   }
+ 
+@@ -469,27 +482,30 @@
+   return map;
+ }
+ 
+-export async function recordLiveScan(source, tokens, storePath = DEFAULT_STORE_PATH) {
++export async function recordLiveScan(source, tokens, storePath = DEFAULT_STORE_PATH, opts = {}) {
+   // Never pollute the real forward-test scorecard with simulator runs
+   if (source === 'sim' || !Array.isArray(tokens) || !tokens.length) {
+     return { skipped: true, opened: 0, closed: 0, vetoesAdded: 0, priceUpdated: 0, mlExits: 0 };
+   }
+   const store = await loadPaperStore(storePath);
+   const [monModel, breadth, liveTelemetryBySym] = await Promise.all([
+-    loadWalletAMonV2(),
+-    loadMarketBreadthFromCore25(),
+-    store.openTrades?.length ? fetchLiveTelemetryForOpen(store.openTrades) : Promise.resolve(new Map())
++    opts.monModelLoader ? opts.monModelLoader() : loadWalletAMonV2(),
++    opts.breadthLoader ? opts.breadthLoader() : loadMarketBreadthFromCore25(),
++    store.openTrades?.length ? (opts.telemetryFetcher ? opts.telemetryFetcher(store.openTrades) : fetchLiveTelemetryForOpen(store.openTrades)) : Promise.resolve(new Map())
+   ]);
+   const delta = processScanIntoPaperStore(store, tokens, {
+     enableMl: true,
+     monModel,
+     liveTelemetryBySym,
+     flPct: breadth.flPct,
+-    brPct: breadth.brPct
++    brPct: breadth.brPct,
++    decisionIdBySym: opts.decisionIdBySym || null,
++    onPaperEvent: opts.onPaperEvent || null
+   });
+   if (delta.opened > 0 || delta.closed > 0 || delta.vetoesAdded > 0 || delta.priceUpdated > 0) {
+     await savePaperStore(store, storePath);
+   }
++  if (opts.onOpenTradesSnapshot) opts.onOpenTradesSnapshot([...store.openTrades]);
+   return { skipped: false, ...delta };
+ }
+ 
+@@ -497,14 +513,15 @@
+  * Directly refreshes live prices, 1m wicks, funding, OI, and ML close-writer decisions
+  * for every open Wallet A trade so protection stays active even if a token drops out of top-18 scan.
+  */
+-async function syncOpenTradePrices(store, storePath) {
++export async function syncOpenTradePrices(store, storePath, opts = {}) {
+   if (!store.openTrades?.length) return;
+   try {
++    const fetchFn = opts.fetchImpl || fetch;
+     const [priceRes, monModel, breadth, liveTelemetryBySym] = await Promise.all([
+-      fetch(`${CONFIG.endpoints.binanceFuturesBase}/ticker/price`, { signal: AbortSignal.timeout(4500) }),
+-      loadWalletAMonV2(),
+-      loadMarketBreadthFromCore25(),
+-      fetchLiveTelemetryForOpen(store.openTrades)
++      fetchFn(`${CONFIG.endpoints.binanceFuturesBase}/ticker/price`, { signal: AbortSignal.timeout(4500) }),
++      opts.monModelLoader ? opts.monModelLoader() : loadWalletAMonV2(),
++      opts.breadthLoader ? opts.breadthLoader() : loadMarketBreadthFromCore25(),
++      opts.telemetryFetcher ? opts.telemetryFetcher(store.openTrades) : fetchLiveTelemetryForOpen(store.openTrades)
+     ]);
+     if (!priceRes.ok) return;
+     const all = await priceRes.json();
+@@ -521,12 +538,21 @@
+       .filter(Boolean);
+ 
+     if (!pseudoTokens.length) return;
++    const onSyncEvt = process.env.LIVE_TAPE_VERSION === 'v2_2'
++      ? (e) => {
++          if (e.kind === 'EXIT') {
++            recordV22SyncEvent({ ...e, kind: 'SYNC_EXIT' }, { dir: opts.tapeDir }).catch(() => {});
++          }
++          if (opts.onPaperEvent) opts.onPaperEvent(e);
++        }
++      : (opts.onPaperEvent || null);
+     const delta = processScanIntoPaperStore(store, pseudoTokens, {
+       enableMl: true,
+       monModel,
+       liveTelemetryBySym,
+       flPct: breadth.flPct,
+-      brPct: breadth.brPct
++      brPct: breadth.brPct,
++      onPaperEvent: onSyncEvt
+     });
+     if (delta.closed > 0 || delta.priceUpdated > 0) {
+       await savePaperStore(store, storePath);
+--- research/vanilla_timing_lab/v3_4/orig/scanner.js	2026-12-29 07:53:16
++++ research/vanilla_timing_lab/v3_4/patched/scanner.js	2026-12-29 07:53:58
+@@ -7,7 +7,7 @@
+ import { evaluateStrongLongSuite } from './strategies/strongLong.js';
+ import { evaluateSqueezeSurge15m } from './strategies/squeezeSurge15m.js';
+ import { evaluateLongWatch, recordAndCompute2mDelta } from './longWatch.js';
+-import { recordLiveTapeCycle } from './liveTape.js';
++import { recordLiveTapeCycle, makeDecisionId, dispatchV22OpenPosTelemetry } from './liveTape.js';
+ import { recordIndicatorMonitorScan } from './indicatorMonitor.js';
+ import { recordShadowWalletSqueezeScan } from '../backtest/shadowWalletSqueeze.js';
+ import { recordShadowWalletSqueeze2Scan } from '../backtest/shadowWalletSqueeze2.js';
+@@ -155,7 +155,37 @@
+       }
+       snapMetaBySymbol.set(snap.symbol, { low48, nextFundingTimeMs: snap.nextFundingTimeMs || 0 });
+     }
+-    recordLiveScan(feed.source, results).catch(() => {});
++    if (process.env.LIVE_TAPE_VERSION === 'v2_2') {
++      const evaluatedAtMs = nowMs;
++      const cycleId = `${feed.source}:${evaluatedAtMs}`;
++      const decisionIdBySym = new Map(feed.snapshots.map((s) => [s.symbol, makeDecisionId(cycleId, (s.exchange || 'UNKNOWN').toUpperCase(), s.symbol)]));
++      const entryExitEvents = [];
++      let openTradesSnap = [];
++      recordLiveScan(feed.source, results, undefined, {
++        decisionIdBySym,
++        onPaperEvent: (e) => entryExitEvents.push(e),
++        onOpenTradesSnapshot: (list) => { openTradesSnap = list; },
++      })
++        .catch(() => {})
++        .then(() => {
++          const telemetryMeta = dispatchV22OpenPosTelemetry(openTradesSnap, {
++            cycleId,
++            evaluatedAtMs,
++          });
++          return recordLiveTapeCycle({
++            source: feed.source,
++            snapshots: feed.snapshots,
++            evaluated: results,
++            evaluatedAtMs,
++            observedWallMs: Date.now(),
++            entryExitEvents,
++            telemetryMeta,
++          });
++        })
++        .catch(() => {});
++    } else {
++      recordLiveScan(feed.source, results).catch(() => {});
++    }
+     recordShadowWalletALabScan(feed.source, results, { snapshots: feed.snapshots, snapMetaBySymbol }).catch(() => {});
+     recordShadowCarryApexScan(feed.source, results, {
+       flushRatePct: systemicBreadth?.flushBreadthPct ?? null,
+@@ -172,7 +202,9 @@
+     recordShadowWalletE1mScan(feed.source, results, { snapMetaBySymbol }).catch(() => {});
+     recordShadowWalletEManualScan(feed.source, results, { snapMetaBySymbol }).catch(() => {});
+     recordManualWalletMScan(feed.source, results).catch(() => {});
+-    recordLiveTapeCycle({ source: feed.source, snapshots: feed.snapshots, evaluated: results }).catch(() => {});
++    if (process.env.LIVE_TAPE_VERSION !== 'v2_2') {
++      recordLiveTapeCycle({ source: feed.source, snapshots: feed.snapshots, evaluated: results }).catch(() => {});
++    }
+     recordShadowWalletSqueezeScan(feed.source, feed.snapshots).catch(() => {});
+     recordShadowWalletSqueeze2Scan(feed.source, feed.snapshots).catch(() => {});
+     recordShadowWalletKScan(feed.source, feed.snapshots, results).catch(() => {});

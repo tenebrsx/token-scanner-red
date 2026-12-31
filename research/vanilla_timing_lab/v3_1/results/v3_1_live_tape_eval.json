@@ -1,0 +1,301 @@
+{
+  "generatedAt": "2026-12-29T11:36:15.487Z",
+  "label": "SIGNAL_PROXY_EVAL (NOT tradable P&L; no ML monitor, no 15% SL cap, funding UNAVAILABLE_IN_LIVE_TAPE, sparse Top-18 ticks)",
+  "frozenHypotheses": "C1/C2/C3/C4/S1 frozen unchanged from v3/PRE_REGISTERED_CHALLENGERS.md (zero reranking/tuning).",
+  "tapeSpan": {
+    "minIso": "2026-12-27T04:02:28.120Z",
+    "maxIso": "2026-12-29T11:35:40.630Z",
+    "hours": 55.55,
+    "cycles": 11001
+  },
+  "arms": {
+    "CTRL_STORED_LIVEEVAL_SL": {
+      "signalRawEvents15mDebounced": 76,
+      "noNextObsFill": 13,
+      "venueSwitchBlocked": 7,
+      "stats": {
+        "total": 51,
+        "closed": 27,
+        "censGap15m": 22,
+        "censEnd": 2,
+        "fillLagSecMed": 20.2,
+        "wr012": 85.19,
+        "avg012PriceOnly": 2.496,
+        "avg040PriceOnly": 2.216,
+        "worstBound040All": -5.186,
+        "bestBound040All": 5.007,
+        "fundingProvenance": "UNAVAILABLE_IN_LIVE_TAPE"
+      },
+      "bijectivePairing": null
+    },
+    "C1_SL_SCORE72_EARLY": {
+      "signalRawEvents15mDebounced": 194,
+      "noNextObsFill": 22,
+      "venueSwitchBlocked": 24,
+      "stats": {
+        "total": 109,
+        "closed": 57,
+        "censGap15m": 50,
+        "censEnd": 2,
+        "fillLagSecMed": 20.12,
+        "wr012": 73.68,
+        "avg012PriceOnly": 1.466,
+        "avg040PriceOnly": 1.186,
+        "worstBound040All": -4.952,
+        "bestBound040All": 3.643,
+        "fundingProvenance": "UNAVAILABLE_IN_LIVE_TAPE"
+      },
+      "bijectivePairing": {
+        "ctrlTotal": 51,
+        "chalTotal": 109,
+        "bijectivePairs": 48,
+        "ctrlOnlyCount": 3,
+        "chalOnlyCount": 61,
+        "recallPct": 94.12,
+        "precisionPct": 44.04,
+        "pairedLeadMin": {
+          "med": -1,
+          "mean": -16.1,
+          "pctEarlier": 62.5,
+          "pctExactSameTick": 37.5
+        },
+        "pairedPxAdvPct": {
+          "med": 0,
+          "mean": 0.84
+        },
+        "identicalCoverageCohort": {
+          "nBothClosed": 25,
+          "ctrlAvg012": 2.351,
+          "chalAvg012": 2.605,
+          "ctrlAvg040": 2.071,
+          "chalAvg040": 2.325
+        },
+        "chalOnlyClosed": 29,
+        "chalOnlyAvg040": 1.086,
+        "ctrlOnlyClosed": 2,
+        "ctrlOnlyAvg040": 4.034,
+        "assertUniqueCtrl": true,
+        "assertUniqueChal": true
+      }
+    },
+    "C2_HOLD_PRE_BOS_68": {
+      "signalRawEvents15mDebounced": 266,
+      "noNextObsFill": 17,
+      "venueSwitchBlocked": 76,
+      "stats": {
+        "total": 119,
+        "closed": 66,
+        "censGap15m": 50,
+        "censEnd": 3,
+        "fillLagSecMed": 19.93,
+        "wr012": 71.21,
+        "avg012PriceOnly": 1.456,
+        "avg040PriceOnly": 1.176,
+        "worstBound040All": -5.209,
+        "bestBound040All": 3.814,
+        "fundingProvenance": "UNAVAILABLE_IN_LIVE_TAPE"
+      },
+      "bijectivePairing": {
+        "ctrlTotal": 51,
+        "chalTotal": 119,
+        "bijectivePairs": 43,
+        "ctrlOnlyCount": 8,
+        "chalOnlyCount": 76,
+        "recallPct": 84.31,
+        "precisionPct": 36.13,
+        "pairedLeadMin": {
+          "med": -2.41,
+          "mean": -19.89,
+          "pctEarlier": 72.09,
+          "pctExactSameTick": 27.91
+        },
+        "pairedPxAdvPct": {
+          "med": 0,
+          "mean": 0.884
+        },
+        "identicalCoverageCohort": {
+          "nBothClosed": 24,
+          "ctrlAvg012": 2.517,
+          "chalAvg012": 3.046,
+          "ctrlAvg040": 2.237,
+          "chalAvg040": 2.766
+        },
+        "chalOnlyClosed": 37,
+        "chalOnlyAvg040": 0.578,
+        "ctrlOnlyClosed": 3,
+        "ctrlOnlyAvg040": 2.049,
+        "assertUniqueCtrl": true,
+        "assertUniqueChal": true
+      }
+    },
+    "C3_SPOT_LED_IGNITION": {
+      "signalRawEvents15mDebounced": 71,
+      "noNextObsFill": 5,
+      "venueSwitchBlocked": 0,
+      "stats": {
+        "total": 50,
+        "closed": 31,
+        "censGap15m": 15,
+        "censEnd": 4,
+        "fillLagSecMed": 20.09,
+        "wr012": 45.16,
+        "avg012PriceOnly": -1.671,
+        "avg040PriceOnly": -1.951,
+        "worstBound040All": -5.754,
+        "bestBound040All": 1.515,
+        "fundingProvenance": "UNAVAILABLE_IN_LIVE_TAPE"
+      },
+      "bijectivePairing": {
+        "ctrlTotal": 51,
+        "chalTotal": 50,
+        "bijectivePairs": 15,
+        "ctrlOnlyCount": 36,
+        "chalOnlyCount": 35,
+        "recallPct": 29.41,
+        "precisionPct": 30,
+        "pairedLeadMin": {
+          "med": 0,
+          "mean": -20.33,
+          "pctEarlier": 46.67,
+          "pctExactSameTick": 46.67
+        },
+        "pairedPxAdvPct": {
+          "med": 0,
+          "mean": 0.667
+        },
+        "identicalCoverageCohort": {
+          "nBothClosed": 8,
+          "ctrlAvg012": 3.317,
+          "chalAvg012": 3.071,
+          "ctrlAvg040": 3.037,
+          "chalAvg040": 2.79
+        },
+        "chalOnlyClosed": 21,
+        "chalOnlyAvg040": -3.372,
+        "ctrlOnlyClosed": 19,
+        "ctrlOnlyAvg040": 1.871,
+        "assertUniqueCtrl": true,
+        "assertUniqueChal": true
+      }
+    },
+    "C4_NO_OB_SCORE72": {
+      "signalRawEvents15mDebounced": 175,
+      "noNextObsFill": 21,
+      "venueSwitchBlocked": 15,
+      "stats": {
+        "total": 98,
+        "closed": 51,
+        "censGap15m": 45,
+        "censEnd": 2,
+        "fillLagSecMed": 20.09,
+        "wr012": 76.47,
+        "avg012PriceOnly": 1.687,
+        "avg040PriceOnly": 1.407,
+        "worstBound040All": -5.177,
+        "bestBound040All": 3.864,
+        "fundingProvenance": "UNAVAILABLE_IN_LIVE_TAPE"
+      },
+      "bijectivePairing": {
+        "ctrlTotal": 51,
+        "chalTotal": 98,
+        "bijectivePairs": 49,
+        "ctrlOnlyCount": 2,
+        "chalOnlyCount": 49,
+        "recallPct": 96.08,
+        "precisionPct": 50,
+        "pairedLeadMin": {
+          "med": -0.27,
+          "mean": -12.69,
+          "pctEarlier": 51.02,
+          "pctExactSameTick": 48.98
+        },
+        "pairedPxAdvPct": {
+          "med": 0,
+          "mean": 0.317
+        },
+        "identicalCoverageCohort": {
+          "nBothClosed": 26,
+          "ctrlAvg012": 2.313,
+          "chalAvg012": 2.89,
+          "ctrlAvg040": 2.033,
+          "chalAvg040": 2.61
+        },
+        "chalOnlyClosed": 22,
+        "chalOnlyAvg040": 1.189,
+        "ctrlOnlyClosed": 1,
+        "ctrlOnlyAvg040": 6.976,
+        "assertUniqueCtrl": true,
+        "assertUniqueChal": true
+      }
+    },
+    "CTRL_STORED_LIVEEVAL_SS": {
+      "signalRawEvents15mDebounced": 22,
+      "noNextObsFill": 5,
+      "venueSwitchBlocked": 0,
+      "stats": {
+        "total": 14,
+        "closed": 9,
+        "censGap15m": 3,
+        "censEnd": 2,
+        "fillLagSecMed": 20.03,
+        "wr012": 77.78,
+        "avg012PriceOnly": -0.473,
+        "avg040PriceOnly": -0.753,
+        "worstBound040All": -6.983,
+        "bestBound040All": 4.567,
+        "fundingProvenance": "UNAVAILABLE_IN_LIVE_TAPE"
+      },
+      "bijectivePairing": null
+    },
+    "S1_SS_SCORE72_EARLY": {
+      "signalRawEvents15mDebounced": 50,
+      "noNextObsFill": 7,
+      "venueSwitchBlocked": 7,
+      "stats": {
+        "total": 33,
+        "closed": 16,
+        "censGap15m": 15,
+        "censEnd": 2,
+        "fillLagSecMed": 20.73,
+        "wr012": 56.25,
+        "avg012PriceOnly": -2.295,
+        "avg040PriceOnly": -2.575,
+        "worstBound040All": -8.683,
+        "bestBound040All": 2.96,
+        "fundingProvenance": "UNAVAILABLE_IN_LIVE_TAPE"
+      },
+      "bijectivePairing": {
+        "ctrlTotal": 14,
+        "chalTotal": 33,
+        "bijectivePairs": 13,
+        "ctrlOnlyCount": 1,
+        "chalOnlyCount": 20,
+        "recallPct": 92.86,
+        "precisionPct": 39.39,
+        "pairedLeadMin": {
+          "med": 0,
+          "mean": -0.63,
+          "pctEarlier": 38.46,
+          "pctExactSameTick": 61.54
+        },
+        "pairedPxAdvPct": {
+          "med": 0,
+          "mean": 0.212
+        },
+        "identicalCoverageCohort": {
+          "nBothClosed": 8,
+          "ctrlAvg012": -1.546,
+          "chalAvg012": -1.545,
+          "ctrlAvg040": -1.827,
+          "chalAvg040": -1.825
+        },
+        "chalOnlyClosed": 8,
+        "chalOnlyAvg040": -3.325,
+        "ctrlOnlyClosed": 1,
+        "ctrlOnlyAvg040": 7.831,
+        "assertUniqueCtrl": true,
+        "assertUniqueChal": true
+      }
+    }
+  }
+}

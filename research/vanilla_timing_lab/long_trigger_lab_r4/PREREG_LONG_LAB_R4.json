@@ -1,0 +1,97 @@
+{
+  "labId": "long_trigger_lab_r4",
+  "title": "Strong Long Trigger Lab R4 — Execution-Aware Net Expectancy, Depth Cost Choice & Book Absorption Persistence",
+  "frozenAtUtc": "2026-12-29T21:56:00Z",
+  "status": "FROZEN_BEFORE_OUTCOME_EVAL",
+  "strictCutoffUtcIso": "2026-12-29T12:28:00Z",
+  "strictCutoffUtcMs": 1798547280000,
+  "dataLabel": "DIAGNOSTIC_ONLY_PREVIOUSLY_MINED_NOT_FRESH",
+  "priorTrialInventory": {
+    "round3_v2_1_prior": 247,
+    "longTriggerLabR1": 81,
+    "longSqueezeLabR1": 90,
+    "longTriggerLabR2": 38,
+    "longTriggerLabR3": 26,
+    "longTrackPriorSubtotal": 482,
+    "shortLabsR1ToR5": 104,
+    "longTriggerLabR4_newEvaluations": 24,
+    "cumulativeLongTrials": 506,
+    "cumulativeGlobalTrials": 610,
+    "disclosure": "No hidden aliases, no A4 score retuning, no threshold sweeps, no promotion, no reuse of mined archives as fresh."
+  },
+  "dataProvenance": {
+    "hires_s3": {
+      "path": "~/token_scanner_cache/hires_s3",
+      "coinDayFiles": 4649,
+      "symbolDirs": 26,
+      "altUniverse": "24 non-equity Binance USD-M alts (18 core x 225d, DYDXUSDT x 194d, 5 extra x 30d [BTW, LINK, PIPPIN, SIREN, TRB]); ETHUSDT included as major alt; BTCUSDT loaded separately (30d hires_s3 + 18M vaults May15-Nov25 same venue).",
+      "book1mSchema": "[mTs, bid02Usd, ask02Usd, bid1Usd, ask1Usd, bid5Usd, ask5Usd, obi02, obi1, obi2, obi5] — 1m-downsampled LAST 30s cumulative %-band snapshots (strictly available AFTER minute close; NOT resting quote, order queue, or trades!).",
+      "klines1mSchema": "[mTs, o, h, l, c, baseVol, quoteVol, trades, takerBuyBase, takerBuyQuote]",
+      "premium1mSchema": "[mTs, o, h, l, c]",
+      "metrics5mSchema": "{ ts, oiBase, oiUsd, topAcctLS, topPosLS, globalAcctLS, takerLS }",
+      "funding": "Merged mega_7y/funding + hires_s3/_funding_monthly + 4 vault funding/ dirs with MINUTE-BUCKET ms-jitter dedupe (conflict abort > 1e-8). Missing coverage -> BLOCKED_UNVERIFIED_FUNDING (never 0)."
+    },
+    "costAssumptions": {
+      "primaryRepoConsistent": { "rtFeePct": 0.40, "slOvershootFrac": 0.02, "label": "Conservative repo benchmark (20bps/side + 2% SL overshoot)" },
+      "stress2x": { "rtFeePct": 0.80, "slOvershootFrac": 0.04, "label": "Doubled stress (40bps/side + 4% SL overshoot)" },
+      "binanceTakerRef": { "rtFeePct": 0.10, "slOvershootFrac": 0.02, "label": "Archival Binance USD-M VIP0 taker reference (5bps/side) — sensitivity diagnostic only, NOT zero-fee claim!" },
+      "depthImpactBound": "Cumulative ±0.2% band upper bound: impactBps = 20 * min(1, orderNotionalUsd / band02SideUsd). Lower bound = 0 bps. Clearly separated from fees & price."
+    }
+  },
+  "hypotheses": [
+    {
+      "id": "H1_COST_ADJ_NET_EXPECTANCY",
+      "description": "Train-only robust Huber-Ridge regression (top k=6 features by |Pearson corr(z, y)|, train-only z-scaling clipped [-4,4], lambda=25.0, delta=4.0%, lr=0.05, 300 GD steps, ZERO tuning) targeting realized NET return rather than binary upside barrier hits.",
+      "targets": {
+        "M1A_HUBER_RIDGE_DIRNET": "Realized pure directional net return dirNetPct = priceNoSlip + slSlip - fee (NO funding!)",
+        "M1B_HUBER_RIDGE_TOTNET": "Realized total net return netPct = dirNetPct + verifiedFunding"
+      },
+      "features11": ["res72s4", "ret4h", "chg24", "distEma16Pct", "atr15mPct", "bbPct7d", "takerImb15m", "oiBaseChg4h", "frBps", "premClosePct", "logDepth02Ratio"],
+      "candidatePool": "Causal active bars on hires_s3 (1 candidate/coin/12h, qv24 >= $5M, |chg24| >= 2% || atr15mPct >= 0.8%, ALL 11 features valid incl. prev closed-min book1m and verified funding — missing = BLOCKED, zero imputation).",
+      "foldsPurged48h": [
+        { "name": "F1", "train": ["2026-05-15", "2026-08-15"], "purgeDays": 2, "test": ["2026-08-18", "2026-10-15"] },
+        { "name": "F2", "train": ["2026-05-15", "2026-10-15"], "purgeDays": 2, "test": ["2026-10-18", "2026-12-25"] }
+      ],
+      "frozenFrequency": "Train-frozen top 10% (90th percentile) across M1A, M1B, C1_BARRIER_LOGREG_REF, and C1_COST_ADJ_SIMPLE; full funnel reported.",
+      "comparators": [
+        "C1_BARRIER_LOGREG_REF (+12% before -6% 24h binary classifier, exact R3 architecture, identical coverage)",
+        "C1_COST_ADJ_SIMPLE (zero-fit score: 0.5*z(logDepth02) - 0.5*z(atr15mPct) + 0.5*z(takerImb15m) + 0.5*z(oiBaseChg4h) - 0.3*z(|premClosePct|))",
+        "C1_PLAIN_MOMENTUM (ret4h > 0 && chg24 > 0 && takerImb15m > 0)",
+        "C1_EXACT_TS_LIQ_REG_RAND (exact ts, qv24 tier, BTC 4h regime match, 200-draw MC null)",
+        "C1_LEGACY_A4_REF (unchanged R1 A4_SMOOTH_EQ1H timestamps inside hires_s3)"
+      ],
+      "exits": ["E2_24H_SL8_TP16", "E1_48H_SL15_NOTP"]
+    },
+    {
+      "id": "H2_DEPTH_VOL_EXEC_CHOICE",
+      "description": "Pre-entry depth, volatility, and adverse-fill cost-adjusted execution choice on frozen signals (C1_PLAIN_MOMENTUM & C1_LEGACY_A4_REF inside hires_s3), using STRICTLY prev closed-minute book1m (t - 1m). Equal-opportunity denominator counts skipped/unfilled trades as 0 P&L and logs missed +12% rallies.",
+      "arms": [
+        "EXEC_TAKER_ALL (every frozen signal at t 1m open + band02 upper-bound impact + 0.40% RT + 2% SL overshoot)",
+        "EXEC_COST_GATE (skip signal when causal prev-min estCostBps = 20 + impactUpperEntryBps + 0.5*atr1mPct*100 + |prem1m|*100 > 45 bps; skipped = 0 in equal-opp avg)",
+        "EXEC_DELAY_1M_CTRL (taker entry delayed to t+1m open + band02 impact — measures adverse selection vs delay)",
+        "EXEC_PASSIVE_BOUND (MARKED PASSIVE_EXECUTION_BLOCKED_NO_QUEUE_DATA — theoretical lower bound [trade-through >=5bps in 1..15m] vs optimistic upper bound [touch <= limit] at 10bps dip below open, 0.02% maker / 0.20% SL taker; unfilled = 0)"
+      ]
+    },
+    {
+      "id": "H3_BOOK_ABSORP_PERSISTENCE",
+      "description": "Quiet pre-discovery cumulative-band absorption persistence (non-duplicate of Squeeze R1 sweep/reclaim C2/C3!). Requires >=14/15 valid closed book1m minutes in [t-15m..t-1m], missing = BLOCKED_NO_BOOK. Price flat/coiled (|ret15m| <= 1.0%, |ret1h| <= 2.5%, no breakout yet), persistent multi-band bid depth (obi02 >= +0.10 AND obi1 >= +0.10 on >=12/15 closed minutes, AND bidDepth1/askDepth1 ratio rising over 15m), aggressive sellers absorbed (takerImb15m <= -5%), non-shrinking OI (oiBaseChg15m >= 0 or latest 5m oiBaseChg >= 0), 12h cooldown.",
+      "controls": [
+        "C3_NO_BOOK_PRICE_OI_ONLY (identical flat-coil + takerImb15m <= -5% + oiBaseChg >= 0 trigger WITHOUT book1m depth persistence)",
+        "C3_EXACT_TS_LIQ_REG_RAND (exact ts, qv24 tier, BTC 4h regime, strictly book-valid coins, 200-draw MC null)"
+      ],
+      "exits": ["E2_24H_SL8_TP16", "E1_48H_SL15_NOTP"]
+    }
+  ],
+  "portfolioAndGates": {
+    "startEquityUsd": 1000,
+    "slotFrac": 0.05,
+    "slotNotionalUsd": 50,
+    "maxConcurrent": 20,
+    "maxGrossLeverage": 1.0,
+    "permanentKillPct": 15.0,
+    "killCheck": "Synchronized 15m adverse-low MTM vs $850 initial and trailing close-MTM peak DD >= 15%.",
+    "emptySampleRule": "Empty or <30 sample = NOT PASS.",
+    "exTop5AndExTop10": "Full portfolio re-sim removing top 10 coins and mean removing top 5% trades.",
+    "promotion": "NONE — diagnostic mined archive, NOT FRESH."
+  }
+}

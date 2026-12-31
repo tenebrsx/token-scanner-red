@@ -1,0 +1,213 @@
+{
+  "cycle": "R14_CYCLE2_PATHWAY_A_MATCHED_ARL0",
+  "results": {
+    "R9D_MSSD_SR_NW4": {
+      "h": 8.39,
+      "nulls": {
+        "IID": {
+          "fa": 0,
+          "bars": 9632,
+          "arl0": 9632
+        },
+        "AR1_075": {
+          "fa": 6,
+          "bars": 9632,
+          "arl0": 1605
+        },
+        "AR1_085": {
+          "fa": 11,
+          "bars": 9632,
+          "arl0": 876
+        },
+        "STUDENT_T3": {
+          "fa": 0,
+          "bars": 9632,
+          "arl0": 9632
+        },
+        "CRYPTO_HELL": {
+          "fa": 0,
+          "bars": 9632,
+          "arl0": 9632
+        }
+      },
+      "sigs": {
+        "FAST_1_0": {
+          "recallPct": 100,
+          "meanDelay": 16.48
+        },
+        "MED_0_6": {
+          "recallPct": 100,
+          "meanDelay": 26.72
+        },
+        "SLOW_0_3": {
+          "recallPct": 10,
+          "meanDelay": 23.2
+        },
+        "DEC8_0_8": {
+          "recallPct": 10,
+          "meanDelay": 9.4
+        },
+        "SPIKE_1BAR": {
+          "recallPct": 0,
+          "meanDelay": null
+        }
+      }
+    },
+    "R11A_NW4": {
+      "h": 5.47,
+      "nulls": {
+        "IID": {
+          "fa": 2,
+          "bars": 9632,
+          "arl0": 4816
+        },
+        "AR1_075": {
+          "fa": 9,
+          "bars": 9632,
+          "arl0": 1070
+        },
+        "AR1_085": {
+          "fa": 17,
+          "bars": 9632,
+          "arl0": 567
+        },
+        "STUDENT_T3": {
+          "fa": 0,
+          "bars": 9632,
+          "arl0": 9632
+        },
+        "CRYPTO_HELL": {
+          "fa": 2,
+          "bars": 9632,
+          "arl0": 4816
+        }
+      },
+      "sigs": {
+        "FAST_1_0": {
+          "recallPct": 100,
+          "meanDelay": 12.28
+        },
+        "MED_0_6": {
+          "recallPct": 100,
+          "meanDelay": 20.5
+        },
+        "SLOW_0_3": {
+          "recallPct": 64,
+          "meanDelay": 34.53
+        },
+        "DEC8_0_8": {
+          "recallPct": 32,
+          "meanDelay": 6.38
+        },
+        "SPIKE_1BAR": {
+          "recallPct": 0,
+          "meanDelay": null
+        }
+      }
+    },
+    "R14A_NW8": {
+      "h": 4.44,
+      "nulls": {
+        "IID": {
+          "fa": 4,
+          "bars": 9632,
+          "arl0": 2408
+        },
+        "AR1_075": {
+          "fa": 9,
+          "bars": 9632,
+          "arl0": 1070
+        },
+        "AR1_085": {
+          "fa": 9,
+          "bars": 9632,
+          "arl0": 1070
+        },
+        "STUDENT_T3": {
+          "fa": 1,
+          "bars": 9632,
+          "arl0": 9632
+        },
+        "CRYPTO_HELL": {
+          "fa": 2,
+          "bars": 9632,
+          "arl0": 4816
+        }
+      },
+      "sigs": {
+        "FAST_1_0": {
+          "recallPct": 100,
+          "meanDelay": 13.4
+        },
+        "MED_0_6": {
+          "recallPct": 98,
+          "meanDelay": 21.8
+        },
+        "SLOW_0_3": {
+          "recallPct": 68,
+          "meanDelay": 33.38
+        },
+        "DEC8_0_8": {
+          "recallPct": 44,
+          "meanDelay": 6.59
+        },
+        "SPIKE_1BAR": {
+          "recallPct": 0,
+          "meanDelay": null
+        }
+      }
+    },
+    "R14B_NW12": {
+      "h": 4.09,
+      "nulls": {
+        "IID": {
+          "fa": 4,
+          "bars": 9632,
+          "arl0": 2408
+        },
+        "AR1_075": {
+          "fa": 7,
+          "bars": 9632,
+          "arl0": 1376
+        },
+        "AR1_085": {
+          "fa": 7,
+          "bars": 9632,
+          "arl0": 1376
+        },
+        "STUDENT_T3": {
+          "fa": 1,
+          "bars": 9632,
+          "arl0": 9632
+        },
+        "CRYPTO_HELL": {
+          "fa": 2,
+          "bars": 9632,
+          "arl0": 4816
+        }
+      },
+      "sigs": {
+        "FAST_1_0": {
+          "recallPct": 100,
+          "meanDelay": 19.16
+        },
+        "MED_0_6": {
+          "recallPct": 92,
+          "meanDelay": 27.89
+        },
+        "SLOW_0_3": {
+          "recallPct": 56,
+          "meanDelay": 36.82
+        },
+        "DEC8_0_8": {
+          "recallPct": 36,
+          "meanDelay": 8.5
+        },
+        "SPIKE_1BAR": {
+          "recallPct": 0,
+          "meanDelay": null
+        }
+      }
+    }
+  }
+}

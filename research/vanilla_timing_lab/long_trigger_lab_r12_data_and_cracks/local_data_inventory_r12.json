@@ -1,0 +1,171 @@
+{
+  "lab": "long_trigger_lab_r12_data_and_cracks",
+  "capturedAtUtc": "2026-12-30T00:05:00Z",
+  "cutoffExclusiveUtc": "2026-12-29T12:28:00Z",
+  "cutoffExclusiveMs": 1798547280000,
+  "mode": "METADATA_AND_SCHEMA_AUDIT_ONLY_NO_ARCHIVE_SCANS_NO_LIVE_PILOT_READS",
+  "trialLedgerNote": "R12 adds 0 new model/strategy trials (pure data/code crack forensics). Conservative global ledger remains 666 (535 Long).",
+  "unusedLocalDatasets": {
+    "frontier_data/multivenue_1d": {
+      "files": 284,
+      "venues": {
+        "bspot_": {
+          "count": 88,
+          "sortOrder": { "asc": 86, "desc": 0, "other_lt2": 2 },
+          "emptyFiles": ["bspot_LITUSDT.json", "bspot_XMRUSDT.json"],
+          "rowSchema": "[tsMs, quoteVol, takerBuyQuoteVol]",
+          "sampleSpan": ["2026-03-01T00:00:00Z", "2026-12-28T00:00:00Z"]
+        },
+        "gate_": {
+          "count": 110,
+          "sortOrder": { "asc": 110, "desc": 0, "other_lt2": 0 },
+          "rowSchema": "[tsMs, quoteVol, takerBuyQuoteVol_or_equiv]",
+          "sampleSpan": ["2026-03-04T00:00:00Z", "2026-12-28T00:00:00Z"]
+        },
+        "okx_": {
+          "count": 86,
+          "sortOrder": { "asc": 0, "desc": 86, "other_lt2": 0 },
+          "crack": "100% REVERSE-CHRONOLOGICAL (DESC) AND anchored at 16:00Z/08:00Z rather than 00:00Z!",
+          "rowSchema": "[tsMs, volField1, volField2]",
+          "sampleSpan": ["2026-03-04T08:00:00Z", "2026-12-27T16:00:00Z"]
+        }
+      },
+      "worthTestingNext": true,
+      "useCase": "Cross-venue daily spot/perp flow confirmation & survivability (NOT 1m/15m entry triggers; must normalize OKX sort + UTC alignment first)."
+    },
+    "frontier_data/metrics_5y_weekly": {
+      "files": 150,
+      "rowsSample": 157,
+      "sampleSpan": ["2023-11-26", "2026-11-22"],
+      "rowSchema": "[isoDateStr, col1, col2, col3, col4, col5]",
+      "worthTestingNext": true,
+      "useCase": "Weekly slow positioning regime context (OI/whale/retail history — verify exact column definitions in builder script before using)."
+    },
+    "frontier_data/l10_flow_and_premium_1h": {
+      "dirs": ["l10_spot_flow_1h", "l10_perp_flow_1h", "l10_premium_1h"],
+      "filesPerDir": 10,
+      "spanSample": ["2021-01-01T00:00:00Z", "2026-11-30T23:00:00Z"],
+      "sortCheckAda": { "spot_descCnt": 0, "spot_gapCnt": 7, "perp_descCnt": 0, "perp_gapCnt": 0, "prem_descCnt": 0, "prem_gapCnt": 5 },
+      "worthTestingNext": true,
+      "useCase": "6-year real Binance spot-vs-perp flow + premium history on 10 majors (diagnostic mechanism check without synthetic 0.72 spot proxy)."
+    },
+    "frontier_data/macro_series": {
+      "dvol_BTC.json": { "rows": 2106, "span": ["2021-03-24T00:00:00Z", "2026-12-28T00:00:00Z"], "schema": "[tsMs, o, h, l, c]" },
+      "dvol_ETH.json": { "rows": 2106, "span": ["2021-03-24T00:00:00Z", "2026-12-28T00:00:00Z"], "schema": "[tsMs, o, h, l, c]" },
+      "defillama_stables.json": { "rows": 3317, "span": ["2017-11-29T00:00:00Z", "2026-12-28T00:00:00Z"], "schema": "[tsMs, totalUsd]" },
+      "fng.json": { "rows": 3249, "span": ["2018-02-01T00:00:00Z", "2026-12-28T00:00:00Z"], "schema": "[tsMs, value]" },
+      "fred_VIXCLS.csv": { "rows": 9647, "span": ["1990-01-02", "2026-12-23"], "dotMissingRows": 302, "maxGapDays": 3 },
+      "fred_DTWEXBGS.csv": { "rows": 5470, "span": ["2006-01-02", "2026-12-18"] },
+      "fred_DFF.csv": { "rows": 26473, "span": ["1954-07-01", "2026-12-22"] },
+      "fred_DGS10.csv": { "rows": 16951, "span": ["1962-01-02", "2026-12-22"] },
+      "cracks": [
+        "FRED daily series carry T+1..T+7 publication lag and US close (~21:15 UTC); reading date D at 00:00 UTC leaks future macro data unless lagged >= 1 business day (conservative >= 2-7d for DTWEXBGS/DGS10/DFF).",
+        "fred_VIXCLS.csv contains 302 literal '.' missing rows: Number('.')=NaN and Number('')=0 silently corrupt regime gates."
+      ]
+    },
+    "frontier_data/all697_all_spot_t85": {
+      "all697_perp_1d": { "files": 696, "sampleSpan0G": ["2025-09-17T00:00:00Z", "2026-11-30T00:00:00Z"], "excludedByCurrent": 3 },
+      "all_spot_1d": { "files": 396 },
+      "t85_perp_1d": { "files": 85, "sampleSpanBONK": ["2023-11-22T00:00:00Z", "2026-11-30T00:00:00Z"] },
+      "t85_prem_1d": { "files": 85 },
+      "t85_spot_1d": { "files": 73 }
+    },
+    "mega_7y": {
+      "1dFiles": 761,
+      "fundingFiles": 761,
+      "btcSpan": ["2020-01-01T00:00:00Z", "2026-12-26T00:00:00Z"],
+      "fundingMarkPricePresent": false,
+      "fundingSchema": "[tsMs, rate]"
+    },
+    "unseen_2025_2026_listings": {
+      "klines1hFiles": 224,
+      "fundingFiles": 224,
+      "sampleSpan0G": ["2025-09-17T15:00:00Z", "2026-11-30T23:00:00Z"],
+      "excludedByCurrent": 1,
+      "fundingMarkPricePresent": false
+    },
+    "token_scanner_30d_enriched": {
+      "files": 329,
+      "metaSpan": ["2026-11-25T02:15:00Z", "2026-12-26T04:15:00Z"],
+      "metaAllSyms": 516,
+      "metaExcludedByCurrent": 6,
+      "roster30": { "rotatingCount": 329, "rosterByTimeCount": 2889, "span": ["2026-11-26T02:15:00Z", "2026-12-26T04:15:00Z"] },
+      "keys": ["spotCompact", "markByTime", "indexByTime", "fundingArr", "oi1h", "whale1h", "retail1h"],
+      "markByTimeSpacingMs": 900000,
+      "markByTimeCountSample": 2985,
+      "fundingArrMarkPricePresent": false,
+      "note": "15m markByTime exists (NOT settlement-instant 1m markPrice); cannot resolve ±15s settlement ambiguity."
+    },
+    "wallet_p1_s3_and_funding_daily": {
+      "s3Files": 2747,
+      "s3UniqueSyms": 96,
+      "s3InHires": 13,
+      "s3NotInHires": 83,
+      "s3DateSpan": ["2026-11-29", "2026-12-27"],
+      "s3Schema": "{ c, h, l, qv, cvd, clv } (daily summary only — NO 1m/book1m!)",
+      "fundingDailyFiles": 103,
+      "fundingDailySpanSample": ["2026-10-23", "2026-12-28"],
+      "fundingDailySchema": "{ 'YYYY-MM-DD': dailySumRate } (NO per-settlement timestamps, NO markPrice!)",
+      "equityLeakWarning": "isExcludedLongSym excludes 0/96 in wallet_p1_s3 and 0/103 in wallet_p1_funding_daily, yet AAOIUSDT, SNDKUSDT, CRMLUSDT, CXMTUSDT, NBISUSDT (and NGUSDT in funding_daily) are present!"
+    },
+    "otherHistoricalArchivesPresent": {
+      "archive_2021_2024_1h/klines1h": 395,
+      "archive_2021_2025h1_funding": { "files": 395, "markPricePresent": false, "schema": "[tsMs, rate]" },
+      "blind_q1_2025/zips": 2169,
+      "blind_q2_2025": "zips dir present",
+      "blind_2025_06": "zips dir present",
+      "token_scanner_2025_h2/funding": { "files": 180, "keys": ["time", "rate"] },
+      "token_scanner_2026_h1/funding": { "files": 180, "keys": ["time", "rate"] },
+      "token_scanner_90d_oos/funding": { "files": 180, "keys": ["time", "rate"] },
+      "token_scanner_30d_1m_coins": 329,
+      "token_scanner_30d_klines": 516,
+      "token_scanner_7d_1m_coins": 162
+    }
+  },
+  "fundingMarkPriceAvailability": {
+    "anyLocalArchiveHasExactSettlementMarkPrice": false,
+    "checked": [
+      "archive_2021_2025h1_funding",
+      "token_scanner_2025_h2/funding",
+      "token_scanner_2026_h1/funding",
+      "token_scanner_90d_oos/funding",
+      "mega_7y/funding",
+      "unseen_2025_2026_listings/funding",
+      "token_scanner_30d_enriched (markByTime is 15m only, fundingArr lacks markPrice)",
+      "wallet_p1_funding_daily (daily aggregate rate only)"
+    ],
+    "note": "Exact fixed-qty settlement funding (`-qty * settlementMark * rate`) remains unresolvable to the exact second on historical archives; ±15s ambiguity bounds remain required until fresh collector records exchange markPrice + settlement ts."
+  },
+  "equityExclusionAudit": {
+    "binance_all_um_symbols_2026.json": {
+      "topKeys": ["allUsdt", "missingFromBoth"],
+      "allUsdtCount": 935,
+      "missingFromBothCount": 457,
+      "excludedByCurrent": 176,
+      "hasExchangeNativeUnderlyingType": false
+    },
+    "confirmedLeaksPassedCurrentFilter": {
+      "inUm2026": [
+        "AAOIUSDT", "SNDKUSDT", "ABBVUSDT", "ACNUSDT", "AKAMUSDT",
+        "ALABUSDT", "APPUSDT", "BEUSDT", "CIENUSDT", "COHRUSDT",
+        "CRMLUSDT", "CXMTUSDT", "DJTUSDT", "HDUSDT", "HPEUSDT",
+        "LITEUSDT", "MDBUSDT", "NBISUSDT", "NVOUSDT", "WDCUSDT"
+      ],
+      "inWalletP1S3AndFunding": ["AAOIUSDT", "SNDKUSDT", "CRMLUSDT", "CXMTUSDT", "NBISUSDT"],
+      "inWalletP1FundingOnly": ["NGUSDT"],
+      "notInUm2026ButAlsoPassRegex": ["GLDUSDT", "SLVUSDT", "NGUSDT"]
+    },
+    "falsePositiveCryptoTickerCollisions": [
+      "DASHUSDT (Dash crypto)", "DIAUSDT (DIA oracle)", "FUSDT (SynFutures)",
+      "SPXUSDT (SPX6900 memecoin)", "STXUSDT (Stacks)", "ONUSDT", "STMUSDT"
+    ],
+    "conclusion": "Static symbol blocklists/regexes produce BOTH false negatives (newly listed stock/commodity perps) AND false positives (crypto ticker collisions). Exchange-native underlyingType/contractType metadata is mandatory in future live/collector pipelines."
+  },
+  "permanentlyMissingVsLongR5ForwardTapeV1": [
+    "Exchange-native underlyingType / contractType / assetClass metadata",
+    "Causal exchange-closed 1m cumulative ±0.2% / ±1% depth bands with receiptWallMs",
+    "Settlement-instant markPrice + exact settlement interval history",
+    "Authoritative same-venue top-of-book size / quote receipt timestamps (positive-latency execution)",
+    "Point-in-time non-survivorship full universe 1m OHLCV + takerBuyQuoteVol + oiBase on all eligible crypto perps"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "label": "FIXED_CALENDAR_ACCOUNTING_DIAGNOSTIC_NOT_SIGNAL_TEST",
+  "preregSha256": "27db83df717c7729bb99f038feb05cc8070a8cc8925e549289f2aca2afe55e5e",
+  "cases": [
+    {
+      "symbol": "ETHUSDT",
+      "entry": 2466.52,
+      "qty": 0.020271475601251965,
+      "settlements": [
+        {
+          "timeUtc": "2026-09-01T08:00:00+00:00",
+          "settledRate": 8.569e-05,
+          "mark1mOpenApprox": 2471.44,
+          "entryNotionalFundingUsd": 0.0042845,
+          "markScaledFundingUsdApprox": 0.004293046348701815
+        },
+        {
+          "timeUtc": "2026-09-01T16:00:00+00:00",
+          "settledRate": 1.1e-05,
+          "mark1mOpenApprox": 2447.92186047,
+          "entryNotionalFundingUsd": 0.00055,
+          "markScaledFundingUsdApprox": 0.0005458528709511781
+        },
+        {
+          "timeUtc": "2026-09-02T00:00:00+00:00",
+          "settledRate": 9.2e-07,
+          "mark1mOpenApprox": 2417.48121705,
+          "entryNotionalFundingUsd": 4.6e-05,
+          "markScaledFundingUsdApprox": 4.508543858728086e-05
+        }
+      ],
+      "legacyFundingUsd": 0.0048805,
+      "markScaledFundingUsdApprox": 0.004883984658240274,
+      "differenceUsdApprox": 3.4846582402736984e-06,
+      "sourceHashes": {
+        "hires_s3/ETHUSDT/2026-09-01.json": "a818b89402182a126f5b4d39f09f4535d887b4719790ee03ee49a1b7563673b8",
+        "hires_s3/ETHUSDT/2026-09-02.json": "83285dff826c58bcedf8110a5b69ab3a9e34e2de42e9a1389b29df9241c9977e",
+        "mega_7y/funding/ETHUSDT.json": "16f37e75d2a2fbe96f9e5c5b8a35fd3e5892bebd17171c83837215e94135277b"
+      }
+    },
+    {
+      "symbol": "AXSUSDT",
+      "entry": 0.8977,
+      "qty": 55.69789461958338,
+      "settlements": [
+        {
+          "timeUtc": "2026-09-01T04:00:00+00:00",
+          "settledRate": 5e-05,
+          "mark1mOpenApprox": 0.91407118,
+          "entryNotionalFundingUsd": 0.0025,
+          "markScaledFundingUsdApprox": 0.0025455920129219115
+        },
+        {
+          "timeUtc": "2026-09-01T08:00:00+00:00",
+          "settledRate": 5e-05,
+          "mark1mOpenApprox": 0.91234952,
+          "entryNotionalFundingUsd": 0.0025,
+          "markScaledFundingUsdApprox": 0.0025407973710593742
+        },
+        {
+          "timeUtc": "2026-09-01T12:00:00+00:00",
+          "settledRate": 5e-05,
+          "mark1mOpenApprox": 0.9235,
+          "entryNotionalFundingUsd": 0.0025,
+          "markScaledFundingUsdApprox": 0.0025718502840592623
+        },
+        {
+          "timeUtc": "2026-09-01T16:00:00+00:00",
+          "settledRate": 5e-05,
+          "mark1mOpenApprox": 0.93564667,
+          "entryNotionalFundingUsd": 0.0025,
+          "markScaledFundingUsdApprox": 0.0026056774813412054
+        },
+        {
+          "timeUtc": "2026-09-01T20:00:00+00:00",
+          "settledRate": 5e-05,
+          "mark1mOpenApprox": 0.91298862,
+          "entryNotionalFundingUsd": 0.0025,
+          "markScaledFundingUsdApprox": 0.0025425771972819432
+        },
+        {
+          "timeUtc": "2026-09-02T00:00:00+00:00",
+          "settledRate": 5e-05,
+          "mark1mOpenApprox": 0.90865086,
+          "entryNotionalFundingUsd": 0.0025,
+          "markScaledFundingUsdApprox": 0.0025304969923136906
+        }
+      ],
+      "legacyFundingUsd": 0.015,
+      "markScaledFundingUsdApprox": 0.015336991338977387,
+      "differenceUsdApprox": 0.00033699133897738785,
+      "sourceHashes": {
+        "hires_s3/AXSUSDT/2026-09-01.json": "d52a13913b52d34a4a5f95d612e431d8474c9bad0e17ea299ccb8ea976f20e74",
+        "hires_s3/AXSUSDT/2026-09-02.json": "291c4cee8e300c4410566a2041ff3e2aca61b267d43735c1b48244ecf2d7f55a",
+        "mega_7y/funding/AXSUSDT.json": "4a0cfe03736d0285ddb5cb97235f043b37923823031e310c076b6ea2ada29d4b"
+      }
+    }
+  ]
+}

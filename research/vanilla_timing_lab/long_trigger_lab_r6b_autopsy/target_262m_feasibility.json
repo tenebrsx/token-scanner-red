@@ -1,0 +1,94 @@
+{
+  "targetStatement": "$1,000 -> $2,000 EVERY 30 days for 18 consecutive months compounding without reset",
+  "exactEndingEquityUsd": 262144000,
+  "exactMultiple": 262144,
+  "horizonDays": 540,
+  "requiredMonthlyReturnPct": 100,
+  "requiredDailyGeomReturnPct": 2.3374,
+  "at1xGrossMax20Slots48hE1": {
+    "maxTradesPer30d": 300,
+    "reqAvgNetPctCompoundingPerTrade": 4.626,
+    "reqAvgNetPctLogApprox": 4.621,
+    "reqGrossBefore040FeeAnd010SlipPct": 5.126,
+    "comparisonVsR4H3Standalone0305Pct": 15.2
+  },
+  "at1xGrossMax20Slots24hE2": {
+    "maxTradesPer30d": 600,
+    "reqAvgNetPctCompoundingPerTrade": 2.312
+  },
+  "monthByMonthWall": [
+    {
+      "month": 1,
+      "day": 30,
+      "targetEquityUsd": 2000,
+      "slot5PctUsd": 100,
+      "multiple": 2,
+      "illustrativeSlotVs200kBand02Pct": 0.1,
+      "capacityNote": "SMALL_SLOT_FEASIBLE"
+    },
+    {
+      "month": 2,
+      "day": 60,
+      "targetEquityUsd": 4000,
+      "slot5PctUsd": 200,
+      "multiple": 4,
+      "illustrativeSlotVs200kBand02Pct": 0.1,
+      "capacityNote": "SMALL_SLOT_FEASIBLE"
+    },
+    {
+      "month": 3,
+      "day": 90,
+      "targetEquityUsd": 8000,
+      "slot5PctUsd": 400,
+      "multiple": 8,
+      "illustrativeSlotVs200kBand02Pct": 0.2,
+      "capacityNote": "SMALL_SLOT_FEASIBLE"
+    },
+    {
+      "month": 6,
+      "day": 180,
+      "targetEquityUsd": 64000,
+      "slot5PctUsd": 3200,
+      "multiple": 64,
+      "illustrativeSlotVs200kBand02Pct": 1.6,
+      "capacityNote": "SMALL_SLOT_FEASIBLE"
+    },
+    {
+      "month": 9,
+      "day": 270,
+      "targetEquityUsd": 512000,
+      "slot5PctUsd": 25600,
+      "multiple": 512,
+      "illustrativeSlotVs200kBand02Pct": 12.8,
+      "capacityNote": "SMALL_SLOT_FEASIBLE"
+    },
+    {
+      "month": 12,
+      "day": 360,
+      "targetEquityUsd": 4096000,
+      "slot5PctUsd": 204800,
+      "multiple": 4096,
+      "illustrativeSlotVs200kBand02Pct": 102.4,
+      "capacityNote": "SEVERE_IMPACT_LIKELY"
+    },
+    {
+      "month": 15,
+      "day": 450,
+      "targetEquityUsd": 32768000,
+      "slot5PctUsd": 1638400,
+      "multiple": 32768,
+      "illustrativeSlotVs200kBand02Pct": 819.2,
+      "capacityNote": "IMPOSSIBLE_SMALL_MID_ALT_DEPTH"
+    },
+    {
+      "month": 18,
+      "day": 540,
+      "targetEquityUsd": 262144000,
+      "slot5PctUsd": 13107200,
+      "multiple": 262144,
+      "illustrativeSlotVs200kBand02Pct": 6553.6,
+      "capacityNote": "IMPOSSIBLE_SMALL_MID_ALT_DEPTH"
+    }
+  ],
+  "verdict": "UNPROVEN_AND_CAPACITY_IMPOSSIBLE_LATE_MONTHS: Even before proving +4.63% net/trade every single trade (15.2x R4 H3 standalone +0.305% and infinitely above R4 H3 portfolio -0.150%), 5% slots hit $204.8K by Month 12, $1.64M by Month 15, and $13.11M PER COIN by Month 18 — exceeding realistic altcoin ±0.2% order-book depth by 10x-100x+."
+}

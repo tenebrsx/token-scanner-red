@@ -1,0 +1,27 @@
+{
+  "lab": "phase213_06_dn_blowout_and_cap_audit",
+  "marginYesTrades": 165,
+  "ov65Count": 53,
+  "ov65AvgB100": 2.995,
+  "ov30Count": 89,
+  "ov30AvgB100": 2.9,
+  "avgConcurrentCapped10": 8.12,
+  "rawMaxConcurrent": 19,
+  "gt100Count": 2,
+  "gt100": [
+    {
+      "sym": "CKBUSDT",
+      "t": "2026-12-03T16:01:00.000Z",
+      "maxSp": 118.24,
+      "minClose": -5.51,
+      "netFullB100": 3.869
+    },
+    {
+      "sym": "CKBUSDT",
+      "t": "2026-12-04T16:01:00.000Z",
+      "maxSp": 124.92,
+      "minClose": -5.88,
+      "netFullB100": 3.328
+    }
+  ]
+}

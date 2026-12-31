@@ -1,0 +1,546 @@
+{
+  "agg": {
+    "totalFiles": 4649,
+    "totalKlRows": 6669630,
+    "postCut": 0,
+    "badOhlc": 0,
+    "zeroVol1m": 238394,
+    "wick2x1m": 2,
+    "dupKl": 0,
+    "gapKl": 0,
+    "missingMark": 1440,
+    "missingIdx": 22491,
+    "missingPrem": 226254,
+    "missingBook": 309288,
+    "zeroDepth02": 39,
+    "negDepth": 0,
+    "badBookRatio": 0,
+    "m5Rows": 1288265,
+    "m5BadOi": 205,
+    "m5BadLs": 206,
+    "m5Gaps": 161
+  },
+  "altB02UsdPercentiles": {
+    "nSamples": 52654,
+    "p05": 1718,
+    "p25": 5606,
+    "p50": 28625,
+    "p75": 1076797,
+    "p95": 11263595
+  },
+  "perSym": {
+    "AXSUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 656,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 4269,
+      "zeroDepth02": 1,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 7693,
+        "conflicts": 0,
+        "dupes": 1742,
+        "from": "2020-11-20",
+        "to": "2026-11-30",
+        "coversFullWindow": false
+      }
+    },
+    "BLESSUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 153,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 4269,
+      "zeroDepth02": 2,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 2755,
+        "conflicts": 0,
+        "dupes": 2381,
+        "from": "2025-09-23",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "BNBUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 0,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 4269,
+      "zeroDepth02": 0,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 7535,
+        "conflicts": 0,
+        "dupes": 1098,
+        "from": "2020-02-10",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "BTCUSDT": {
+      "files": 30,
+      "from": "2026-11-26",
+      "to": "2026-12-25",
+      "zeroVol1m": 0,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 1,
+      "zeroDepth02": 0,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": "BENCHMARK"
+    },
+    "BTWUSDT": {
+      "files": 30,
+      "from": "2026-11-26",
+      "to": "2026-12-25",
+      "zeroVol1m": 0,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 1,
+      "zeroDepth02": 0,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 1490,
+        "conflicts": 0,
+        "dupes": 1714,
+        "from": "2026-06-04",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "DOGEUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 0,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 4269,
+      "zeroDepth02": 0,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 7082,
+        "conflicts": 0,
+        "dupes": 1098,
+        "from": "2020-07-10",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "DYDXUSDT": {
+      "files": 194,
+      "from": "2026-06-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 1876,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 2968,
+      "zeroDepth02": 0,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 4354,
+        "conflicts": 0,
+        "dupes": 0,
+        "from": "2021-09-09",
+        "to": "2026-11-30",
+        "coversFullWindow": false
+      }
+    },
+    "EIGENUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 197,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 4269,
+      "zeroDepth02": 1,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 4898,
+        "conflicts": 0,
+        "dupes": 2381,
+        "from": "2024-10-01",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "EPICUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 96010,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 100195,
+      "zeroDepth02": 19,
+      "missingMark": 0,
+      "m5Gaps": 67,
+      "funding": {
+        "count": 3560,
+        "conflicts": 0,
+        "dupes": 3560,
+        "from": "2025-03-13",
+        "to": "2026-10-20",
+        "coversFullWindow": false
+      }
+    },
+    "ETHUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 0,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 4269,
+      "zeroDepth02": 0,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 7656,
+        "conflicts": 0,
+        "dupes": 1098,
+        "from": "2020-01-01",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "HYPEUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 0,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 4269,
+      "zeroDepth02": 0,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 3274,
+        "conflicts": 0,
+        "dupes": 2381,
+        "from": "2025-06-29",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "LABUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 4,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 4269,
+      "zeroDepth02": 2,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 2559,
+        "conflicts": 0,
+        "dupes": 2807,
+        "from": "2025-12-30",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "LINKUSDT": {
+      "files": 30,
+      "from": "2026-11-26",
+      "to": "2026-12-25",
+      "zeroVol1m": 0,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 1,
+      "zeroDepth02": 0,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 7607,
+        "conflicts": 0,
+        "dupes": 1098,
+        "from": "2020-01-17",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "NEARUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 0,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 4269,
+      "zeroDepth02": 0,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 6793,
+        "conflicts": 0,
+        "dupes": 1098,
+        "from": "2020-10-14",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "OPGUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 1948,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 4269,
+      "zeroDepth02": 2,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 1485,
+        "conflicts": 0,
+        "dupes": 1368,
+        "from": "2026-04-22",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "PIPPINUSDT": {
+      "files": 30,
+      "from": "2026-11-26",
+      "to": "2026-12-25",
+      "zeroVol1m": 328,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 1,
+      "zeroDepth02": 0,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 5541,
+        "conflicts": 0,
+        "dupes": 5424,
+        "from": "2025-01-24",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "SIRENUSDT": {
+      "files": 30,
+      "from": "2026-11-26",
+      "to": "2026-12-25",
+      "zeroVol1m": 283,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 1,
+      "zeroDepth02": 0,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 552,
+        "conflicts": 0,
+        "dupes": 739,
+        "from": "2026-09-25",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "SLXUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 1052,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 3123,
+      "zeroDepth02": 3,
+      "missingMark": 0,
+      "m5Gaps": 1,
+      "funding": {
+        "count": 1438,
+        "conflicts": 0,
+        "dupes": 1321,
+        "from": "2026-06-01",
+        "to": "2026-12-26",
+        "coversFullWindow": false
+      }
+    },
+    "SOLUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 0,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 4269,
+      "zeroDepth02": 0,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 6961,
+        "conflicts": 0,
+        "dupes": 1098,
+        "from": "2020-09-13",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "STGUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 134176,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 134692,
+      "zeroDepth02": 6,
+      "missingMark": 0,
+      "m5Gaps": 93,
+      "funding": {
+        "count": 3121,
+        "conflicts": 0,
+        "dupes": 0,
+        "from": "2022-08-25",
+        "to": "2025-06-30",
+        "coversFullWindow": false
+      }
+    },
+    "TACUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 1054,
+      "wick2x1m": 2,
+      "gapKl": 0,
+      "missingBook": 4269,
+      "zeroDepth02": 2,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 3172,
+        "conflicts": 0,
+        "dupes": 3055,
+        "from": "2025-07-15",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "TRBUSDT": {
+      "files": 30,
+      "from": "2026-11-26",
+      "to": "2026-12-25",
+      "zeroVol1m": 35,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 1,
+      "zeroDepth02": 0,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 7534,
+        "conflicts": 0,
+        "dupes": 0,
+        "from": "2020-09-03",
+        "to": "2026-11-30",
+        "coversFullWindow": false
+      }
+    },
+    "UBUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 622,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 4269,
+      "zeroDepth02": 1,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 2818,
+        "conflicts": 0,
+        "dupes": 2701,
+        "from": "2025-09-12",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "WLDUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 0,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 4269,
+      "zeroDepth02": 0,
+      "missingMark": 1440,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 3754,
+        "conflicts": 0,
+        "dupes": 1191,
+        "from": "2023-07-24",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "XRPUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 0,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 4269,
+      "zeroDepth02": 0,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 7640,
+        "conflicts": 0,
+        "dupes": 1098,
+        "from": "2020-01-06",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    },
+    "ZECUSDT": {
+      "files": 225,
+      "from": "2026-05-15",
+      "to": "2026-12-25",
+      "zeroVol1m": 0,
+      "wick2x1m": 0,
+      "gapKl": 0,
+      "missingBook": 4269,
+      "zeroDepth02": 0,
+      "missingMark": 0,
+      "m5Gaps": 0,
+      "funding": {
+        "count": 7553,
+        "conflicts": 0,
+        "dupes": 1191,
+        "from": "2020-02-04",
+        "to": "2026-12-26",
+        "coversFullWindow": true
+      }
+    }
+  }
+}

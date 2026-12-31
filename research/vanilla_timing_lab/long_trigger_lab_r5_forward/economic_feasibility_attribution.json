@@ -1,0 +1,355 @@
+{
+  "generatedAtUtc": "2026-12-29T22:12:29.753Z",
+  "note": "Pure arithmetic derived from saved R3/R4 summary JSONs — zero archive scan, zero live outcome reads.",
+  "r4H3E1Attribution": {
+    "armId": "M3_BOOK_ABSORP_PERSIST",
+    "periodDaysApprox": 225,
+    "standaloneExecuted": 508,
+    "standaloneCensored": 9,
+    "standaloneCensReasons": {
+      "BLOCKED_UNVERIFIED_FUNDING": 7,
+      "CENSORED_GAP_1M": 2
+    },
+    "standaloneAvgPriceNoSlipPct": 0.792,
+    "standaloneAvgSlSlipPct": -0.054,
+    "standaloneAvgFeePct": -0.4,
+    "standaloneAvgFundPct": -0.034,
+    "standaloneAvgDirNetPct": 0.339,
+    "standaloneAvgNetPct": 0.305,
+    "standaloneAvgBinRefNetPct": 0.605,
+    "standaloneImpliedSumUsdAt50Slot": 77.47,
+    "standalone6mScaledUsdAt50SlotNoCollision": 62.84,
+    "dayEqualMeanNetPct": -0.21,
+    "dayEqualMeanDirPct": -0.172,
+    "tDirDayBlocked": -0.36,
+    "pDirDayBlocked": 0.7201,
+    "adjCiLongDir": [
+      -2.043,
+      1.699
+    ],
+    "exTop5DirPct": -0.822,
+    "exTop5NetPct": -0.853,
+    "portfolioTakenN": 325,
+    "portfolioFinalEqUsd": 975.62,
+    "portfolioDirEqUsd": 980.91,
+    "portfolioPnlUsd": -24.38,
+    "portfolioTakenAvgNetPct": -0.15,
+    "portfolioSkippedConc": 0,
+    "portfolioSkippedGross": 0,
+    "portfolioSkippedKilled": 0,
+    "portfolioSkippedSym": 183,
+    "skippedSymPctOfExecuted": 36.02,
+    "impliedSkippedSymSumUsd": 101.85,
+    "impliedSkippedSymAvgNetPct": 1.113,
+    "portfolioDecompositionUsd": {
+      "priceNoSlip": 56.11,
+      "slSlip": -10.2,
+      "funding": -5.29,
+      "fees": -65
+    },
+    "stress2xFinalEqUsd": 900.89,
+    "stress2xKilled": true,
+    "stress2xKilledAt": "2026-12-05T12:30:00.000Z",
+    "exTop10FinalEqUsd": 877.74,
+    "top1Coin": {
+      "sym": "SLXUSDT",
+      "usd": 33.93
+    },
+    "top5CoinsUsd": 80.01,
+    "diagnosis": "DUAL_FAILURE: (1) Signal-level weakness (dayMean -0.210%, tDir -0.36, exTop5 -0.853%, exTop10 $877.74, 2x killed $900.89); (2) 12h cooldown vs 48h hold created 183/508 (36.02%) same-symbol collisions whose implied avg (+1.113%, +$101.85) held ALL standalone profit — i.e., standalone edge was concentrated in repeated trend-continuation fires on the same few winners (SLXUSDT +$33.93, top5 +$80.01), NOT independent breadth."
+  },
+  "r3M2bE1Attribution": {
+    "armId": "M2B_PRICE_OI_ABSORP_BREAK",
+    "standaloneExecuted": 3720,
+    "standaloneAvgNetPct": -0.517,
+    "standaloneAvgDirNetPct": -0.617,
+    "standaloneAvgFundPct": 0.1,
+    "dayEqualMeanDirPct": -1.074,
+    "tDirDayBlocked": -3.51,
+    "portfolioTakenN": 226,
+    "portfolioFinalEqUsd": 1050.76,
+    "portfolioKilled": true,
+    "portfolioKilledAt": "2025-07-31T14:30:00.000Z",
+    "skippedConc": 69,
+    "skippedSym": 37,
+    "skippedKilled": 3388,
+    "diagnosis": "Pre-kill Mirage: positive $1,050.76 came solely from 226 early trades before MTM_PEAK_15 killed the book on 2025-07-31 (skipping 3,388 trades); full standalone n=3,720 lost -0.517% net (-0.617% dir, tDir=-3.51). Relative edge vs exact-bar OI-matched random remains WATCH only."
+  },
+  "target2000Usd6MonthFeasibility": {
+    "assumptions": {
+      "startEquityUsd": 1000,
+      "targetEquityUsd": 2000,
+      "profitTargetUsd": 1000,
+      "horizonDays": 182.5,
+      "slotUsd": 50,
+      "maxConc": 20,
+      "maxGrossLev": 1,
+      "permanentKillDdPct": 15
+    },
+    "reqFixedPointTradesPct": 2000,
+    "reqCompoundPointTradesPctApprox": 1386.3,
+    "holdDurationCeilings": [
+      {
+        "label": "E1_48H_SL15_AVG_HOLD_48H",
+        "avgHoldHours": 48,
+        "maxTrades6m": 1825,
+        "maxTurnoverX": 91.25,
+        "reqNetPctFixed50": 1.096,
+        "reqGrossBefore040FeeAnd010SlipPct": 1.596,
+        "reqGrossBefore080FeeAnd020Slip2xPct": 2.096,
+        "reqNetPctCompound5PctDiag": 0.76
+      },
+      {
+        "label": "E1_48H_EST_AVG_HOLD_40H",
+        "avgHoldHours": 40,
+        "maxTrades6m": 2190,
+        "maxTurnoverX": 109.5,
+        "reqNetPctFixed50": 0.913,
+        "reqGrossBefore040FeeAnd010SlipPct": 1.413,
+        "reqGrossBefore080FeeAnd020Slip2xPct": 1.913,
+        "reqNetPctCompound5PctDiag": 0.633
+      },
+      {
+        "label": "E2_24H_SL8_TP16_AVG_HOLD_24H",
+        "avgHoldHours": 24,
+        "maxTrades6m": 3650,
+        "maxTurnoverX": 182.5,
+        "reqNetPctFixed50": 0.548,
+        "reqGrossBefore040FeeAnd010SlipPct": 1.048,
+        "reqGrossBefore080FeeAnd020Slip2xPct": 1.548,
+        "reqNetPctCompound5PctDiag": 0.38
+      },
+      {
+        "label": "E2_24H_SL8_TP16_EST_AVG_HOLD_18H",
+        "avgHoldHours": 18,
+        "maxTrades6m": 4866,
+        "maxTurnoverX": 243.3,
+        "reqNetPctFixed50": 0.411,
+        "reqGrossBefore040FeeAnd010SlipPct": 0.911,
+        "reqGrossBefore080FeeAnd020Slip2xPct": 1.411,
+        "reqNetPctCompound5PctDiag": 0.285
+      },
+      {
+        "label": "INTRADAY_12H_HOLD",
+        "avgHoldHours": 12,
+        "maxTrades6m": 7300,
+        "maxTurnoverX": 365,
+        "reqNetPctFixed50": 0.274,
+        "reqGrossBefore040FeeAnd010SlipPct": 0.774,
+        "reqGrossBefore080FeeAnd020Slip2xPct": 1.274,
+        "reqNetPctCompound5PctDiag": 0.19
+      }
+    ],
+    "turnoverAndEdgeTable": [
+      {
+        "trades6m": 150,
+        "tradesPerDay": 0.82,
+        "turnoverX": 7.5,
+        "reqAvgNetPctFixed50": 13.333,
+        "reqGrossPctAt040Fee005Slip": 13.783,
+        "reqGrossPctAt010Vip0Fee005Slip": 13.483,
+        "reqGrossPctAt2xStress080Fee011Slip": 14.243,
+        "reqAvgNetPctCompound5PctDiag": 9.263,
+        "gapVsH3Standalone0305Multiple": 43.72,
+        "note": "FEASIBLE_UNDER_E1_OR_E2_CAP"
+      },
+      {
+        "trades6m": 300,
+        "tradesPerDay": 1.64,
+        "turnoverX": 15,
+        "reqAvgNetPctFixed50": 6.667,
+        "reqGrossPctAt040Fee005Slip": 7.117,
+        "reqGrossPctAt010Vip0Fee005Slip": 6.817,
+        "reqGrossPctAt2xStress080Fee011Slip": 7.577,
+        "reqAvgNetPctCompound5PctDiag": 4.626,
+        "gapVsH3Standalone0305Multiple": 21.86,
+        "note": "FEASIBLE_UNDER_E1_OR_E2_CAP"
+      },
+      {
+        "trades6m": 450,
+        "tradesPerDay": 2.47,
+        "turnoverX": 22.5,
+        "reqAvgNetPctFixed50": 4.444,
+        "reqGrossPctAt040Fee005Slip": 4.894,
+        "reqGrossPctAt010Vip0Fee005Slip": 4.594,
+        "reqGrossPctAt2xStress080Fee011Slip": 5.354,
+        "reqAvgNetPctCompound5PctDiag": 3.083,
+        "gapVsH3Standalone0305Multiple": 14.57,
+        "note": "FEASIBLE_UNDER_E1_OR_E2_CAP"
+      },
+      {
+        "trades6m": 600,
+        "tradesPerDay": 3.29,
+        "turnoverX": 30,
+        "reqAvgNetPctFixed50": 3.333,
+        "reqGrossPctAt040Fee005Slip": 3.783,
+        "reqGrossPctAt010Vip0Fee005Slip": 3.483,
+        "reqGrossPctAt2xStress080Fee011Slip": 4.243,
+        "reqAvgNetPctCompound5PctDiag": 2.312,
+        "gapVsH3Standalone0305Multiple": 10.93,
+        "note": "FEASIBLE_UNDER_E1_OR_E2_CAP"
+      },
+      {
+        "trades6m": 900,
+        "tradesPerDay": 4.93,
+        "turnoverX": 45,
+        "reqAvgNetPctFixed50": 2.222,
+        "reqGrossPctAt040Fee005Slip": 2.672,
+        "reqGrossPctAt010Vip0Fee005Slip": 2.372,
+        "reqGrossPctAt2xStress080Fee011Slip": 3.132,
+        "reqAvgNetPctCompound5PctDiag": 1.541,
+        "gapVsH3Standalone0305Multiple": 7.29,
+        "note": "FEASIBLE_UNDER_E1_OR_E2_CAP"
+      },
+      {
+        "trades6m": 1200,
+        "tradesPerDay": 6.58,
+        "turnoverX": 60,
+        "reqAvgNetPctFixed50": 1.667,
+        "reqGrossPctAt040Fee005Slip": 2.117,
+        "reqGrossPctAt010Vip0Fee005Slip": 1.817,
+        "reqGrossPctAt2xStress080Fee011Slip": 2.577,
+        "reqAvgNetPctCompound5PctDiag": 1.156,
+        "gapVsH3Standalone0305Multiple": 5.46,
+        "note": "FEASIBLE_UNDER_E1_OR_E2_CAP"
+      },
+      {
+        "trades6m": 1825,
+        "tradesPerDay": 10,
+        "turnoverX": 91.25,
+        "reqAvgNetPctFixed50": 1.096,
+        "reqGrossPctAt040Fee005Slip": 1.546,
+        "reqGrossPctAt010Vip0Fee005Slip": 1.246,
+        "reqGrossPctAt2xStress080Fee011Slip": 2.006,
+        "reqAvgNetPctCompound5PctDiag": 0.76,
+        "gapVsH3Standalone0305Multiple": 3.59,
+        "note": "FEASIBLE_UNDER_E1_OR_E2_CAP"
+      },
+      {
+        "trades6m": 2500,
+        "tradesPerDay": 13.7,
+        "turnoverX": 125,
+        "reqAvgNetPctFixed50": 0.8,
+        "reqGrossPctAt040Fee005Slip": 1.25,
+        "reqGrossPctAt010Vip0Fee005Slip": 0.95,
+        "reqGrossPctAt2xStress080Fee011Slip": 1.71,
+        "reqAvgNetPctCompound5PctDiag": 0.555,
+        "gapVsH3Standalone0305Multiple": 2.62,
+        "note": "EXCEEDS_E1_48H_20SLOT_CEILING"
+      },
+      {
+        "trades6m": 3650,
+        "tradesPerDay": 20,
+        "turnoverX": 182.5,
+        "reqAvgNetPctFixed50": 0.548,
+        "reqGrossPctAt040Fee005Slip": 0.998,
+        "reqGrossPctAt010Vip0Fee005Slip": 0.698,
+        "reqGrossPctAt2xStress080Fee011Slip": 1.458,
+        "reqAvgNetPctCompound5PctDiag": 0.38,
+        "gapVsH3Standalone0305Multiple": 1.8,
+        "note": "EXCEEDS_E1_48H_20SLOT_CEILING"
+      }
+    ],
+    "impliedSharpeNoCorrDiag": [
+      {
+        "trades6m": 150,
+        "perTradeStdPct": 6,
+        "reqMeanPct": 13.333,
+        "portStd6mUsd": 36.74,
+        "impliedTradeTStat": 27.22,
+        "impliedAnnSharpeNoCorr": 38.49,
+        "dailyStdUsd": 2.72,
+        "tradesPerCoinAt40Coins": 3.8
+      },
+      {
+        "trades6m": 300,
+        "perTradeStdPct": 6,
+        "reqMeanPct": 6.667,
+        "portStd6mUsd": 51.96,
+        "impliedTradeTStat": 19.25,
+        "impliedAnnSharpeNoCorr": 27.22,
+        "dailyStdUsd": 3.85,
+        "tradesPerCoinAt40Coins": 7.5
+      },
+      {
+        "trades6m": 600,
+        "perTradeStdPct": 6,
+        "reqMeanPct": 3.333,
+        "portStd6mUsd": 73.48,
+        "impliedTradeTStat": 13.61,
+        "impliedAnnSharpeNoCorr": 19.25,
+        "dailyStdUsd": 5.44,
+        "tradesPerCoinAt40Coins": 15
+      },
+      {
+        "trades6m": 1200,
+        "perTradeStdPct": 6,
+        "reqMeanPct": 1.667,
+        "portStd6mUsd": 103.92,
+        "impliedTradeTStat": 9.62,
+        "impliedAnnSharpeNoCorr": 13.61,
+        "dailyStdUsd": 7.69,
+        "tradesPerCoinAt40Coins": 30
+      },
+      {
+        "trades6m": 1825,
+        "perTradeStdPct": 6,
+        "reqMeanPct": 1.096,
+        "portStd6mUsd": 128.16,
+        "impliedTradeTStat": 7.8,
+        "impliedAnnSharpeNoCorr": 11.03,
+        "dailyStdUsd": 9.49,
+        "tradesPerCoinAt40Coins": 45.6
+      },
+      {
+        "trades6m": 3650,
+        "perTradeStdPct": 5,
+        "reqMeanPct": 0.548,
+        "portStd6mUsd": 151.04,
+        "impliedTradeTStat": 6.62,
+        "impliedAnnSharpeNoCorr": 9.36,
+        "dailyStdUsd": 11.18,
+        "tradesPerCoinAt40Coins": 91.3
+      }
+    ],
+    "verdict": "EXTREMELY_AMBITIOUS_NO_KNOWN_EDGE_NEAR_TARGET: At fixed $50 slots (E1 48h ceiling = 1,825 trades, 91.25x turnover), hitting $2,000 requires +1.096% net/trade continuously (+1.596% gross @ 0.40% RT + 0.10% slip, or +2.096% gross @ 2x stress) — 3.6x higher than H3 standalone (+0.305%) and infinite multiple over H3 portfolio (-0.150%). At realistic 300-600 fresh trades in 6m, required net edge is +3.33% to +6.67%/trade (implied annualized Sharpe 4.2-6.1 before correlation!). Realistic milestone gate before ever dreaming of $2,000 is positive net after 2x costs, exTop5>0, exTop10>$1,000, no 15% kill, and Bonferroni-adjusted t>0."
+  },
+  "prospectiveStorageBudget": [
+    {
+      "nCoins": 40,
+      "includeTop20On15m": false,
+      "perCoinDayGzKB": 124.9,
+      "dailyGzMB": 4.88,
+      "total6mGzMB": 890.4,
+      "total6mRawMB": 2607.8,
+      "pctOf11GiBDisk": 7.9
+    },
+    {
+      "nCoins": 50,
+      "includeTop20On15m": false,
+      "perCoinDayGzKB": 124.9,
+      "dailyGzMB": 6.1,
+      "total6mGzMB": 1113,
+      "total6mRawMB": 3259.8,
+      "pctOf11GiBDisk": 9.9
+    },
+    {
+      "nCoins": 60,
+      "includeTop20On15m": false,
+      "perCoinDayGzKB": 124.9,
+      "dailyGzMB": 7.32,
+      "total6mGzMB": 1335.6,
+      "total6mRawMB": 3911.8,
+      "pctOf11GiBDisk": 11.9
+    },
+    {
+      "nCoins": 50,
+      "includeTop20On15m": true,
+      "perCoinDayGzKB": 142.9,
+      "dailyGzMB": 6.98,
+      "total6mGzMB": 1273.4,
+      "total6mRawMB": 3761.1,
+      "pctOf11GiBDisk": 11.3
+    }
+  ]
+}

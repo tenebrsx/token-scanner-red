@@ -1,0 +1,237 @@
+{
+  "generatedAtUtc": "2026-12-30T00:01:10.746Z",
+  "note": "SYNTHETIC / NUMERICAL EXPERIMENTS ONLY — NOT REAL MARKET PROOF.",
+  "trialLedger": {
+    "sharedRound3Prior": 247,
+    "longLabsR1ToR4New": 259,
+    "shortLabsR1ToR5New": 104,
+    "shortLabR6New": 28,
+    "confirmedPriorGlobalBeforeR6b": 638,
+    "queuedLongR5R6Reserved": 6,
+    "r6bFactorialCells": 4,
+    "conservativeGlobalForCi": 666,
+    "longTrackTotalWithQueued": 535,
+    "r7NewDistinctMechanisms": 2,
+    "r8NewMechanisms": 2,
+    "r9NewDistinctMechanisms": 4,
+    "r10NewEvaluatedMechanisms": 6,
+    "r11NewEvaluatedMechanisms": 4
+  },
+  "cycle1": {
+    "R8_REF": {
+      "h": 4.008,
+      "nulls": {
+        "IID_GAUSS": {
+          "fires": 13,
+          "arl0": 620
+        },
+        "AR1_075": {
+          "fires": 8,
+          "arl0": 1008
+        },
+        "STUDENT_T3": {
+          "fires": 1,
+          "arl0": 8064
+        },
+        "GARCH": {
+          "fires": 14,
+          "arl0": 576
+        },
+        "CRYPTO_HELL": {
+          "fires": 8,
+          "arl0": 1008
+        }
+      },
+      "sigs": {
+        "FAST_1_0": {
+          "recallPct": 100,
+          "meanDelay": 5.36
+        },
+        "MED_0_6": {
+          "recallPct": 100,
+          "meanDelay": 8.46
+        },
+        "SLOW_0_3": {
+          "recallPct": 92,
+          "meanDelay": 31.85
+        },
+        "DEC8_0_8": {
+          "recallPct": 82,
+          "meanDelay": 5.07
+        },
+        "SPIKE_1BAR": {
+          "recallPct": 2,
+          "meanDelay": 3
+        }
+      }
+    },
+    "R10A_HYBRID": {
+      "h": 5.288,
+      "nulls": {
+        "IID_GAUSS": {
+          "fires": 9,
+          "arl0": 853
+        },
+        "AR1_075": {
+          "fires": 19,
+          "arl0": 404
+        },
+        "STUDENT_T3": {
+          "fires": 0,
+          "arl0": 7680
+        },
+        "GARCH": {
+          "fires": 16,
+          "arl0": 480
+        },
+        "CRYPTO_HELL": {
+          "fires": 19,
+          "arl0": 404
+        }
+      },
+      "sigs": {
+        "FAST_1_0": {
+          "recallPct": 100,
+          "meanDelay": 5.92
+        },
+        "MED_0_6": {
+          "recallPct": 100,
+          "meanDelay": 8.56
+        },
+        "SLOW_0_3": {
+          "recallPct": 100,
+          "meanDelay": 24.68
+        },
+        "DEC8_0_8": {
+          "recallPct": 80,
+          "meanDelay": 6.65
+        },
+        "SPIKE_1BAR": {
+          "recallPct": 2,
+          "meanDelay": 4
+        }
+      }
+    },
+    "R11A_MAD_GARCH_2SCALE_CUSUM_2BAR": {
+      "h": 2.879,
+      "nulls": {
+        "IID_GAUSS": {
+          "fires": 22,
+          "arl0": 349
+        },
+        "AR1_075": {
+          "fires": 9,
+          "arl0": 853
+        },
+        "STUDENT_T3": {
+          "fires": 1,
+          "arl0": 7680
+        },
+        "GARCH": {
+          "fires": 19,
+          "arl0": 404
+        },
+        "CRYPTO_HELL": {
+          "fires": 9,
+          "arl0": 853
+        }
+      },
+      "sigs": {
+        "FAST_1_0": {
+          "recallPct": 100,
+          "meanDelay": 5.04
+        },
+        "MED_0_6": {
+          "recallPct": 100,
+          "meanDelay": 10.36
+        },
+        "SLOW_0_3": {
+          "recallPct": 100,
+          "meanDelay": 27.82
+        },
+        "DEC8_0_8": {
+          "recallPct": 84,
+          "meanDelay": 4.9
+        },
+        "SPIKE_1BAR": {
+          "recallPct": 6,
+          "meanDelay": 14.67
+        }
+      }
+    },
+    "R11B_CONSENSUS_PARAM_RANK": {
+      "h": 2.384,
+      "nulls": {
+        "IID_GAUSS": {
+          "fires": 13,
+          "arl0": 591
+        },
+        "AR1_075": {
+          "fires": 13,
+          "arl0": 591
+        },
+        "STUDENT_T3": {
+          "fires": 0,
+          "arl0": 7680
+        },
+        "GARCH": {
+          "fires": 15,
+          "arl0": 512
+        },
+        "CRYPTO_HELL": {
+          "fires": 17,
+          "arl0": 452
+        }
+      },
+      "sigs": {
+        "FAST_1_0": {
+          "recallPct": 100,
+          "meanDelay": 5.98
+        },
+        "MED_0_6": {
+          "recallPct": 100,
+          "meanDelay": 8.6
+        },
+        "SLOW_0_3": {
+          "recallPct": 86,
+          "meanDelay": 26.05
+        },
+        "DEC8_0_8": {
+          "recallPct": 78,
+          "meanDelay": 6
+        },
+        "SPIKE_1BAR": {
+          "recallPct": 4,
+          "meanDelay": 14.5
+        }
+      }
+    }
+  },
+  "cycle2Traps": {
+    "fC2Lev": 0,
+    "fC3Lev": 0,
+    "fC3Noisy": 1,
+    "fBSpoof": 0
+  },
+  "cycle3Slips": {
+    "slip_0.2pct": {
+      "T0": 1.5,
+      "T1": 1.9,
+      "T3B": 1.97,
+      "T4": 1.65
+    },
+    "slip_2.0pct": {
+      "T0": 1.5,
+      "T1": 1.9,
+      "T3B": 1.56,
+      "T4": 1.55
+    }
+  },
+  "e2eSmoke": {
+    "executed": 1,
+    "portN": 1,
+    "finalEq": 999.96,
+    "accountingErrUsd": 0,
+    "blockedOpenCount": 0
+  }
+}

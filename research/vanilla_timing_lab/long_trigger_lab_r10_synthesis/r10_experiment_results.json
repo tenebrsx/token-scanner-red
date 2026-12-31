@@ -1,0 +1,488 @@
+{
+  "generatedAtUtc": "2026-12-29T23:59:13.414Z",
+  "note": "SYNTHETIC / NUMERICAL EXPERIMENTS ONLY — NOT REAL MARKET PROOF.",
+  "trialLedger": {
+    "sharedRound3Prior": 247,
+    "longLabsR1ToR4New": 259,
+    "shortLabsR1ToR5New": 104,
+    "shortLabR6New": 28,
+    "confirmedPriorGlobalBeforeR6b": 638,
+    "queuedLongR5R6Reserved": 6,
+    "r6bFactorialCells": 4,
+    "conservativeGlobalForCi": 662,
+    "longTrackTotalWithQueued": 531,
+    "r7NewDistinctMechanisms": 2,
+    "r8NewMechanisms": 2,
+    "r9NewDistinctMechanisms": 4,
+    "r10NewEvaluatedMechanisms": 6
+  },
+  "cycle1": {
+    "R8_CONTAM_CUSUM": {
+      "h": 4.016,
+      "nulls": {
+        "IID_GAUSS": {
+          "fires": 13,
+          "readyBars": 8064,
+          "arl0": 620
+        },
+        "AR1_075": {
+          "fires": 8,
+          "readyBars": 8064,
+          "arl0": 1008
+        },
+        "STUDENT_T3": {
+          "fires": 1,
+          "readyBars": 8064,
+          "arl0": 8064
+        },
+        "GARCH": {
+          "fires": 14,
+          "readyBars": 8064,
+          "arl0": 576
+        },
+        "CRYPTO_HELL": {
+          "fires": 8,
+          "readyBars": 8064,
+          "arl0": 1008
+        }
+      },
+      "sigs": {
+        "FAST_1_0": {
+          "recallPct": 100,
+          "meanDelay": 5.36
+        },
+        "MED_0_6": {
+          "recallPct": 100,
+          "meanDelay": 8.46
+        },
+        "SLOW_0_3": {
+          "recallPct": 92,
+          "meanDelay": 30.09
+        },
+        "DEC8_0_8": {
+          "recallPct": 82,
+          "meanDelay": 5.07
+        },
+        "SPIKE_1BAR": {
+          "recallPct": 2,
+          "meanDelay": 3
+        }
+      }
+    },
+    "R9C_MULTISCALE_SR": {
+      "h": 5.58,
+      "nulls": {
+        "IID_GAUSS": {
+          "fires": 19,
+          "readyBars": 7680,
+          "arl0": 404
+        },
+        "AR1_075": {
+          "fires": 25,
+          "readyBars": 7680,
+          "arl0": 307
+        },
+        "STUDENT_T3": {
+          "fires": 1,
+          "readyBars": 7680,
+          "arl0": 7680
+        },
+        "GARCH": {
+          "fires": 21,
+          "readyBars": 7680,
+          "arl0": 366
+        },
+        "CRYPTO_HELL": {
+          "fires": 23,
+          "readyBars": 7680,
+          "arl0": 334
+        }
+      },
+      "sigs": {
+        "FAST_1_0": {
+          "recallPct": 100,
+          "meanDelay": 4.86
+        },
+        "MED_0_6": {
+          "recallPct": 100,
+          "meanDelay": 8.24
+        },
+        "SLOW_0_3": {
+          "recallPct": 100,
+          "meanDelay": 20.4
+        },
+        "DEC8_0_8": {
+          "recallPct": 92,
+          "meanDelay": 5.2
+        },
+        "SPIKE_1BAR": {
+          "recallPct": 12,
+          "meanDelay": 9.83
+        }
+      }
+    },
+    "R10A_HYBRID_MAX_NW_SR_2BAR": {
+      "h": 5.284,
+      "nulls": {
+        "IID_GAUSS": {
+          "fires": 9,
+          "readyBars": 7680,
+          "arl0": 853
+        },
+        "AR1_075": {
+          "fires": 19,
+          "readyBars": 7680,
+          "arl0": 404
+        },
+        "STUDENT_T3": {
+          "fires": 0,
+          "readyBars": 7680,
+          "arl0": 7680
+        },
+        "GARCH": {
+          "fires": 16,
+          "readyBars": 7680,
+          "arl0": 480
+        },
+        "CRYPTO_HELL": {
+          "fires": 19,
+          "readyBars": 7680,
+          "arl0": 404
+        }
+      },
+      "sigs": {
+        "FAST_1_0": {
+          "recallPct": 100,
+          "meanDelay": 5.92
+        },
+        "MED_0_6": {
+          "recallPct": 100,
+          "meanDelay": 8.56
+        },
+        "SLOW_0_3": {
+          "recallPct": 100,
+          "meanDelay": 24.68
+        },
+        "DEC8_0_8": {
+          "recallPct": 80,
+          "meanDelay": 6.65
+        },
+        "SPIKE_1BAR": {
+          "recallPct": 2,
+          "meanDelay": 4
+        }
+      }
+    },
+    "R10B_RANK_2BAR_SR": {
+      "h": 5.458,
+      "nulls": {
+        "IID_GAUSS": {
+          "fires": 14,
+          "readyBars": 8064,
+          "arl0": 576
+        },
+        "AR1_075": {
+          "fires": 140,
+          "readyBars": 8064,
+          "arl0": 58
+        },
+        "STUDENT_T3": {
+          "fires": 8,
+          "readyBars": 8064,
+          "arl0": 1008
+        },
+        "GARCH": {
+          "fires": 12,
+          "readyBars": 8064,
+          "arl0": 672
+        },
+        "CRYPTO_HELL": {
+          "fires": 100,
+          "readyBars": 8064,
+          "arl0": 81
+        }
+      },
+      "sigs": {
+        "FAST_1_0": {
+          "recallPct": 100,
+          "meanDelay": 6
+        },
+        "MED_0_6": {
+          "recallPct": 100,
+          "meanDelay": 8.6
+        },
+        "SLOW_0_3": {
+          "recallPct": 94,
+          "meanDelay": 20.34
+        },
+        "DEC8_0_8": {
+          "recallPct": 78,
+          "meanDelay": 6.36
+        },
+        "SPIKE_1BAR": {
+          "recallPct": 8,
+          "meanDelay": 8
+        }
+      }
+    },
+    "R10C_RANK_NW_SR": {
+      "h": 4.676,
+      "nulls": {
+        "IID_GAUSS": {
+          "fires": 9,
+          "readyBars": 8064,
+          "arl0": 896
+        },
+        "AR1_075": {
+          "fires": 30,
+          "readyBars": 8064,
+          "arl0": 269
+        },
+        "STUDENT_T3": {
+          "fires": 5,
+          "readyBars": 8064,
+          "arl0": 1613
+        },
+        "GARCH": {
+          "fires": 7,
+          "readyBars": 8064,
+          "arl0": 1152
+        },
+        "CRYPTO_HELL": {
+          "fires": 41,
+          "readyBars": 8064,
+          "arl0": 197
+        }
+      },
+      "sigs": {
+        "FAST_1_0": {
+          "recallPct": 100,
+          "meanDelay": 7.88
+        },
+        "MED_0_6": {
+          "recallPct": 100,
+          "meanDelay": 11.2
+        },
+        "SLOW_0_3": {
+          "recallPct": 86,
+          "meanDelay": 22.74
+        },
+        "DEC8_0_8": {
+          "recallPct": 64,
+          "meanDelay": 7.25
+        },
+        "SPIKE_1BAR": {
+          "recallPct": 4,
+          "meanDelay": 10
+        }
+      }
+    }
+  },
+  "cycle2": {
+    "FLAT_OI_RANGE_BOUNCE": {
+      "fA": 0,
+      "fB": 0,
+      "fC": 0,
+      "fMom": 0
+    },
+    "TRAPPED_SHORT_COIL": {
+      "fA": 1,
+      "fB": 0,
+      "fC": 0,
+      "fMom": 0
+    },
+    "LIQUIDATION_FLUSH_RECLAIM": {
+      "fA": 0,
+      "fB": 1,
+      "fC": 0,
+      "fMom": 0
+    },
+    "DEAD_CAT_OI_BUILD": {
+      "fA": 0,
+      "fB": 0,
+      "fC": 0,
+      "fMom": 0
+    },
+    "WHIPSAW_FLUSH_NO_EXHAUST": {
+      "fA": 0,
+      "fB": 0,
+      "fC": 0,
+      "fMom": 0
+    },
+    "BTC_RS_LEADER": {
+      "fA": 0,
+      "fB": 0,
+      "fC": 1,
+      "fMom": 0
+    },
+    "HIGH_BETA_PUMP": {
+      "fA": 0,
+      "fB": 0,
+      "fC": 0,
+      "fMom": 1
+    },
+    "FAKE_BTC_CHOP_CORR": {
+      "fA": 0,
+      "fB": 0,
+      "fC": 0,
+      "fMom": 0
+    }
+  },
+  "cycle3": {
+    "perArchetype": {
+      "CLEAN_LIFT": {
+        "T0": 7.08,
+        "T1": {
+          "net": 6.55,
+          "tag": "m=2"
+        },
+        "T3A": {
+          "netPct": 6.76,
+          "scoutExitReason": "TIME_END",
+          "confEntered": true,
+          "confMin": 2,
+          "deployedFrac": 1
+        },
+        "T3B": {
+          "netPct": 6.76,
+          "scoutExitReason": "TIME_END",
+          "confEntered": true,
+          "confMin": 2,
+          "deployedFrac": 1
+        }
+      },
+      "SHALLOW_SHAKEOUT_THEN_LIFT": {
+        "T0": 7.08,
+        "T1": {
+          "net": 6.76,
+          "tag": "m=6"
+        },
+        "T3A": {
+          "netPct": 6.89,
+          "scoutExitReason": "TIME_END",
+          "confEntered": true,
+          "confMin": 6,
+          "deployedFrac": 1
+        },
+        "T3B": {
+          "netPct": 6.89,
+          "scoutExitReason": "TIME_END",
+          "confEntered": true,
+          "confMin": 6,
+          "deployedFrac": 1
+        }
+      },
+      "VERTICAL_GAPOUT": {
+        "T0": 7.33,
+        "T1": {
+          "net": 0,
+          "tag": "INVALIDATED_CHASE_CEILING"
+        },
+        "T3A": {
+          "netPct": 2.93,
+          "scoutExitReason": "TIME_END",
+          "confEntered": false,
+          "confMin": null,
+          "deployedFrac": 0.4
+        },
+        "T3B": {
+          "netPct": 2.93,
+          "scoutExitReason": "TIME_END",
+          "confEntered": false,
+          "confMin": null,
+          "deployedFrac": 0.4
+        }
+      },
+      "CHOP_WHIPSAW_FAIL": {
+        "T0": -7.14,
+        "T1": {
+          "net": 0,
+          "tag": "INVALIDATED_ABSORP_FAILED"
+        },
+        "T3A": {
+          "netPct": -2.85,
+          "scoutExitReason": "TIME_END",
+          "confEntered": false,
+          "confMin": null,
+          "deployedFrac": 0.4
+        },
+        "T3B": {
+          "netPct": -0.7,
+          "scoutExitReason": "COIL_STOP_M8",
+          "confEntered": false,
+          "confMin": null,
+          "deployedFrac": 0.4
+        }
+      },
+      "ICEBERG_FAKEOUT": {
+        "T0": -4.36,
+        "T1": {
+          "net": 0,
+          "tag": "INVALIDATED_ABSORP_FAILED"
+        },
+        "T3A": {
+          "netPct": -1.74,
+          "scoutExitReason": "TIME_END",
+          "confEntered": false,
+          "confMin": null,
+          "deployedFrac": 0.4
+        },
+        "T3B": {
+          "netPct": -0.7,
+          "scoutExitReason": "COIL_STOP_M11",
+          "confEntered": false,
+          "confMin": null,
+          "deployedFrac": 0.4
+        }
+      },
+      "FALSE_BREAK_STOP_HUNT_RECLAIM": {
+        "T0": 7.48,
+        "T1": {
+          "net": 0,
+          "tag": "INVALIDATED_ABSORP_FAILED"
+        },
+        "T3A": {
+          "netPct": 2.99,
+          "scoutExitReason": "TIME_END",
+          "confEntered": false,
+          "confMin": null,
+          "deployedFrac": 0.4
+        },
+        "T3B": {
+          "netPct": -0.7,
+          "scoutExitReason": "COIL_STOP_M1",
+          "confEntered": false,
+          "confMin": null,
+          "deployedFrac": 0.4
+        }
+      },
+      "DRIFT_BLEED_SLOW_SL": {
+        "T0": -6.99,
+        "T1": {
+          "net": 0,
+          "tag": "INVALIDATED_ABSORP_FAILED"
+        },
+        "T3A": {
+          "netPct": -2.79,
+          "scoutExitReason": "TIME_END",
+          "confEntered": false,
+          "confMin": null,
+          "deployedFrac": 0.4
+        },
+        "T3B": {
+          "netPct": -0.7,
+          "scoutExitReason": "COIL_STOP_M6",
+          "confEntered": false,
+          "confMin": null,
+          "deployedFrac": 0.4
+        }
+      }
+    },
+    "meanItt7": {
+      "T0": 1.5,
+      "T1": 1.9,
+      "T3A": 1.74,
+      "T3B": 1.97
+    }
+  }
+}

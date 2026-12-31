@@ -1,0 +1,129 @@
+{
+  "id": "PREREG_SHORT_LAB_R1",
+  "lockedAt": "2026-12-29T12:41:00.000Z",
+  "strictCutoffMs": 1798547280000,
+  "strictCutoffIso": "2026-12-29T12:28:00.000Z",
+  "isolation": {
+    "writeDir": "research/vanilla_timing_lab/short_lab_r1",
+    "touchProduction": false,
+    "touchV43LiveTrial": false,
+    "touchFreshTrialTape": false,
+    "networkCalls": false
+  },
+  "dataProvenance": {
+    "datasetA": {
+      "name": "live_tape_pre_0828_ast",
+      "paths": [
+        "~/token_scanner_cache/live_tape/2026-12-27.jsonl.gz",
+        "~/token_scanner_cache/live_tape/2026-12-28.jsonl.gz",
+        "~/token_scanner_cache/live_tape/2026-12-29.jsonl.gz"
+      ],
+      "filter": "rec.ts < 1798547280000",
+      "cycles": 11080,
+      "span": "2026-12-27T04:02:28.120Z -> 2026-12-29T12:27:14.768Z",
+      "role": "SIGNAL_TIMING_WATERFALL_LEAD_LAG_REAL_INPUTS",
+      "label": "DIAGNOSTIC_ONLY_DEV_TAPE_NOT_FRESH"
+    },
+    "datasetB": {
+      "name": "token_scanner_30d_1m_coins",
+      "paths": [
+        "~/token_scanner_cache/token_scanner_30d_1m_coins/*.json",
+        "~/token_scanner_cache/mega_7y/funding/*.json",
+        "~/token_scanner_cache/token_scanner_90d/klines15m/BTCUSDT.json",
+        "~/token_scanner_cache/token_scanner_90d/metrics90d/*.json"
+      ],
+      "span": "2026-11-26T02:00:00.000Z -> 2026-12-26T04:29:00.000Z",
+      "role": "CONTIGUOUS_1M_OUTCOME_AND_PORTFOLIO_EVAL",
+      "label": "DIAGNOSTIC_ONLY_PREVIOUSLY_MINED_NOT_FRESH",
+      "note": "Disjoint from live_tape (ends 24h earlier) and strictly before 08:28 AST; zero top-18 dropout censoring; real spot1m taker-buy available on ~half of coins (explicitly flagged when missing)."
+    }
+  },
+  "chronologicalSplitsDatasetB": {
+    "TRAIN": { "startIso": "2026-11-27T02:00:00.000Z", "endIso": "2026-12-11T00:00:00.000Z", "note": "Used only to inspect raw scores / freeze H4 threshold if needed; purge boundary prevents 48h overlap." },
+    "PURGE_1": { "startIso": "2026-12-11T00:00:00.000Z", "endIso": "2026-12-13T00:00:00.000Z" },
+    "DEV": { "startIso": "2026-12-13T00:00:00.000Z", "endIso": "2026-12-19T00:00:00.000Z" },
+    "PURGE_2": { "startIso": "2026-12-19T00:00:00.000Z", "endIso": "2026-12-21T00:00:00.000Z" },
+    "HOLDOUT_INT": { "startIso": "2026-12-21T00:00:00.000Z", "endIso": "2026-12-26T04:29:00.000Z", "note": "Internal chronological holdout inside mined 30d window — NOT fresh prospective OOS." }
+  },
+  "hypotheses": [
+    {
+      "armId": "CTRL_VANILLA_SS",
+      "family": "CONTROL",
+      "description": "Exact live evaluateToken() STRONG_SHORT (Dataset A: authoritative liveEval.stateCode; Dataset B: reconstructed using real perp1m+spot1m CVD proxy where spot present, explicit NO_OB/NO_TOP_RATIO flags)."
+    },
+    {
+      "armId": "CTRL_VANILLA_SS_NOPUMP",
+      "family": "CONTROL_ABLATION",
+      "description": "Identical to CTRL_VANILLA_SS except hard-excludes active pumps (change24hPct >= 15%) to isolate MAGMA/pump-fading drag exposed in sl1_01."
+    },
+    {
+      "armId": "BASE_SIMPLE_RED_BREAK",
+      "family": "BASELINE",
+      "description": "Simple naive downside breakdown: close < prior 4h (16x15m) low, red 15m bar (close < open), fundingRate >= 0, change24hPct < 10%, 6h cooldown. Denominator baseline for conditional lift."
+    },
+    {
+      "armId": "BASE_RAND_ELIG_S",
+      "family": "NULL_CONTROL",
+      "description": "Deterministic pseudo-random eligible short entries (seeded, matched approximate frequency) to measure market drift + cost drag."
+    },
+    {
+      "armId": "H1_WEAK_FAIL_TAKER",
+      "family": "TAKER_FLOW_BREAKDOWN",
+      "description": "Non-pump weakness + real spot+perp taker-sell acceleration: change24hPct < 10%, close < 48-bar VWAP, close < prior 2h low, perpTakerImb15m <= -12%, perpTakerShift4b <= -8% (acceleration!), and (if spot1m present) spotTakerImb15m <= -5%, fundingRate >= -0.0002 (no squeeze fuel), atr15mPct <= 6%."
+    },
+    {
+      "armId": "H2_LH_SWEEP_RECLAIM_FAIL",
+      "family": "STRUCTURE_FAILURE",
+      "description": "2-stage causal lower-high / failed reclaim + SFP upper-wick rejection: Stage 1 arms when bar touches prior 6h high or upper-wick>=45% with vol>=1.2x avg (or sfpHigh) and chg24 < 12%; Stage 2 fires within next 12 bars (3h) when price closes below 4-bar low & below EMA16 with close-location <= 0.35, perpTakerImb15m <= -10%, fr >= -0.0002, atr15mPct <= 6%."
+    },
+    {
+      "armId": "H3_OI_UNWIND_VS_CROWDING",
+      "family": "POSITIONING_UNWIND",
+      "description": "Evaluated ONLY on verified OI-covered subset (133 coins w/ oi1h): fundingRate >= 0.00005 (+0.5bps crowded longs), oiChg4h <= -1.0% (longs unwinding, NOT short-squeeze OI build!), below VWAP, close < prior 2h low, perpTakerImb15m <= -8%, change24hPct < 10%. Contrasts directly with R3_SA2/SB4 which demanded OI >= 0 / OI >= +3%!"
+    },
+    {
+      "armId": "H4_REGIME_CONT_SCORE",
+      "family": "CONTINUOUS_SCORING",
+      "description": "Continuous regime/liquidity-aware score avoiding stacked 75 binary cliff & dead topTrader=1 weight: belowVwapDistZ + takerSellZ + structBreakZ + oiUnwindOrPosFrZ + btcWeakZ - pumpPenalty - extremeAtrPenalty - negFrSqueezePenalty. Evaluated at TRAIN-frozen top-quartile cutoff (and matched-frequency check vs CTRL/BASE) with NO peek at DEV/HOLDOUT!"
+    }
+  ],
+  "exitModels": {
+    "EXIT_WALLET_A_CAP15": {
+      "maxHoldMin": 480,
+      "slRule": "clamp(structHigh*1.002 or 2.8*ATR15m, min=1.1*ATR15m, max=min(2.8*ATR15m, 15%))",
+      "tp1": "1.5*ATR15m (50% scale-out -> move SL to entry BE)",
+      "tp2": "3.2*ATR15m",
+      "note": "Matches live Wallet A ML risk-capped execution semantics, evaluated strictly on contiguous 1m OHLC (SL before TP, gap-open adverse fill)."
+    },
+    "EXIT_SHORT_8H_FIXED": {
+      "maxHoldMin": 480,
+      "slFrac": 0.06,
+      "tpFrac": 0.09,
+      "note": "Simple fixed-risk 1.5R short tactical exit eliminating 15-35% wide-SL tails."
+    },
+    "EXIT_R3_48H_SL15": {
+      "maxHoldMin": 2880,
+      "slFrac": 0.15,
+      "tpFrac": null,
+      "note": "Apples-to-apples comparison to R3 (48h hold, 15% SL, no TP) to isolate signal vs exit horizon."
+    }
+  },
+  "costsAndRisk": {
+    "baseRoundTripFeePct": 0.40,
+    "baseSlOvershootPct": 2.0,
+    "stress2xRoundTripFeePct": 0.80,
+    "stress2xSlOvershootPct": 4.0,
+    "funding": "Exact fixed-quantity settlement-time funding from mega_7y/funding (SHORT receives positive FR, pays negative FR; missing settlement interval flagged UNVERIFIED).",
+    "portfolio": {
+      "startEquity": 1000,
+      "slotFrac": 0.05,
+      "maxConcurrent": 20,
+      "maxGrossLeverage": 1.0,
+      "averagingDown": false,
+      "permanentKillDrawdownPct": 15.0,
+      "ddMode": "MARK_TO_MARKET_INCL_OPEN_BARS_UNRESET"
+    }
+  },
+  "antiDuplicationNote": "Round 3 tested 25 Binance-only 48h/15%-SL arms (all failed: avg -0.515% to -4.967%, kill15=true). Short Lab R1 explicitly differs by: (1) real live pre-08:28 multi-venue tape timing audit, (2) non-pump conditioning (chg24 < 10-12%), (3) real spot1m+perp1m taker-buy acceleration (not candle proxy), (4) OI UNWIND (oiChg4h <= -1%) instead of OI BUILD, (5) 8h ATR/capped-SL and fixed 6%/9% tactical exits vs 48h uncapped squeeze windows, and (6) dead topTrader=1 / missing OB removed from H4 continuous score.",
+  "promotionGate": "NO promotion from this mined/dev study. Requires ALL of: positive expectancy under 2x stress, beats BASE_SIMPLE_RED_BREAK and BASE_RAND_ELIG_S on same cohort & frequency, survives top-5% trade removal, avoids permanent 15% kill, positive on HOLDOUT_INT AND >= 100 clean closed trades in a separate future owner-approved forward trial."
+}

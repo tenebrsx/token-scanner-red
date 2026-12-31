@@ -1,0 +1,17 @@
+{
+  "capturedAtUtc": "2026-12-30T00:10:23.477Z",
+  "count": 11,
+  "hashes": {
+    "src/engine/stateMachine.js": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+    "src/engine/liveTape.js": "fa3415d9bbb2497bfab6f3218e26944c0c309cac1706f0d760e6f11ecbb6b776",
+    "src/backtest/shadowWalletResMom.js": "81095f3e397699eda30a0dce5d087e7b73831bbbe1689ef1ca47daa7d1a1d220",
+    "research/vanilla_timing_lab/long_trigger_lab_r6b_autopsy/engine_r6b.mjs": "7f8b74eccde4f2c475ed66554f0f83be3ca7a0d9b6cd0354daaf7a6daae64d7e",
+    "research/vanilla_timing_lab/long_trigger_lab_r7_free_research/research_r7.mjs": "3c620bdbd57e2df4a8b23c9db2b6b639431799a9758fcfea7ef6ac654a476893",
+    "research/vanilla_timing_lab/long_trigger_lab_r8_machine/machine_r8.mjs": "8f1a5cb7d296fefd1904365735c7175876c085e15153ea9e5fe56bec637c97f1",
+    "research/vanilla_timing_lab/long_trigger_lab_r9_first_principles/lab_r9.mjs": "3a3ac0e542c83b54d58501e57d0bf466912a05f7e0a7672da81316d5a805a3fc",
+    "research/vanilla_timing_lab/long_trigger_lab_r11_unified/lab_r11.mjs": "a897333cb23b88fd4499fe96fce48dc4d9a84101bdf232e2a7fd1452b494903e",
+    "research/vanilla_timing_lab/long_trigger_lab_r11_unified/pipeline_r11.mjs": "4e1d7d6f3b496caa5f77cc041e5b59a8898482db209b66440060ae2faa39b874",
+    "research/vanilla_timing_lab/long_trigger_lab_r12_data_and_cracks/r12_crack_fixes.mjs": "b3b05e3e043a90f02f2ff5931735af219627b2d28bbe35ec897311d410b88e08",
+    "research/vanilla_timing_lab/long_trigger_lab_r13_multicoin_and_real_flow/engine_r13_multicoin.mjs": "b9d31fd1933e4bf26db7bdf1f17ba9e7d3bb14b67da802467e35952a1ebf3697"
+  }
+}

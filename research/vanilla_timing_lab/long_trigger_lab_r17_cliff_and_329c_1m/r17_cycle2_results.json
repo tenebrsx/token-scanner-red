@@ -1,0 +1,48 @@
+{
+  "cycle": "R17_CYCLE2_PAIRED_DEFERRAL_AND_S1_POST_SETTLE_SNAPBACK",
+  "trialLedgerUpdate": {
+    "previousGlobal": 678,
+    "newMechanisms": 1,
+    "conservativeGlobal": 679,
+    "previousLong": 547,
+    "newLong": 548
+  },
+  "pairedDeferralHiresS3": {
+    "n": 1139,
+    "coins": 10,
+    "h4_defMinusM5_withFund_pct": 0.177,
+    "h4_defMinusM1_withFund_pct": 0.176,
+    "h4_defMinusFt_withFund_pct": 0.129,
+    "h4_defMinusFt_NO_FUND_pct": 0.394,
+    "h4_dayT_defMinusFtWithFund": 4.65,
+    "h4_dayT_defMinusFtNoFund": 13.5,
+    "h48_defMinusM5_withFund_pct": 0.114,
+    "h48_defMinusM1_withFund_pct": 0.1,
+    "h48_defMinusFt_NO_FUND_pct": 0.339
+  },
+  "s1PerpPostSettleDiscount329c": {
+    "n": 578,
+    "coins": 67,
+    "days": 30,
+    "gross5mPct": 0.041,
+    "gross15mPct": -0.038,
+    "gross60mPct": -0.161,
+    "net40bp_15mPct": -0.438,
+    "net10bpHypo_15mPct": -0.138,
+    "dayT_gross15m": -0.88,
+    "h1_gross15m": {
+      "n": 354,
+      "g": 0.033
+    },
+    "h2_gross15m": {
+      "n": 224,
+      "g": -0.15
+    },
+    "controlNeutral": {
+      "n": 3000,
+      "gross5m": 0.011,
+      "gross15m": -0.018,
+      "gross60m": -0.012
+    }
+  }
+}

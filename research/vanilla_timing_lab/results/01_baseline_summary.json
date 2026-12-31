@@ -1,0 +1,3963 @@
+{
+  "generatedAt": "2026-12-29T10:15:57.017Z",
+  "window": {
+    "D0": "2025-07-01T00:00:00.000Z",
+    "D1": "2026-12-25T00:00:00.000Z",
+    "days": 543,
+    "coinsLoaded": 184,
+    "coinsWith1m": 184
+  },
+  "splits": {
+    "TRAIN": "2025-07-01..2026-03-30 (previously mined)",
+    "DEV": "2026-04-01..2026-07-30 (previously mined)",
+    "HOLDOUT_INT": "2026-08-01..2026-12-25 (untouched by this lab, previously mined in repo)"
+  },
+  "phase212_1h_parity": {
+    "counts": {
+      "STRONG_LONG": 52,
+      "CAPITULATION_FLIP": 214,
+      "FLIP_SHORT": 107,
+      "STRONG_SHORT": 80
+    },
+    "portfolio": {
+      "n": 422,
+      "finalEq": 621.39,
+      "wrPct": 46.45,
+      "pf": 0.76,
+      "avgPct": -1.064,
+      "maxDDPct": 38.88,
+      "srAnn": -1.61
+    },
+    "byState": {
+      "STRONG_LONG": {
+        "n": 52,
+        "wrPct": 55.77,
+        "pf": 1.11,
+        "avgPct": 0.293
+      },
+      "CAPITULATION_FLIP": {
+        "n": 214,
+        "wrPct": 43.93,
+        "pf": 0.87,
+        "avgPct": -0.555
+      },
+      "FLIP_SHORT": {
+        "n": 107,
+        "wrPct": 50.47,
+        "pf": 0.71,
+        "avgPct": -1.485
+      },
+      "STRONG_SHORT": {
+        "n": 80,
+        "wrPct": 45,
+        "pf": 0.5,
+        "avgPct": -2.477
+      }
+    }
+  },
+  "waterfall_15m_proxy": {
+    "totalBars15m": 8371462,
+    "passQv5M": 5501681,
+    "passAbsChg8": 897679,
+    "passScan18": 670820,
+    "hasRealTakerOnElig": 889420,
+    "sl_cvdGe10": 247081,
+    "sl_bosBull": 81539,
+    "sl_isSqueeze": 319435,
+    "sl_realMom": 19565,
+    "sl_frLe25": 820196,
+    "sl_scoreGe75": 830,
+    "sl_blockedByHigher": 553,
+    "sl_blockedBy": {
+      "SQUEEZE_TRAP": 551,
+      "NEAR_EXHAUSTION": 2
+    },
+    "sl_fired": 17,
+    "ss_notVetoed": 879943,
+    "ss_belowVwap": 473142,
+    "ss_airPocket": 192558,
+    "ss_bosBear": 85950,
+    "ss_cvdLeNeg6": 353908,
+    "ss_scoreGe75": 382,
+    "ss_fired": 171,
+    "sl_lastRule": {
+      "ENTERED_ELIG_CH8": 6,
+      "bos/sqz/REAL_MOM+longScore>=75": 4,
+      "longScore>=75": 6,
+      "longScore>=75+unblocked_priority": 1
+    },
+    "ss_lastRule": {
+      "belowVwap+airPocket/bosBear+cvd<=-6+shortScore>=75": 18,
+      "ENTERED_ELIG_CH8": 14,
+      "airPocket/bosBear+shortScore>=75": 24,
+      "belowVwap+cvd<=-6+shortScore>=75": 8,
+      "cvd<=-6+shortScore>=75": 5,
+      "shortScore>=75": 47,
+      "belowVwap+airPocket/bosBear+shortScore>=75": 12,
+      "airPocket/bosBear+cvd<=-6+shortScore>=75": 9,
+      "airPocket/bosBear": 4,
+      "belowVwap+airPocket/bosBear+cvd<=-6": 1
+    },
+    "sl_prevTrueBars": {
+      "cvdGe10": [],
+      "triggerStruct": [],
+      "frLe25": [],
+      "scoreGe75": [],
+      "btcRS3": [],
+      "oiGt3": [],
+      "aboveVwap": []
+    },
+    "ss_prevTrueBars": {
+      "notVetoed": [],
+      "belowVwap": [],
+      "airOrBos": [],
+      "cvdLeNeg6": [],
+      "scoreGe75": [],
+      "choch": []
+    }
+  },
+  "controlA_15m_proxy": {
+    "portfolioAll": {
+      "n": 1213,
+      "finalEq": 151.75,
+      "wrPct": 48.31,
+      "pf": 0.59,
+      "avgPct": -1.514,
+      "maxDDPct": 84.97,
+      "srAnn": -5.02
+    },
+    "portfolioScan18": {
+      "n": 1078,
+      "finalEq": 183.3,
+      "wrPct": 48.7,
+      "pf": 0.6,
+      "avgPct": -1.533,
+      "maxDDPct": 81.9,
+      "srAnn": -4.64
+    },
+    "byState": {
+      "STRONG_LONG": {
+        "n": 17,
+        "syms": 15,
+        "wrPct": 41.18,
+        "pf": 0.34,
+        "avgPct": -1.816,
+        "medPct": -0.65,
+        "avgR": -0.685,
+        "sumPct": -30.87,
+        "p5Pct": -11.97,
+        "p1Pct": -11.97,
+        "worstPct": -11.97,
+        "used1mPct": 94.12,
+        "mfe8hMean": 5.5,
+        "mae8hMean": -5.38,
+        "pre4hSignedMed": 4.2,
+        "pre4hSignedP75": 12.51,
+        "markouts": {
+          "1m": {
+            "n": 17,
+            "mean": -0.168,
+            "med": -0.146,
+            "hitPct": 35.29
+          },
+          "5m": {
+            "n": 17,
+            "mean": 0.266,
+            "med": -0.183,
+            "hitPct": 41.18
+          },
+          "15m": {
+            "n": 17,
+            "mean": 0.471,
+            "med": -0.009,
+            "hitPct": 47.06
+          },
+          "60m": {
+            "n": 17,
+            "mean": -0.007,
+            "med": -0.374,
+            "hitPct": 41.18
+          },
+          "240m": {
+            "n": 17,
+            "mean": -1.198,
+            "med": -1.656,
+            "hitPct": 23.53
+          },
+          "480m": {
+            "n": 17,
+            "mean": -0.076,
+            "med": -1.449,
+            "hitPct": 35.29
+          },
+          "1440m": {
+            "n": 17,
+            "mean": -3.478,
+            "med": -2.743,
+            "hitPct": 41.18
+          },
+          "2880m": {
+            "n": 17,
+            "mean": -0.95,
+            "med": -3.416,
+            "hitPct": 47.06
+          }
+        }
+      },
+      "CAPITULATION_FLIP": {
+        "n": 164,
+        "syms": 73,
+        "wrPct": 44.51,
+        "pf": 0.51,
+        "avgPct": -1.822,
+        "medPct": -3.675,
+        "avgR": -0.5,
+        "sumPct": -298.88,
+        "p5Pct": -11.43,
+        "p1Pct": -21.65,
+        "worstPct": -28.38,
+        "used1mPct": 98.78,
+        "mfe8hMean": 8.21,
+        "mae8hMean": -8.14,
+        "pre4hSignedMed": -7.32,
+        "pre4hSignedP75": -4.77,
+        "markouts": {
+          "1m": {
+            "n": 164,
+            "mean": 0.009,
+            "med": 0,
+            "hitPct": 43.9
+          },
+          "5m": {
+            "n": 164,
+            "mean": 0.071,
+            "med": -0.065,
+            "hitPct": 45.73
+          },
+          "15m": {
+            "n": 164,
+            "mean": 0.132,
+            "med": -0.072,
+            "hitPct": 45.12
+          },
+          "60m": {
+            "n": 164,
+            "mean": 0.254,
+            "med": -0.164,
+            "hitPct": 46.95
+          },
+          "240m": {
+            "n": 164,
+            "mean": -0.132,
+            "med": 0.656,
+            "hitPct": 56.1
+          },
+          "480m": {
+            "n": 164,
+            "mean": -0.917,
+            "med": -0.147,
+            "hitPct": 49.39
+          },
+          "1440m": {
+            "n": 164,
+            "mean": -1.56,
+            "med": -0.748,
+            "hitPct": 49.39
+          },
+          "2880m": {
+            "n": 164,
+            "mean": 0.519,
+            "med": 2.194,
+            "hitPct": 55.49
+          }
+        }
+      },
+      "FLIP_SHORT": {
+        "n": 943,
+        "syms": 169,
+        "wrPct": 49.1,
+        "pf": 0.61,
+        "avgPct": -1.415,
+        "medPct": -0.055,
+        "avgR": -0.258,
+        "sumPct": -1334.8,
+        "p5Pct": -15.79,
+        "p1Pct": -29.01,
+        "worstPct": -53.87,
+        "used1mPct": 99.68,
+        "mfe8hMean": 7.74,
+        "mae8hMean": -8.73,
+        "pre4hSignedMed": 2.55,
+        "pre4hSignedP75": 5.37,
+        "markouts": {
+          "1m": {
+            "n": 943,
+            "mean": 0.011,
+            "med": -0.056,
+            "hitPct": 42.42
+          },
+          "5m": {
+            "n": 943,
+            "mean": -0.049,
+            "med": -0.114,
+            "hitPct": 44.96
+          },
+          "15m": {
+            "n": 943,
+            "mean": -0.127,
+            "med": -0.246,
+            "hitPct": 42.31
+          },
+          "60m": {
+            "n": 943,
+            "mean": -0.115,
+            "med": -0.18,
+            "hitPct": 45.81
+          },
+          "240m": {
+            "n": 943,
+            "mean": 0,
+            "med": 0,
+            "hitPct": 49.84
+          },
+          "480m": {
+            "n": 943,
+            "mean": -0.062,
+            "med": 0.461,
+            "hitPct": 52.7
+          },
+          "1440m": {
+            "n": 943,
+            "mean": -0.169,
+            "med": 1.149,
+            "hitPct": 56.1
+          },
+          "2880m": {
+            "n": 942,
+            "mean": -0.931,
+            "med": 2.034,
+            "hitPct": 57.64
+          }
+        }
+      },
+      "STRONG_SHORT": {
+        "n": 142,
+        "syms": 46,
+        "wrPct": 47.89,
+        "pf": 0.54,
+        "avgPct": -2.892,
+        "medPct": -0.157,
+        "avgR": -0.2,
+        "sumPct": -410.65,
+        "p5Pct": -22.95,
+        "p1Pct": -42.64,
+        "worstPct": -60.66,
+        "used1mPct": 100,
+        "mfe8hMean": 10.37,
+        "mae8hMean": -15.32,
+        "pre4hSignedMed": 7.85,
+        "pre4hSignedP75": 13.79,
+        "markouts": {
+          "1m": {
+            "n": 142,
+            "mean": -0.142,
+            "med": -0.136,
+            "hitPct": 41.55
+          },
+          "5m": {
+            "n": 142,
+            "mean": -0.22,
+            "med": -0.271,
+            "hitPct": 42.25
+          },
+          "15m": {
+            "n": 142,
+            "mean": 0.202,
+            "med": 0.275,
+            "hitPct": 54.93
+          },
+          "60m": {
+            "n": 142,
+            "mean": -0.492,
+            "med": 0.124,
+            "hitPct": 50.7
+          },
+          "240m": {
+            "n": 142,
+            "mean": -1.253,
+            "med": -0.355,
+            "hitPct": 47.18
+          },
+          "480m": {
+            "n": 142,
+            "mean": -3.16,
+            "med": -0.921,
+            "hitPct": 43.66
+          },
+          "1440m": {
+            "n": 142,
+            "mean": -2.68,
+            "med": 0.353,
+            "hitPct": 52.82
+          },
+          "2880m": {
+            "n": 142,
+            "mean": -3.928,
+            "med": 1.548,
+            "hitPct": 54.93
+          }
+        }
+      }
+    },
+    "STRONG_LONG_bySplit": {
+      "TRAIN": {
+        "n": 9,
+        "syms": 9,
+        "wrPct": 44.44,
+        "pf": 0.17,
+        "avgPct": -2.308,
+        "medPct": -1.399,
+        "avgR": -0.744,
+        "sumPct": -20.77,
+        "p5Pct": -8.77,
+        "p1Pct": -8.77,
+        "worstPct": -8.77,
+        "used1mPct": 88.89,
+        "mfe8hMean": 4.65,
+        "mae8hMean": -5.3,
+        "pre4hSignedMed": 3.57,
+        "pre4hSignedP75": 12.32,
+        "markouts": {
+          "1m": {
+            "n": 9,
+            "mean": 0.005,
+            "med": -0.155,
+            "hitPct": 33.33
+          },
+          "5m": {
+            "n": 9,
+            "mean": 0.373,
+            "med": -0.405,
+            "hitPct": 33.33
+          },
+          "15m": {
+            "n": 9,
+            "mean": -0.373,
+            "med": -0.009,
+            "hitPct": 44.44
+          },
+          "60m": {
+            "n": 9,
+            "mean": -0.652,
+            "med": -0.707,
+            "hitPct": 33.33
+          },
+          "240m": {
+            "n": 9,
+            "mean": -1.807,
+            "med": -2.598,
+            "hitPct": 22.22
+          },
+          "480m": {
+            "n": 9,
+            "mean": -0.238,
+            "med": -1.034,
+            "hitPct": 33.33
+          },
+          "1440m": {
+            "n": 9,
+            "mean": -1.802,
+            "med": -1.861,
+            "hitPct": 44.44
+          },
+          "2880m": {
+            "n": 9,
+            "mean": 3.669,
+            "med": 0.557,
+            "hitPct": 55.56
+          }
+        }
+      },
+      "DEV": {
+        "n": 3,
+        "syms": 3,
+        "wrPct": 33.33,
+        "pf": 1.87,
+        "avgPct": 1.49,
+        "medPct": -0.65,
+        "avgR": -0.506,
+        "sumPct": 4.47,
+        "p5Pct": -4.52,
+        "p1Pct": -4.52,
+        "worstPct": -4.52,
+        "used1mPct": 100,
+        "mfe8hMean": 7.18,
+        "mae8hMean": -3.65,
+        "pre4hSignedMed": 2.86,
+        "pre4hSignedP75": 2.86,
+        "markouts": {
+          "1m": {
+            "n": 3,
+            "mean": 0.341,
+            "med": 0.18,
+            "hitPct": 100
+          },
+          "5m": {
+            "n": 3,
+            "mean": 1.693,
+            "med": 0.309,
+            "hitPct": 100
+          },
+          "15m": {
+            "n": 3,
+            "mean": 3.058,
+            "med": -0.267,
+            "hitPct": 33.33
+          },
+          "60m": {
+            "n": 3,
+            "mean": 1.408,
+            "med": -0.374,
+            "hitPct": 33.33
+          },
+          "240m": {
+            "n": 3,
+            "mean": 2.137,
+            "med": -1.656,
+            "hitPct": 33.33
+          },
+          "480m": {
+            "n": 3,
+            "mean": 1.709,
+            "med": -2.834,
+            "hitPct": 33.33
+          },
+          "1440m": {
+            "n": 3,
+            "mean": 0.707,
+            "med": -4.02,
+            "hitPct": 33.33
+          },
+          "2880m": {
+            "n": 3,
+            "mean": -1.272,
+            "med": -4.06,
+            "hitPct": 33.33
+          }
+        }
+      },
+      "HOLDOUT_INT": {
+        "n": 5,
+        "syms": 5,
+        "wrPct": 40,
+        "pf": 0.14,
+        "avgPct": -2.914,
+        "medPct": -0.597,
+        "avgR": -0.685,
+        "sumPct": -14.57,
+        "p5Pct": -11.97,
+        "p1Pct": -11.97,
+        "worstPct": -11.97,
+        "used1mPct": 100,
+        "mfe8hMean": 6.01,
+        "mae8hMean": -6.56,
+        "pre4hSignedMed": 8.6,
+        "pre4hSignedP75": 12.51,
+        "markouts": {
+          "1m": {
+            "n": 5,
+            "mean": -0.785,
+            "med": -0.341,
+            "hitPct": 0
+          },
+          "5m": {
+            "n": 5,
+            "mean": -0.784,
+            "med": -0.597,
+            "hitPct": 20
+          },
+          "15m": {
+            "n": 5,
+            "mean": 0.438,
+            "med": 0.438,
+            "hitPct": 60
+          },
+          "60m": {
+            "n": 5,
+            "mean": 0.305,
+            "med": 1.006,
+            "hitPct": 60
+          },
+          "240m": {
+            "n": 5,
+            "mean": -2.103,
+            "med": -1.181,
+            "hitPct": 20
+          },
+          "480m": {
+            "n": 5,
+            "mean": -0.857,
+            "med": -1.535,
+            "hitPct": 40
+          },
+          "1440m": {
+            "n": 5,
+            "mean": -9.007,
+            "med": -8.355,
+            "hitPct": 40
+          },
+          "2880m": {
+            "n": 5,
+            "mean": -9.072,
+            "med": -5.2,
+            "hitPct": 40
+          }
+        }
+      }
+    },
+    "STRONG_SHORT_bySplit": {
+      "TRAIN": {
+        "n": 56,
+        "syms": 33,
+        "wrPct": 53.57,
+        "pf": 0.96,
+        "avgPct": -0.139,
+        "medPct": 0.784,
+        "avgR": -0.092,
+        "sumPct": -7.76,
+        "p5Pct": -16.42,
+        "p1Pct": -30.51,
+        "worstPct": -30.51,
+        "used1mPct": 100,
+        "mfe8hMean": 8.82,
+        "mae8hMean": -10.87,
+        "pre4hSignedMed": 4.96,
+        "pre4hSignedP75": 9.28,
+        "markouts": {
+          "1m": {
+            "n": 56,
+            "mean": 0.039,
+            "med": -0.072,
+            "hitPct": 48.21
+          },
+          "5m": {
+            "n": 56,
+            "mean": -0.026,
+            "med": -0.211,
+            "hitPct": 42.86
+          },
+          "15m": {
+            "n": 56,
+            "mean": 0.091,
+            "med": 0.178,
+            "hitPct": 55.36
+          },
+          "60m": {
+            "n": 56,
+            "mean": 0.382,
+            "med": 0.786,
+            "hitPct": 57.14
+          },
+          "240m": {
+            "n": 56,
+            "mean": 0.735,
+            "med": 0.889,
+            "hitPct": 58.93
+          },
+          "480m": {
+            "n": 56,
+            "mean": -0.259,
+            "med": 0.111,
+            "hitPct": 50
+          },
+          "1440m": {
+            "n": 56,
+            "mean": 2.534,
+            "med": 1.527,
+            "hitPct": 64.29
+          },
+          "2880m": {
+            "n": 56,
+            "mean": 3.954,
+            "med": 2.819,
+            "hitPct": 64.29
+          }
+        }
+      },
+      "DEV": {
+        "n": 35,
+        "syms": 17,
+        "wrPct": 51.43,
+        "pf": 0.61,
+        "avgPct": -2.492,
+        "medPct": 0.346,
+        "avgR": -0.143,
+        "sumPct": -87.22,
+        "p5Pct": -26.59,
+        "p1Pct": -60.66,
+        "worstPct": -60.66,
+        "used1mPct": 100,
+        "mfe8hMean": 12.08,
+        "mae8hMean": -16.93,
+        "pre4hSignedMed": 8.21,
+        "pre4hSignedP75": 14.17,
+        "markouts": {
+          "1m": {
+            "n": 35,
+            "mean": -0.155,
+            "med": -0.428,
+            "hitPct": 28.57
+          },
+          "5m": {
+            "n": 35,
+            "mean": -0.103,
+            "med": -0.212,
+            "hitPct": 40
+          },
+          "15m": {
+            "n": 35,
+            "mean": 0.708,
+            "med": 1.34,
+            "hitPct": 62.86
+          },
+          "60m": {
+            "n": 35,
+            "mean": 1.707,
+            "med": 1.505,
+            "hitPct": 62.86
+          },
+          "240m": {
+            "n": 35,
+            "mean": -3.88,
+            "med": -1.7,
+            "hitPct": 45.71
+          },
+          "480m": {
+            "n": 35,
+            "mean": -2.428,
+            "med": -0.973,
+            "hitPct": 42.86
+          },
+          "1440m": {
+            "n": 35,
+            "mean": -6.541,
+            "med": -1.945,
+            "hitPct": 40
+          },
+          "2880m": {
+            "n": 35,
+            "mean": -5.464,
+            "med": 2.07,
+            "hitPct": 54.29
+          }
+        }
+      },
+      "HOLDOUT_INT": {
+        "n": 51,
+        "syms": 21,
+        "wrPct": 39.22,
+        "pf": 0.32,
+        "avgPct": -6.19,
+        "medPct": -4.383,
+        "avgR": -0.357,
+        "sumPct": -315.68,
+        "p5Pct": -28.65,
+        "p1Pct": -42.64,
+        "worstPct": -42.64,
+        "used1mPct": 100,
+        "mfe8hMean": 10.9,
+        "mae8hMean": -19.11,
+        "pre4hSignedMed": 10.34,
+        "pre4hSignedP75": 15.7,
+        "markouts": {
+          "1m": {
+            "n": 51,
+            "mean": -0.332,
+            "med": -0.068,
+            "hitPct": 43.14
+          },
+          "5m": {
+            "n": 51,
+            "mean": -0.512,
+            "med": -0.55,
+            "hitPct": 43.14
+          },
+          "15m": {
+            "n": 51,
+            "mean": -0.024,
+            "med": -0.125,
+            "hitPct": 49.02
+          },
+          "60m": {
+            "n": 51,
+            "mean": -2.96,
+            "med": -2.152,
+            "hitPct": 35.29
+          },
+          "240m": {
+            "n": 51,
+            "mean": -1.632,
+            "med": -1.341,
+            "hitPct": 35.29
+          },
+          "480m": {
+            "n": 51,
+            "mean": -6.847,
+            "med": -3.302,
+            "hitPct": 37.25
+          },
+          "1440m": {
+            "n": 51,
+            "mean": -5.754,
+            "med": -1.035,
+            "hitPct": 49.02
+          },
+          "2880m": {
+            "n": 51,
+            "mean": -11.529,
+            "med": -1.639,
+            "hitPct": 45.1
+          }
+        }
+      }
+    },
+    "STRONG_LONG_byTier": {
+      "LOW_5_20M": {
+        "n": 5,
+        "syms": 5,
+        "wrPct": 40,
+        "pf": 0.57,
+        "avgPct": -0.227,
+        "medPct": -0.597,
+        "avgR": -0.119,
+        "sumPct": -1.14,
+        "p5Pct": -1.4,
+        "p1Pct": -1.4,
+        "worstPct": -1.4,
+        "used1mPct": 100,
+        "mfe8hMean": 2.8,
+        "mae8hMean": -5.18,
+        "pre4hSignedMed": 4.2,
+        "pre4hSignedP75": 8.6,
+        "markouts": {
+          "1m": {
+            "n": 5,
+            "mean": 0.247,
+            "med": -0.027,
+            "hitPct": 40
+          },
+          "5m": {
+            "n": 5,
+            "mean": 0.913,
+            "med": 0.33,
+            "hitPct": 80
+          },
+          "15m": {
+            "n": 5,
+            "mean": 0.255,
+            "med": 0.08,
+            "hitPct": 60
+          },
+          "60m": {
+            "n": 5,
+            "mean": -1.401,
+            "med": -1.882,
+            "hitPct": 20
+          },
+          "240m": {
+            "n": 5,
+            "mean": -2.371,
+            "med": -2.598,
+            "hitPct": 0
+          },
+          "480m": {
+            "n": 5,
+            "mean": -2.337,
+            "med": -3.309,
+            "hitPct": 20
+          },
+          "1440m": {
+            "n": 5,
+            "mean": -2.637,
+            "med": -2.743,
+            "hitPct": 40
+          },
+          "2880m": {
+            "n": 5,
+            "mean": -1.069,
+            "med": 0.557,
+            "hitPct": 60
+          }
+        }
+      },
+      "MID_20_100M": {
+        "n": 8,
+        "syms": 8,
+        "wrPct": 37.5,
+        "pf": 0.43,
+        "avgPct": -2.022,
+        "medPct": -4.41,
+        "avgR": -1.022,
+        "sumPct": -16.18,
+        "p5Pct": -8.77,
+        "p1Pct": -8.77,
+        "worstPct": -8.77,
+        "used1mPct": 100,
+        "mfe8hMean": 7.42,
+        "mae8hMean": -5.61,
+        "pre4hSignedMed": 7.95,
+        "pre4hSignedP75": 16.55,
+        "markouts": {
+          "1m": {
+            "n": 8,
+            "mean": -0.46,
+            "med": -0.15,
+            "hitPct": 37.5
+          },
+          "5m": {
+            "n": 8,
+            "mean": -0.208,
+            "med": -0.483,
+            "hitPct": 25
+          },
+          "15m": {
+            "n": 8,
+            "mean": 0.792,
+            "med": -0.365,
+            "hitPct": 37.5
+          },
+          "60m": {
+            "n": 8,
+            "mean": -0.126,
+            "med": -1.178,
+            "hitPct": 25
+          },
+          "240m": {
+            "n": 8,
+            "mean": -0.53,
+            "med": -1.684,
+            "hitPct": 25
+          },
+          "480m": {
+            "n": 8,
+            "mean": 0.9,
+            "med": -1.492,
+            "hitPct": 37.5
+          },
+          "1440m": {
+            "n": 8,
+            "mean": -3.527,
+            "med": -3.515,
+            "hitPct": 37.5
+          },
+          "2880m": {
+            "n": 8,
+            "mean": 0.998,
+            "med": -3.911,
+            "hitPct": 37.5
+          }
+        }
+      },
+      "HIGH_100M+": {
+        "n": 4,
+        "syms": 4,
+        "wrPct": 50,
+        "pf": 0.15,
+        "avgPct": -3.39,
+        "medPct": -1.849,
+        "avgR": -0.717,
+        "sumPct": -13.56,
+        "p5Pct": -11.97,
+        "p1Pct": -11.97,
+        "worstPct": -11.97,
+        "used1mPct": 75,
+        "mfe8hMean": 5.03,
+        "mae8hMean": -5.15,
+        "pre4hSignedMed": 4.7,
+        "pre4hSignedP75": 7.19,
+        "markouts": {
+          "1m": {
+            "n": 4,
+            "mean": -0.104,
+            "med": -0.361,
+            "hitPct": 25
+          },
+          "5m": {
+            "n": 4,
+            "mean": 0.404,
+            "med": -0.233,
+            "hitPct": 25
+          },
+          "15m": {
+            "n": 4,
+            "mean": 0.098,
+            "med": 0.358,
+            "hitPct": 50
+          },
+          "60m": {
+            "n": 4,
+            "mean": 1.974,
+            "med": 2.029,
+            "hitPct": 100
+          },
+          "240m": {
+            "n": 4,
+            "mean": -1.068,
+            "med": 1.315,
+            "hitPct": 50
+          },
+          "480m": {
+            "n": 4,
+            "mean": 0.797,
+            "med": 0.927,
+            "hitPct": 50
+          },
+          "1440m": {
+            "n": 4,
+            "mean": -4.431,
+            "med": 0.281,
+            "hitPct": 50
+          },
+          "2880m": {
+            "n": 4,
+            "mean": -4.698,
+            "med": -0.175,
+            "hitPct": 50
+          }
+        }
+      }
+    },
+    "STRONG_SHORT_byTier": {
+      "LOW_5_20M": {
+        "n": 16,
+        "syms": 11,
+        "wrPct": 37.5,
+        "pf": 0.22,
+        "avgPct": -5.959,
+        "medPct": -4.464,
+        "avgR": -0.508,
+        "sumPct": -95.35,
+        "p5Pct": -30.51,
+        "p1Pct": -30.51,
+        "worstPct": -30.51,
+        "used1mPct": 100,
+        "mfe8hMean": 6.3,
+        "mae8hMean": -10.51,
+        "pre4hSignedMed": 2.26,
+        "pre4hSignedP75": 6.73,
+        "markouts": {
+          "1m": {
+            "n": 16,
+            "mean": -0.18,
+            "med": -0.065,
+            "hitPct": 37.5
+          },
+          "5m": {
+            "n": 16,
+            "mean": -0.661,
+            "med": 0.019,
+            "hitPct": 50
+          },
+          "15m": {
+            "n": 16,
+            "mean": -0.471,
+            "med": 0.131,
+            "hitPct": 50
+          },
+          "60m": {
+            "n": 16,
+            "mean": -1.176,
+            "med": -0.595,
+            "hitPct": 43.75
+          },
+          "240m": {
+            "n": 16,
+            "mean": -0.819,
+            "med": 0.197,
+            "hitPct": 50
+          },
+          "480m": {
+            "n": 16,
+            "mean": -2.06,
+            "med": 0.665,
+            "hitPct": 56.25
+          },
+          "1440m": {
+            "n": 16,
+            "mean": -0.309,
+            "med": 3.218,
+            "hitPct": 62.5
+          },
+          "2880m": {
+            "n": 16,
+            "mean": -3.527,
+            "med": 1.429,
+            "hitPct": 56.25
+          }
+        }
+      },
+      "MID_20_100M": {
+        "n": 35,
+        "syms": 24,
+        "wrPct": 42.86,
+        "pf": 0.35,
+        "avgPct": -3.258,
+        "medPct": -2.631,
+        "avgR": -0.352,
+        "sumPct": -114.02,
+        "p5Pct": -14.81,
+        "p1Pct": -17.04,
+        "worstPct": -17.04,
+        "used1mPct": 100,
+        "mfe8hMean": 6.81,
+        "mae8hMean": -10.68,
+        "pre4hSignedMed": 4.96,
+        "pre4hSignedP75": 10,
+        "markouts": {
+          "1m": {
+            "n": 35,
+            "mean": -0.194,
+            "med": -0.216,
+            "hitPct": 40
+          },
+          "5m": {
+            "n": 35,
+            "mean": -0.812,
+            "med": -0.431,
+            "hitPct": 37.14
+          },
+          "15m": {
+            "n": 35,
+            "mean": -0.384,
+            "med": -0.087,
+            "hitPct": 48.57
+          },
+          "60m": {
+            "n": 35,
+            "mean": -0.305,
+            "med": -1.7,
+            "hitPct": 45.71
+          },
+          "240m": {
+            "n": 35,
+            "mean": -3.605,
+            "med": -2.003,
+            "hitPct": 37.14
+          },
+          "480m": {
+            "n": 35,
+            "mean": -3.567,
+            "med": -2.263,
+            "hitPct": 31.43
+          },
+          "1440m": {
+            "n": 35,
+            "mean": -3.153,
+            "med": -1.035,
+            "hitPct": 45.71
+          },
+          "2880m": {
+            "n": 35,
+            "mean": -3.252,
+            "med": 0.283,
+            "hitPct": 51.43
+          }
+        }
+      },
+      "HIGH_100M+": {
+        "n": 91,
+        "syms": 31,
+        "wrPct": 51.65,
+        "pf": 0.66,
+        "avgPct": -2.212,
+        "medPct": 0.443,
+        "avgR": -0.087,
+        "sumPct": -201.29,
+        "p5Pct": -26.59,
+        "p1Pct": -60.66,
+        "worstPct": -60.66,
+        "used1mPct": 100,
+        "mfe8hMean": 12.46,
+        "mae8hMean": -17.95,
+        "pre4hSignedMed": 9.28,
+        "pre4hSignedP75": 15.52,
+        "markouts": {
+          "1m": {
+            "n": 91,
+            "mean": -0.115,
+            "med": -0.154,
+            "hitPct": 42.86
+          },
+          "5m": {
+            "n": 91,
+            "mean": 0.086,
+            "med": -0.32,
+            "hitPct": 42.86
+          },
+          "15m": {
+            "n": 91,
+            "mean": 0.545,
+            "med": 0.532,
+            "hitPct": 58.24
+          },
+          "60m": {
+            "n": 91,
+            "mean": -0.443,
+            "med": 0.448,
+            "hitPct": 53.85
+          },
+          "240m": {
+            "n": 91,
+            "mean": -0.424,
+            "med": 0.554,
+            "hitPct": 50.55
+          },
+          "480m": {
+            "n": 91,
+            "mean": -3.197,
+            "med": -0.205,
+            "hitPct": 46.15
+          },
+          "1440m": {
+            "n": 91,
+            "mean": -2.914,
+            "med": 0.751,
+            "hitPct": 53.85
+          },
+          "2880m": {
+            "n": 91,
+            "mean": -4.259,
+            "med": 2.07,
+            "hitPct": 56.04
+          }
+        }
+      }
+    },
+    "STRONG_LONG_byMonth": {
+      "2025-07": {
+        "n": 1,
+        "syms": 1,
+        "wrPct": 100,
+        "pf": 99,
+        "avgPct": 0.354,
+        "medPct": 0.354,
+        "avgR": 0.054,
+        "sumPct": 0.35,
+        "p5Pct": 0.35,
+        "p1Pct": 0.35,
+        "worstPct": 0.35,
+        "used1mPct": 100,
+        "mfe8hMean": 8.05,
+        "mae8hMean": -2.37,
+        "pre4hSignedMed": 7.19,
+        "pre4hSignedP75": 7.19,
+        "markouts": {
+          "1m": {
+            "n": 1,
+            "mean": 0.77,
+            "med": 0.77,
+            "hitPct": 100
+          },
+          "5m": {
+            "n": 1,
+            "mean": 2.894,
+            "med": 2.894,
+            "hitPct": 100
+          },
+          "15m": {
+            "n": 1,
+            "mean": 2.272,
+            "med": 2.272,
+            "hitPct": 100
+          },
+          "60m": {
+            "n": 1,
+            "mean": 3.052,
+            "med": 3.052,
+            "hitPct": 100
+          },
+          "240m": {
+            "n": 1,
+            "mean": 2.894,
+            "med": 2.894,
+            "hitPct": 100
+          },
+          "480m": {
+            "n": 1,
+            "mean": 7.605,
+            "med": 7.605,
+            "hitPct": 100
+          },
+          "1440m": {
+            "n": 1,
+            "mean": 6.321,
+            "med": 6.321,
+            "hitPct": 100
+          },
+          "2880m": {
+            "n": 1,
+            "mean": 6.943,
+            "med": 6.943,
+            "hitPct": 100
+          }
+        }
+      },
+      "2025-08": {
+        "n": 1,
+        "syms": 1,
+        "wrPct": 0,
+        "pf": 0,
+        "avgPct": -4.053,
+        "medPct": -4.053,
+        "avgR": -2.403,
+        "sumPct": -4.05,
+        "p5Pct": -4.05,
+        "p1Pct": -4.05,
+        "worstPct": -4.05,
+        "used1mPct": 0,
+        "mfe8hMean": 0.46,
+        "mae8hMean": -2.78,
+        "pre4hSignedMed": 1.99,
+        "pre4hSignedP75": 1.99,
+        "markouts": {
+          "1m": {
+            "n": 1,
+            "mean": -0.465,
+            "med": -0.465,
+            "hitPct": 0
+          },
+          "5m": {
+            "n": 1,
+            "mean": -0.465,
+            "med": -0.465,
+            "hitPct": 0
+          },
+          "15m": {
+            "n": 1,
+            "mean": -0.365,
+            "med": -0.365,
+            "hitPct": 0
+          },
+          "60m": {
+            "n": 1,
+            "mean": 0.379,
+            "med": 0.379,
+            "hitPct": 100
+          },
+          "240m": {
+            "n": 1,
+            "mean": -0.265,
+            "med": -0.265,
+            "hitPct": 0
+          },
+          "480m": {
+            "n": 1,
+            "mean": -0.737,
+            "med": -0.737,
+            "hitPct": 0
+          },
+          "1440m": {
+            "n": 1,
+            "mean": -1.861,
+            "med": -1.861,
+            "hitPct": 0
+          },
+          "2880m": {
+            "n": 1,
+            "mean": -7.293,
+            "med": -7.293,
+            "hitPct": 0
+          }
+        }
+      },
+      "2025-09": {
+        "n": 1,
+        "syms": 1,
+        "wrPct": 0,
+        "pf": 0,
+        "avgPct": -1.399,
+        "medPct": -1.399,
+        "avgR": -0.341,
+        "sumPct": -1.4,
+        "p5Pct": -1.4,
+        "p1Pct": -1.4,
+        "worstPct": -1.4,
+        "used1mPct": 100,
+        "mfe8hMean": 1.88,
+        "mae8hMean": -3.53,
+        "pre4hSignedMed": 2.88,
+        "pre4hSignedP75": 2.88,
+        "markouts": {
+          "1m": {
+            "n": 1,
+            "mean": -0.027,
+            "med": -0.027,
+            "hitPct": 0
+          },
+          "5m": {
+            "n": 1,
+            "mean": 1.233,
+            "med": 1.233,
+            "hitPct": 100
+          },
+          "15m": {
+            "n": 1,
+            "mean": 0.08,
+            "med": 0.08,
+            "hitPct": 100
+          },
+          "60m": {
+            "n": 1,
+            "mean": -1.882,
+            "med": -1.882,
+            "hitPct": 0
+          },
+          "240m": {
+            "n": 1,
+            "mean": -2.598,
+            "med": -2.598,
+            "hitPct": 0
+          },
+          "480m": {
+            "n": 1,
+            "mean": -1.034,
+            "med": -1.034,
+            "hitPct": 0
+          },
+          "1440m": {
+            "n": 1,
+            "mean": 1.18,
+            "med": 1.18,
+            "hitPct": 100
+          },
+          "2880m": {
+            "n": 1,
+            "mean": 0.557,
+            "med": 0.557,
+            "hitPct": 100
+          }
+        }
+      },
+      "2025-10": {
+        "n": 1,
+        "syms": 1,
+        "wrPct": 100,
+        "pf": 99,
+        "avgPct": 2.114,
+        "medPct": 2.114,
+        "avgR": 0.706,
+        "sumPct": 2.11,
+        "p5Pct": 2.11,
+        "p1Pct": 2.11,
+        "worstPct": 2.11,
+        "used1mPct": 100,
+        "mfe8hMean": 8.11,
+        "mae8hMean": -0.5,
+        "pre4hSignedMed": 2.21,
+        "pre4hSignedP75": 2.21,
+        "markouts": {
+          "1m": {
+            "n": 1,
+            "mean": -0.312,
+            "med": -0.312,
+            "hitPct": 0
+          },
+          "5m": {
+            "n": 1,
+            "mean": 0,
+            "med": 0,
+            "hitPct": 0
+          },
+          "15m": {
+            "n": 1,
+            "mean": 1.08,
+            "med": 1.08,
+            "hitPct": 100
+          },
+          "60m": {
+            "n": 1,
+            "mean": 3.457,
+            "med": 3.457,
+            "hitPct": 100
+          },
+          "240m": {
+            "n": 1,
+            "mean": 5.353,
+            "med": 5.353,
+            "hitPct": 100
+          },
+          "480m": {
+            "n": 1,
+            "mean": 2.592,
+            "med": 2.592,
+            "hitPct": 100
+          },
+          "1440m": {
+            "n": 1,
+            "mean": 2.424,
+            "med": 2.424,
+            "hitPct": 100
+          },
+          "2880m": {
+            "n": 1,
+            "mean": 6.985,
+            "med": 6.985,
+            "hitPct": 100
+          }
+        }
+      },
+      "2025-11": {
+        "n": 0
+      },
+      "2025-12": {
+        "n": 2,
+        "syms": 2,
+        "wrPct": 50,
+        "pf": 0.16,
+        "avgPct": -2.502,
+        "medPct": -2.502,
+        "avgR": -0.763,
+        "sumPct": -5,
+        "p5Pct": -5.99,
+        "p1Pct": -5.99,
+        "worstPct": -5.99,
+        "used1mPct": 100,
+        "mfe8hMean": 2.46,
+        "mae8hMean": -7.74,
+        "pre4hSignedMed": 10.39,
+        "pre4hSignedP75": 3.57,
+        "markouts": {
+          "1m": {
+            "n": 2,
+            "mean": 0.682,
+            "med": 0.682,
+            "hitPct": 50
+          },
+          "5m": {
+            "n": 2,
+            "mean": 1.227,
+            "med": 1.227,
+            "hitPct": 50
+          },
+          "15m": {
+            "n": 2,
+            "mean": -0.398,
+            "med": -0.398,
+            "hitPct": 50
+          },
+          "60m": {
+            "n": 2,
+            "mean": -3.87,
+            "med": -3.87,
+            "hitPct": 0
+          },
+          "240m": {
+            "n": 2,
+            "mean": -4.011,
+            "med": -4.011,
+            "hitPct": 0
+          },
+          "480m": {
+            "n": 2,
+            "mean": -6.282,
+            "med": -6.282,
+            "hitPct": 0
+          },
+          "1440m": {
+            "n": 2,
+            "mean": -7.917,
+            "med": -7.917,
+            "hitPct": 0
+          },
+          "2880m": {
+            "n": 2,
+            "mean": -7.914,
+            "med": -7.914,
+            "hitPct": 50
+          }
+        }
+      },
+      "2026-01": {
+        "n": 2,
+        "syms": 2,
+        "wrPct": 50,
+        "pf": 0.09,
+        "avgPct": -3.971,
+        "medPct": -3.971,
+        "avgR": -0.622,
+        "sumPct": -7.94,
+        "p5Pct": -8.77,
+        "p1Pct": -8.77,
+        "worstPct": -8.77,
+        "used1mPct": 100,
+        "mfe8hMean": 8.58,
+        "mae8hMean": -9.51,
+        "pre4hSignedMed": 14.44,
+        "pre4hSignedP75": 12.32,
+        "markouts": {
+          "1m": {
+            "n": 2,
+            "mean": -0.567,
+            "med": -0.567,
+            "hitPct": 50
+          },
+          "5m": {
+            "n": 2,
+            "mean": -1.178,
+            "med": -1.178,
+            "hitPct": 0
+          },
+          "15m": {
+            "n": 2,
+            "mean": -2.809,
+            "med": -2.809,
+            "hitPct": 0
+          },
+          "60m": {
+            "n": 2,
+            "mean": -1.214,
+            "med": -1.214,
+            "hitPct": 0
+          },
+          "240m": {
+            "n": 2,
+            "mean": -5.32,
+            "med": -5.32,
+            "hitPct": 0
+          },
+          "480m": {
+            "n": 2,
+            "mean": 1.723,
+            "med": 1.723,
+            "hitPct": 50
+          },
+          "1440m": {
+            "n": 2,
+            "mean": -2.72,
+            "med": -2.72,
+            "hitPct": 50
+          },
+          "2880m": {
+            "n": 2,
+            "mean": 22.535,
+            "med": 22.535,
+            "hitPct": 50
+          }
+        }
+      },
+      "2026-02": {
+        "n": 1,
+        "syms": 1,
+        "wrPct": 0,
+        "pf": 0,
+        "avgPct": -4.844,
+        "medPct": -4.844,
+        "avgR": -1.942,
+        "sumPct": -4.84,
+        "p5Pct": -4.84,
+        "p1Pct": -4.84,
+        "worstPct": -4.84,
+        "used1mPct": 100,
+        "mfe8hMean": 1.28,
+        "mae8hMean": -3.98,
+        "pre4hSignedMed": 2.16,
+        "pre4hSignedP75": 2.16,
+        "markouts": {
+          "1m": {
+            "n": 1,
+            "mean": -0.155,
+            "med": -0.155,
+            "hitPct": 0
+          },
+          "5m": {
+            "n": 1,
+            "mean": -0.405,
+            "med": -0.405,
+            "hitPct": 0
+          },
+          "15m": {
+            "n": 1,
+            "mean": -0.009,
+            "med": -0.009,
+            "hitPct": 0
+          },
+          "60m": {
+            "n": 1,
+            "mean": -0.707,
+            "med": -0.707,
+            "hitPct": 0
+          },
+          "240m": {
+            "n": 1,
+            "mean": -2.985,
+            "med": -2.985,
+            "hitPct": 0
+          },
+          "480m": {
+            "n": 1,
+            "mean": -1.449,
+            "med": -1.449,
+            "hitPct": 0
+          },
+          "1440m": {
+            "n": 1,
+            "mean": -3.01,
+            "med": -3.01,
+            "hitPct": 0
+          },
+          "2880m": {
+            "n": 1,
+            "mean": -3.416,
+            "med": -3.416,
+            "hitPct": 0
+          }
+        }
+      },
+      "2026-03": {
+        "n": 0
+      },
+      "2026-04": {
+        "n": 0
+      },
+      "2026-05": {
+        "n": 2,
+        "syms": 2,
+        "wrPct": 50,
+        "pf": 2.13,
+        "avgPct": 2.561,
+        "medPct": 2.561,
+        "avgR": -0.643,
+        "sumPct": 5.12,
+        "p5Pct": -4.52,
+        "p1Pct": -4.52,
+        "worstPct": -4.52,
+        "used1mPct": 100,
+        "mfe8hMean": 9.8,
+        "mae8hMean": -2.68,
+        "pre4hSignedMed": 25.19,
+        "pre4hSignedP75": 2.86,
+        "markouts": {
+          "1m": {
+            "n": 2,
+            "mean": 0.458,
+            "med": 0.458,
+            "hitPct": 100
+          },
+          "5m": {
+            "n": 2,
+            "mean": 2.405,
+            "med": 2.405,
+            "hitPct": 100
+          },
+          "15m": {
+            "n": 2,
+            "mean": 4.721,
+            "med": 4.721,
+            "hitPct": 50
+          },
+          "60m": {
+            "n": 2,
+            "mean": 2.3,
+            "med": 2.3,
+            "hitPct": 50
+          },
+          "240m": {
+            "n": 2,
+            "mean": 4.034,
+            "med": 4.034,
+            "hitPct": 50
+          },
+          "480m": {
+            "n": 2,
+            "mean": 4.514,
+            "med": 4.514,
+            "hitPct": 50
+          },
+          "1440m": {
+            "n": 2,
+            "mean": 5.014,
+            "med": 5.014,
+            "hitPct": 50
+          },
+          "2880m": {
+            "n": 2,
+            "mean": 0.122,
+            "med": 0.122,
+            "hitPct": 50
+          }
+        }
+      },
+      "2026-06": {
+        "n": 1,
+        "syms": 1,
+        "wrPct": 0,
+        "pf": 0,
+        "avgPct": -0.65,
+        "medPct": -0.65,
+        "avgR": -0.233,
+        "sumPct": -0.65,
+        "p5Pct": -0.65,
+        "p1Pct": -0.65,
+        "worstPct": -0.65,
+        "used1mPct": 100,
+        "mfe8hMean": 1.92,
+        "mae8hMean": -5.61,
+        "pre4hSignedMed": 1.52,
+        "pre4hSignedP75": 1.52,
+        "markouts": {
+          "1m": {
+            "n": 1,
+            "mean": 0.107,
+            "med": 0.107,
+            "hitPct": 100
+          },
+          "5m": {
+            "n": 1,
+            "mean": 0.267,
+            "med": 0.267,
+            "hitPct": 100
+          },
+          "15m": {
+            "n": 1,
+            "mean": -0.267,
+            "med": -0.267,
+            "hitPct": 0
+          },
+          "60m": {
+            "n": 1,
+            "mean": -0.374,
+            "med": -0.374,
+            "hitPct": 0
+          },
+          "240m": {
+            "n": 1,
+            "mean": -1.656,
+            "med": -1.656,
+            "hitPct": 0
+          },
+          "480m": {
+            "n": 1,
+            "mean": -3.9,
+            "med": -3.9,
+            "hitPct": 0
+          },
+          "1440m": {
+            "n": 1,
+            "mean": -7.906,
+            "med": -7.906,
+            "hitPct": 0
+          },
+          "2880m": {
+            "n": 1,
+            "mean": -4.06,
+            "med": -4.06,
+            "hitPct": 0
+          }
+        }
+      },
+      "2026-07": {
+        "n": 0
+      },
+      "2026-08": {
+        "n": 1,
+        "syms": 1,
+        "wrPct": 100,
+        "pf": 99,
+        "avgPct": 0.528,
+        "medPct": 0.528,
+        "avgR": 0.067,
+        "sumPct": 0.53,
+        "p5Pct": 0.53,
+        "p1Pct": 0.53,
+        "worstPct": 0.53,
+        "used1mPct": 100,
+        "mfe8hMean": 2.47,
+        "mae8hMean": -4.95,
+        "pre4hSignedMed": 8.6,
+        "pre4hSignedP75": 8.6,
+        "markouts": {
+          "1m": {
+            "n": 1,
+            "mean": -0.341,
+            "med": -0.341,
+            "hitPct": 0
+          },
+          "5m": {
+            "n": 1,
+            "mean": -0.597,
+            "med": -0.597,
+            "hitPct": 0
+          },
+          "15m": {
+            "n": 1,
+            "mean": 1.108,
+            "med": 1.108,
+            "hitPct": 100
+          },
+          "60m": {
+            "n": 1,
+            "mean": -3.581,
+            "med": -3.581,
+            "hitPct": 0
+          },
+          "240m": {
+            "n": 1,
+            "mean": -3.325,
+            "med": -3.325,
+            "hitPct": 0
+          },
+          "480m": {
+            "n": 1,
+            "mean": 1.023,
+            "med": 1.023,
+            "hitPct": 100
+          },
+          "1440m": {
+            "n": 1,
+            "mean": -8.355,
+            "med": -8.355,
+            "hitPct": 0
+          },
+          "2880m": {
+            "n": 1,
+            "mean": -5.2,
+            "med": -5.2,
+            "hitPct": 0
+          }
+        }
+      },
+      "2026-09": {
+        "n": 3,
+        "syms": 3,
+        "wrPct": 0,
+        "pf": 0,
+        "avgPct": -5.625,
+        "medPct": -4.304,
+        "avgR": -1.213,
+        "sumPct": -16.88,
+        "p5Pct": -11.97,
+        "p1Pct": -11.97,
+        "worstPct": -11.97,
+        "used1mPct": 100,
+        "mfe8hMean": 2.39,
+        "mae8hMean": -7.31,
+        "pre4hSignedMed": 4.2,
+        "pre4hSignedP75": 4.2,
+        "markouts": {
+          "1m": {
+            "n": 3,
+            "mean": -0.209,
+            "med": -0.146,
+            "hitPct": 0
+          },
+          "5m": {
+            "n": 3,
+            "mean": -0.222,
+            "med": -0.183,
+            "hitPct": 33.33
+          },
+          "15m": {
+            "n": 3,
+            "mean": -0.875,
+            "med": -0.469,
+            "hitPct": 33.33
+          },
+          "60m": {
+            "n": 3,
+            "mean": 0.356,
+            "med": 1.006,
+            "hitPct": 66.67
+          },
+          "240m": {
+            "n": 3,
+            "mean": -4.673,
+            "med": -1.181,
+            "hitPct": 0
+          },
+          "480m": {
+            "n": 3,
+            "mean": -3.706,
+            "med": -3.309,
+            "hitPct": 0
+          },
+          "1440m": {
+            "n": 3,
+            "mean": -5.22,
+            "med": 4.311,
+            "hitPct": 66.67
+          },
+          "2880m": {
+            "n": 3,
+            "mean": -4.594,
+            "med": 2.181,
+            "hitPct": 66.67
+          }
+        }
+      },
+      "2026-10": {
+        "n": 0
+      },
+      "2026-11": {
+        "n": 0
+      },
+      "2026-12": {
+        "n": 1,
+        "syms": 1,
+        "wrPct": 100,
+        "pf": 99,
+        "avgPct": 1.779,
+        "medPct": 1.779,
+        "avgR": 0.15,
+        "sumPct": 1.78,
+        "p5Pct": 1.78,
+        "p1Pct": 1.78,
+        "worstPct": 1.78,
+        "used1mPct": 100,
+        "mfe8hMean": 20.4,
+        "mae8hMean": -5.94,
+        "pre4hSignedMed": 75.02,
+        "pre4hSignedP75": 75.02,
+        "markouts": {
+          "1m": {
+            "n": 1,
+            "mean": -2.955,
+            "med": -2.955,
+            "hitPct": 0
+          },
+          "5m": {
+            "n": 1,
+            "mean": -2.654,
+            "med": -2.654,
+            "hitPct": 0
+          },
+          "15m": {
+            "n": 1,
+            "mean": 3.706,
+            "med": 3.706,
+            "hitPct": 100
+          },
+          "60m": {
+            "n": 1,
+            "mean": 4.04,
+            "med": 4.04,
+            "hitPct": 100
+          },
+          "240m": {
+            "n": 1,
+            "mean": 6.828,
+            "med": 6.828,
+            "hitPct": 100
+          },
+          "480m": {
+            "n": 1,
+            "mean": 5.81,
+            "med": 5.81,
+            "hitPct": 100
+          },
+          "1440m": {
+            "n": 1,
+            "mean": -21.018,
+            "med": -21.018,
+            "hitPct": 0
+          },
+          "2880m": {
+            "n": 1,
+            "mean": -26.377,
+            "med": -26.377,
+            "hitPct": 0
+          }
+        }
+      }
+    },
+    "STRONG_SHORT_byMonth": {
+      "2025-07": {
+        "n": 5,
+        "syms": 5,
+        "wrPct": 60,
+        "pf": 0.19,
+        "avgPct": -5.118,
+        "medPct": 1.497,
+        "avgR": 0.175,
+        "sumPct": -25.59,
+        "p5Pct": -30.51,
+        "p1Pct": -30.51,
+        "worstPct": -30.51,
+        "used1mPct": 100,
+        "mfe8hMean": 5.3,
+        "mae8hMean": -7.54,
+        "pre4hSignedMed": 3.36,
+        "pre4hSignedP75": 3.7,
+        "markouts": {
+          "1m": {
+            "n": 5,
+            "mean": 0.564,
+            "med": -0.355,
+            "hitPct": 40
+          },
+          "5m": {
+            "n": 5,
+            "mean": 0.947,
+            "med": -0.321,
+            "hitPct": 40
+          },
+          "15m": {
+            "n": 5,
+            "mean": 0.6,
+            "med": 0.124,
+            "hitPct": 60
+          },
+          "60m": {
+            "n": 5,
+            "mean": 0.438,
+            "med": 0.68,
+            "hitPct": 60
+          },
+          "240m": {
+            "n": 5,
+            "mean": -2.454,
+            "med": 0.446,
+            "hitPct": 60
+          },
+          "480m": {
+            "n": 5,
+            "mean": -1.362,
+            "med": -0.355,
+            "hitPct": 20
+          },
+          "1440m": {
+            "n": 5,
+            "mean": -2.639,
+            "med": 0.751,
+            "hitPct": 60
+          },
+          "2880m": {
+            "n": 5,
+            "mean": -5.914,
+            "med": -2.447,
+            "hitPct": 40
+          }
+        }
+      },
+      "2025-08": {
+        "n": 2,
+        "syms": 1,
+        "wrPct": 50,
+        "pf": 0.1,
+        "avgPct": -4.691,
+        "medPct": -4.691,
+        "avgR": -0.493,
+        "sumPct": -9.38,
+        "p5Pct": -10.48,
+        "p1Pct": -10.48,
+        "worstPct": -10.48,
+        "used1mPct": 100,
+        "mfe8hMean": 7.03,
+        "mae8hMean": -7.96,
+        "pre4hSignedMed": 3.68,
+        "pre4hSignedP75": 2.76,
+        "markouts": {
+          "1m": {
+            "n": 2,
+            "mean": -0.237,
+            "med": -0.237,
+            "hitPct": 50
+          },
+          "5m": {
+            "n": 2,
+            "mean": -0.406,
+            "med": -0.406,
+            "hitPct": 50
+          },
+          "15m": {
+            "n": 2,
+            "mean": -0.826,
+            "med": -0.826,
+            "hitPct": 50
+          },
+          "60m": {
+            "n": 2,
+            "mean": -1.228,
+            "med": -1.228,
+            "hitPct": 50
+          },
+          "240m": {
+            "n": 2,
+            "mean": -0.95,
+            "med": -0.95,
+            "hitPct": 50
+          },
+          "480m": {
+            "n": 2,
+            "mean": 1.351,
+            "med": 1.351,
+            "hitPct": 100
+          },
+          "1440m": {
+            "n": 2,
+            "mean": 5.728,
+            "med": 5.728,
+            "hitPct": 100
+          },
+          "2880m": {
+            "n": 2,
+            "mean": 8.441,
+            "med": 8.441,
+            "hitPct": 100
+          }
+        }
+      },
+      "2025-09": {
+        "n": 8,
+        "syms": 6,
+        "wrPct": 87.5,
+        "pf": 9.53,
+        "avgPct": 5.024,
+        "medPct": 4.652,
+        "avgR": 0.231,
+        "sumPct": 40.19,
+        "p5Pct": -4.71,
+        "p1Pct": -4.71,
+        "worstPct": -4.71,
+        "used1mPct": 100,
+        "mfe8hMean": 9.29,
+        "mae8hMean": -5.35,
+        "pre4hSignedMed": 0.42,
+        "pre4hSignedP75": 5.35,
+        "markouts": {
+          "1m": {
+            "n": 8,
+            "mean": -0.118,
+            "med": 0.07,
+            "hitPct": 62.5
+          },
+          "5m": {
+            "n": 8,
+            "mean": 0.136,
+            "med": 0.197,
+            "hitPct": 62.5
+          },
+          "15m": {
+            "n": 8,
+            "mean": 1.204,
+            "med": 0.633,
+            "hitPct": 87.5
+          },
+          "60m": {
+            "n": 8,
+            "mean": 1.695,
+            "med": 0.571,
+            "hitPct": 62.5
+          },
+          "240m": {
+            "n": 8,
+            "mean": 2.419,
+            "med": 2.531,
+            "hitPct": 75
+          },
+          "480m": {
+            "n": 8,
+            "mean": 4.902,
+            "med": 6.206,
+            "hitPct": 87.5
+          },
+          "1440m": {
+            "n": 8,
+            "mean": 4.337,
+            "med": 3.897,
+            "hitPct": 87.5
+          },
+          "2880m": {
+            "n": 8,
+            "mean": 2.903,
+            "med": 2.763,
+            "hitPct": 50
+          }
+        }
+      },
+      "2025-10": {
+        "n": 14,
+        "syms": 11,
+        "wrPct": 50,
+        "pf": 0.73,
+        "avgPct": -1.1,
+        "medPct": -1.663,
+        "avgR": -0.123,
+        "sumPct": -15.4,
+        "p5Pct": -16.42,
+        "p1Pct": -16.42,
+        "worstPct": -16.42,
+        "used1mPct": 100,
+        "mfe8hMean": 8.4,
+        "mae8hMean": -9.37,
+        "pre4hSignedMed": 7.85,
+        "pre4hSignedP75": 10.11,
+        "markouts": {
+          "1m": {
+            "n": 14,
+            "mean": -0.424,
+            "med": -0.177,
+            "hitPct": 42.86
+          },
+          "5m": {
+            "n": 14,
+            "mean": -0.353,
+            "med": -0.301,
+            "hitPct": 42.86
+          },
+          "15m": {
+            "n": 14,
+            "mean": -1.41,
+            "med": -0.077,
+            "hitPct": 50
+          },
+          "60m": {
+            "n": 14,
+            "mean": -1.692,
+            "med": 0.305,
+            "hitPct": 50
+          },
+          "240m": {
+            "n": 14,
+            "mean": 0.028,
+            "med": -1.091,
+            "hitPct": 42.86
+          },
+          "480m": {
+            "n": 14,
+            "mean": 0.789,
+            "med": -1.75,
+            "hitPct": 50
+          },
+          "1440m": {
+            "n": 14,
+            "mean": 1.675,
+            "med": -0.221,
+            "hitPct": 50
+          },
+          "2880m": {
+            "n": 14,
+            "mean": 7.959,
+            "med": 6.299,
+            "hitPct": 78.57
+          }
+        }
+      },
+      "2025-11": {
+        "n": 9,
+        "syms": 6,
+        "wrPct": 33.33,
+        "pf": 1.82,
+        "avgPct": 2.755,
+        "medPct": -0.468,
+        "avgR": -0.241,
+        "sumPct": 24.8,
+        "p5Pct": -13.48,
+        "p1Pct": -13.48,
+        "worstPct": -13.48,
+        "used1mPct": 100,
+        "mfe8hMean": 14.02,
+        "mae8hMean": -27.72,
+        "pre4hSignedMed": 3.15,
+        "pre4hSignedP75": 13.29,
+        "markouts": {
+          "1m": {
+            "n": 9,
+            "mean": 0.621,
+            "med": 0.07,
+            "hitPct": 66.67
+          },
+          "5m": {
+            "n": 9,
+            "mean": 0.548,
+            "med": 0.141,
+            "hitPct": 55.56
+          },
+          "15m": {
+            "n": 9,
+            "mean": 0.459,
+            "med": 0.396,
+            "hitPct": 55.56
+          },
+          "60m": {
+            "n": 9,
+            "mean": 2.664,
+            "med": 2.584,
+            "hitPct": 77.78
+          },
+          "240m": {
+            "n": 9,
+            "mean": 2.971,
+            "med": 3.549,
+            "hitPct": 66.67
+          },
+          "480m": {
+            "n": 9,
+            "mean": -9.477,
+            "med": -2.772,
+            "hitPct": 22.22
+          },
+          "1440m": {
+            "n": 9,
+            "mean": 1.939,
+            "med": 1.516,
+            "hitPct": 55.56
+          },
+          "2880m": {
+            "n": 9,
+            "mean": 2.096,
+            "med": 5.082,
+            "hitPct": 55.56
+          }
+        }
+      },
+      "2025-12": {
+        "n": 2,
+        "syms": 2,
+        "wrPct": 50,
+        "pf": 3.06,
+        "avgPct": 2.135,
+        "medPct": 2.135,
+        "avgR": 0.208,
+        "sumPct": 4.27,
+        "p5Pct": -2.07,
+        "p1Pct": -2.07,
+        "worstPct": -2.07,
+        "used1mPct": 100,
+        "mfe8hMean": 11.87,
+        "mae8hMean": -11.79,
+        "pre4hSignedMed": 13.47,
+        "pre4hSignedP75": 5.04,
+        "markouts": {
+          "1m": {
+            "n": 2,
+            "mean": 0.975,
+            "med": 0.975,
+            "hitPct": 50
+          },
+          "5m": {
+            "n": 2,
+            "mean": 1.702,
+            "med": 1.702,
+            "hitPct": 50
+          },
+          "15m": {
+            "n": 2,
+            "mean": 3.692,
+            "med": 3.692,
+            "hitPct": 100
+          },
+          "60m": {
+            "n": 2,
+            "mean": 0.499,
+            "med": 0.499,
+            "hitPct": 50
+          },
+          "240m": {
+            "n": 2,
+            "mean": 2.768,
+            "med": 2.768,
+            "hitPct": 50
+          },
+          "480m": {
+            "n": 2,
+            "mean": 2.359,
+            "med": 2.359,
+            "hitPct": 50
+          },
+          "1440m": {
+            "n": 2,
+            "mean": -0.777,
+            "med": -0.777,
+            "hitPct": 50
+          },
+          "2880m": {
+            "n": 2,
+            "mean": 5.12,
+            "med": 5.12,
+            "hitPct": 50
+          }
+        }
+      },
+      "2026-01": {
+        "n": 7,
+        "syms": 7,
+        "wrPct": 57.14,
+        "pf": 0.41,
+        "avgPct": -1.267,
+        "medPct": 0.107,
+        "avgR": -0.207,
+        "sumPct": -8.87,
+        "p5Pct": -10.02,
+        "p1Pct": -10.02,
+        "worstPct": -10.02,
+        "used1mPct": 100,
+        "mfe8hMean": 3.79,
+        "mae8hMean": -6.23,
+        "pre4hSignedMed": 4.87,
+        "pre4hSignedP75": 8.1,
+        "markouts": {
+          "1m": {
+            "n": 7,
+            "mean": -0.199,
+            "med": -0.215,
+            "hitPct": 28.57
+          },
+          "5m": {
+            "n": 7,
+            "mean": -0.896,
+            "med": -0.264,
+            "hitPct": 0
+          },
+          "15m": {
+            "n": 7,
+            "mean": -0.959,
+            "med": -0.656,
+            "hitPct": 42.86
+          },
+          "60m": {
+            "n": 7,
+            "mean": -0.741,
+            "med": 0.092,
+            "hitPct": 57.14
+          },
+          "240m": {
+            "n": 7,
+            "mean": -1.607,
+            "med": -0.065,
+            "hitPct": 42.86
+          },
+          "480m": {
+            "n": 7,
+            "mean": 0.206,
+            "med": -0.178,
+            "hitPct": 42.86
+          },
+          "1440m": {
+            "n": 7,
+            "mean": 2.63,
+            "med": 1.538,
+            "hitPct": 71.43
+          },
+          "2880m": {
+            "n": 7,
+            "mean": 0.801,
+            "med": 2.626,
+            "hitPct": 71.43
+          }
+        }
+      },
+      "2026-02": {
+        "n": 6,
+        "syms": 6,
+        "wrPct": 66.67,
+        "pf": 2.22,
+        "avgPct": 2.851,
+        "medPct": 5.434,
+        "avgR": 0.132,
+        "sumPct": 17.11,
+        "p5Pct": -13.86,
+        "p1Pct": -13.86,
+        "worstPct": -13.86,
+        "used1mPct": 100,
+        "mfe8hMean": 10.72,
+        "mae8hMean": -4.86,
+        "pre4hSignedMed": 3.39,
+        "pre4hSignedP75": 4.2,
+        "markouts": {
+          "1m": {
+            "n": 6,
+            "mean": 0.347,
+            "med": 0.337,
+            "hitPct": 66.67
+          },
+          "5m": {
+            "n": 6,
+            "mean": -0.74,
+            "med": -0.728,
+            "hitPct": 33.33
+          },
+          "15m": {
+            "n": 6,
+            "mean": 2.558,
+            "med": -0.645,
+            "hitPct": 33.33
+          },
+          "60m": {
+            "n": 6,
+            "mean": 3.148,
+            "med": 1.068,
+            "hitPct": 50
+          },
+          "240m": {
+            "n": 6,
+            "mean": 2.949,
+            "med": 2.131,
+            "hitPct": 83.33
+          },
+          "480m": {
+            "n": 6,
+            "mean": 5.463,
+            "med": 6.218,
+            "hitPct": 83.33
+          },
+          "1440m": {
+            "n": 6,
+            "mean": 8.771,
+            "med": 13.171,
+            "hitPct": 83.33
+          },
+          "2880m": {
+            "n": 6,
+            "mean": 9.952,
+            "med": 8.806,
+            "hitPct": 83.33
+          }
+        }
+      },
+      "2026-03": {
+        "n": 3,
+        "syms": 3,
+        "wrPct": 0,
+        "pf": 0,
+        "avgPct": -11.628,
+        "medPct": -11.295,
+        "avgR": -0.925,
+        "sumPct": -34.88,
+        "p5Pct": -16.64,
+        "p1Pct": -16.64,
+        "worstPct": -16.64,
+        "used1mPct": 100,
+        "mfe8hMean": 7,
+        "mae8hMean": -11.73,
+        "pre4hSignedMed": 11.25,
+        "pre4hSignedP75": 11.25,
+        "markouts": {
+          "1m": {
+            "n": 3,
+            "mean": -0.507,
+            "med": -0.442,
+            "hitPct": 0
+          },
+          "5m": {
+            "n": 3,
+            "mean": 0.284,
+            "med": 0.33,
+            "hitPct": 66.67
+          },
+          "15m": {
+            "n": 3,
+            "mean": -2.087,
+            "med": -3.721,
+            "hitPct": 33.33
+          },
+          "60m": {
+            "n": 3,
+            "mean": -2.29,
+            "med": -1.861,
+            "hitPct": 33.33
+          },
+          "240m": {
+            "n": 3,
+            "mean": -1.039,
+            "med": 1.2,
+            "hitPct": 66.67
+          },
+          "480m": {
+            "n": 3,
+            "mean": -4.771,
+            "med": -6.641,
+            "hitPct": 0
+          },
+          "1440m": {
+            "n": 3,
+            "mean": -0.48,
+            "med": -2.849,
+            "hitPct": 33.33
+          },
+          "2880m": {
+            "n": 3,
+            "mean": 1.687,
+            "med": -3.339,
+            "hitPct": 33.33
+          }
+        }
+      },
+      "2026-04": {
+        "n": 9,
+        "syms": 6,
+        "wrPct": 66.67,
+        "pf": 2.69,
+        "avgPct": 4.113,
+        "medPct": 5.085,
+        "avgR": 0.091,
+        "sumPct": 37.02,
+        "p5Pct": -12.94,
+        "p1Pct": -12.94,
+        "worstPct": -12.94,
+        "used1mPct": 100,
+        "mfe8hMean": 14.28,
+        "mae8hMean": -11.73,
+        "pre4hSignedMed": 5.98,
+        "pre4hSignedP75": 12.12,
+        "markouts": {
+          "1m": {
+            "n": 9,
+            "mean": -0.738,
+            "med": -0.428,
+            "hitPct": 11.11
+          },
+          "5m": {
+            "n": 9,
+            "mean": -0.484,
+            "med": -0.118,
+            "hitPct": 22.22
+          },
+          "15m": {
+            "n": 9,
+            "mean": 0.483,
+            "med": 1.34,
+            "hitPct": 77.78
+          },
+          "60m": {
+            "n": 9,
+            "mean": 3.638,
+            "med": 2.508,
+            "hitPct": 55.56
+          },
+          "240m": {
+            "n": 9,
+            "mean": 0.921,
+            "med": -0.726,
+            "hitPct": 44.44
+          },
+          "480m": {
+            "n": 9,
+            "mean": -1.457,
+            "med": -3.819,
+            "hitPct": 33.33
+          },
+          "1440m": {
+            "n": 9,
+            "mean": 0.998,
+            "med": -0.551,
+            "hitPct": 44.44
+          },
+          "2880m": {
+            "n": 9,
+            "mean": -13.255,
+            "med": -18.313,
+            "hitPct": 44.44
+          }
+        }
+      },
+      "2026-05": {
+        "n": 9,
+        "syms": 6,
+        "wrPct": 44.44,
+        "pf": 0.33,
+        "avgPct": -7.819,
+        "medPct": -0.081,
+        "avgR": -0.266,
+        "sumPct": -70.37,
+        "p5Pct": -60.66,
+        "p1Pct": -60.66,
+        "worstPct": -60.66,
+        "used1mPct": 100,
+        "mfe8hMean": 14.4,
+        "mae8hMean": -27.98,
+        "pre4hSignedMed": 13.3,
+        "pre4hSignedP75": 15.51,
+        "markouts": {
+          "1m": {
+            "n": 9,
+            "mean": 0.365,
+            "med": -0.534,
+            "hitPct": 33.33
+          },
+          "5m": {
+            "n": 9,
+            "mean": -0.735,
+            "med": 0.632,
+            "hitPct": 55.56
+          },
+          "15m": {
+            "n": 9,
+            "mean": -0.198,
+            "med": 0.103,
+            "hitPct": 55.56
+          },
+          "60m": {
+            "n": 9,
+            "mean": -0.15,
+            "med": 0.389,
+            "hitPct": 55.56
+          },
+          "240m": {
+            "n": 9,
+            "mean": -13.269,
+            "med": -10.163,
+            "hitPct": 33.33
+          },
+          "480m": {
+            "n": 9,
+            "mean": -2.167,
+            "med": -0.472,
+            "hitPct": 44.44
+          },
+          "1440m": {
+            "n": 9,
+            "mean": -11.746,
+            "med": -10.739,
+            "hitPct": 22.22
+          },
+          "2880m": {
+            "n": 9,
+            "mean": -11.552,
+            "med": -5.593,
+            "hitPct": 44.44
+          }
+        }
+      },
+      "2026-06": {
+        "n": 13,
+        "syms": 8,
+        "wrPct": 30.77,
+        "pf": 0.32,
+        "avgPct": -5.139,
+        "medPct": -6.824,
+        "avgR": -0.35,
+        "sumPct": -66.81,
+        "p5Pct": -26.59,
+        "p1Pct": -26.59,
+        "worstPct": -26.59,
+        "used1mPct": 100,
+        "mfe8hMean": 9.39,
+        "mae8hMean": -16.48,
+        "pre4hSignedMed": 6.73,
+        "pre4hSignedP75": 14.17,
+        "markouts": {
+          "1m": {
+            "n": 13,
+            "mean": -0.587,
+            "med": -0.625,
+            "hitPct": 23.08
+          },
+          "5m": {
+            "n": 13,
+            "mean": -0.798,
+            "med": -0.589,
+            "hitPct": 30.77
+          },
+          "15m": {
+            "n": 13,
+            "mean": 1.305,
+            "med": 0.873,
+            "hitPct": 53.85
+          },
+          "60m": {
+            "n": 13,
+            "mean": 1.528,
+            "med": 0.776,
+            "hitPct": 69.23
+          },
+          "240m": {
+            "n": 13,
+            "mean": -3.105,
+            "med": -9.505,
+            "hitPct": 46.15
+          },
+          "480m": {
+            "n": 13,
+            "mean": -5.807,
+            "med": -8.678,
+            "hitPct": 30.77
+          },
+          "1440m": {
+            "n": 13,
+            "mean": -10.889,
+            "med": -11.245,
+            "hitPct": 46.15
+          },
+          "2880m": {
+            "n": 13,
+            "mean": 0.132,
+            "med": 2.07,
+            "hitPct": 53.85
+          }
+        }
+      },
+      "2026-07": {
+        "n": 4,
+        "syms": 4,
+        "wrPct": 100,
+        "pf": 99,
+        "avgPct": 3.236,
+        "medPct": 3.304,
+        "avgR": 0.284,
+        "sumPct": 12.94,
+        "p5Pct": 0.35,
+        "p1Pct": 0.35,
+        "worstPct": 0.35,
+        "used1mPct": 100,
+        "mfe8hMean": 10.7,
+        "mae8hMean": -5.2,
+        "pre4hSignedMed": 9.11,
+        "pre4hSignedP75": 10.01,
+        "markouts": {
+          "1m": {
+            "n": 4,
+            "mean": 1.392,
+            "med": 0.983,
+            "hitPct": 75
+          },
+          "5m": {
+            "n": 4,
+            "mean": 4.435,
+            "med": 1.964,
+            "hitPct": 75
+          },
+          "15m": {
+            "n": 4,
+            "mean": 1.309,
+            "med": 2.784,
+            "hitPct": 75
+          },
+          "60m": {
+            "n": 4,
+            "mean": 2.118,
+            "med": 2.979,
+            "hitPct": 75
+          },
+          "240m": {
+            "n": 4,
+            "mean": 3.921,
+            "med": 3.897,
+            "hitPct": 75
+          },
+          "480m": {
+            "n": 4,
+            "mean": 5.778,
+            "med": 6.925,
+            "hitPct": 100
+          },
+          "1440m": {
+            "n": 4,
+            "mean": 2.336,
+            "med": -0.288,
+            "hitPct": 50
+          },
+          "2880m": {
+            "n": 4,
+            "mean": 7.578,
+            "med": 8.332,
+            "hitPct": 100
+          }
+        }
+      },
+      "2026-08": {
+        "n": 13,
+        "syms": 6,
+        "wrPct": 53.85,
+        "pf": 0.75,
+        "avgPct": -1.445,
+        "medPct": 0.11,
+        "avgR": -0.101,
+        "sumPct": -18.78,
+        "p5Pct": -22.95,
+        "p1Pct": -22.95,
+        "worstPct": -22.95,
+        "used1mPct": 100,
+        "mfe8hMean": 11.2,
+        "mae8hMean": -13.08,
+        "pre4hSignedMed": 12.82,
+        "pre4hSignedP75": 17.66,
+        "markouts": {
+          "1m": {
+            "n": 13,
+            "mean": -0.335,
+            "med": -0.215,
+            "hitPct": 38.46
+          },
+          "5m": {
+            "n": 13,
+            "mean": -0.073,
+            "med": -0.192,
+            "hitPct": 46.15
+          },
+          "15m": {
+            "n": 13,
+            "mean": 0.167,
+            "med": 0.609,
+            "hitPct": 53.85
+          },
+          "60m": {
+            "n": 13,
+            "mean": 1.167,
+            "med": -0.208,
+            "hitPct": 46.15
+          },
+          "240m": {
+            "n": 13,
+            "mean": -0.063,
+            "med": -0.752,
+            "hitPct": 30.77
+          },
+          "480m": {
+            "n": 13,
+            "mean": -4.206,
+            "med": -2.803,
+            "hitPct": 30.77
+          },
+          "1440m": {
+            "n": 13,
+            "mean": -5.009,
+            "med": -5.959,
+            "hitPct": 38.46
+          },
+          "2880m": {
+            "n": 13,
+            "mean": 0.195,
+            "med": 8.848,
+            "hitPct": 69.23
+          }
+        }
+      },
+      "2026-09": {
+        "n": 6,
+        "syms": 2,
+        "wrPct": 33.33,
+        "pf": 0.42,
+        "avgPct": -4.843,
+        "medPct": -10.151,
+        "avgR": -0.419,
+        "sumPct": -29.06,
+        "p5Pct": -16.66,
+        "p1Pct": -16.66,
+        "worstPct": -16.66,
+        "used1mPct": 100,
+        "mfe8hMean": 9.31,
+        "mae8hMean": -19.66,
+        "pre4hSignedMed": 9.62,
+        "pre4hSignedP75": 10.22,
+        "markouts": {
+          "1m": {
+            "n": 6,
+            "mean": -1.547,
+            "med": -0.549,
+            "hitPct": 16.67
+          },
+          "5m": {
+            "n": 6,
+            "mean": -3.408,
+            "med": -3.173,
+            "hitPct": 33.33
+          },
+          "15m": {
+            "n": 6,
+            "mean": -3.275,
+            "med": -2.587,
+            "hitPct": 16.67
+          },
+          "60m": {
+            "n": 6,
+            "mean": -7.204,
+            "med": -7.33,
+            "hitPct": 33.33
+          },
+          "240m": {
+            "n": 6,
+            "mean": -7.884,
+            "med": -7.42,
+            "hitPct": 16.67
+          },
+          "480m": {
+            "n": 6,
+            "mean": -7.071,
+            "med": -7.42,
+            "hitPct": 33.33
+          },
+          "1440m": {
+            "n": 6,
+            "mean": -8.461,
+            "med": -9.617,
+            "hitPct": 33.33
+          },
+          "2880m": {
+            "n": 6,
+            "mean": -16.677,
+            "med": -14.257,
+            "hitPct": 16.67
+          }
+        }
+      },
+      "2026-10": {
+        "n": 7,
+        "syms": 3,
+        "wrPct": 28.57,
+        "pf": 0.32,
+        "avgPct": -7.381,
+        "medPct": -16.339,
+        "avgR": -0.491,
+        "sumPct": -51.67,
+        "p5Pct": -21.06,
+        "p1Pct": -21.06,
+        "worstPct": -21.06,
+        "used1mPct": 100,
+        "mfe8hMean": 14.39,
+        "mae8hMean": -15.8,
+        "pre4hSignedMed": 13.17,
+        "pre4hSignedP75": 13.23,
+        "markouts": {
+          "1m": {
+            "n": 7,
+            "mean": 0.351,
+            "med": 0.205,
+            "hitPct": 71.43
+          },
+          "5m": {
+            "n": 7,
+            "mean": 0.911,
+            "med": 1.003,
+            "hitPct": 57.14
+          },
+          "15m": {
+            "n": 7,
+            "mean": -0.098,
+            "med": -1.725,
+            "hitPct": 28.57
+          },
+          "60m": {
+            "n": 7,
+            "mean": -1.034,
+            "med": -2.088,
+            "hitPct": 28.57
+          },
+          "240m": {
+            "n": 7,
+            "mean": 5.735,
+            "med": -2.72,
+            "hitPct": 28.57
+          },
+          "480m": {
+            "n": 7,
+            "mean": 2.488,
+            "med": -3.786,
+            "hitPct": 28.57
+          },
+          "1440m": {
+            "n": 7,
+            "mean": 6.211,
+            "med": 5.012,
+            "hitPct": 57.14
+          },
+          "2880m": {
+            "n": 7,
+            "mean": -12.42,
+            "med": -9.353,
+            "hitPct": 14.29
+          }
+        }
+      },
+      "2026-11": {
+        "n": 12,
+        "syms": 9,
+        "wrPct": 33.33,
+        "pf": 0.2,
+        "avgPct": -9.544,
+        "medPct": -4.957,
+        "avgR": -0.435,
+        "sumPct": -114.53,
+        "p5Pct": -42.64,
+        "p1Pct": -42.64,
+        "worstPct": -42.64,
+        "used1mPct": 100,
+        "mfe8hMean": 12.52,
+        "mae8hMean": -32.44,
+        "pre4hSignedMed": 14.79,
+        "pre4hSignedP75": 18.36,
+        "markouts": {
+          "1m": {
+            "n": 12,
+            "mean": -0.476,
+            "med": -0.259,
+            "hitPct": 41.67
+          },
+          "5m": {
+            "n": 12,
+            "mean": 0.012,
+            "med": 0.19,
+            "hitPct": 50
+          },
+          "15m": {
+            "n": 12,
+            "mean": 1.548,
+            "med": 2.575,
+            "hitPct": 75
+          },
+          "60m": {
+            "n": 12,
+            "mean": -4.571,
+            "med": -3.218,
+            "hitPct": 33.33
+          },
+          "240m": {
+            "n": 12,
+            "mean": -4.433,
+            "med": 0.009,
+            "hitPct": 50
+          },
+          "480m": {
+            "n": 12,
+            "mean": -18.083,
+            "med": -2.772,
+            "hitPct": 41.67
+          },
+          "1440m": {
+            "n": 12,
+            "mean": -15.367,
+            "med": -3.55,
+            "hitPct": 41.67
+          },
+          "2880m": {
+            "n": 12,
+            "mean": -33.771,
+            "med": -3.534,
+            "hitPct": 41.67
+          }
+        }
+      },
+      "2026-12": {
+        "n": 13,
+        "syms": 12,
+        "wrPct": 38.46,
+        "pf": 0.16,
+        "avgPct": -7.819,
+        "medPct": -12.401,
+        "avgR": -0.438,
+        "sumPct": -101.64,
+        "p5Pct": -28.65,
+        "p1Pct": -28.65,
+        "worstPct": -28.65,
+        "used1mPct": 100,
+        "mfe8hMean": 7.97,
+        "mae8hMean": -14.36,
+        "pre4hSignedMed": 2.78,
+        "pre4hSignedP75": 12.38,
+        "markouts": {
+          "1m": {
+            "n": 13,
+            "mean": -0.001,
+            "med": -0.017,
+            "hitPct": 46.15
+          },
+          "5m": {
+            "n": 13,
+            "mean": -0.866,
+            "med": -0.779,
+            "hitPct": 30.77
+          },
+          "15m": {
+            "n": 13,
+            "mean": -0.126,
+            "med": -0.485,
+            "hitPct": 46.15
+          },
+          "60m": {
+            "n": 13,
+            "mean": -4.676,
+            "med": -3.323,
+            "hitPct": 30.77
+          },
+          "240m": {
+            "n": 13,
+            "mean": -1.699,
+            "med": -0.831,
+            "hitPct": 38.46
+          },
+          "480m": {
+            "n": 13,
+            "mean": -4.04,
+            "med": -0.124,
+            "hitPct": 46.15
+          },
+          "1440m": {
+            "n": 13,
+            "mean": -2.82,
+            "med": 1.963,
+            "hitPct": 69.23
+          },
+          "2880m": {
+            "n": 13,
+            "mean": 0.134,
+            "med": 2.521,
+            "hitPct": 53.85
+          }
+        }
+      }
+    },
+    "STRONG_LONG_scan18": {
+      "n": 13,
+      "syms": 11,
+      "wrPct": 46.15,
+      "pf": 0.37,
+      "avgPct": -1.844,
+      "medPct": -0.597,
+      "avgR": -0.576,
+      "sumPct": -23.98,
+      "p5Pct": -11.97,
+      "p1Pct": -11.97,
+      "worstPct": -11.97,
+      "used1mPct": 100,
+      "mfe8hMean": 6.32,
+      "mae8hMean": -6.18,
+      "pre4hSignedMed": 8.6,
+      "pre4hSignedP75": 16.55,
+      "markouts": {
+        "1m": {
+          "n": 13,
+          "mean": -0.157,
+          "med": -0.072,
+          "hitPct": 38.46
+        },
+        "5m": {
+          "n": 13,
+          "mean": 0.377,
+          "med": -0.405,
+          "hitPct": 46.15
+        },
+        "15m": {
+          "n": 13,
+          "mean": 0.548,
+          "med": -0.009,
+          "hitPct": 46.15
+        },
+        "60m": {
+          "n": 13,
+          "mean": -0.138,
+          "med": -0.707,
+          "hitPct": 38.46
+        },
+        "240m": {
+          "n": 13,
+          "mean": -1.786,
+          "med": -2.783,
+          "hitPct": 23.08
+        },
+        "480m": {
+          "n": 13,
+          "mean": 0.176,
+          "med": -1.449,
+          "hitPct": 38.46
+        },
+        "1440m": {
+          "n": 13,
+          "mean": -4.315,
+          "med": -3.01,
+          "hitPct": 38.46
+        },
+        "2880m": {
+          "n": 13,
+          "mean": -1.635,
+          "med": -3.416,
+          "hitPct": 46.15
+        }
+      }
+    },
+    "STRONG_SHORT_scan18": {
+      "n": 135,
+      "syms": 41,
+      "wrPct": 46.67,
+      "pf": 0.53,
+      "avgPct": -3.01,
+      "medPct": -0.357,
+      "avgR": -0.215,
+      "sumPct": -406.4,
+      "p5Pct": -24.5,
+      "p1Pct": -42.64,
+      "worstPct": -60.66,
+      "used1mPct": 100,
+      "mfe8hMean": 10.54,
+      "mae8hMean": -15.94,
+      "pre4hSignedMed": 8.1,
+      "pre4hSignedP75": 14.03,
+      "markouts": {
+        "1m": {
+          "n": 135,
+          "mean": -0.14,
+          "med": -0.123,
+          "hitPct": 42.96
+        },
+        "5m": {
+          "n": 135,
+          "mean": -0.226,
+          "med": -0.234,
+          "hitPct": 42.96
+        },
+        "15m": {
+          "n": 135,
+          "mean": 0.179,
+          "med": 0.261,
+          "hitPct": 53.33
+        },
+        "60m": {
+          "n": 135,
+          "mean": -0.528,
+          "med": -0.077,
+          "hitPct": 49.63
+        },
+        "240m": {
+          "n": 135,
+          "mean": -1.445,
+          "med": -0.476,
+          "hitPct": 45.93
+        },
+        "480m": {
+          "n": 135,
+          "mean": -3.452,
+          "med": -0.992,
+          "hitPct": 43.7
+        },
+        "1440m": {
+          "n": 135,
+          "mean": -2.86,
+          "med": 0.326,
+          "hitPct": 51.85
+        },
+        "2880m": {
+          "n": 135,
+          "mean": -3.88,
+          "med": 1.961,
+          "hitPct": 55.56
+        }
+      }
+    },
+    "mobility": {
+      "STRONG_LONG_vs_MOB_UP_8H": {
+        "episodes": 17977,
+        "signals": 17,
+        "capturedAny": 10,
+        "recallPct": 0.06,
+        "capturedEarly50": 1,
+        "recallEarly50Pct": 0.01,
+        "precisionPct": 58.82,
+        "earlyFalsePositives": 7,
+        "lagMinFromOnset": {
+          "p10": 15,
+          "p25": 60,
+          "p50": 232.5,
+          "p75": 390,
+          "p90": 570
+        },
+        "moveAlreadySpentPct": {
+          "p25": 50.81,
+          "p50": 64.81,
+          "p75": 79.23,
+          "p90": 85.62
+        },
+        "captureRatio": {
+          "p25": 0.19,
+          "p50": 0.352,
+          "p75": 0.44
+        }
+      },
+      "STRONG_LONG_vs_MOB_UP_24H": {
+        "episodes": 16584,
+        "signals": 17,
+        "capturedAny": 8,
+        "recallPct": 0.05,
+        "capturedEarly50": 0,
+        "recallEarly50Pct": 0,
+        "precisionPct": 41.18,
+        "earlyFalsePositives": 10,
+        "lagMinFromOnset": {
+          "p10": -75,
+          "p25": 15,
+          "p50": 225,
+          "p75": 345,
+          "p90": 615
+        },
+        "moveAlreadySpentPct": {
+          "p25": -1.65,
+          "p50": 43.03,
+          "p75": 50.37,
+          "p90": 79.29
+        },
+        "captureRatio": {
+          "p25": 0.207,
+          "p50": 0.57,
+          "p75": 0.917
+        }
+      },
+      "STRONG_LONG_scan18_vs_MOB_UP_8H": {
+        "episodes": 17977,
+        "signals": 13,
+        "capturedAny": 9,
+        "recallPct": 0.05,
+        "capturedEarly50": 0,
+        "recallEarly50Pct": 0,
+        "precisionPct": 69.23,
+        "earlyFalsePositives": 4,
+        "lagMinFromOnset": {
+          "p10": 15,
+          "p25": 60,
+          "p50": 195,
+          "p75": 465,
+          "p90": 570
+        },
+        "moveAlreadySpentPct": {
+          "p25": 55.98,
+          "p50": 66.88,
+          "p75": 81.03,
+          "p90": 85.62
+        },
+        "captureRatio": {
+          "p25": 0.19,
+          "p50": 0.331,
+          "p75": 0.44
+        }
+      },
+      "STRONG_SHORT_vs_MOB_DN_8H": {
+        "episodes": 16403,
+        "signals": 142,
+        "capturedAny": 134,
+        "recallPct": 0.82,
+        "capturedEarly50": 33,
+        "recallEarly50Pct": 0.2,
+        "precisionPct": 91.55,
+        "earlyFalsePositives": 12,
+        "lagMinFromOnset": {
+          "p10": 15,
+          "p25": 60,
+          "p50": 172.5,
+          "p75": 375,
+          "p90": 480
+        },
+        "moveAlreadySpentPct": {
+          "p25": 45.22,
+          "p50": 63.96,
+          "p75": 83.15,
+          "p90": 93.74
+        },
+        "captureRatio": {
+          "p25": 0.155,
+          "p50": 0.36,
+          "p75": 0.547
+        }
+      },
+      "STRONG_SHORT_vs_MOB_DN_24H": {
+        "episodes": 13828,
+        "signals": 142,
+        "capturedAny": 122,
+        "recallPct": 0.88,
+        "capturedEarly50": 0,
+        "recallEarly50Pct": 0,
+        "precisionPct": 82.39,
+        "earlyFalsePositives": 25,
+        "lagMinFromOnset": {
+          "p10": 30,
+          "p25": 90,
+          "p50": 195,
+          "p75": 390,
+          "p90": 555
+        },
+        "moveAlreadySpentPct": {
+          "p25": 33.27,
+          "p50": 52.81,
+          "p75": 71.62,
+          "p90": 86.57
+        },
+        "captureRatio": {
+          "p25": 0.279,
+          "p50": 0.472,
+          "p75": 0.665
+        }
+      },
+      "STRONG_SHORT_scan18_vs_MOB_DN_8H": {
+        "episodes": 16403,
+        "signals": 135,
+        "capturedAny": 129,
+        "recallPct": 0.79,
+        "capturedEarly50": 31,
+        "recallEarly50Pct": 0.19,
+        "precisionPct": 92.59,
+        "earlyFalsePositives": 10,
+        "lagMinFromOnset": {
+          "p10": 15,
+          "p25": 60,
+          "p50": 165,
+          "p75": 360,
+          "p90": 480
+        },
+        "moveAlreadySpentPct": {
+          "p25": 45.26,
+          "p50": 62.8,
+          "p75": 84.51,
+          "p90": 94.01
+        },
+        "captureRatio": {
+          "p25": 0.155,
+          "p50": 0.372,
+          "p75": 0.547
+        }
+      }
+    }
+  },
+  "controlA_15m_realCvd": {
+    "portfolioAll": {
+      "n": 270,
+      "finalEq": 585.57,
+      "wrPct": 40.74,
+      "pf": 0.38,
+      "avgPct": -1.959,
+      "maxDDPct": 41.76,
+      "srAnn": -4.03
+    },
+    "portfolioScan18": {
+      "n": 216,
+      "finalEq": 638.21,
+      "wrPct": 39.81,
+      "pf": 0.36,
+      "avgPct": -2.056,
+      "maxDDPct": 36.53,
+      "srAnn": -3.79
+    },
+    "byState": {
+      "STRONG_LONG": {
+        "n": 4,
+        "syms": 4,
+        "wrPct": 75,
+        "pf": 0.77,
+        "avgPct": -0.247,
+        "medPct": 0.755,
+        "avgR": -0.338,
+        "sumPct": -0.99,
+        "p5Pct": -4.3,
+        "p1Pct": -4.3,
+        "worstPct": -4.3,
+        "used1mPct": 100,
+        "mfe8hMean": 3.24,
+        "mae8hMean": -3.58,
+        "pre4hSignedMed": 0,
+        "pre4hSignedP75": 0,
+        "markouts": {
+          "1m": {
+            "n": 4,
+            "mean": 0.288,
+            "med": -0.038,
+            "hitPct": 50
+          },
+          "5m": {
+            "n": 4,
+            "mean": 0.725,
+            "med": 0.082,
+            "hitPct": 50
+          },
+          "15m": {
+            "n": 4,
+            "mean": 0.756,
+            "med": 0.738,
+            "hitPct": 100
+          },
+          "60m": {
+            "n": 4,
+            "mean": -1.624,
+            "med": -2.404,
+            "hitPct": 25
+          },
+          "240m": {
+            "n": 4,
+            "mean": -0.569,
+            "med": -1.841,
+            "hitPct": 25
+          },
+          "480m": {
+            "n": 4,
+            "mean": -0.761,
+            "med": -0.256,
+            "hitPct": 50
+          },
+          "1440m": {
+            "n": 4,
+            "mean": -1.6,
+            "med": -1.177,
+            "hitPct": 50
+          },
+          "2880m": {
+            "n": 4,
+            "mean": 0.09,
+            "med": -1.95,
+            "hitPct": 50
+          }
+        }
+      },
+      "CAPITULATION_FLIP": {
+        "n": 36,
+        "syms": 26,
+        "wrPct": 13.89,
+        "pf": 0.12,
+        "avgPct": -4.394,
+        "medPct": -5.065,
+        "avgR": -1.445,
+        "sumPct": -158.19,
+        "p5Pct": -13.41,
+        "p1Pct": -13.78,
+        "worstPct": -13.78,
+        "used1mPct": 100,
+        "mfe8hMean": 8.76,
+        "mae8hMean": -9.06,
+        "pre4hSignedMed": 0,
+        "pre4hSignedP75": 0,
+        "markouts": {
+          "1m": {
+            "n": 36,
+            "mean": -0.198,
+            "med": -0.013,
+            "hitPct": 47.22
+          },
+          "5m": {
+            "n": 36,
+            "mean": -0.211,
+            "med": -0.158,
+            "hitPct": 30.56
+          },
+          "15m": {
+            "n": 36,
+            "mean": -0.601,
+            "med": -0.635,
+            "hitPct": 30.56
+          },
+          "60m": {
+            "n": 36,
+            "mean": -1.121,
+            "med": -1.036,
+            "hitPct": 30.56
+          },
+          "240m": {
+            "n": 36,
+            "mean": -1.082,
+            "med": -1.316,
+            "hitPct": 44.44
+          },
+          "480m": {
+            "n": 36,
+            "mean": -1.26,
+            "med": -1.596,
+            "hitPct": 41.67
+          },
+          "1440m": {
+            "n": 36,
+            "mean": -3.854,
+            "med": -1.561,
+            "hitPct": 41.67
+          },
+          "2880m": {
+            "n": 36,
+            "mean": -2.131,
+            "med": -5.695,
+            "hitPct": 30.56
+          }
+        }
+      },
+      "FLIP_SHORT": {
+        "n": 222,
+        "syms": 120,
+        "wrPct": 43.69,
+        "pf": 0.45,
+        "avgPct": -1.517,
+        "medPct": -0.443,
+        "avgR": -0.393,
+        "sumPct": -336.69,
+        "p5Pct": -10.48,
+        "p1Pct": -16.51,
+        "worstPct": -32.95,
+        "used1mPct": 100,
+        "mfe8hMean": 5.06,
+        "mae8hMean": -6.27,
+        "pre4hSignedMed": 0,
+        "pre4hSignedP75": 0,
+        "markouts": {
+          "1m": {
+            "n": 222,
+            "mean": 0.109,
+            "med": -0.043,
+            "hitPct": 45.05
+          },
+          "5m": {
+            "n": 222,
+            "mean": 0.117,
+            "med": 0,
+            "hitPct": 48.65
+          },
+          "15m": {
+            "n": 222,
+            "mean": -0.005,
+            "med": -0.26,
+            "hitPct": 43.24
+          },
+          "60m": {
+            "n": 222,
+            "mean": -0.069,
+            "med": -0.128,
+            "hitPct": 47.3
+          },
+          "240m": {
+            "n": 222,
+            "mean": -0.474,
+            "med": 0.183,
+            "hitPct": 52.25
+          },
+          "480m": {
+            "n": 222,
+            "mean": -0.785,
+            "med": 0.287,
+            "hitPct": 53.15
+          },
+          "1440m": {
+            "n": 222,
+            "mean": -0.277,
+            "med": 0.651,
+            "hitPct": 56.31
+          },
+          "2880m": {
+            "n": 222,
+            "mean": -0.319,
+            "med": 1.104,
+            "hitPct": 56.76
+          }
+        }
+      },
+      "STRONG_SHORT": {
+        "n": 16,
+        "syms": 14,
+        "wrPct": 62.5,
+        "pf": 0.56,
+        "avgPct": -1.526,
+        "medPct": 1.185,
+        "avgR": -0.05,
+        "sumPct": -24.41,
+        "p5Pct": -30.51,
+        "p1Pct": -30.51,
+        "worstPct": -30.51,
+        "used1mPct": 100,
+        "mfe8hMean": 6,
+        "mae8hMean": -5.13,
+        "pre4hSignedMed": 0,
+        "pre4hSignedP75": 0,
+        "markouts": {
+          "1m": {
+            "n": 16,
+            "mean": 0.128,
+            "med": -0.101,
+            "hitPct": 43.75
+          },
+          "5m": {
+            "n": 16,
+            "mean": 0.238,
+            "med": 0.246,
+            "hitPct": 56.25
+          },
+          "15m": {
+            "n": 16,
+            "mean": 0.333,
+            "med": 0.213,
+            "hitPct": 62.5
+          },
+          "60m": {
+            "n": 16,
+            "mean": 0.08,
+            "med": 0.302,
+            "hitPct": 50
+          },
+          "240m": {
+            "n": 16,
+            "mean": -0.61,
+            "med": -0.057,
+            "hitPct": 50
+          },
+          "480m": {
+            "n": 16,
+            "mean": 1.436,
+            "med": 1.357,
+            "hitPct": 56.25
+          },
+          "1440m": {
+            "n": 16,
+            "mean": 0.879,
+            "med": 1.228,
+            "hitPct": 62.5
+          },
+          "2880m": {
+            "n": 16,
+            "mean": -1.22,
+            "med": 1.122,
+            "hitPct": 56.25
+          }
+        }
+      }
+    },
+    "mobility": {
+      "STRONG_LONG_vs_MOB_UP_8H": {
+        "episodes": 17977,
+        "signals": 4,
+        "capturedAny": 3,
+        "recallPct": 0.02,
+        "capturedEarly50": 0,
+        "recallEarly50Pct": 0,
+        "precisionPct": 75,
+        "earlyFalsePositives": 1,
+        "lagMinFromOnset": {
+          "p10": 15,
+          "p25": 15,
+          "p50": 405,
+          "p75": 405,
+          "p90": 405
+        },
+        "moveAlreadySpentPct": {
+          "p25": 50.81,
+          "p50": 64.13,
+          "p75": 64.13,
+          "p90": 64.13
+        },
+        "captureRatio": {
+          "p25": 0.208,
+          "p50": 0.359,
+          "p75": 0.359
+        }
+      },
+      "STRONG_SHORT_vs_MOB_DN_8H": {
+        "episodes": 16403,
+        "signals": 16,
+        "capturedAny": 12,
+        "recallPct": 0.07,
+        "capturedEarly50": 3,
+        "recallEarly50Pct": 0.02,
+        "precisionPct": 75,
+        "earlyFalsePositives": 4,
+        "lagMinFromOnset": {
+          "p10": 165,
+          "p25": 345,
+          "p50": 397.5,
+          "p75": 435,
+          "p90": 450
+        },
+        "moveAlreadySpentPct": {
+          "p25": 45.22,
+          "p50": 64.4,
+          "p75": 82.18,
+          "p90": 84.53
+        },
+        "captureRatio": {
+          "p25": 0.155,
+          "p50": 0.356,
+          "p75": 0.461
+        }
+      }
+    }
+  },
+  "mobilityCounts": {
+    "ups8": 17977,
+    "dns8": 16403,
+    "ups24": 16584,
+    "dns24": 13828
+  }
+}

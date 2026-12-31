@@ -1,0 +1,147 @@
+{
+  "verifiedAtUtc": "2026-12-29T13:31:20.882Z",
+  "cutoffUtcIso": "2026-12-29T12:28:00Z",
+  "mismatches": [],
+  "files": {
+    "src/config.js": {
+      "sha256": "9501347f4e80053487b0f8a84d2c316b2099e457ff18d962a0154c377080cacf",
+      "bytes": 5219,
+      "match": true
+    },
+    "src/engine/stateMachine.js": {
+      "sha256": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+      "bytes": 17909,
+      "match": true
+    },
+    "src/engine/indicators.js": {
+      "sha256": "d4aac7041f8ce9c76c73da7cef2bbe5c2cd789f4c0f9d27c1bcf82c5fcb23052",
+      "bytes": 8696,
+      "match": true
+    },
+    "src/engine/microstructure.js": {
+      "sha256": "99b8e198c434c1a0bc81399d43d01a5429d26626e85aeafc5940f21d5244194c",
+      "bytes": 7943,
+      "match": true
+    },
+    "src/engine/scanner.js": {
+      "sha256": "efd539ff771a905220e0df7a4e7ea7954557507b22ee7a7bf23d754d494c503e",
+      "bytes": 10606,
+      "match": true
+    },
+    "src/engine/rollingHistory.js": {
+      "sha256": "708cdc7af4cdd5ebeb991567a40bd94929a9ea8aa6d0bf5c21402ba95bc9e287",
+      "bytes": 2902,
+      "match": true
+    },
+    "src/engine/liveTape.js": {
+      "sha256": "fa3415d9bbb2497bfab6f3218e26944c0c309cac1706f0d760e6f11ecbb6b776",
+      "bytes": 39180,
+      "match": true
+    },
+    "src/engine/strategies/strongLong.js": {
+      "sha256": "b37eaa60a04e6f9a221c0e17932b740ae85c8c0e98e263039306103c5f0e4efa",
+      "bytes": 12061,
+      "match": true
+    },
+    "src/exchanges/index.js": {
+      "sha256": "4bdef97ae82dd4ab944aa8225d96cbcbea39116ad6c406bb9526652518ed3ac0",
+      "bytes": 3945,
+      "match": true
+    },
+    "src/exchanges/aggregator.js": {
+      "sha256": "4a6e3d284310213b1fb2275387e001241511b33b81d6ed889b26ef7d87aad7ca",
+      "bytes": 23737,
+      "match": true
+    },
+    "src/exchanges/binance.js": {
+      "sha256": "e1fcffe0b14ac16c4b9b4afab7855363530b226b12d051fc947753ec12b0d8ae",
+      "bytes": 9120,
+      "match": true
+    },
+    "src/exchanges/binanceSpotVision.js": {
+      "sha256": "2aad4d4dfae824c52e65ce92f7cdd76b9d9074a55898e09bca31f3a2541119e4",
+      "bytes": 6312,
+      "match": true
+    },
+    "src/exchanges/gate.js": {
+      "sha256": "7f268355566c7a68def185d7bde611cee62836994e712a89d4d2dcede1bab1f9",
+      "bytes": 14508,
+      "match": true
+    },
+    "src/exchanges/mexc.js": {
+      "sha256": "dbb8888e814e2541ac303198f3327c3737851ff38eb1d1a9e35218c9d335aab5",
+      "bytes": 15304,
+      "match": true
+    },
+    "src/exchanges/okx.js": {
+      "sha256": "915bd3206f12e87bfcdd022d5dfdf7acd1ce98a995fab9b773682a0e66b1ab93",
+      "bytes": 12525,
+      "match": true
+    },
+    "src/exchanges/bitget.js": {
+      "sha256": "af07f23aa7db560e4c22c6e48fd5cf0adc723f6a4a036e284210dd2fdbd73aae",
+      "bytes": 10584,
+      "match": true
+    },
+    "src/exchanges/hyperliquid.js": {
+      "sha256": "7b0a9af5f42696607839f83eb966bf77c42d6497909032ed6f74e23aefb2af1b",
+      "bytes": 9956,
+      "match": true
+    },
+    "src/backtest/paperLogger.js": {
+      "sha256": "8dce9762eeebe98e4b1f7adc87c747b9d1084f82633321c444bfecd9ca91a681",
+      "bytes": 22164,
+      "match": true
+    },
+    "src/backtest/shadowWalletResMom.js": {
+      "sha256": "81095f3e397699eda30a0dce5d087e7b73831bbbe1689ef1ca47daa7d1a1d220",
+      "bytes": 26808,
+      "match": true
+    },
+    "server.js": {
+      "sha256": "3c1fb384911aa9dc87ae427c5f60ef2f01ef652931055735cc8d4b6ebb01a4d6",
+      "bytes": 26901,
+      "match": true
+    },
+    "AGENTS.md": {
+      "sha256": "aee70554f7622f4bb8baa0249677b6b8994e60aaaac877fd6852848a19307294",
+      "bytes": 4723,
+      "match": true
+    },
+    "docs/PROJECT_DIARY.md": {
+      "sha256": "5f6b0cb0ffbd947759cb2ea6dad74bbd5b1de74017711f49d6299a1fe87000c9",
+      "bytes": 72590,
+      "match": true
+    },
+    "docs/CRACK_REGISTER.md": {
+      "sha256": "957808f174bcaea1a3098a84fccaef6bce1c807da462da1c32ec44c0d8019c1c",
+      "bytes": 29443,
+      "match": true
+    },
+    "research/vanilla_timing_lab/frozen_manifest.json": {
+      "sha256": "9d4f321b426bcdab8d02e3aadb9a24d61d337f0f4820d1f3219aa6b7473d130a",
+      "bytes": 14689,
+      "match": true
+    },
+    "research/vanilla_timing_lab/AUTOPSY_VANILLA_MATH.md": {
+      "sha256": "7de82fe598392ca519f8ece71e1ade888aa2c91578da1bcec225c3870ec4e4b9",
+      "bytes": 20831,
+      "match": true
+    },
+    "research/vanilla_timing_lab/FINAL_REPORT.md": {
+      "sha256": "a867e6d1b85d8d4551123f62a2d5c5f98494f33bb2847c069d1e7b78a56e875a",
+      "bytes": 17628,
+      "match": true
+    },
+    "research/vanilla_timing_lab/CRACKS_FOUND.md": {
+      "sha256": "7897226a92d3d5243e83fb94e40d81636fd1328cb058842c09f65dd97d934996",
+      "bytes": 6958,
+      "match": true
+    },
+    "research/vanilla_timing_lab/experiment_registry.jsonl": {
+      "sha256": "d4f6ad3682532d6a7d3725755767d9a451a03fb9552a7e27c5fe97a739e092be",
+      "bytes": 242299,
+      "match": true
+    }
+  }
+}

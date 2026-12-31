@@ -1,0 +1,143 @@
+{
+  "labId": "long_squeeze_lab_r1",
+  "title": "Strong Long Squeeze Lab R1",
+  "frozenAtUtc": "2026-12-29T13:42:00Z",
+  "status": "FROZEN_BEFORE_OUTCOME_EVAL",
+  "cutoffUtcIso": "2026-12-29T12:28:00Z",
+  "cutoffUtcMs": 1798547280000,
+  "priorMiningDisclosure": "18M (2025-07-01..2026-12-25) and hires_s3 (2026-05-15..2026-12-25) are previously cached/mined historical archives = DIAGNOSTIC ONLY, NOT independent OOS. Pre-cutoff live_tape (~56h, mostly MEXC) is audited strictly for venue completeness, NOT promoted as a statistical test.",
+  "nonRepetition": "Does NOT repeat Long Trigger R1 A4 smooth score, naive SQUEEZE_TRAP unmasking, generic C2_CROWD_FUND_OI, or naive negative-funding chasing. Tests staged setup -> confirmation -> next executable same-venue 1m open, separating pure price alpha from actual funding carry.",
+  "dataTiers": {
+    "hires_s3_225d": {
+      "venue": "BINANCE_USDM",
+      "window": ["2026-05-15T00:00:00Z", "2026-12-25T23:59:00Z"],
+      "core225dAlts": 19,
+      "short30dExtraAlts": 5,
+      "btcSource": "hires_s3 (2026-11-26..12-25) + 18M Binance USD-M vaults (2026-05-15..11-25)",
+      "nativeFields": ["klines1m.takerBuyBase", "mark1m", "index1m", "premium1m", "metrics5m.oiBase", "metrics5m.oiUsd", "metrics5m.topAcctLS", "metrics5m.topPosLS", "metrics5m.globalAcctLS", "metrics5m.takerLS", "book1m_30s_cumulative_pct_bands"],
+      "splits": {
+        "H_EARLY": ["2026-05-15T00:00:00Z", "2026-08-31T23:45:00Z"],
+        "PURGE": ["2026-09-01T00:00:00Z", "2026-09-02T23:45:00Z"],
+        "H_LATE": ["2026-09-03T00:00:00Z", "2026-12-25T23:45:00Z"],
+        "labelPurgeHours": 48
+      },
+      "limitations": "book1m is 1m-downsampled 30s cumulative percentage-band depth (±0.2%/±1%/±2%/±5%), NOT resting price-level queue/spoofing. Small coin count (25 alts); delistings (e.g. STGUSDT, EPICUSDT) fail closed where metrics/funding end."
+    },
+    "archive_18m": {
+      "venue": "BINANCE_USDM",
+      "window": ["2025-07-01T00:00:00Z", "2026-12-25T23:45:00Z"],
+      "approxAlts": 184,
+      "nativeFields": ["klines15m_ohlcv", "chunks1m_ohlc_baseVol_takerBuyBase", "metrics1h_oiUsd_shifted_causal", "metrics1h_topPosLS_shifted_causal", "metrics1h_globalAcctLS_shifted_causal", "merged_binance_funding"],
+      "unknownFields": ["bookDepth_L2_OBI", "premium_mark_index_basis", "topAcctLS", "metrics5m_oiBase_exact", "spot_CVD"],
+      "oiBaseProxy": "oiUsd / px_at_h55 (strictly causal h_prev + 55m <= execTs, fixing 55-min lookahead trap in download2025H2.js)",
+      "splits": {
+        "TRAIN": ["2025-07-01T00:00:00Z", "2026-03-29T23:45:00Z"],
+        "PURGE1": ["2026-03-30T00:00:00Z", "2026-03-31T23:45:00Z"],
+        "DEV": ["2026-04-01T00:00:00Z", "2026-07-29T23:45:00Z"],
+        "PURGE2": ["2026-07-30T00:00:00Z", "2026-07-31T23:45:00Z"],
+        "HOLDOUT_INT": ["2026-08-01T00:00:00Z", "2026-12-25T23:45:00Z"],
+        "labelPurgeHours": 48
+      }
+    },
+    "live_tape_pre_cutoff": {
+      "files": ["2026-12-27.jsonl.gz", "2026-12-28.jsonl.gz", "2026-12-29.jsonl.gz (<2026-12-29T12:28:00Z)"],
+      "purpose": "Strict read-only venue-matching, L2/positioning completeness, and stock-perp leak audit only (never pooled with Binance USD-M archives, never touches post-cutoff v4_3/pilot outcomes)."
+    }
+  },
+  "exclusions": {
+    "btc": "Loaded separately, never traded as alt",
+    "stablesAndCommodities": "STABLES_EXCLUDED + NON_CRYPTO_EXACT + NON_CRYPTO_RE + HKD suffix patch (catches MINIMAXHKDUSDT)",
+    "ambiguousTickers": ["CVXUSDT flagged as Convex Finance crypto vs Chevron stock collision; excluded in strict parity mode and logged"]
+  },
+  "eligibility": {
+    "startBarIndex": 48,
+    "minQv24Usd": 5000000,
+    "dedupHours": 12,
+    "liquidityTiersUsd": [[5000000, 20000000, "LOW"], [20000000, 100000000, "MID"], [100000000, 1e18, "HIGH"]]
+  },
+  "execution": {
+    "entry": "Next executable same-venue 1m open strictly after closed 15m confirmation bar (execTs = barTs + 15m)",
+    "stopOrder": "SL checked BEFORE TP on every 1m bar; gap fill min(stopPx, open) * (1 - slOvershootFrac)",
+    "primary": { "id": "H24_SL10", "holdMin": 1440, "slFrac": 0.10, "tpFrac": 0, "rtFeePct": 0.40, "slOvershootFrac": 0.02 },
+    "secondary": [
+      { "id": "H48_SL15", "holdMin": 2880, "slFrac": 0.15, "tpFrac": 0, "rtFeePct": 0.40, "slOvershootFrac": 0.02 },
+      { "id": "H12_SL07", "holdMin": 720, "slFrac": 0.07, "tpFrac": 0, "rtFeePct": 0.40, "slOvershootFrac": 0.02 }
+    ],
+    "stress2x": { "rtFeePct": 0.80, "slOvershootFrac": 0.04 },
+    "tailSlipSensitivity": { "slOvershootFrac": 0.05 },
+    "min1mCoverageFrac": 0.75,
+    "fundingWindow": "STRICTLY execTs < fundTs <= exitTs; missing funding span > maxExpectedGap censors trade (never fake 0)"
+  },
+  "portfolio": {
+    "startEquityUsd": 1000,
+    "fixedNotionalUsd": 100,
+    "maxConcurrent": 10,
+    "maxPerSymbol": 1,
+    "tieBreak": ["qv24 DESC", "symbol ASC"],
+    "primaryKill": "PERMANENT_15PCT_MTM_KILL (hourly mark-to-market incl. accrued funding & entry fee; halts new entries if MTM <= $850 OR trailing MTM peak DD >= 15%)",
+    "diagnosticUncapped": "Explicitly labeled DIAGNOSTIC_UNCAPPED only (never primary headline)"
+  },
+  "opportunityLabels": {
+    "SQZ_IMPULSE_12_6_12H": { "tpFrac": 0.12, "slFrac": 0.06, "holdMin": 720, "priceOnly": true },
+    "SQZ_IMPULSE_15_8_24H": { "tpFrac": 0.15, "slFrac": 0.08, "holdMin": 1440, "priceOnly": true },
+    "SQZ_EX_BTC_10_24H": { "minExBtcRet24Pct": 10, "maxMaeBeforePeakPct": -7, "minRetainRatio": 0.5 },
+    "FALSE_BREAK_TRAP": { "slFrac": 0.07, "noTpFrac": 0.06, "holdMin": 720 },
+    "episodeDedupHours": 12,
+    "recallWindowStrictHours": [0, 12],
+    "recallWindowEarlyHours": [-4, 12]
+  },
+  "arms": {
+    "familyA_setup": {
+      "SETUP_A_CROWD": "topPosLS <= 1.30 AND fund8hEq <= -0.0001 AND oiBaseChg4h >= +2.0% AND (bbPctile7d <= 0.40 OR failedBreakdown24h) AND chg24 in [-20%, +12%]",
+      "SETUP_A_NO_FUND": "Same as SETUP_A_CROWD with funding filter removed (pure positioning + OI build + compression/failedBD)",
+      "SETUP_A_DISC_HIRES": "hires_s3 only: topPosLS <= 1.30 AND prem15m <= -0.03% AND oiBaseChg4h >= +2.0% AND (bbPctile7d <= 0.40 OR failedBreakdown24h) AND chg24 in [-20%, +12%]",
+      "SETUP_A_ACCT_DIAG_HIRES": "hires_s3 only: replaces topPosLS with topAcctLS <= 1.30 to quantify account-ratio vs size-ratio difference"
+    },
+    "familyB_confirm": {
+      "armedWindowHours": 4,
+      "confirmBase": "ret1h >= +1.5% AND close > prior4x15mHigh AND clv >= 0.60 AND takerImb1h >= +8.0% AND chg24 <= +20%",
+      "B1_SQZ_COVERING": "SETUP_A_CROWD armed within 4h + confirmBase + falling real OI (hires_s3: oiBaseChg1h <= -0.5%; 18M: causal oiBaseProxyChg2h <= -0.5%)",
+      "B2_SQZ_MOM_BUILD": "SETUP_A_CROWD armed within 4h + confirmBase + rising real OI (hires_s3: oiBaseChg1h >= +1.0%; 18M: causal oiBaseProxyChg2h >= +1.0%)",
+      "B3_SQZ_CONFIRM_NOOI": "SETUP_A_CROWD armed within 4h + confirmBase (no OI direction filter)",
+      "B4_CONFIRM_UNSTAGED": "confirmBase + falling real OI WITHOUT requiring SETUP_A_CROWD",
+      "B5_NOFUND_COVERING": "SETUP_A_NO_FUND armed within 4h + confirmBase + falling real OI (tests covering without funding gate!)",
+      "B6_NOFUND_MOM_BUILD": "SETUP_A_NO_FUND armed within 4h + confirmBase + rising real OI"
+    },
+    "familyC_sweep_reclaim": {
+      "C1_SWEEP_RECLAIM_FLOW": "low(k-1..k) < prior24hLow * 0.998 AND close(k) > prior24hLow AND clv >= 0.60 AND takerImb30m >= +6.0% AND chg24 <= +15% (NO L2 filter)",
+      "C2_SWEEP_RECLAIM_OBI_PERSIST": "hires_s3 only: C1 + avg(obi1, 15m) >= +8% AND count(obi1 > +5%, 15m) >= 10/15 closed 1m snapshots",
+      "C3_SWEEP_CROWD_OBI": "hires_s3 only: C2 + (fund8hEq <= 0 OR prem15m <= -0.02%)",
+      "C2_SENS_OBI02_HIRES": "hires_s3 sensitivity: same as C2 using ±0.2% band (obi02) instead of ±1%",
+      "C2_SENS_OBI2_HIRES": "hires_s3 sensitivity: same as C2 using ±2% band (obi2) instead of ±1%"
+    },
+    "familyD_controls": {
+      "CTRL_SIMPLE_MOM": "ret1h >= +1.5% AND close > prior4x15mHigh AND clv >= 0.60 AND chg24 <= +20% (same price trigger as B, no crowding/taker/OI)",
+      "CTRL_NEG_FUND_CARRY": "fund8hEq <= -0.0005 AND chg24 in [-20%, +20%]",
+      "CTRL_FUND_EXTREME_CARRY": "fund8hEq <= -0.0020 AND chg24 in [-20%, +20%]",
+      "CTRL_RAND_MATCHED": "500 MC draws (signal) + 100 MC draws (portfolio) matched on split x BTC4hSign x ATR15mTercile x LiqTier x exact count N (same venue BINANCE_USDM)"
+    }
+  },
+  "thresholds": {
+    "topPosLsShortMax": 1.30,
+    "topAcctLsDiagMax": 1.30,
+    "setupFund8hEqMax": -0.0001,
+    "setupPrem15mMaxPct": -0.03,
+    "setupOiBaseBuild4hMinPct": 2.0,
+    "setupBbPctile7dMax": 0.40,
+    "setupChg24MinPct": -20,
+    "setupChg24MaxPct": 12,
+    "confirmRet1hMinPct": 1.5,
+    "confirmClvMin": 0.60,
+    "confirmTakerImb1hMinPct": 8.0,
+    "confirmChg24MaxPct": 20,
+    "coverOiBaseMaxPct": -0.5,
+    "momBuildOiBaseMinPct": 1.0,
+    "sweepDepthFrac": 0.002,
+    "sweepTakerImb30mMinPct": 6.0,
+    "sweepClvMin": 0.60,
+    "sweepChg24MaxPct": 15,
+    "obiPersistAvgMinPct": 8.0,
+    "obiPersistSnapMinPct": 5.0,
+    "obiPersistMinCountOf15": 10
+  }
+}

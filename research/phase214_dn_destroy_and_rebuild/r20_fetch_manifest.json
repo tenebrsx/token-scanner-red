@@ -1,0 +1,8994 @@
+{
+  "fetched": 1123,
+  "cached": 0,
+  "emptySpot": 31,
+  "failed": 0,
+  "total": 1123,
+  "elapsedSec": 230.2,
+  "items": [
+    {
+      "id": "0GUSDT_1763694000000_1764918000000",
+      "sym": "0GUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 341,
+      "ppN": 341
+    },
+    {
+      "id": "0GUSDT_1758456000000_1761872400000",
+      "sym": "0GUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 928,
+      "ppN": 950
+    },
+    {
+      "id": "0GUSDT_1761008400000_1764205200000",
+      "sym": "0GUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 889,
+      "ppN": 889
+    },
+    {
+      "id": "0GUSDT_1766318400000_1767931200000",
+      "sym": "0GUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 449,
+      "ppN": 449
+    },
+    {
+      "id": "0GUSDT_1771560000000_1772510400000",
+      "sym": "0GUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "0GUSDT_1769011200000_1772006400000",
+      "sym": "0GUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 833,
+      "ppN": 833
+    },
+    {
+      "id": "0GUSDT_1775966400000_1776916800000",
+      "sym": "0GUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "0GUSDT_1788163200000_1789113600000",
+      "sym": "0GUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "1000CATUSDT_1793577600000_1794758400000",
+      "sym": "1000CATUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 329,
+      "ppN": 329
+    },
+    {
+      "id": "1INCHUSDT_1621353600000_1622304000000",
+      "sym": "1INCHUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "1INCHUSDT_1689494400000_1690444800000",
+      "sym": "1INCHUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "2ZUSDT_1763668800000_1764619200000",
+      "sym": "2ZUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "2ZUSDT_1764676800000_1765627200000",
+      "sym": "2ZUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "2ZUSDT_1790380800000_1791849600000",
+      "sym": "2ZUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 409,
+      "ppN": 409
+    },
+    {
+      "id": "AAVEUSDT_1621353600000_1622304000000",
+      "sym": "AAVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ACEUSDT_1795305600000_1796083200000",
+      "sym": "ACEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 217,
+      "ppN": 217
+    },
+    {
+      "id": "ACHUSDT_1737878400000_1738828800000",
+      "sym": "ACHUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ACHUSDT_1739779200000_1740729600000",
+      "sym": "ACHUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AEROUSDT_1738468800000_1739836800000",
+      "sym": "AEROUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 381
+    },
+    {
+      "id": "AEROUSDT_1750219200000_1751169600000",
+      "sym": "AEROUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "AEROUSDT_1760054400000_1761004800000",
+      "sym": "AEROUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "AEVOUSDT_1710288000000_1712390400000",
+      "sym": "AEVOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 575,
+      "ppN": 572
+    },
+    {
+      "id": "AEVOUSDT_1713038400000_1715428800000",
+      "sym": "AEVOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 665,
+      "ppN": 665
+    },
+    {
+      "id": "AEVOUSDT_1715500800000_1716451200000",
+      "sym": "AEVOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AGLDUSDT_1731398400000_1732348800000",
+      "sym": "AGLDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AGLDUSDT_1734710400000_1736640000000",
+      "sym": "AGLDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 537,
+      "ppN": 537
+    },
+    {
+      "id": "AGLDUSDT_1738915200000_1739865600000",
+      "sym": "AGLDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AIGENSYNUSDT_1778990400000_1779940800000",
+      "sym": "AIGENSYNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AIGENSYNUSDT_1779955200000_1781107200000",
+      "sym": "AIGENSYNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 321,
+      "ppN": 321
+    },
+    {
+      "id": "AIGENSYNUSDT_1782705600000_1784116800000",
+      "sym": "AIGENSYNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 393,
+      "ppN": 393
+    },
+    {
+      "id": "AIGENSYNUSDT_1795320000000_1796083200000",
+      "sym": "AIGENSYNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 213,
+      "ppN": 213
+    },
+    {
+      "id": "ALGOUSDT_1621353600000_1622304000000",
+      "sym": "ALGOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ALICEUSDT_1618646400000_1619596800000",
+      "sym": "ALICEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 260,
+      "ppN": 265
+    },
+    {
+      "id": "ALICEUSDT_1621353600000_1622304000000",
+      "sym": "ALICEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ALICEUSDT_1630944000000_1631894400000",
+      "sym": "ALICEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ALICEUSDT_1744588800000_1745539200000",
+      "sym": "ALICEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ALLOUSDT_1762819200000_1764561600000",
+      "sym": "ALLOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 471,
+      "ppN": 471
+    },
+    {
+      "id": "ALPINEUSDT_1751875200000_1752912000000",
+      "sym": "ALPINEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "ALPINEUSDT_1760054400000_1761004800000",
+      "sym": "ALPINEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ALTUSDT_1720987200000_1721937600000",
+      "sym": "ALTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ALTUSDT_1750075200000_1751025600000",
+      "sym": "ALTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ALTUSDT_1792598400000_1793880000000",
+      "sym": "ALTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 357,
+      "ppN": 357
+    },
+    {
+      "id": "ANIMEUSDT_1763697600000_1764648000000",
+      "sym": "ANIMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ANIMEUSDT_1766188800000_1767524400000",
+      "sym": "ANIMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 372,
+      "ppN": 372
+    },
+    {
+      "id": "ANIMEUSDT_1767772800000_1768809600000",
+      "sym": "ANIMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "ANIMEUSDT_1769918400000_1771070400000",
+      "sym": "ANIMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 321,
+      "ppN": 321
+    },
+    {
+      "id": "ANIMEUSDT_1773705600000_1774656000000",
+      "sym": "ANIMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ANIMEUSDT_1788998400000_1789948800000",
+      "sym": "ANIMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ANIMEUSDT_1792022400000_1794024000000",
+      "sym": "ANIMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 557,
+      "ppN": 557
+    },
+    {
+      "id": "ANKRUSDT_1621353600000_1622304000000",
+      "sym": "ANKRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ANKRUSDT_1676908800000_1677859200000",
+      "sym": "ANKRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "APEUSDT_1647504000000_1648454400000",
+      "sym": "APEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 259,
+      "ppN": 258
+    },
+    {
+      "id": "ANKRUSDT_1660147200000_1661097600000",
+      "sym": "ANKRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "APEUSDT_1651219200000_1652169600000",
+      "sym": "APEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "API3USDT_1645660800000_1646611200000",
+      "sym": "API3USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "API3USDT_1699243200000_1700193600000",
+      "sym": "API3USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "API3USDT_1693152000000_1694246400000",
+      "sym": "API3USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 305,
+      "ppN": 305
+    },
+    {
+      "id": "API3USDT_1691251200000_1692633600000",
+      "sym": "API3USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 385,
+      "ppN": 385
+    },
+    {
+      "id": "API3USDT_1742169600000_1743782400000",
+      "sym": "API3USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 449,
+      "ppN": 449
+    },
+    {
+      "id": "API3USDT_1705636800000_1707264000000",
+      "sym": "API3USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 453,
+      "ppN": 453
+    },
+    {
+      "id": "API3USDT_1744444800000_1745481600000",
+      "sym": "API3USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "API3USDT_1759795200000_1761724800000",
+      "sym": "API3USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 537,
+      "ppN": 537
+    },
+    {
+      "id": "API3USDT_1755417600000_1758715200000",
+      "sym": "API3USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 917,
+      "ppN": 917
+    },
+    {
+      "id": "API3USDT_1761811200000_1762761600000",
+      "sym": "API3USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "API3USDT_1770422400000_1771372800000",
+      "sym": "API3USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "API3USDT_1776470400000_1778472000000",
+      "sym": "API3USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 557,
+      "ppN": 557
+    },
+    {
+      "id": "API3USDT_1791187200000_1792137600000",
+      "sym": "API3USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "APTUSDT_1666425600000_1667376000000",
+      "sym": "APTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ARKMUSDT_1741593600000_1742544000000",
+      "sym": "ARKMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "APTUSDT_1762416000000_1763366400000",
+      "sym": "APTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ARKUSDT_1695110400000_1696176000000",
+      "sym": "ARKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 225,
+      "ppN": 291
+    },
+    {
+      "id": "ARKUSDT_1700928000000_1701878400000",
+      "sym": "ARKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ARKUSDT_1706083200000_1707120000000",
+      "sym": "ARKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "ARKUSDT_1726790400000_1727740800000",
+      "sym": "ARKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ARKUSDT_1736265600000_1737302400000",
+      "sym": "ARKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "ARKUSDT_1739692800000_1740816000000",
+      "sym": "ARKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 313,
+      "ppN": 313
+    },
+    {
+      "id": "ARKUSDT_1743811200000_1745726400000",
+      "sym": "ARKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 533,
+      "ppN": 533
+    },
+    {
+      "id": "ARKUSDT_1790730000000_1791982800000",
+      "sym": "ARKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 349,
+      "ppN": 349
+    },
+    {
+      "id": "ARKUSDT_1792713600000_1793750400000",
+      "sym": "ARKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "ARPAUSDT_1644163200000_1645113600000",
+      "sym": "ARPAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ARPAUSDT_1655971200000_1656921600000",
+      "sym": "ARPAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ARPAUSDT_1660924800000_1661961600000",
+      "sym": "ARPAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "ARPAUSDT_1665792000000_1666742400000",
+      "sym": "ARPAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ARPAUSDT_1724025600000_1724976000000",
+      "sym": "ARPAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ARPAUSDT_1683820800000_1685894400000",
+      "sym": "ARPAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 577,
+      "ppN": 577
+    },
+    {
+      "id": "ARPAUSDT_1738368000000_1739318400000",
+      "sym": "ARPAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ASRUSDT_1755691200000_1756814400000",
+      "sym": "ASRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 313,
+      "ppN": 313
+    },
+    {
+      "id": "ATOMUSDT_1621353600000_1622304000000",
+      "sym": "ATOMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ATUSDT_1764172800000_1766332800000",
+      "sym": "ATUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 579,
+      "ppN": 601
+    },
+    {
+      "id": "AUCTIONUSDT_1716897600000_1717848000000",
+      "sym": "AUCTIONUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AUCTIONUSDT_1702598400000_1704585600000",
+      "sym": "AUCTIONUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 553,
+      "ppN": 540
+    },
+    {
+      "id": "AUCTIONUSDT_1722340800000_1723291200000",
+      "sym": "AUCTIONUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AUCTIONUSDT_1724140800000_1725177600000",
+      "sym": "AUCTIONUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "AUCTIONUSDT_1742025600000_1745208000000",
+      "sym": "AUCTIONUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 885,
+      "ppN": 885
+    },
+    {
+      "id": "AUCTIONUSDT_1752307200000_1753257600000",
+      "sym": "AUCTIONUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AUCTIONUSDT_1760846400000_1762920000000",
+      "sym": "AUCTIONUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 577,
+      "ppN": 577
+    },
+    {
+      "id": "AUCTIONUSDT_1769299200000_1770969600000",
+      "sym": "AUCTIONUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 465,
+      "ppN": 465
+    },
+    {
+      "id": "AUCTIONUSDT_1764288000000_1765238400000",
+      "sym": "AUCTIONUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AUDIOUSDT_1674489600000_1675440000000",
+      "sym": "AUDIOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AUDIOUSDT_1691395200000_1692345600000",
+      "sym": "AUDIOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AVAXUSDT_1621353600000_1622304000000",
+      "sym": "AVAXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AVNTUSDT_1760054400000_1762358400000",
+      "sym": "AVNTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 641,
+      "ppN": 641
+    },
+    {
+      "id": "AVNTUSDT_1763020800000_1764187200000",
+      "sym": "AVNTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 325,
+      "ppN": 325
+    },
+    {
+      "id": "AVNTUSDT_1757404800000_1758772800000",
+      "sym": "AVNTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 240,
+      "ppN": 374
+    },
+    {
+      "id": "AVNTUSDT_1769227200000_1770177600000",
+      "sym": "AVNTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AVNTUSDT_1773201600000_1774152000000",
+      "sym": "AVNTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AVNTUSDT_1766376000000_1769486400000",
+      "sym": "AVNTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 865,
+      "ppN": 865
+    },
+    {
+      "id": "AWEUSDT_1751428800000_1752465600000",
+      "sym": "AWEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "AWEUSDT_1753257600000_1754208000000",
+      "sym": "AWEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AWEUSDT_1758686400000_1759723200000",
+      "sym": "AWEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "AWEUSDT_1771430400000_1772841600000",
+      "sym": "AWEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 393,
+      "ppN": 393
+    },
+    {
+      "id": "AWEUSDT_1763251200000_1765195200000",
+      "sym": "AWEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 541,
+      "ppN": 541
+    },
+    {
+      "id": "AXLUSDT_1749513600000_1750906800000",
+      "sym": "AXLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 388,
+      "ppN": 388
+    },
+    {
+      "id": "AXSUSDT_1621353600000_1622304000000",
+      "sym": "AXSUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AXSUSDT_1770940800000_1772582400000",
+      "sym": "AXSUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 457,
+      "ppN": 457
+    },
+    {
+      "id": "AXSUSDT_1625587200000_1626537600000",
+      "sym": "AXSUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AXSUSDT_1768291200000_1771732800000",
+      "sym": "AXSUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 957,
+      "ppN": 957
+    },
+    {
+      "id": "AXSUSDT_1773403200000_1774353600000",
+      "sym": "AXSUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AXSUSDT_1777032000000_1777982400000",
+      "sym": "AXSUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BABYUSDT_1753300800000_1754251200000",
+      "sym": "BABYUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BABYUSDT_1762905600000_1763856000000",
+      "sym": "BABYUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BABYUSDT_1767744000000_1768694400000",
+      "sym": "BABYUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BABYUSDT_1772928000000_1773878400000",
+      "sym": "BABYUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BABYUSDT_1780617600000_1781568000000",
+      "sym": "BABYUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BABYUSDT_1795593600000_1796083200000",
+      "sym": "BABYUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 137,
+      "ppN": 137
+    },
+    {
+      "id": "BANANAS31USDT_1752408000000_1753358400000",
+      "sym": "BANANAS31USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BABYUSDT_1792900800000_1793851200000",
+      "sym": "BABYUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BANANAUSDT_1739131200000_1740211200000",
+      "sym": "BANANAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 301,
+      "ppN": 301
+    },
+    {
+      "id": "BANANAUSDT_1741708800000_1743350400000",
+      "sym": "BANANAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 457,
+      "ppN": 457
+    },
+    {
+      "id": "BANANAS31USDT_1753675200000_1754625600000",
+      "sym": "BANANAS31USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BANDUSDT_1621353600000_1622304000000",
+      "sym": "BANDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BANDUSDT_1644595200000_1645545600000",
+      "sym": "BANDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BANDUSDT_1667433600000_1669017600000",
+      "sym": "BANDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 441,
+      "ppN": 441
+    },
+    {
+      "id": "BARDUSDT_1758196800000_1759147200000",
+      "sym": "BARDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BANDUSDT_1672243200000_1673193600000",
+      "sym": "BANDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BANKUSDT_1785312000000_1786867200000",
+      "sym": "BANKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 433,
+      "ppN": 433
+    },
+    {
+      "id": "BARDUSDT_1771992000000_1775426400000",
+      "sym": "BARDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 955,
+      "ppN": 955
+    },
+    {
+      "id": "BARDUSDT_1774562400000_1777075200000",
+      "sym": "BARDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 699,
+      "ppN": 699
+    },
+    {
+      "id": "BARDUSDT_1784764800000_1785715200000",
+      "sym": "BARDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BARDUSDT_1794441600000_1796083200000",
+      "sym": "BARDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 457,
+      "ppN": 457
+    },
+    {
+      "id": "BATUSDT_1621353600000_1622304000000",
+      "sym": "BATUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BEAMXUSDT_1717056000000_1718006400000",
+      "sym": "BEAMXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BELUSDT_1621353600000_1622304000000",
+      "sym": "BELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BELUSDT_1626480000000_1627430400000",
+      "sym": "BELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BEAMXUSDT_1742587200000_1743537600000",
+      "sym": "BEAMXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BELUSDT_1653408000000_1655193600000",
+      "sym": "BELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 497,
+      "ppN": 497
+    },
+    {
+      "id": "BELUSDT_1676851200000_1677801600000",
+      "sym": "BELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BELUSDT_1680998400000_1683129600000",
+      "sym": "BELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 593,
+      "ppN": 593
+    },
+    {
+      "id": "BELUSDT_1712707200000_1713772800000",
+      "sym": "BELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 297,
+      "ppN": 297
+    },
+    {
+      "id": "BELUSDT_1760572800000_1761523200000",
+      "sym": "BELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BELUSDT_1771718400000_1772668800000",
+      "sym": "BELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BELUSDT_1782518400000_1784188800000",
+      "sym": "BELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 465,
+      "ppN": 465
+    },
+    {
+      "id": "BERAUSDT_1756123200000_1757073600000",
+      "sym": "BERAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BERAUSDT_1770940800000_1772280000000",
+      "sym": "BERAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 373,
+      "ppN": 373
+    },
+    {
+      "id": "BERAUSDT_1775289600000_1776240000000",
+      "sym": "BERAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BERAUSDT_1768348800000_1771761600000",
+      "sym": "BERAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 949,
+      "ppN": 949
+    },
+    {
+      "id": "BERAUSDT_1794542400000_1795492800000",
+      "sym": "BERAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BIGTIMEUSDT_1725436800000_1726387200000",
+      "sym": "BIGTIMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "BIGTIMEUSDT_1743580800000_1744531200000",
+      "sym": "BIGTIMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 43,
+      "ppN": 265
+    },
+    {
+      "id": "BIGTIMEUSDT_1795564800000_1796083200000",
+      "sym": "BIGTIMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 145,
+      "ppN": 145
+    },
+    {
+      "id": "BIGTIMEUSDT_1744819200000_1745769600000",
+      "sym": "BIGTIMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BIOUSDT_1744819200000_1745769600000",
+      "sym": "BIOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BIOUSDT_1755504000000_1758038400000",
+      "sym": "BIOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 705,
+      "ppN": 705
+    },
+    {
+      "id": "BIOUSDT_1763218800000_1764169200000",
+      "sym": "BIOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BIOUSDT_1771560000000_1772510400000",
+      "sym": "BIOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BIOUSDT_1760860800000_1763172000000",
+      "sym": "BIOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 643,
+      "ppN": 643
+    },
+    {
+      "id": "BIOUSDT_1776168000000_1777118400000",
+      "sym": "BIOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BIOUSDT_1780329600000_1781280000000",
+      "sym": "BIOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BLURUSDT_1687766400000_1688716800000",
+      "sym": "BLURUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "BLURUSDT_1712966400000_1713916800000",
+      "sym": "BLURUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BLURUSDT_1791763200000_1793001600000",
+      "sym": "BLURUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 345,
+      "ppN": 345
+    },
+    {
+      "id": "BLURUSDT_1793145600000_1794340800000",
+      "sym": "BLURUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 333,
+      "ppN": 333
+    },
+    {
+      "id": "BLURUSDT_1795708800000_1796083200000",
+      "sym": "BLURUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 105,
+      "ppN": 105
+    },
+    {
+      "id": "BMTUSDT_1751673600000_1752624000000",
+      "sym": "BMTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BMTUSDT_1786708800000_1789862400000",
+      "sym": "BMTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 877,
+      "ppN": 877
+    },
+    {
+      "id": "BMTUSDT_1792468800000_1795492800000",
+      "sym": "BMTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 841,
+      "ppN": 841
+    },
+    {
+      "id": "BMTUSDT_1795060800000_1796011200000",
+      "sym": "BMTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BNTUSDT_1691654400000_1693180800000",
+      "sym": "BNTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 425,
+      "ppN": 421
+    },
+    {
+      "id": "BNTUSDT_1696752000000_1697702400000",
+      "sym": "BNTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BREVUSDT_1767672000000_1770782400000",
+      "sym": "BREVUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 855,
+      "ppN": 865
+    },
+    {
+      "id": "BREVUSDT_1770364800000_1771416000000",
+      "sym": "BREVUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 293,
+      "ppN": 293
+    },
+    {
+      "id": "BREVUSDT_1782950400000_1784102400000",
+      "sym": "BREVUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 321,
+      "ppN": 321
+    },
+    {
+      "id": "BREVUSDT_1794873600000_1796083200000",
+      "sym": "BREVUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 337,
+      "ppN": 337
+    },
+    {
+      "id": "C98USDT_1630944000000_1631894400000",
+      "sym": "C98USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "C98USDT_1668297600000_1669248000000",
+      "sym": "C98USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BROCCOLI714USDT_1743019200000_1743969600000",
+      "sym": "BROCCOLI714USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 240,
+      "ppN": 265
+    },
+    {
+      "id": "C98USDT_1691481600000_1692432000000",
+      "sym": "C98USDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CELOUSDT_1647417600000_1648368000000",
+      "sym": "CELOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CELOUSDT_1669478400000_1671004800000",
+      "sym": "CELOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 425,
+      "ppN": 425
+    },
+    {
+      "id": "CELOUSDT_1690963200000_1691913600000",
+      "sym": "CELOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CELRUSDT_1618819200000_1619769600000",
+      "sym": "CELRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 260,
+      "ppN": 265
+    },
+    {
+      "id": "CELRUSDT_1621353600000_1622304000000",
+      "sym": "CELRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CELRUSDT_1656000000000_1656950400000",
+      "sym": "CELRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CFGUSDT_1773619200000_1775721600000",
+      "sym": "CFGUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 572,
+      "ppN": 572
+    },
+    {
+      "id": "CFGUSDT_1788753600000_1789704000000",
+      "sym": "CFGUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CFGUSDT_1795737600000_1796083200000",
+      "sym": "CFGUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 97,
+      "ppN": 97
+    },
+    {
+      "id": "CGPTUSDT_1736424000000_1737460800000",
+      "sym": "CGPTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 264,
+      "ppN": 289
+    },
+    {
+      "id": "CHIPUSDT_1776744000000_1777780800000",
+      "sym": "CHIPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 280,
+      "ppN": 289
+    },
+    {
+      "id": "CHIPUSDT_1778140800000_1779091200000",
+      "sym": "CHIPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CHIPUSDT_1779192000000_1780142400000",
+      "sym": "CHIPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CHRUSDT_1621353600000_1622304000000",
+      "sym": "CHRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CHRUSDT_1661558400000_1662508800000",
+      "sym": "CHRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CHZUSDT_1621353600000_1622304000000",
+      "sym": "CHZUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CHZUSDT_1630944000000_1631894400000",
+      "sym": "CHZUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CHZUSDT_1728403200000_1729353600000",
+      "sym": "CHZUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CKBUSDT_1707782400000_1708732800000",
+      "sym": "CKBUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "COMPUSDT_1687968000000_1688918400000",
+      "sym": "COMPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "COMPUSDT_1689408000000_1690358400000",
+      "sym": "COMPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CKBUSDT_1726128000000_1727164800000",
+      "sym": "CKBUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "COMPUSDT_1690761600000_1691798400000",
+      "sym": "COMPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "COMPUSDT_1743494400000_1744444800000",
+      "sym": "COMPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "COOKIEUSDT_1739073600000_1740110400000",
+      "sym": "COOKIEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "COTIUSDT_1621353600000_1622304000000",
+      "sym": "COTIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "COTIUSDT_1630944000000_1631894400000",
+      "sym": "COTIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "COTIUSDT_1640160000000_1641110400000",
+      "sym": "COTIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "COTIUSDT_1664726400000_1665676800000",
+      "sym": "COTIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "COTIUSDT_1690819200000_1691769600000",
+      "sym": "COTIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "COTIUSDT_1708732800000_1709683200000",
+      "sym": "COTIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "COWUSDT_1740398400000_1742025600000",
+      "sym": "COWUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 453,
+      "ppN": 453
+    },
+    {
+      "id": "COWUSDT_1744444800000_1745395200000",
+      "sym": "COWUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "COWUSDT_1759032000000_1759982400000",
+      "sym": "COWUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "COWUSDT_1786752000000_1787702400000",
+      "sym": "COWUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CRVUSDT_1621353600000_1622304000000",
+      "sym": "CRVUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "COWUSDT_1771027200000_1772668800000",
+      "sym": "COWUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 457,
+      "ppN": 457
+    },
+    {
+      "id": "CTKUSDT_1611187200000_1612137600000",
+      "sym": "CTKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 0
+    },
+    {
+      "id": "CTKUSDT_1621353600000_1622304000000",
+      "sym": "CTKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 0
+    },
+    {
+      "id": "CRVUSDT_1669075200000_1670025600000",
+      "sym": "CRVUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CTKUSDT_1630944000000_1631894400000",
+      "sym": "CTKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 0
+    },
+    {
+      "id": "CTKUSDT_1661500800000_1662537600000",
+      "sym": "CTKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 0
+    },
+    {
+      "id": "CTKUSDT_1751169600000_1752120000000",
+      "sym": "CTKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CTKUSDT_1791763200000_1792713600000",
+      "sym": "CTKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CTSIUSDT_1670515200000_1671465600000",
+      "sym": "CTSIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CTSIUSDT_1684252800000_1685203200000",
+      "sym": "CTSIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CTSIUSDT_1791446400000_1792396800000",
+      "sym": "CTSIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CUSDT_1752753600000_1753704000000",
+      "sym": "CUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 239,
+      "ppN": 265
+    },
+    {
+      "id": "CUSDT_1773446400000_1776110400000",
+      "sym": "CUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 741,
+      "ppN": 741
+    },
+    {
+      "id": "CVCUSDT_1621353600000_1622304000000",
+      "sym": "CVCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 0
+    },
+    {
+      "id": "CVCUSDT_1630684800000_1631635200000",
+      "sym": "CVCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 0
+    },
+    {
+      "id": "CYBERUSDT_1693353600000_1694520000000",
+      "sym": "CYBERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 325,
+      "ppN": 325
+    },
+    {
+      "id": "CYBERUSDT_1718640000000_1719590400000",
+      "sym": "CYBERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CYBERUSDT_1794052800000_1796083200000",
+      "sym": "CYBERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 565,
+      "ppN": 565
+    },
+    {
+      "id": "DASHUSDT_1621353600000_1622304000000",
+      "sym": "DASHUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "DASHUSDT_1762358400000_1765065600000",
+      "sym": "DASHUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 753,
+      "ppN": 753
+    },
+    {
+      "id": "DASHUSDT_1768262400000_1769616000000",
+      "sym": "DASHUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 377,
+      "ppN": 377
+    },
+    {
+      "id": "DIAUSDT_1727985600000_1730044800000",
+      "sym": "DIAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 573,
+      "ppN": 573
+    },
+    {
+      "id": "DIAUSDT_1752883200000_1753934400000",
+      "sym": "DIAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 293,
+      "ppN": 293
+    },
+    {
+      "id": "DIAUSDT_1756094400000_1757044800000",
+      "sym": "DIAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "DIAUSDT_1761436800000_1762387200000",
+      "sym": "DIAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "DODOUSDT_1621353600000_1622304000000",
+      "sym": "DODOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "DOLOUSDT_1756584000000_1757534400000",
+      "sym": "DOLOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "DOLOUSDT_1757793600000_1758744000000",
+      "sym": "DOLOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "DOGEUSDT_1611820800000_1613001600000",
+      "sym": "DOGEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 329,
+      "ppN": 329
+    },
+    {
+      "id": "DOLOUSDT_1768176000000_1769126400000",
+      "sym": "DOLOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "DUSKUSDT_1655049600000_1656000000000",
+      "sym": "DUSKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "DYMUSDT_1712952000000_1713902400000",
+      "sym": "DYMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "DUSKUSDT_1675958400000_1677024000000",
+      "sym": "DUSKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 297,
+      "ppN": 297
+    },
+    {
+      "id": "DYMUSDT_1721160000000_1722110400000",
+      "sym": "DYMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "DYMUSDT_1742256000000_1743206400000",
+      "sym": "DYMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "DYMUSDT_1770768000000_1771718400000",
+      "sym": "DYMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "DYMUSDT_1763596800000_1765612800000",
+      "sym": "DYMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 561,
+      "ppN": 561
+    },
+    {
+      "id": "EGLDUSDT_1621353600000_1622304000000",
+      "sym": "EGLDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "EDENUSDT_1780430400000_1781654400000",
+      "sym": "EDENUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 341,
+      "ppN": 341
+    },
+    {
+      "id": "EGLDUSDT_1637625600000_1638748800000",
+      "sym": "EGLDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 313,
+      "ppN": 313
+    },
+    {
+      "id": "EGLDUSDT_1682496000000_1683446400000",
+      "sym": "EGLDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ENAUSDT_1713240000000_1714190400000",
+      "sym": "ENAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "EIGENUSDT_1760054400000_1761004800000",
+      "sym": "EIGENUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ENAUSDT_1717372800000_1718654400000",
+      "sym": "ENAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 357,
+      "ppN": 357
+    },
+    {
+      "id": "ENAUSDT_1734638400000_1735588800000",
+      "sym": "ENAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ENAUSDT_1740081600000_1741032000000",
+      "sym": "ENAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ENJUSDT_1621353600000_1622304000000",
+      "sym": "ENJUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ENJUSDT_1630944000000_1631894400000",
+      "sym": "ENJUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ENJUSDT_1674028800000_1674979200000",
+      "sym": "ENJUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ENJUSDT_1695657600000_1696608000000",
+      "sym": "ENJUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ENJUSDT_1745107200000_1746172800000",
+      "sym": "ENJUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 297,
+      "ppN": 297
+    },
+    {
+      "id": "ENJUSDT_1790913600000_1791864000000",
+      "sym": "ENJUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ENSOUSDT_1761638400000_1763193600000",
+      "sym": "ENSOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 433,
+      "ppN": 433
+    },
+    {
+      "id": "ENSOUSDT_1771704000000_1774641600000",
+      "sym": "ENSOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 817,
+      "ppN": 817
+    },
+    {
+      "id": "ENSOUSDT_1769068800000_1772481600000",
+      "sym": "ENSOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 949,
+      "ppN": 949
+    },
+    {
+      "id": "ENSOUSDT_1763697600000_1764648000000",
+      "sym": "ENSOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ENSOUSDT_1777046400000_1778472000000",
+      "sym": "ENSOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 397,
+      "ppN": 397
+    },
+    {
+      "id": "ENSOUSDT_1795147200000_1796083200000",
+      "sym": "ENSOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 261,
+      "ppN": 261
+    },
+    {
+      "id": "ERAUSDT_1752710400000_1754280000000",
+      "sym": "ERAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 422,
+      "ppN": 422
+    },
+    {
+      "id": "ERAUSDT_1762329600000_1764230400000",
+      "sym": "ERAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 529,
+      "ppN": 529
+    },
+    {
+      "id": "ERAUSDT_1779667200000_1780617600000",
+      "sym": "ERAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ERAUSDT_1784592000000_1786953600000",
+      "sym": "ERAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 657,
+      "ppN": 657
+    },
+    {
+      "id": "ERAUSDT_1788048000000_1788998400000",
+      "sym": "ERAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ERAUSDT_1793966400000_1795262400000",
+      "sym": "ERAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 361,
+      "ppN": 361
+    },
+    {
+      "id": "ERAUSDT_1791417600000_1794772800000",
+      "sym": "ERAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 933,
+      "ppN": 933
+    },
+    {
+      "id": "ESPUSDT_1770825600000_1773457200000",
+      "sym": "ESPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 711,
+      "ppN": 732
+    },
+    {
+      "id": "ESPUSDT_1785211200000_1786248000000",
+      "sym": "ESPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "ETHFIUSDT_1721188800000_1722139200000",
+      "sym": "ETHFIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "EULUSDT_1760356800000_1761307200000",
+      "sym": "EULUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 263
+    },
+    {
+      "id": "EULUSDT_1784952000000_1786795200000",
+      "sym": "EULUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 513,
+      "ppN": 513
+    },
+    {
+      "id": "FIDAUSDT_1727078400000_1728028800000",
+      "sym": "FIDAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "FILUSDT_1621353600000_1622304000000",
+      "sym": "FILUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "FILUSDT_1762387200000_1763337600000",
+      "sym": "FILUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "FIDAUSDT_1737187200000_1738137600000",
+      "sym": "FIDAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "FOGOUSDT_1768406400000_1769356800000",
+      "sym": "FOGOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 243,
+      "ppN": 265
+    },
+    {
+      "id": "FOGOUSDT_1771848000000_1772798400000",
+      "sym": "FOGOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "FOGOUSDT_1782345600000_1783296000000",
+      "sym": "FOGOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "FTTUSDT_1667836800000_1669219200000",
+      "sym": "FTTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 181,
+      "ppN": 385
+    },
+    {
+      "id": "FRAXUSDT_1768478400000_1771776000000",
+      "sym": "FRAXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 917,
+      "ppN": 917
+    },
+    {
+      "id": "FUSDT_1750204800000_1752019200000",
+      "sym": "FUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 493
+    },
+    {
+      "id": "FUSDT_1761008400000_1762567200000",
+      "sym": "FUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 333,
+      "ppN": 434
+    },
+    {
+      "id": "FUSDT_1762689600000_1763769600000",
+      "sym": "FUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 301,
+      "ppN": 301
+    },
+    {
+      "id": "FUSDT_1766102400000_1767585600000",
+      "sym": "FUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 413,
+      "ppN": 413
+    },
+    {
+      "id": "FUSDT_1769918400000_1771459200000",
+      "sym": "FUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 429,
+      "ppN": 429
+    },
+    {
+      "id": "FUSDT_1789689600000_1790726400000",
+      "sym": "FUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "GALAUSDT_1667433600000_1668816000000",
+      "sym": "GALAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 385,
+      "ppN": 385
+    },
+    {
+      "id": "GALAUSDT_1672963200000_1673913600000",
+      "sym": "GALAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GASUSDT_1698926400000_1700496000000",
+      "sym": "GASUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 437,
+      "ppN": 437
+    },
+    {
+      "id": "GASUSDT_1713412800000_1714363200000",
+      "sym": "GASUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GASUSDT_1726819200000_1727769600000",
+      "sym": "GASUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GASUSDT_1736265600000_1737388800000",
+      "sym": "GASUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 313,
+      "ppN": 313
+    },
+    {
+      "id": "GASUSDT_1744156800000_1745632800000",
+      "sym": "GASUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 411,
+      "ppN": 411
+    },
+    {
+      "id": "GENIUSUSDT_1776513600000_1777464000000",
+      "sym": "GENIUSUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "GENIUSUSDT_1779984000000_1781640000000",
+      "sym": "GENIUSUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 461,
+      "ppN": 461
+    },
+    {
+      "id": "GLMUSDT_1714176000000_1715774400000",
+      "sym": "GLMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 445,
+      "ppN": 445
+    },
+    {
+      "id": "GLMUSDT_1718596800000_1719547200000",
+      "sym": "GLMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GLMUSDT_1720252800000_1721289600000",
+      "sym": "GLMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "GLMUSDT_1722614400000_1724284800000",
+      "sym": "GLMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 465,
+      "ppN": 465
+    },
+    {
+      "id": "GLMUSDT_1726804800000_1728547200000",
+      "sym": "GLMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 485,
+      "ppN": 485
+    },
+    {
+      "id": "GLMUSDT_1732435200000_1733558400000",
+      "sym": "GLMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 313,
+      "ppN": 313
+    },
+    {
+      "id": "GLMUSDT_1736496000000_1737446400000",
+      "sym": "GLMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GLMUSDT_1744430400000_1745380800000",
+      "sym": "GLMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GLMUSDT_1739664000000_1742788800000",
+      "sym": "GLMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 869,
+      "ppN": 869
+    },
+    {
+      "id": "GMTUSDT_1647302400000_1648713600000",
+      "sym": "GMTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 393,
+      "ppN": 389
+    },
+    {
+      "id": "GMTUSDT_1653552000000_1654675200000",
+      "sym": "GMTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 313,
+      "ppN": 313
+    },
+    {
+      "id": "GMTUSDT_1727596800000_1728547200000",
+      "sym": "GMTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GMTUSDT_1735142400000_1736179200000",
+      "sym": "GMTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "GMTUSDT_1744963200000_1746000000000",
+      "sym": "GMTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "GPSUSDT_1739750400000_1740873600000",
+      "sym": "GPSUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 296
+    },
+    {
+      "id": "GPSUSDT_1763683200000_1765324800000",
+      "sym": "GPSUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 457,
+      "ppN": 457
+    },
+    {
+      "id": "GPSUSDT_1770422400000_1771488000000",
+      "sym": "GPSUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 297,
+      "ppN": 297
+    },
+    {
+      "id": "GPSUSDT_1771833600000_1772870400000",
+      "sym": "GPSUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "GPSUSDT_1767916800000_1770249600000",
+      "sym": "GPSUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 649,
+      "ppN": 649
+    },
+    {
+      "id": "GRTUSDT_1621353600000_1622304000000",
+      "sym": "GRTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GTCUSDT_1624752000000_1625702400000",
+      "sym": "GTCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GTCUSDT_1640073600000_1641024000000",
+      "sym": "GTCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GTCUSDT_1693728000000_1694678400000",
+      "sym": "GTCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GTCUSDT_1790870400000_1794297600000",
+      "sym": "GTCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 953,
+      "ppN": 953
+    },
+    {
+      "id": "GTCUSDT_1794081600000_1795032000000",
+      "sym": "GTCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GUNUSDT_1751486400000_1752436800000",
+      "sym": "GUNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GUNUSDT_1767888000000_1768838400000",
+      "sym": "GUNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GUNUSDT_1777132800000_1778083200000",
+      "sym": "GUNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GUNUSDT_1780200000000_1781683200000",
+      "sym": "GUNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 413,
+      "ppN": 413
+    },
+    {
+      "id": "GUSDT_1736208000000_1737158400000",
+      "sym": "GUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GUSDT_1765324800000_1766275200000",
+      "sym": "GUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GUSDT_1767758400000_1768708800000",
+      "sym": "GUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GUSDT_1769299200000_1771718400000",
+      "sym": "GUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 673,
+      "ppN": 673
+    },
+    {
+      "id": "GUSDT_1773619200000_1774659600000",
+      "sym": "GUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 290,
+      "ppN": 290
+    },
+    {
+      "id": "GUSDT_1774929600000_1775880000000",
+      "sym": "GUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "GUSDT_1789804800000_1791172800000",
+      "sym": "GUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 381,
+      "ppN": 381
+    },
+    {
+      "id": "HAEDALUSDT_1746086400000_1747036800000",
+      "sym": "HAEDALUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "HAEDALUSDT_1747742400000_1748779200000",
+      "sym": "HAEDALUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 262,
+      "ppN": 289
+    },
+    {
+      "id": "HAEDALUSDT_1750032000000_1750982400000",
+      "sym": "HAEDALUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HAEDALUSDT_1756051200000_1757001600000",
+      "sym": "HAEDALUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HAEDALUSDT_1795737600000_1796083200000",
+      "sym": "HAEDALUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 97,
+      "ppN": 97
+    },
+    {
+      "id": "HBARUSDT_1621353600000_1622304000000",
+      "sym": "HBARUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HEMIUSDT_1764028800000_1764979200000",
+      "sym": "HEMIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HEMIUSDT_1765065600000_1766016000000",
+      "sym": "HEMIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HEMIUSDT_1788580800000_1789747200000",
+      "sym": "HEMIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 325,
+      "ppN": 325
+    },
+    {
+      "id": "HIVEUSDT_1737691200000_1740585600000",
+      "sym": "HIVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 805,
+      "ppN": 805
+    },
+    {
+      "id": "HIVEUSDT_1740801600000_1741752000000",
+      "sym": "HIVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HIVEUSDT_1735142400000_1738555200000",
+      "sym": "HIVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 949,
+      "ppN": 949
+    },
+    {
+      "id": "HIVEUSDT_1742860800000_1743811200000",
+      "sym": "HIVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HIVEUSDT_1744171200000_1745121600000",
+      "sym": "HIVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HOLOUSDT_1757592000000_1758542400000",
+      "sym": "HOLOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HOLOUSDT_1760054400000_1761004800000",
+      "sym": "HOLOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HIVEUSDT_1746230400000_1747180800000",
+      "sym": "HIVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HOLOUSDT_1763726400000_1764676800000",
+      "sym": "HOLOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HOLOUSDT_1770350400000_1771300800000",
+      "sym": "HOLOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HOMEUSDT_1753084800000_1754035200000",
+      "sym": "HOMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HOMEUSDT_1780185600000_1782903600000",
+      "sym": "HOMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 756,
+      "ppN": 756
+    },
+    {
+      "id": "HOLOUSDT_1771977600000_1773230400000",
+      "sym": "HOLOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 349,
+      "ppN": 349
+    },
+    {
+      "id": "HOMEUSDT_1784073600000_1785470400000",
+      "sym": "HOMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 389,
+      "ppN": 389
+    },
+    {
+      "id": "HOMEUSDT_1785744000000_1788926400000",
+      "sym": "HOMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 885,
+      "ppN": 885
+    },
+    {
+      "id": "HUMAUSDT_1750233600000_1751184000000",
+      "sym": "HUMAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HUMAUSDT_1772971200000_1775476800000",
+      "sym": "HUMAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 697,
+      "ppN": 697
+    },
+    {
+      "id": "HUMAUSDT_1793764800000_1796083200000",
+      "sym": "HUMAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 645,
+      "ppN": 645
+    },
+    {
+      "id": "HYPERUSDT_1752033600000_1754366400000",
+      "sym": "HYPERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 649,
+      "ppN": 649
+    },
+    {
+      "id": "HYPERUSDT_1768089600000_1769040000000",
+      "sym": "HYPERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HYPERUSDT_1765267200000_1766217600000",
+      "sym": "HYPERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HYPERUSDT_1785628800000_1786579200000",
+      "sym": "HYPERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "HYPERUSDT_1777075200000_1778025600000",
+      "sym": "HYPERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ICPUSDT_1773129600000_1774080000000",
+      "sym": "ICPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "IDUSDT_1707264000000_1708214400000",
+      "sym": "IDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "IDUSDT_1739692800000_1740643200000",
+      "sym": "IDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "IDUSDT_1741680000000_1742630400000",
+      "sym": "IDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "IDUSDT_1775894400000_1776844800000",
+      "sym": "IDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "IDUSDT_1780012800000_1782921600000",
+      "sym": "IDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 809,
+      "ppN": 809
+    },
+    {
+      "id": "IDUSDT_1782979200000_1784260800000",
+      "sym": "IDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 357,
+      "ppN": 357
+    },
+    {
+      "id": "IMXUSDT_1646582400000_1647532800000",
+      "sym": "IMXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "IMXUSDT_1690444800000_1691395200000",
+      "sym": "IMXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "IMXUSDT_1695196800000_1696147200000",
+      "sym": "IMXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "IMXUSDT_1745308800000_1746259200000",
+      "sym": "IMXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "INJUSDT_1771401600000_1772352000000",
+      "sym": "INJUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "IOSTUSDT_1614153600000_1615104000000",
+      "sym": "IOSTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 264,
+      "ppN": 265
+    },
+    {
+      "id": "IOSTUSDT_1621353600000_1622304000000",
+      "sym": "IOSTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "IOSTUSDT_1631145600000_1632096000000",
+      "sym": "IOSTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "IOSTUSDT_1736323200000_1737273600000",
+      "sym": "IOSTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "IOSTUSDT_1741564800000_1742832000000",
+      "sym": "IOSTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 353,
+      "ppN": 353
+    },
+    {
+      "id": "IOSTUSDT_1792483200000_1793941200000",
+      "sym": "IOSTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 406,
+      "ppN": 406
+    },
+    {
+      "id": "IOTAUSDT_1621353600000_1622304000000",
+      "sym": "IOTAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "IOUSDT_1779969600000_1780920000000",
+      "sym": "IOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "JASMYUSDT_1672588800000_1673539200000",
+      "sym": "JASMYUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "JOEUSDT_1693440000000_1694390400000",
+      "sym": "JOEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "JOEUSDT_1775520000000_1776470400000",
+      "sym": "JOEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "JOEUSDT_1704614400000_1705564800000",
+      "sym": "JOEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "JSTUSDT_1756080000000_1757030400000",
+      "sym": "JSTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "JTOUSDT_1740038400000_1740988800000",
+      "sym": "JTOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "JTOUSDT_1769515200000_1770465600000",
+      "sym": "JTOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "JTOUSDT_1771286400000_1772323200000",
+      "sym": "JTOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "JTOUSDT_1777996800000_1778947200000",
+      "sym": "JTOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KAIAUSDT_1791504000000_1792540800000",
+      "sym": "KAIAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "JTOUSDT_1774238400000_1775188800000",
+      "sym": "JTOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KAITOUSDT_1740052800000_1742299200000",
+      "sym": "KAITOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 624,
+      "ppN": 624
+    },
+    {
+      "id": "KAITOUSDT_1746504000000_1747540800000",
+      "sym": "KAITOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "KAITOUSDT_1757304000000_1759924800000",
+      "sym": "KAITOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 729,
+      "ppN": 729
+    },
+    {
+      "id": "KAITOUSDT_1761307200000_1762257600000",
+      "sym": "KAITOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KAITOUSDT_1763337600000_1765051200000",
+      "sym": "KAITOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 477,
+      "ppN": 477
+    },
+    {
+      "id": "KAITOUSDT_1766793600000_1768276800000",
+      "sym": "KAITOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 413,
+      "ppN": 413
+    },
+    {
+      "id": "KAITOUSDT_1768420800000_1770004800000",
+      "sym": "KAITOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 441,
+      "ppN": 441
+    },
+    {
+      "id": "KAITOUSDT_1786118400000_1787414400000",
+      "sym": "KAITOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 361,
+      "ppN": 361
+    },
+    {
+      "id": "KATUSDT_1774440000000_1776412800000",
+      "sym": "KATUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 549,
+      "ppN": 549
+    },
+    {
+      "id": "KATUSDT_1776902400000_1778025600000",
+      "sym": "KATUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 313,
+      "ppN": 313
+    },
+    {
+      "id": "KATUSDT_1780963200000_1781913600000",
+      "sym": "KATUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KATUSDT_1783670400000_1784620800000",
+      "sym": "KATUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KATUSDT_1792800000000_1794124800000",
+      "sym": "KATUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 369,
+      "ppN": 369
+    },
+    {
+      "id": "KAVAUSDT_1621353600000_1622304000000",
+      "sym": "KAVAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KAVAUSDT_1622563200000_1623513600000",
+      "sym": "KAVAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KAVAUSDT_1684742400000_1685692800000",
+      "sym": "KAVAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KAVAUSDT_1794686400000_1796083200000",
+      "sym": "KAVAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 389,
+      "ppN": 389
+    },
+    {
+      "id": "KERNELUSDT_1744689600000_1745870400000",
+      "sym": "KERNELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 329,
+      "ppN": 329
+    },
+    {
+      "id": "KERNELUSDT_1747886400000_1748836800000",
+      "sym": "KERNELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KERNELUSDT_1753315200000_1754265600000",
+      "sym": "KERNELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KERNELUSDT_1761796800000_1762747200000",
+      "sym": "KERNELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KERNELUSDT_1762776000000_1763841600000",
+      "sym": "KERNELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 297,
+      "ppN": 297
+    },
+    {
+      "id": "KERNELUSDT_1770696000000_1771646400000",
+      "sym": "KERNELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KERNELUSDT_1773216000000_1774166400000",
+      "sym": "KERNELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KERNELUSDT_1789963200000_1791000000000",
+      "sym": "KERNELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "KERNELUSDT_1775044800000_1777507200000",
+      "sym": "KERNELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 685,
+      "ppN": 685
+    },
+    {
+      "id": "KITEUSDT_1762099200000_1763136000000",
+      "sym": "KITEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 268,
+      "ppN": 289
+    },
+    {
+      "id": "KITEUSDT_1772812800000_1775822400000",
+      "sym": "KITEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 837,
+      "ppN": 837
+    },
+    {
+      "id": "KERNELUSDT_1795132800000_1796083200000",
+      "sym": "KERNELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KMNOUSDT_1746489600000_1747440000000",
+      "sym": "KMNOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 250,
+      "ppN": 265
+    },
+    {
+      "id": "KNCUSDT_1621353600000_1622304000000",
+      "sym": "KNCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KNCUSDT_1690905600000_1691856000000",
+      "sym": "KNCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KSMUSDT_1621353600000_1622304000000",
+      "sym": "KSMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KSMUSDT_1652457600000_1653523200000",
+      "sym": "KSMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 297,
+      "ppN": 297
+    },
+    {
+      "id": "KSMUSDT_1703347200000_1704297600000",
+      "sym": "KSMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "KSMUSDT_1732320000000_1733270400000",
+      "sym": "KSMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LAUSDT_1749081600000_1751810400000",
+      "sym": "LAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 750
+    },
+    {
+      "id": "LAUSDT_1751659200000_1753102800000",
+      "sym": "LAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 286,
+      "ppN": 402
+    },
+    {
+      "id": "LAUSDT_1758110400000_1759550400000",
+      "sym": "LAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 401,
+      "ppN": 401
+    },
+    {
+      "id": "LAUSDT_1760673600000_1761624000000",
+      "sym": "LAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LAUSDT_1763107200000_1764910800000",
+      "sym": "LAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 502,
+      "ppN": 502
+    },
+    {
+      "id": "LAUSDT_1770422400000_1773820800000",
+      "sym": "LAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 945,
+      "ppN": 945
+    },
+    {
+      "id": "LAUSDT_1780617600000_1781568000000",
+      "sym": "LAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LAUSDT_1767225600000_1768176000000",
+      "sym": "LAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LAUSDT_1783051200000_1784001600000",
+      "sym": "LAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LAUSDT_1784592000000_1786593600000",
+      "sym": "LAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 557,
+      "ppN": 557
+    },
+    {
+      "id": "LAUSDT_1788307200000_1790395200000",
+      "sym": "LAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 581,
+      "ppN": 581
+    },
+    {
+      "id": "LAUSDT_1792756800000_1793707200000",
+      "sym": "LAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LAYERUSDT_1746403200000_1747861200000",
+      "sym": "LAYERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 406,
+      "ppN": 406
+    },
+    {
+      "id": "LAYERUSDT_1739232000000_1740355200000",
+      "sym": "LAYERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 299,
+      "ppN": 298
+    },
+    {
+      "id": "LAYERUSDT_1748372400000_1749322800000",
+      "sym": "LAYERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LAYERUSDT_1750420800000_1751457600000",
+      "sym": "LAYERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "LAYERUSDT_1762560000000_1763596800000",
+      "sym": "LAYERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "LAYERUSDT_1763697600000_1766624400000",
+      "sym": "LAYERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 814,
+      "ppN": 814
+    },
+    {
+      "id": "LAYERUSDT_1766620800000_1767571200000",
+      "sym": "LAYERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LAYERUSDT_1769313600000_1770264000000",
+      "sym": "LAYERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LAYERUSDT_1772164800000_1773115200000",
+      "sym": "LAYERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LAYERUSDT_1778313600000_1779264000000",
+      "sym": "LAYERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LAYERUSDT_1780876800000_1781827200000",
+      "sym": "LAYERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LAYERUSDT_1782086400000_1783036800000",
+      "sym": "LAYERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LAYERUSDT_1795579200000_1796083200000",
+      "sym": "LAYERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 141,
+      "ppN": 141
+    },
+    {
+      "id": "LDOUSDT_1672531200000_1674057600000",
+      "sym": "LDOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 425,
+      "ppN": 425
+    },
+    {
+      "id": "LINEAUSDT_1760054400000_1761004800000",
+      "sym": "LINEAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LINEAUSDT_1770782400000_1771732800000",
+      "sym": "LINEAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LISTAUSDT_1753257600000_1754208000000",
+      "sym": "LISTAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LPTUSDT_1707984000000_1709035200000",
+      "sym": "LPTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 293,
+      "ppN": 293
+    },
+    {
+      "id": "LPTUSDT_1691366400000_1694678400000",
+      "sym": "LPTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 921,
+      "ppN": 921
+    },
+    {
+      "id": "LPTUSDT_1640678400000_1641628800000",
+      "sym": "LPTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LPTUSDT_1745308800000_1746259200000",
+      "sym": "LPTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LPTUSDT_1748563200000_1750215600000",
+      "sym": "LPTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 460,
+      "ppN": 460
+    },
+    {
+      "id": "LPTUSDT_1750953600000_1752109200000",
+      "sym": "LPTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 322,
+      "ppN": 322
+    },
+    {
+      "id": "LQTYUSDT_1678464000000_1679414400000",
+      "sym": "LQTYUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LSKUSDT_1707105600000_1708056000000",
+      "sym": "LSKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LSKUSDT_1713398400000_1714896000000",
+      "sym": "LSKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 417,
+      "ppN": 417
+    },
+    {
+      "id": "LSKUSDT_1793275200000_1795651200000",
+      "sym": "LSKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 661,
+      "ppN": 661
+    },
+    {
+      "id": "LSKUSDT_1736337600000_1737604800000",
+      "sym": "LSKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 353,
+      "ppN": 353
+    },
+    {
+      "id": "LUNAUSDT_1621353600000_1622304000000",
+      "sym": "LUNAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LUNAUSDT_1652140800000_1653177600000",
+      "sym": "LUNAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 73,
+      "ppN": 79
+    },
+    {
+      "id": "MAGICUSDT_1745020800000_1746230400000",
+      "sym": "MAGICUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 337,
+      "ppN": 337
+    },
+    {
+      "id": "MAGICUSDT_1750060800000_1751011200000",
+      "sym": "MAGICUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MAGICUSDT_1751932800000_1753027200000",
+      "sym": "MAGICUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 305,
+      "ppN": 305
+    },
+    {
+      "id": "MAGICUSDT_1754006400000_1754956800000",
+      "sym": "MAGICUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MAGICUSDT_1755172800000_1756382400000",
+      "sym": "MAGICUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 337,
+      "ppN": 337
+    },
+    {
+      "id": "MAGICUSDT_1760270400000_1761537600000",
+      "sym": "MAGICUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 353,
+      "ppN": 353
+    },
+    {
+      "id": "MAGICUSDT_1762545600000_1763496000000",
+      "sym": "MAGICUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MAGICUSDT_1763510400000_1764460800000",
+      "sym": "MAGICUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MAGICUSDT_1767830400000_1768780800000",
+      "sym": "MAGICUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MAGICUSDT_1771257600000_1772208000000",
+      "sym": "MAGICUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MAGICUSDT_1765152000000_1766188800000",
+      "sym": "MAGICUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "MAGICUSDT_1782619200000_1783569600000",
+      "sym": "MAGICUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MAGICUSDT_1791547200000_1792497600000",
+      "sym": "MAGICUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MANAUSDT_1621353600000_1622304000000",
+      "sym": "MANAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MANAUSDT_1630944000000_1631894400000",
+      "sym": "MANAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MANTRAUSDT_1772582400000_1775188800000",
+      "sym": "MANTRAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 717,
+      "ppN": 717
+    },
+    {
+      "id": "MANTRAUSDT_1777622400000_1778572800000",
+      "sym": "MANTRAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MANTRAUSDT_1795593600000_1796083200000",
+      "sym": "MANTRAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 137,
+      "ppN": 137
+    },
+    {
+      "id": "MASKUSDT_1666944000000_1668326400000",
+      "sym": "MASKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 385,
+      "ppN": 385
+    },
+    {
+      "id": "MASKUSDT_1743465600000_1744416000000",
+      "sym": "MASKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MASKUSDT_1749168000000_1750525200000",
+      "sym": "MASKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 378,
+      "ppN": 378
+    },
+    {
+      "id": "MEMEUSDT_1744934400000_1745971200000",
+      "sym": "MEMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "METUSDT_1763366400000_1764316800000",
+      "sym": "METUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "METUSDT_1791316800000_1792267200000",
+      "sym": "METUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MEUSDT_1733788800000_1734739200000",
+      "sym": "MEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 250,
+      "ppN": 248
+    },
+    {
+      "id": "MEUSDT_1738958400000_1740974400000",
+      "sym": "MEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 561,
+      "ppN": 561
+    },
+    {
+      "id": "MEUSDT_1744804800000_1745755200000",
+      "sym": "MEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MEUSDT_1748908800000_1749859200000",
+      "sym": "MEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MEUSDT_1758427200000_1759636800000",
+      "sym": "MEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 337,
+      "ppN": 337
+    },
+    {
+      "id": "MEUSDT_1760054400000_1761004800000",
+      "sym": "MEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MEUSDT_1761523200000_1762650000000",
+      "sym": "MEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 314,
+      "ppN": 314
+    },
+    {
+      "id": "MEUSDT_1763740800000_1764691200000",
+      "sym": "MEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MEUSDT_1768363200000_1769731200000",
+      "sym": "MEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 381,
+      "ppN": 381
+    },
+    {
+      "id": "MEUSDT_1770854400000_1771891200000",
+      "sym": "MEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "MEUSDT_1779523200000_1780473600000",
+      "sym": "MEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MEUSDT_1780891200000_1781841600000",
+      "sym": "MEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MEUSDT_1782950400000_1783900800000",
+      "sym": "MEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MEUSDT_1795651200000_1796083200000",
+      "sym": "MEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 121,
+      "ppN": 121
+    },
+    {
+      "id": "MINAUSDT_1698048000000_1698998400000",
+      "sym": "MINAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MIRAUSDT_1758844800000_1760076000000",
+      "sym": "MIRAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 331,
+      "ppN": 331
+    },
+    {
+      "id": "MIRAUSDT_1760328000000_1761724800000",
+      "sym": "MIRAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 389,
+      "ppN": 389
+    },
+    {
+      "id": "MIRAUSDT_1772064000000_1773244800000",
+      "sym": "MIRAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 329,
+      "ppN": 329
+    },
+    {
+      "id": "MIRAUSDT_1783051200000_1784088000000",
+      "sym": "MIRAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "MIRAUSDT_1784678400000_1786939200000",
+      "sym": "MIRAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 629,
+      "ppN": 629
+    },
+    {
+      "id": "MIRAUSDT_1788912000000_1789862400000",
+      "sym": "MIRAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MITOUSDT_1756382400000_1758110400000",
+      "sym": "MITOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 454,
+      "ppN": 477
+    },
+    {
+      "id": "MITOUSDT_1762300800000_1763251200000",
+      "sym": "MITOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MMTUSDT_1765915200000_1766865600000",
+      "sym": "MMTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MMTUSDT_1762243200000_1764604800000",
+      "sym": "MMTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 653,
+      "ppN": 653
+    },
+    {
+      "id": "MMTUSDT_1769140800000_1770091200000",
+      "sym": "MMTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MMTUSDT_1775347200000_1776297600000",
+      "sym": "MMTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MMTUSDT_1785499200000_1786449600000",
+      "sym": "MMTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MMTUSDT_1795680000000_1796083200000",
+      "sym": "MMTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 113,
+      "ppN": 113
+    },
+    {
+      "id": "MONUSDT_1763913600000_1764864000000",
+      "sym": "MONUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "MOVEUSDT_1733716800000_1734667200000",
+      "sym": "MOVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 257,
+      "ppN": 255
+    },
+    {
+      "id": "MOVEUSDT_1742832000000_1746014400000",
+      "sym": "MOVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 885,
+      "ppN": 885
+    },
+    {
+      "id": "MOVEUSDT_1746043200000_1747540800000",
+      "sym": "MOVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 417,
+      "ppN": 417
+    },
+    {
+      "id": "MOVEUSDT_1750579200000_1751889600000",
+      "sym": "MOVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 365,
+      "ppN": 365
+    },
+    {
+      "id": "MOVEUSDT_1752076800000_1753027200000",
+      "sym": "MOVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MOVEUSDT_1753473600000_1754424000000",
+      "sym": "MOVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MOVEUSDT_1763352000000_1764302400000",
+      "sym": "MOVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MOVEUSDT_1765252800000_1767484800000",
+      "sym": "MOVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 621,
+      "ppN": 621
+    },
+    {
+      "id": "MOVEUSDT_1768363200000_1771804800000",
+      "sym": "MOVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 957,
+      "ppN": 957
+    },
+    {
+      "id": "MOVEUSDT_1771113600000_1772064000000",
+      "sym": "MOVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MOVEUSDT_1776499200000_1777449600000",
+      "sym": "MOVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MOVEUSDT_1778400000000_1779350400000",
+      "sym": "MOVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MOVEUSDT_1780891200000_1781841600000",
+      "sym": "MOVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MOVEUSDT_1787356800000_1788408000000",
+      "sym": "MOVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 293,
+      "ppN": 293
+    },
+    {
+      "id": "MOVEUSDT_1795651200000_1796083200000",
+      "sym": "MOVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 121,
+      "ppN": 121
+    },
+    {
+      "id": "MTLUSDT_1621353600000_1622304000000",
+      "sym": "MTLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MTLUSDT_1622966400000_1623916800000",
+      "sym": "MTLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MTLUSDT_1626048000000_1626998400000",
+      "sym": "MTLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MTLUSDT_1630339200000_1631289600000",
+      "sym": "MTLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MTLUSDT_1649692800000_1650643200000",
+      "sym": "MTLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MTLUSDT_1671494400000_1673337600000",
+      "sym": "MTLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 513,
+      "ppN": 513
+    },
+    {
+      "id": "MTLUSDT_1675584000000_1676534400000",
+      "sym": "MTLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MTLUSDT_1676764800000_1677715200000",
+      "sym": "MTLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MTLUSDT_1683216000000_1684252800000",
+      "sym": "MTLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "MTLUSDT_1686038400000_1687075200000",
+      "sym": "MTLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "MTLUSDT_1719043200000_1720080000000",
+      "sym": "MTLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "MTLUSDT_1792886400000_1793836800000",
+      "sym": "MTLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "NEOUSDT_1621353600000_1622304000000",
+      "sym": "NEOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "NEWTUSDT_1750694400000_1752350400000",
+      "sym": "NEWTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 439,
+      "ppN": 461
+    },
+    {
+      "id": "NEWTUSDT_1753200000000_1754712000000",
+      "sym": "NEWTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 421,
+      "ppN": 421
+    },
+    {
+      "id": "NEWTUSDT_1756958400000_1757908800000",
+      "sym": "NEWTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "NEWTUSDT_1772150400000_1773100800000",
+      "sym": "NEWTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "NEWTUSDT_1788998400000_1789948800000",
+      "sym": "NEWTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "NIGHTUSDT_1765324800000_1767326400000",
+      "sym": "NIGHTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 546
+    },
+    {
+      "id": "NIGHTUSDT_1775332800000_1776283200000",
+      "sym": "NIGHTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "NILUSDT_1766707200000_1767657600000",
+      "sym": "NILUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "NILUSDT_1775448000000_1776398400000",
+      "sym": "NILUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "NILUSDT_1778126400000_1779076800000",
+      "sym": "NILUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "NILUSDT_1785657600000_1786608000000",
+      "sym": "NILUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "NILUSDT_1793001600000_1794283200000",
+      "sym": "NILUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 357,
+      "ppN": 357
+    },
+    {
+      "id": "NMRUSDT_1693612800000_1694851200000",
+      "sym": "NMRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 345,
+      "ppN": 345
+    },
+    {
+      "id": "NMRUSDT_1703836800000_1704873600000",
+      "sym": "NMRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "NMRUSDT_1706097600000_1707048000000",
+      "sym": "NMRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "NMRUSDT_1724025600000_1724976000000",
+      "sym": "NMRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "NMRUSDT_1742227200000_1743177600000",
+      "sym": "NMRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "NMRUSDT_1791244800000_1792195200000",
+      "sym": "NMRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "NOMUSDT_1774656000000_1777536000000",
+      "sym": "NOMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 801,
+      "ppN": 801
+    },
+    {
+      "id": "NOMUSDT_1769227200000_1771804800000",
+      "sym": "NOMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 717,
+      "ppN": 717
+    },
+    {
+      "id": "NOTUSDT_1715817600000_1716768000000",
+      "sym": "NOTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 253,
+      "ppN": 251
+    },
+    {
+      "id": "OGNUSDT_1618646400000_1619596800000",
+      "sym": "OGNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 260,
+      "ppN": 265
+    },
+    {
+      "id": "OGNUSDT_1621353600000_1622908800000",
+      "sym": "OGNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 433,
+      "ppN": 433
+    },
+    {
+      "id": "OGNUSDT_1647129600000_1648166400000",
+      "sym": "OGNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "OGNUSDT_1657036800000_1658419200000",
+      "sym": "OGNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 385,
+      "ppN": 385
+    },
+    {
+      "id": "OGNUSDT_1690070400000_1691251200000",
+      "sym": "OGNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 329,
+      "ppN": 329
+    },
+    {
+      "id": "OGNUSDT_1694073600000_1695024000000",
+      "sym": "OGNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "OGNUSDT_1696032000000_1696982400000",
+      "sym": "OGNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "OGNUSDT_1735257600000_1736208000000",
+      "sym": "OGNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "OGNUSDT_1791187200000_1792699200000",
+      "sym": "OGNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 421,
+      "ppN": 421
+    },
+    {
+      "id": "OGUSDT_1754553600000_1755504000000",
+      "sym": "OGUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "OGUSDT_1758974400000_1759924800000",
+      "sym": "OGUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "OGUSDT_1767312000000_1768262400000",
+      "sym": "OGUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ONDOUSDT_1737086400000_1738036800000",
+      "sym": "ONDOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "ONDOUSDT_1760054400000_1761004800000",
+      "sym": "ONDOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ONEUSDT_1621353600000_1622304000000",
+      "sym": "ONEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ONEUSDT_1630944000000_1631894400000",
+      "sym": "ONEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ONEUSDT_1794225600000_1796083200000",
+      "sym": "ONEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 517,
+      "ppN": 517
+    },
+    {
+      "id": "ONEUSDT_1790730000000_1792108800000",
+      "sym": "ONEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 384,
+      "ppN": 384
+    },
+    {
+      "id": "ONGUSDT_1713067200000_1714752000000",
+      "sym": "ONGUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 469,
+      "ppN": 469
+    },
+    {
+      "id": "ONGUSDT_1714795200000_1715745600000",
+      "sym": "ONGUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ONGUSDT_1718164800000_1719892800000",
+      "sym": "ONGUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 481,
+      "ppN": 481
+    },
+    {
+      "id": "ONGUSDT_1726804800000_1727755200000",
+      "sym": "ONGUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ONGUSDT_1728475200000_1729425600000",
+      "sym": "ONGUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ONGUSDT_1744171200000_1745121600000",
+      "sym": "ONGUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ONGUSDT_1736294400000_1737619200000",
+      "sym": "ONGUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 369,
+      "ppN": 369
+    },
+    {
+      "id": "ONTUSDT_1621353600000_1622304000000",
+      "sym": "ONTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ONTUSDT_1680710400000_1681660800000",
+      "sym": "ONTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ONTUSDT_1713427200000_1714377600000",
+      "sym": "ONTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ONTUSDT_1736726400000_1737676800000",
+      "sym": "ONTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ONTUSDT_1738339200000_1739289600000",
+      "sym": "ONTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "OPENUSDT_1757304000000_1758355200000",
+      "sym": "OPENUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 284,
+      "ppN": 284
+    },
+    {
+      "id": "OPENUSDT_1759377600000_1762416000000",
+      "sym": "OPENUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 845,
+      "ppN": 845
+    },
+    {
+      "id": "OPGUSDT_1781438400000_1782388800000",
+      "sym": "OPGUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ORCAUSDT_1742515200000_1743998400000",
+      "sym": "ORCAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 413,
+      "ppN": 413
+    },
+    {
+      "id": "ORCAUSDT_1752408000000_1753358400000",
+      "sym": "ORCAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ORCAUSDT_1744272000000_1745668800000",
+      "sym": "ORCAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 389,
+      "ppN": 389
+    },
+    {
+      "id": "ORCAUSDT_1754539200000_1755489600000",
+      "sym": "ORCAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ORCAUSDT_1765854000000_1766804400000",
+      "sym": "ORCAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ORCAUSDT_1767571200000_1768521600000",
+      "sym": "ORCAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ORCAUSDT_1764201600000_1765710000000",
+      "sym": "ORCAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 420,
+      "ppN": 420
+    },
+    {
+      "id": "ORCAUSDT_1771286400000_1773619200000",
+      "sym": "ORCAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 649,
+      "ppN": 649
+    },
+    {
+      "id": "ORCAUSDT_1777089600000_1779854400000",
+      "sym": "ORCAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 769,
+      "ppN": 769
+    },
+    {
+      "id": "ORCAUSDT_1788667200000_1789617600000",
+      "sym": "ORCAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ORCAUSDT_1795219200000_1796083200000",
+      "sym": "ORCAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 241,
+      "ppN": 241
+    },
+    {
+      "id": "PARTIUSDT_1746331200000_1747555200000",
+      "sym": "PARTIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 341,
+      "ppN": 341
+    },
+    {
+      "id": "PARTIUSDT_1753286400000_1754236800000",
+      "sym": "PARTIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "PARTIUSDT_1748520000000_1749758400000",
+      "sym": "PARTIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 345,
+      "ppN": 345
+    },
+    {
+      "id": "PARTIUSDT_1756987200000_1757937600000",
+      "sym": "PARTIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "PARTIUSDT_1760068800000_1761019200000",
+      "sym": "PARTIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "PARTIUSDT_1762848000000_1764633600000",
+      "sym": "PARTIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 497,
+      "ppN": 497
+    },
+    {
+      "id": "PARTIUSDT_1775764800000_1776715200000",
+      "sym": "PARTIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "PARTIUSDT_1783641600000_1784592000000",
+      "sym": "PARTIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "PENGUUSDT_1760054400000_1761004800000",
+      "sym": "PENGUUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "PEOPLEUSDT_1653062400000_1654012800000",
+      "sym": "PEOPLEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "PIXELUSDT_1745164800000_1746115200000",
+      "sym": "PIXELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "PIXELUSDT_1773100800000_1776427200000",
+      "sym": "PIXELUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 925,
+      "ppN": 925
+    },
+    {
+      "id": "PLUMEUSDT_1760054400000_1761004800000",
+      "sym": "PLUMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "PLUMEUSDT_1764140400000_1765191600000",
+      "sym": "PLUMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 293,
+      "ppN": 293
+    },
+    {
+      "id": "PLUMEUSDT_1766340000000_1767571200000",
+      "sym": "PLUMEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 343,
+      "ppN": 343
+    },
+    {
+      "id": "POLYXUSDT_1698624000000_1699574400000",
+      "sym": "POLYXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "POLYXUSDT_1720584000000_1721620800000",
+      "sym": "POLYXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "POLYXUSDT_1704672000000_1705622400000",
+      "sym": "POLYXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "POLYXUSDT_1739692800000_1740643200000",
+      "sym": "POLYXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "PROMUSDT_1768464000000_1769918400000",
+      "sym": "PROMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 405,
+      "ppN": 405
+    },
+    {
+      "id": "PROMUSDT_1784793600000_1785844800000",
+      "sym": "PROMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 293,
+      "ppN": 293
+    },
+    {
+      "id": "PROMUSDT_1786417200000_1788062400000",
+      "sym": "PROMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 458,
+      "ppN": 458
+    },
+    {
+      "id": "PROVEUSDT_1754366400000_1755316800000",
+      "sym": "PROVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 252,
+      "ppN": 252
+    },
+    {
+      "id": "PROVEUSDT_1756785600000_1757736000000",
+      "sym": "PROVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "PROVEUSDT_1758960000000_1759910400000",
+      "sym": "PROVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "PROVEUSDT_1760112000000_1761667200000",
+      "sym": "PROVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 433,
+      "ppN": 433
+    },
+    {
+      "id": "PROVEUSDT_1770364800000_1771315200000",
+      "sym": "PROVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "PROVEUSDT_1774396800000_1775520000000",
+      "sym": "PROVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 313,
+      "ppN": 313
+    },
+    {
+      "id": "PROVEUSDT_1779264000000_1780300800000",
+      "sym": "PROVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "PROVEUSDT_1789948800000_1790899200000",
+      "sym": "PROVEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "PUNDIXUSDT_1780185600000_1781136000000",
+      "sym": "PUNDIXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "PUNDIXUSDT_1782446400000_1783396800000",
+      "sym": "PUNDIXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "PUNDIXUSDT_1746230400000_1748318400000",
+      "sym": "PUNDIXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 581,
+      "ppN": 581
+    },
+    {
+      "id": "PUNDIXUSDT_1789185600000_1790222400000",
+      "sym": "PUNDIXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "PYTHUSDT_1716048000000_1716998400000",
+      "sym": "PYTHUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "QNTUSDT_1666310400000_1667260800000",
+      "sym": "QNTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "QNTUSDT_1668009600000_1668960000000",
+      "sym": "QNTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "QTUMUSDT_1613030400000_1613980800000",
+      "sym": "QTUMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "QTUMUSDT_1621353600000_1622304000000",
+      "sym": "QTUMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "QTUMUSDT_1738281600000_1739520000000",
+      "sym": "QTUMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 345,
+      "ppN": 345
+    },
+    {
+      "id": "RADUSDT_1683705600000_1684656000000",
+      "sym": "RADUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 261
+    },
+    {
+      "id": "RAREUSDT_1723680000000_1725091200000",
+      "sym": "RAREUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 393,
+      "ppN": 380
+    },
+    {
+      "id": "RAREUSDT_1730419200000_1731369600000",
+      "sym": "RAREUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RAREUSDT_1741478400000_1742817600000",
+      "sym": "RAREUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 373,
+      "ppN": 373
+    },
+    {
+      "id": "RAREUSDT_1743580800000_1746619200000",
+      "sym": "RAREUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 845,
+      "ppN": 845
+    },
+    {
+      "id": "RAREUSDT_1750939200000_1751889600000",
+      "sym": "RAREUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "REDUSDT_1741708800000_1743753600000",
+      "sym": "REDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 569,
+      "ppN": 569
+    },
+    {
+      "id": "RAYUSDT_1629964800000_1631894400000",
+      "sym": "RAYUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 537,
+      "ppN": 537
+    },
+    {
+      "id": "REDUSDT_1756972800000_1758384000000",
+      "sym": "REDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 393,
+      "ppN": 393
+    },
+    {
+      "id": "RAREUSDT_1794700800000_1796083200000",
+      "sym": "RAREUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 385,
+      "ppN": 385
+    },
+    {
+      "id": "REDUSDT_1764806400000_1765756800000",
+      "sym": "REDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "REDUSDT_1775433600000_1777867200000",
+      "sym": "REDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 677,
+      "ppN": 677
+    },
+    {
+      "id": "REDUSDT_1786752000000_1788076800000",
+      "sym": "REDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 369,
+      "ppN": 369
+    },
+    {
+      "id": "REDUSDT_1772150400000_1773100800000",
+      "sym": "REDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RESOLVUSDT_1749571200000_1750521600000",
+      "sym": "RESOLVUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 243,
+      "ppN": 265
+    },
+    {
+      "id": "RESOLVUSDT_1750737600000_1753084800000",
+      "sym": "RESOLVUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 653,
+      "ppN": 653
+    },
+    {
+      "id": "RESOLVUSDT_1753113600000_1754064000000",
+      "sym": "RESOLVUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RESOLVUSDT_1765116000000_1767304800000",
+      "sym": "RESOLVUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 609,
+      "ppN": 609
+    },
+    {
+      "id": "RESOLVUSDT_1762243200000_1765627200000",
+      "sym": "RESOLVUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 941,
+      "ppN": 941
+    },
+    {
+      "id": "RESOLVUSDT_1768780800000_1771689600000",
+      "sym": "RESOLVUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 809,
+      "ppN": 809
+    },
+    {
+      "id": "RESOLVUSDT_1773432000000_1774382400000",
+      "sym": "RESOLVUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "REUSDT_1781740800000_1783713600000",
+      "sym": "REUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 535,
+      "ppN": 535
+    },
+    {
+      "id": "REZUSDT_1740369600000_1742788800000",
+      "sym": "REZUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 673,
+      "ppN": 673
+    },
+    {
+      "id": "REZUSDT_1743206400000_1744704000000",
+      "sym": "REZUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 417,
+      "ppN": 417
+    },
+    {
+      "id": "REZUSDT_1745870400000_1746820800000",
+      "sym": "REZUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RIFUSDT_1699286400000_1700236800000",
+      "sym": "RIFUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RIFUSDT_1697860800000_1699113600000",
+      "sym": "RIFUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 349,
+      "ppN": 341
+    },
+    {
+      "id": "RLCUSDT_1621353600000_1622304000000",
+      "sym": "RLCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RLCUSDT_1656518400000_1657555200000",
+      "sym": "RLCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "RLCUSDT_1660089600000_1661040000000",
+      "sym": "RLCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RLCUSDT_1668902400000_1669968000000",
+      "sym": "RLCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 297,
+      "ppN": 297
+    },
+    {
+      "id": "RLCUSDT_1682726400000_1683676800000",
+      "sym": "RLCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RLCUSDT_1791223200000_1792612800000",
+      "sym": "RLCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 387,
+      "ppN": 387
+    },
+    {
+      "id": "ROBOUSDT_1772553600000_1773504000000",
+      "sym": "ROBOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 241,
+      "ppN": 265
+    },
+    {
+      "id": "RONINUSDT_1718596800000_1719547200000",
+      "sym": "RONINUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ROBOUSDT_1773590400000_1775980800000",
+      "sym": "ROBOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 665,
+      "ppN": 665
+    },
+    {
+      "id": "RONINUSDT_1768622400000_1770004800000",
+      "sym": "RONINUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 385,
+      "ppN": 385
+    },
+    {
+      "id": "RONINUSDT_1779062400000_1780099200000",
+      "sym": "RONINUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "ROSEUSDT_1641801600000_1642838400000",
+      "sym": "ROSEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "RPLUSDT_1739059200000_1740009600000",
+      "sym": "RPLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RSRUSDT_1621353600000_1622304000000",
+      "sym": "RSRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RSRUSDT_1655596800000_1656547200000",
+      "sym": "RSRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RSRUSDT_1664553600000_1665504000000",
+      "sym": "RSRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RSRUSDT_1791763200000_1792915200000",
+      "sym": "RSRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 321,
+      "ppN": 321
+    },
+    {
+      "id": "RUNEUSDT_1621353600000_1622304000000",
+      "sym": "RUNEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RUNEUSDT_1630944000000_1631894400000",
+      "sym": "RUNEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RUNEUSDT_1692057600000_1693008000000",
+      "sym": "RUNEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RVNUSDT_1621353600000_1622304000000",
+      "sym": "RVNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RVNUSDT_1749081600000_1750910400000",
+      "sym": "RVNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 509,
+      "ppN": 509
+    },
+    {
+      "id": "SAGAUSDT_1776312000000_1777262400000",
+      "sym": "SAGAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RVNUSDT_1662249600000_1663200000000",
+      "sym": "RVNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SAGAUSDT_1790409600000_1791360000000",
+      "sym": "SAGAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SAHARAUSDT_1751072400000_1752328800000",
+      "sym": "SAHARAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 350,
+      "ppN": 350
+    },
+    {
+      "id": "SAHARAUSDT_1753257600000_1754208000000",
+      "sym": "SAHARAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SAHARAUSDT_1764475200000_1765425600000",
+      "sym": "SAHARAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SAHARAUSDT_1765944000000_1766894400000",
+      "sym": "SAHARAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SAHARAUSDT_1772150400000_1775361600000",
+      "sym": "SAHARAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 893,
+      "ppN": 893
+    },
+    {
+      "id": "SAHARAUSDT_1775145600000_1776384000000",
+      "sym": "SAHARAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 345,
+      "ppN": 345
+    },
+    {
+      "id": "SAHARAUSDT_1777118400000_1778068800000",
+      "sym": "SAHARAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SAHARAUSDT_1780920000000_1782763200000",
+      "sym": "SAHARAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 513,
+      "ppN": 513
+    },
+    {
+      "id": "SAHARAUSDT_1795478400000_1796083200000",
+      "sym": "SAHARAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 169,
+      "ppN": 169
+    },
+    {
+      "id": "SANDUSDT_1621353600000_1622304000000",
+      "sym": "SANDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SANDUSDT_1630944000000_1631894400000",
+      "sym": "SANDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SANDUSDT_1792166400000_1793260800000",
+      "sym": "SANDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 305,
+      "ppN": 305
+    },
+    {
+      "id": "SANDUSDT_1790870400000_1791936000000",
+      "sym": "SANDUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 297,
+      "ppN": 297
+    },
+    {
+      "id": "SANTOSUSDT_1730664000000_1731614400000",
+      "sym": "SANTOSUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SANTOSUSDT_1732536000000_1733486400000",
+      "sym": "SANTOSUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SANTOSUSDT_1738008000000_1738958400000",
+      "sym": "SANTOSUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SAPIENUSDT_1764734400000_1765771200000",
+      "sym": "SAPIENUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "SAPIENUSDT_1766361600000_1767312000000",
+      "sym": "SAPIENUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SAPIENUSDT_1767355200000_1768305600000",
+      "sym": "SAPIENUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SEIUSDT_1692259200000_1693209600000",
+      "sym": "SEIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SENTUSDT_1772769600000_1773806400000",
+      "sym": "SENTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "SENTUSDT_1774771200000_1775721600000",
+      "sym": "SENTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SENTUSDT_1769587200000_1772730000000",
+      "sym": "SENTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 874,
+      "ppN": 874
+    },
+    {
+      "id": "SFPUSDT_1621353600000_1622304000000",
+      "sym": "SFPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SIGNUSDT_1745827200000_1747393200000",
+      "sym": "SIGNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 433,
+      "ppN": 433
+    },
+    {
+      "id": "SIGNUSDT_1750863600000_1751814000000",
+      "sym": "SIGNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SFPUSDT_1668297600000_1669334400000",
+      "sym": "SFPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "SIGNUSDT_1762142400000_1763265600000",
+      "sym": "SIGNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 313,
+      "ppN": 313
+    },
+    {
+      "id": "SIGNUSDT_1764633600000_1765584000000",
+      "sym": "SIGNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SIGNUSDT_1776254400000_1777474800000",
+      "sym": "SIGNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 340,
+      "ppN": 340
+    },
+    {
+      "id": "SKLUSDT_1621353600000_1622304000000",
+      "sym": "SKLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SIGNUSDT_1770422400000_1771459200000",
+      "sym": "SIGNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "SKLUSDT_1644508800000_1645459200000",
+      "sym": "SKLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SKLUSDT_1675987200000_1676937600000",
+      "sym": "SKLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SKLUSDT_1700438400000_1701388800000",
+      "sym": "SKLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SKLUSDT_1737820800000_1738771200000",
+      "sym": "SKLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SKLUSDT_1791417600000_1792713600000",
+      "sym": "SKLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 361,
+      "ppN": 361
+    },
+    {
+      "id": "SKYUSDT_1757520000000_1758470400000",
+      "sym": "SKYUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 105,
+      "ppN": 265
+    },
+    {
+      "id": "SNXUSDT_1621353600000_1622304000000",
+      "sym": "SNXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SNXUSDT_1655625600000_1656576000000",
+      "sym": "SNXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SOLUSDT_1609718400000_1610841600000",
+      "sym": "SOLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 313,
+      "ppN": 313
+    },
+    {
+      "id": "SOLUSDT_1621353600000_1622304000000",
+      "sym": "SOLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SOLUSDT_1667865600000_1670486400000",
+      "sym": "SOLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 729,
+      "ppN": 729
+    },
+    {
+      "id": "SOLUSDT_1672675200000_1673625600000",
+      "sym": "SOLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SOMIUSDT_1756929600000_1758139200000",
+      "sym": "SOMIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 337,
+      "ppN": 337
+    },
+    {
+      "id": "SOMIUSDT_1759219200000_1761004800000",
+      "sym": "SOMIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 497,
+      "ppN": 497
+    },
+    {
+      "id": "SOLVUSDT_1775246400000_1776513600000",
+      "sym": "SOLVUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 353,
+      "ppN": 353
+    },
+    {
+      "id": "SOMIUSDT_1769227200000_1770451200000",
+      "sym": "SOMIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 341,
+      "ppN": 341
+    },
+    {
+      "id": "SOMIUSDT_1770883200000_1771833600000",
+      "sym": "SOMIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SOPHUSDT_1748390400000_1751014800000",
+      "sym": "SOPHUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 717,
+      "ppN": 717
+    },
+    {
+      "id": "SOPHUSDT_1751821200000_1753146000000",
+      "sym": "SOPHUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 369,
+      "ppN": 369
+    },
+    {
+      "id": "SOPHUSDT_1753200000000_1754323200000",
+      "sym": "SOPHUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 313,
+      "ppN": 313
+    },
+    {
+      "id": "SOPHUSDT_1766102400000_1767139200000",
+      "sym": "SOPHUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "SOPHUSDT_1774742400000_1775692800000",
+      "sym": "SOPHUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SOPHUSDT_1781236800000_1782187200000",
+      "sym": "SOPHUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SOPHUSDT_1788782400000_1789732800000",
+      "sym": "SOPHUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SOPHUSDT_1793318400000_1794268800000",
+      "sym": "SOPHUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SOPHUSDT_1794585600000_1795845600000",
+      "sym": "SOPHUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 351,
+      "ppN": 351
+    },
+    {
+      "id": "SPELLUSDT_1670112000000_1671062400000",
+      "sym": "SPELLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SPELLUSDT_1680134400000_1681084800000",
+      "sym": "SPELLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SPELLUSDT_1694476800000_1695427200000",
+      "sym": "SPELLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SPELLUSDT_1737043200000_1739692800000",
+      "sym": "SPELLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 737,
+      "ppN": 737
+    },
+    {
+      "id": "SPELLUSDT_1739664000000_1740614400000",
+      "sym": "SPELLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SPELLUSDT_1741996800000_1742947200000",
+      "sym": "SPELLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SPELLUSDT_1744243200000_1745193600000",
+      "sym": "SPELLUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SPKUSDT_1750118400000_1751068800000",
+      "sym": "SPKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 256,
+      "ppN": 256
+    },
+    {
+      "id": "SPKUSDT_1756051200000_1758182400000",
+      "sym": "SPKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 593,
+      "ppN": 593
+    },
+    {
+      "id": "SPKUSDT_1758729600000_1759680000000",
+      "sym": "SPKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SPKUSDT_1753056000000_1754712000000",
+      "sym": "SPKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 461,
+      "ppN": 461
+    },
+    {
+      "id": "SPKUSDT_1776830400000_1777867200000",
+      "sym": "SPKUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "STEEMUSDT_1713873600000_1715400000000",
+      "sym": "STEEMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 425,
+      "ppN": 425
+    },
+    {
+      "id": "STEEMUSDT_1731384000000_1732334400000",
+      "sym": "STEEMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "STEEMUSDT_1737633600000_1738584000000",
+      "sym": "STEEMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "STEEMUSDT_1734825600000_1737273600000",
+      "sym": "STEEMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 681,
+      "ppN": 681
+    },
+    {
+      "id": "STEEMUSDT_1739073600000_1740024000000",
+      "sym": "STEEMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "STEEMUSDT_1744171200000_1745452800000",
+      "sym": "STEEMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 357,
+      "ppN": 357
+    },
+    {
+      "id": "STEEMUSDT_1792886400000_1793836800000",
+      "sym": "STEEMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "STOUSDT_1768608000000_1769644800000",
+      "sym": "STOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "STOUSDT_1774987200000_1776585600000",
+      "sym": "STOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 445,
+      "ppN": 445
+    },
+    {
+      "id": "STOUSDT_1776945600000_1777896000000",
+      "sym": "STOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "STRAXUSDT_1704240000000_1705190400000",
+      "sym": "STRAXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "STRAXUSDT_1696996800000_1699675200000",
+      "sym": "STRAXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 745,
+      "ppN": 745
+    },
+    {
+      "id": "STRAXUSDT_1706068800000_1707019200000",
+      "sym": "STRAXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SUNUSDT_1724356800000_1725307200000",
+      "sym": "SUNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SUPERUSDT_1701057600000_1702555200000",
+      "sym": "SUPERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 417,
+      "ppN": 417
+    },
+    {
+      "id": "SUPERUSDT_1759104000000_1761501600000",
+      "sym": "SUPERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 667,
+      "ppN": 667
+    },
+    {
+      "id": "SUPERUSDT_1763697600000_1766304000000",
+      "sym": "SUPERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 725,
+      "ppN": 725
+    },
+    {
+      "id": "SUPERUSDT_1766275200000_1767225600000",
+      "sym": "SUPERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SUPERUSDT_1774483200000_1776484800000",
+      "sym": "SUPERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 557,
+      "ppN": 557
+    },
+    {
+      "id": "SUPERUSDT_1779580800000_1780531200000",
+      "sym": "SUPERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SUPERUSDT_1787558400000_1788508800000",
+      "sym": "SUPERUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SXTUSDT_1783728000000_1784880000000",
+      "sym": "SXTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 321,
+      "ppN": 321
+    },
+    {
+      "id": "SYNUSDT_1723795200000_1724832000000",
+      "sym": "SYNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 285
+    },
+    {
+      "id": "SYNUSDT_1739246400000_1740196800000",
+      "sym": "SYNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SYNUSDT_1735531200000_1736481600000",
+      "sym": "SYNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SYNUSDT_1745380800000_1746331200000",
+      "sym": "SYNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "SYNUSDT_1769587200000_1771142400000",
+      "sym": "SYNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 433,
+      "ppN": 433
+    },
+    {
+      "id": "SYNUSDT_1781481600000_1783454400000",
+      "sym": "SYNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 549,
+      "ppN": 549
+    },
+    {
+      "id": "SYNUSDT_1785499200000_1786593600000",
+      "sym": "SYNUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 305,
+      "ppN": 305
+    },
+    {
+      "id": "SYRUPUSDT_1753329600000_1754280000000",
+      "sym": "SYRUPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TAOUSDT_1773504000000_1774454400000",
+      "sym": "TAOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TAOUSDT_1771142400000_1772092800000",
+      "sym": "TAOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "THETAUSDT_1621353600000_1622304000000",
+      "sym": "THETAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TLMUSDT_1723968000000_1724918400000",
+      "sym": "TLMUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TNSRUSDT_1763424000000_1766743200000",
+      "sym": "TNSRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 923,
+      "ppN": 923
+    },
+    {
+      "id": "TNSRUSDT_1766073600000_1767607200000",
+      "sym": "TNSRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 427,
+      "ppN": 427
+    },
+    {
+      "id": "TNSRUSDT_1770768000000_1771848000000",
+      "sym": "TNSRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 301,
+      "ppN": 301
+    },
+    {
+      "id": "TNSRUSDT_1782000000000_1783267200000",
+      "sym": "TNSRUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 353,
+      "ppN": 353
+    },
+    {
+      "id": "TOWNSUSDT_1754409600000_1755360000000",
+      "sym": "TOWNSUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TRBUSDT_1661932800000_1663056000000",
+      "sym": "TRBUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 313,
+      "ppN": 313
+    },
+    {
+      "id": "TRBUSDT_1621353600000_1622304000000",
+      "sym": "TRBUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TRBUSDT_1693555200000_1697011200000",
+      "sym": "TRBUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 961,
+      "ppN": 961
+    },
+    {
+      "id": "TRBUSDT_1697961600000_1700409600000",
+      "sym": "TRBUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 681,
+      "ppN": 681
+    },
+    {
+      "id": "TRBUSDT_1703721600000_1704931200000",
+      "sym": "TRBUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 337,
+      "ppN": 337
+    },
+    {
+      "id": "TREEUSDT_1754553600000_1755504000000",
+      "sym": "TREEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TREEUSDT_1756281600000_1757808000000",
+      "sym": "TREEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 425,
+      "ppN": 425
+    },
+    {
+      "id": "TREEUSDT_1760068800000_1761019200000",
+      "sym": "TREEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TREEUSDT_1762747200000_1764648000000",
+      "sym": "TREEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 529,
+      "ppN": 529
+    },
+    {
+      "id": "TREEUSDT_1792843200000_1793952000000",
+      "sym": "TREEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 309,
+      "ppN": 309
+    },
+    {
+      "id": "TRUMPUSDT_1760054400000_1761004800000",
+      "sym": "TRUMPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TRUMPUSDT_1773316800000_1774267200000",
+      "sym": "TRUMPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TURBOUSDT_1745308800000_1746259200000",
+      "sym": "TURBOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TURTLEUSDT_1761163200000_1762113600000",
+      "sym": "TURTLEUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TUSDT_1677686400000_1678636800000",
+      "sym": "TUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TUSDT_1697040000000_1697990400000",
+      "sym": "TUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TUSDT_1714204800000_1715155200000",
+      "sym": "TUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TUSDT_1723305600000_1724572800000",
+      "sym": "TUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 353,
+      "ppN": 353
+    },
+    {
+      "id": "TUSDT_1731974400000_1733011200000",
+      "sym": "TUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "TUSDT_1742256000000_1743206400000",
+      "sym": "TUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TUSDT_1744934400000_1746417600000",
+      "sym": "TUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 413,
+      "ppN": 413
+    },
+    {
+      "id": "TUSDT_1749945600000_1751299200000",
+      "sym": "TUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 377,
+      "ppN": 377
+    },
+    {
+      "id": "TUSDT_1767758400000_1768708800000",
+      "sym": "TUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TUSDT_1783728000000_1785452400000",
+      "sym": "TUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 480,
+      "ppN": 480
+    },
+    {
+      "id": "TUSDT_1788307200000_1790380800000",
+      "sym": "TUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 577,
+      "ppN": 577
+    },
+    {
+      "id": "TUSDT_1792886400000_1794009600000",
+      "sym": "TUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 313,
+      "ppN": 313
+    },
+    {
+      "id": "TUTUSDT_1743019200000_1744113600000",
+      "sym": "TUTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 280,
+      "ppN": 305
+    },
+    {
+      "id": "TUTUSDT_1787918400000_1789862400000",
+      "sym": "TUTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 541,
+      "ppN": 541
+    },
+    {
+      "id": "UMAUSDT_1690444800000_1691395200000",
+      "sym": "UMAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "UMAUSDT_1705536000000_1707091200000",
+      "sym": "UMAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 433,
+      "ppN": 433
+    },
+    {
+      "id": "UMAUSDT_1741564800000_1743134400000",
+      "sym": "UMAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 437,
+      "ppN": 437
+    },
+    {
+      "id": "UMAUSDT_1749297600000_1750334400000",
+      "sym": "UMAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "UMAUSDT_1715126400000_1716076800000",
+      "sym": "UMAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "UMAUSDT_1791187200000_1792137600000",
+      "sym": "UMAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "UNIUSDT_1621353600000_1622304000000",
+      "sym": "UNIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "USUALUSDT_1737172800000_1738123200000",
+      "sym": "USUALUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "USUALUSDT_1738137600000_1739707200000",
+      "sym": "USUALUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 437,
+      "ppN": 437
+    },
+    {
+      "id": "VANAUSDT_1734307200000_1735257600000",
+      "sym": "VANAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 254,
+      "ppN": 252
+    },
+    {
+      "id": "USUALUSDT_1743652800000_1746043200000",
+      "sym": "USUALUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 665,
+      "ppN": 665
+    },
+    {
+      "id": "VANAUSDT_1736222400000_1738857600000",
+      "sym": "VANAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 733,
+      "ppN": 733
+    },
+    {
+      "id": "VANAUSDT_1738972800000_1739923200000",
+      "sym": "VANAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "VANAUSDT_1742054400000_1743566400000",
+      "sym": "VANAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 421,
+      "ppN": 421
+    },
+    {
+      "id": "VANAUSDT_1770595200000_1772496000000",
+      "sym": "VANAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 529,
+      "ppN": 529
+    },
+    {
+      "id": "VANAUSDT_1784001600000_1784952000000",
+      "sym": "VANAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "VANAUSDT_1740326400000_1741276800000",
+      "sym": "VANAUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "VETUSDT_1621353600000_1622304000000",
+      "sym": "VETUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "VTHOUSDT_1737504000000_1739361600000",
+      "sym": "VTHOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 517,
+      "ppN": 508
+    },
+    {
+      "id": "VTHOUSDT_1766275200000_1767225600000",
+      "sym": "VTHOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "VTHOUSDT_1744588800000_1745625600000",
+      "sym": "VTHOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "VTHOUSDT_1780099200000_1781049600000",
+      "sym": "VTHOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "VTHOUSDT_1771718400000_1772668800000",
+      "sym": "VTHOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "VTHOUSDT_1788998400000_1790380800000",
+      "sym": "VTHOUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 385,
+      "ppN": 385
+    },
+    {
+      "id": "WALUSDT_1743033600000_1744156800000",
+      "sym": "WALUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 298
+    },
+    {
+      "id": "WALUSDT_1748476800000_1749427200000",
+      "sym": "WALUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "WALUSDT_1760054400000_1761004800000",
+      "sym": "WALUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 258,
+      "ppN": 265
+    },
+    {
+      "id": "WALUSDT_1762502400000_1763452800000",
+      "sym": "WALUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "WALUSDT_1786752000000_1787702400000",
+      "sym": "WALUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "WALUSDT_1761148800000_1762099200000",
+      "sym": "WALUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "WAXPUSDT_1697601600000_1699243200000",
+      "sym": "WAXPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 457,
+      "ppN": 447
+    },
+    {
+      "id": "WALUSDT_1791604800000_1792900800000",
+      "sym": "WALUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 361,
+      "ppN": 361
+    },
+    {
+      "id": "WAXPUSDT_1732564800000_1733515200000",
+      "sym": "WAXPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "WAXPUSDT_1736568000000_1737518400000",
+      "sym": "WAXPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "WCTUSDT_1744704000000_1745827200000",
+      "sym": "WCTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 310,
+      "ppN": 310
+    },
+    {
+      "id": "WAXPUSDT_1744948800000_1745899200000",
+      "sym": "WAXPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "WCTUSDT_1748606400000_1750651200000",
+      "sym": "WCTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 569,
+      "ppN": 569
+    },
+    {
+      "id": "WCTUSDT_1763251200000_1764374400000",
+      "sym": "WCTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 313,
+      "ppN": 313
+    },
+    {
+      "id": "WCTUSDT_1770494400000_1771444800000",
+      "sym": "WCTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "WCTUSDT_1795824000000_1796083200000",
+      "sym": "WCTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 73,
+      "ppN": 73
+    },
+    {
+      "id": "WCTUSDT_1766016000000_1766966400000",
+      "sym": "WCTUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "WIFUSDT_1777968000000_1778918400000",
+      "sym": "WIFUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "WLFIUSDT_1795766400000_1796083200000",
+      "sym": "WLFIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 89,
+      "ppN": 89
+    },
+    {
+      "id": "WIFUSDT_1760054400000_1761004800000",
+      "sym": "WIFUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "WUSDT_1742630400000_1743580800000",
+      "sym": "WUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "XAIUSDT_1717488000000_1718438400000",
+      "sym": "XAIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "XAIUSDT_1720195200000_1721145600000",
+      "sym": "XAIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "XAIUSDT_1745136000000_1746086400000",
+      "sym": "XAIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "XAIUSDT_1763596800000_1764547200000",
+      "sym": "XAIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "XAIUSDT_1768521600000_1769472000000",
+      "sym": "XAIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "XAIUSDT_1773100800000_1774915200000",
+      "sym": "XAIUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 505,
+      "ppN": 505
+    },
+    {
+      "id": "YBUSDT_1795046400000_1796083200000",
+      "sym": "YBUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "YGGUSDT_1691251200000_1692288000000",
+      "sym": "YGGUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "ZENUSDT_1621353600000_1622304000000",
+      "sym": "ZENUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ZILUSDT_1621353600000_1622304000000",
+      "sym": "ZILUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ZECUSDT_1743926400000_1745395200000",
+      "sym": "ZECUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 409,
+      "ppN": 409
+    },
+    {
+      "id": "ZILUSDT_1648252800000_1649203200000",
+      "sym": "ZILUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ZILUSDT_1769990400000_1771574400000",
+      "sym": "ZILUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 441,
+      "ppN": 441
+    },
+    {
+      "id": "ZILUSDT_1771617600000_1772568000000",
+      "sym": "ZILUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ZILUSDT_1785196800000_1786233600000",
+      "sym": "ZILUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "ZKCUSDT_1759204800000_1760284800000",
+      "sym": "ZKCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 301,
+      "ppN": 301
+    },
+    {
+      "id": "ZKCUSDT_1760572800000_1761667200000",
+      "sym": "ZKCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 305,
+      "ppN": 305
+    },
+    {
+      "id": "ZKCUSDT_1766577600000_1767528000000",
+      "sym": "ZKCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ZKCUSDT_1769299200000_1770883200000",
+      "sym": "ZKCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 441,
+      "ppN": 441
+    },
+    {
+      "id": "ZKCUSDT_1781395200000_1782432000000",
+      "sym": "ZKCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "ZKCUSDT_1784764800000_1785715200000",
+      "sym": "ZKCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ZKCUSDT_1788048000000_1789088400000",
+      "sym": "ZKCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 290,
+      "ppN": 290
+    },
+    {
+      "id": "ZKCUSDT_1794960000000_1795996800000",
+      "sym": "ZKCUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "ZKPUSDT_1769832000000_1772020800000",
+      "sym": "ZKPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 609,
+      "ppN": 609
+    },
+    {
+      "id": "ZKPUSDT_1783036800000_1783987200000",
+      "sym": "ZKPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ZKPUSDT_1766649600000_1769788800000",
+      "sym": "ZKPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 555,
+      "ppN": 873
+    },
+    {
+      "id": "ZKPUSDT_1788004800000_1788955200000",
+      "sym": "ZKPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ZKPUSDT_1794960000000_1795910400000",
+      "sym": "ZKPUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ZROUSDT_1741939200000_1742976000000",
+      "sym": "ZROUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "ZRXUSDT_1621353600000_1622304000000",
+      "sym": "ZRXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ZRXUSDT_1680249600000_1681200000000",
+      "sym": "ZRXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ZRXUSDT_1696723200000_1697673600000",
+      "sym": "ZRXUSDT",
+      "kind": "NEG",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "1INCHUSDT_1610150400000_1611100800000",
+      "sym": "1INCHUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "1INCHUSDT_1612224000000_1614700800000",
+      "sym": "1INCHUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 688,
+      "ppN": 689
+    },
+    {
+      "id": "1INCHUSDT_1617580800000_1618531200000",
+      "sym": "1INCHUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AAVEUSDT_1609862400000_1611129600000",
+      "sym": "AAVEUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 353,
+      "ppN": 353
+    },
+    {
+      "id": "AAVEUSDT_1618128000000_1619193600000",
+      "sym": "AAVEUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 295,
+      "ppN": 297
+    },
+    {
+      "id": "AAVEUSDT_1612339200000_1614700800000",
+      "sym": "AAVEUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 656,
+      "ppN": 657
+    },
+    {
+      "id": "ADAUSDT_1613664000000_1614700800000",
+      "sym": "ADAUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "ADAUSDT_1618300800000_1619251200000",
+      "sym": "ADAUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "AEROUSDT_1733428800000_1734379200000",
+      "sym": "AEROUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "ALGOUSDT_1613664000000_1614700800000",
+      "sym": "ALGOUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "AIXBTUSDT_1734652800000_1735603200000",
+      "sym": "AIXBTUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 247
+    },
+    {
+      "id": "ALGOUSDT_1618300800000_1619251200000",
+      "sym": "ALGOUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "ANKRUSDT_1612425600000_1614700800000",
+      "sym": "ANKRUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 632,
+      "ppN": 633
+    },
+    {
+      "id": "API3USDT_1757649600000_1758600000000",
+      "sym": "API3USDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ALICEUSDT_1617379200000_1619193600000",
+      "sym": "ALICEUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 503,
+      "ppN": 505
+    },
+    {
+      "id": "ASTERUSDT_1758268800000_1759219200000",
+      "sym": "ASTERUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 261
+    },
+    {
+      "id": "ATOMUSDT_1609660800000_1611129600000",
+      "sym": "ATOMUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 409,
+      "ppN": 409
+    },
+    {
+      "id": "ATOMUSDT_1612310400000_1613376000000",
+      "sym": "ATOMUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 296,
+      "ppN": 297
+    },
+    {
+      "id": "ATOMUSDT_1617609600000_1619395200000",
+      "sym": "ATOMUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 492,
+      "ppN": 497
+    },
+    {
+      "id": "AVAXUSDT_1609660800000_1610611200000",
+      "sym": "AVAXUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AVAXUSDT_1613059200000_1614672000000",
+      "sym": "AVAXUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 449,
+      "ppN": 449
+    },
+    {
+      "id": "AVAXUSDT_1617379200000_1619395200000",
+      "sym": "AVAXUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 556,
+      "ppN": 561
+    },
+    {
+      "id": "AVNTUSDT_1757419200000_1758369600000",
+      "sym": "AVNTUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 128,
+      "ppN": 262
+    },
+    {
+      "id": "AXSUSDT_1609948800000_1610899200000",
+      "sym": "AXSUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "AXSUSDT_1612742400000_1614700800000",
+      "sym": "AXSUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 544,
+      "ppN": 545
+    },
+    {
+      "id": "BANANAS31USDT_1743019200000_1743969600000",
+      "sym": "BANANAS31USDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 240,
+      "ppN": 265
+    },
+    {
+      "id": "BANANAS31USDT_1752120000000_1753070400000",
+      "sym": "BANANAS31USDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BANDUSDT_1609660800000_1611100800000",
+      "sym": "BANDUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 401,
+      "ppN": 401
+    },
+    {
+      "id": "BANDUSDT_1617609600000_1619251200000",
+      "sym": "BANDUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 455,
+      "ppN": 457
+    },
+    {
+      "id": "BANDUSDT_1612310400000_1614700800000",
+      "sym": "BANDUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 664,
+      "ppN": 665
+    },
+    {
+      "id": "BANKUSDT_1760054400000_1761004800000",
+      "sym": "BANKUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "BATUSDT_1612828800000_1614672000000",
+      "sym": "BATUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 512,
+      "ppN": 513
+    },
+    {
+      "id": "BCHUSDT_1612857600000_1614614400000",
+      "sym": "BCHUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 488,
+      "ppN": 489
+    },
+    {
+      "id": "BELUSDT_1612310400000_1614700800000",
+      "sym": "BELUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 664,
+      "ppN": 665
+    },
+    {
+      "id": "BELUSDT_1617350400000_1619193600000",
+      "sym": "BELUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 511,
+      "ppN": 513
+    },
+    {
+      "id": "BNBUSDT_1609660800000_1610611200000",
+      "sym": "BNBUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "BNBUSDT_1612713600000_1614700800000",
+      "sym": "BNBUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 552,
+      "ppN": 553
+    },
+    {
+      "id": "BROCCOLI714USDT_1767283200000_1768233600000",
+      "sym": "BROCCOLI714USDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CELRUSDT_1618300800000_1619251200000",
+      "sym": "CELRUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "CHRUSDT_1617350400000_1619222400000",
+      "sym": "CHRUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 519,
+      "ppN": 521
+    },
+    {
+      "id": "CHZUSDT_1617350400000_1619481600000",
+      "sym": "CHZUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 588,
+      "ppN": 593
+    },
+    {
+      "id": "CHZUSDT_1612828800000_1614700800000",
+      "sym": "CHZUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 520,
+      "ppN": 521
+    },
+    {
+      "id": "COTIUSDT_1617264000000_1619193600000",
+      "sym": "COTIUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 535,
+      "ppN": 537
+    },
+    {
+      "id": "CRVUSDT_1610150400000_1611100800000",
+      "sym": "CRVUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "CRVUSDT_1612857600000_1614700800000",
+      "sym": "CRVUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 512,
+      "ppN": 513
+    },
+    {
+      "id": "CRVUSDT_1632009600000_1632960000000",
+      "sym": "CRVUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "CRVUSDT_1618243200000_1619395200000",
+      "sym": "CRVUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 316,
+      "ppN": 321
+    },
+    {
+      "id": "CTKUSDT_1612742400000_1614700800000",
+      "sym": "CTKUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 544,
+      "ppN": 0
+    },
+    {
+      "id": "CTKUSDT_1617350400000_1619395200000",
+      "sym": "CTKUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 564,
+      "ppN": 0
+    },
+    {
+      "id": "CVCUSDT_1610150400000_1611100800000",
+      "sym": "CVCUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 0
+    },
+    {
+      "id": "CVCUSDT_1612454400000_1614700800000",
+      "sym": "CVCUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 624,
+      "ppN": 0
+    },
+    {
+      "id": "CVCUSDT_1617350400000_1619251200000",
+      "sym": "CVCUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 527,
+      "ppN": 0
+    },
+    {
+      "id": "DASHUSDT_1613577600000_1614700800000",
+      "sym": "DASHUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 313,
+      "ppN": 313
+    },
+    {
+      "id": "DODOUSDT_1613692800000_1614643200000",
+      "sym": "DODOUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 255,
+      "ppN": 252
+    },
+    {
+      "id": "DODOUSDT_1618300800000_1619251200000",
+      "sym": "DODOUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "DOGEUSDT_1612339200000_1614700800000",
+      "sym": "DOGEUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 656,
+      "ppN": 657
+    },
+    {
+      "id": "DOTUSDT_1609660800000_1610611200000",
+      "sym": "DOTUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "DOTUSDT_1612713600000_1614038400000",
+      "sym": "DOTUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 368,
+      "ppN": 369
+    },
+    {
+      "id": "DOLOUSDT_1748361600000_1749312000000",
+      "sym": "DOLOUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "DOTUSDT_1618243200000_1619193600000",
+      "sym": "DOTUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "EGLDUSDT_1609603200000_1611100800000",
+      "sym": "EGLDUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 417,
+      "ppN": 417
+    },
+    {
+      "id": "EGLDUSDT_1612310400000_1614700800000",
+      "sym": "EGLDUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 664,
+      "ppN": 665
+    },
+    {
+      "id": "EGLDUSDT_1618243200000_1619395200000",
+      "sym": "EGLDUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 316,
+      "ppN": 321
+    },
+    {
+      "id": "ENJUSDT_1612425600000_1614672000000",
+      "sym": "ENJUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 624,
+      "ppN": 625
+    },
+    {
+      "id": "ENJUSDT_1618128000000_1619251200000",
+      "sym": "ENJUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 311,
+      "ppN": 313
+    },
+    {
+      "id": "ENJUSDT_1610150400000_1611100800000",
+      "sym": "ENJUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ETCUSDT_1613088000000_1614700800000",
+      "sym": "ETCUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 449,
+      "ppN": 449
+    },
+    {
+      "id": "ETCUSDT_1610150400000_1611100800000",
+      "sym": "ETCUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ETHUSDT_1609660800000_1611100800000",
+      "sym": "ETHUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 401,
+      "ppN": 401
+    },
+    {
+      "id": "FILUSDT_1610179200000_1611129600000",
+      "sym": "FILUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "FILUSDT_1612828800000_1614700800000",
+      "sym": "FILUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 520,
+      "ppN": 521
+    },
+    {
+      "id": "FORMUSDT_1759809600000_1760760000000",
+      "sym": "FORMUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "FUSDT_1757721600000_1758672000000",
+      "sym": "FUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "GIGGLEUSDT_1759968000000_1761566400000",
+      "sym": "GIGGLEUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 55,
+      "ppN": 436
+    },
+    {
+      "id": "GRTUSDT_1609660800000_1611129600000",
+      "sym": "GRTUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 409,
+      "ppN": 409
+    },
+    {
+      "id": "GRTUSDT_1612281600000_1614700800000",
+      "sym": "GRTUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 672,
+      "ppN": 673
+    },
+    {
+      "id": "GRTUSDT_1618272000000_1619395200000",
+      "sym": "GRTUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 308,
+      "ppN": 313
+    },
+    {
+      "id": "HBARUSDT_1617264000000_1619366400000",
+      "sym": "HBARUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 580,
+      "ppN": 585
+    },
+    {
+      "id": "HEMIUSDT_1756468800000_1757419200000",
+      "sym": "HEMIUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "HEMIUSDT_1758067200000_1759348800000",
+      "sym": "HEMIUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 201,
+      "ppN": 357
+    },
+    {
+      "id": "HOTUSDT_1617379200000_1619395200000",
+      "sym": "HOTUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 556,
+      "ppN": 561
+    },
+    {
+      "id": "HYPEUSDT_1760054400000_1761004800000",
+      "sym": "HYPEUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "IOSTUSDT_1612425600000_1614700800000",
+      "sym": "IOSTUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 632,
+      "ppN": 633
+    },
+    {
+      "id": "IOTAUSDT_1612454400000_1614643200000",
+      "sym": "IOTAUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 608,
+      "ppN": 609
+    },
+    {
+      "id": "IOTAUSDT_1618300800000_1620201600000",
+      "sym": "IOTAUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 524,
+      "ppN": 529
+    },
+    {
+      "id": "IOTAUSDT_1609660800000_1611100800000",
+      "sym": "IOTAUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 401,
+      "ppN": 401
+    },
+    {
+      "id": "IOTAUSDT_1632816000000_1633766400000",
+      "sym": "IOTAUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "KAVAUSDT_1609862400000_1610899200000",
+      "sym": "KAVAUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 289,
+      "ppN": 289
+    },
+    {
+      "id": "KAVAUSDT_1612425600000_1614700800000",
+      "sym": "KAVAUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 632,
+      "ppN": 633
+    },
+    {
+      "id": "KAVAUSDT_1618300800000_1619251200000",
+      "sym": "KAVAUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "KNCUSDT_1612713600000_1614672000000",
+      "sym": "KNCUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 544,
+      "ppN": 545
+    },
+    {
+      "id": "KNCUSDT_1618300800000_1619251200000",
+      "sym": "KNCUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "KSMUSDT_1609632000000_1610870400000",
+      "sym": "KSMUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 345,
+      "ppN": 345
+    },
+    {
+      "id": "KSMUSDT_1612310400000_1614700800000",
+      "sym": "KSMUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 664,
+      "ppN": 665
+    },
+    {
+      "id": "KSMUSDT_1618300800000_1619251200000",
+      "sym": "KSMUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "LINKUSDT_1609660800000_1610611200000",
+      "sym": "LINKUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LINKUSDT_1618300800000_1619251200000",
+      "sym": "LINKUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "LSKUSDT_1709553600000_1710504000000",
+      "sym": "LSKUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LINKUSDT_1612828800000_1614614400000",
+      "sym": "LINKUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 496,
+      "ppN": 497
+    },
+    {
+      "id": "LTCUSDT_1613088000000_1614038400000",
+      "sym": "LTCUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "LTCUSDT_1618300800000_1619251200000",
+      "sym": "LTCUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "LUNAUSDT_1612252800000_1614700800000",
+      "sym": "LUNAUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 680,
+      "ppN": 681
+    },
+    {
+      "id": "LUNAUSDT_1618300800000_1619395200000",
+      "sym": "LUNAUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 300,
+      "ppN": 305
+    },
+    {
+      "id": "MANAUSDT_1617264000000_1618214400000",
+      "sym": "MANAUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "MANAUSDT_1618300800000_1619251200000",
+      "sym": "MANAUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "MMTUSDT_1762214400000_1763164800000",
+      "sym": "MMTUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 253,
+      "ppN": 253
+    },
+    {
+      "id": "MONUSDT_1763928000000_1764878400000",
+      "sym": "MONUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "MTLUSDT_1617264000000_1619481600000",
+      "sym": "MTLUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 612,
+      "ppN": 617
+    },
+    {
+      "id": "NEARUSDT_1612857600000_1614153600000",
+      "sym": "NEARUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 360,
+      "ppN": 361
+    },
+    {
+      "id": "NEARUSDT_1618300800000_1619251200000",
+      "sym": "NEARUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "NEOUSDT_1612771200000_1614700800000",
+      "sym": "NEOUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 536,
+      "ppN": 537
+    },
+    {
+      "id": "OGNUSDT_1617350400000_1619251200000",
+      "sym": "OGNUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 527,
+      "ppN": 529
+    },
+    {
+      "id": "ONDOUSDT_1705809600000_1706760000000",
+      "sym": "ONDOUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "ONDOUSDT_1711396800000_1712779200000",
+      "sym": "ONDOUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 385
+    },
+    {
+      "id": "ONEUSDT_1617206400000_1619251200000",
+      "sym": "ONEUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 567,
+      "ppN": 569
+    },
+    {
+      "id": "ONTUSDT_1612713600000_1614700800000",
+      "sym": "ONTUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 552,
+      "ppN": 553
+    },
+    {
+      "id": "PUMPUSDT_1752451200000_1753401600000",
+      "sym": "PUMPUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "QTUMUSDT_1612828800000_1614700800000",
+      "sym": "QTUMUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 520,
+      "ppN": 521
+    },
+    {
+      "id": "QTUMUSDT_1618243200000_1619193600000",
+      "sym": "QTUMUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "RAYUSDT_1668412800000_1669363200000",
+      "sym": "RAYUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RAYUSDT_1630108800000_1631059200000",
+      "sym": "RAYUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RLCUSDT_1609948800000_1610899200000",
+      "sym": "RLCUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RLCUSDT_1612281600000_1614700800000",
+      "sym": "RLCUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 672,
+      "ppN": 673
+    },
+    {
+      "id": "RLCUSDT_1618300800000_1619251200000",
+      "sym": "RLCUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "RSRUSDT_1609660800000_1610611200000",
+      "sym": "RSRUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "RSRUSDT_1612281600000_1614700800000",
+      "sym": "RSRUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 672,
+      "ppN": 673
+    },
+    {
+      "id": "RSRUSDT_1617379200000_1619251200000",
+      "sym": "RSRUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 519,
+      "ppN": 521
+    },
+    {
+      "id": "RUNEUSDT_1612224000000_1614614400000",
+      "sym": "RUNEUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 664,
+      "ppN": 665
+    },
+    {
+      "id": "RVNUSDT_1617264000000_1619193600000",
+      "sym": "RVNUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 535,
+      "ppN": 537
+    },
+    {
+      "id": "RUNEUSDT_1609660800000_1610899200000",
+      "sym": "RUNEUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 345,
+      "ppN": 345
+    },
+    {
+      "id": "SANDUSDT_1612425600000_1614700800000",
+      "sym": "SANDUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 632,
+      "ppN": 633
+    },
+    {
+      "id": "SANDUSDT_1617350400000_1619251200000",
+      "sym": "SANDUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 527,
+      "ppN": 529
+    },
+    {
+      "id": "SAPIENUSDT_1755806400000_1756756800000",
+      "sym": "SAPIENUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    },
+    {
+      "id": "SCUSDT_1618560000000_1619510400000",
+      "sym": "SCUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 260,
+      "ppN": 265
+    },
+    {
+      "id": "SFPUSDT_1617350400000_1619251200000",
+      "sym": "SFPUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 527,
+      "ppN": 529
+    },
+    {
+      "id": "SKLUSDT_1617350400000_1619193600000",
+      "sym": "SKLUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 511,
+      "ppN": 513
+    },
+    {
+      "id": "SKLUSDT_1612425600000_1614700800000",
+      "sym": "SKLUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 632,
+      "ppN": 633
+    },
+    {
+      "id": "SNXUSDT_1612713600000_1614614400000",
+      "sym": "SNXUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 528,
+      "ppN": 529
+    },
+    {
+      "id": "SOLUSDT_1612771200000_1613808000000",
+      "sym": "SOLUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 288,
+      "ppN": 289
+    },
+    {
+      "id": "SUSHIUSDT_1612454400000_1614614400000",
+      "sym": "SUSHIUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 600,
+      "ppN": 601
+    },
+    {
+      "id": "SOLUSDT_1610150400000_1611100800000",
+      "sym": "SOLUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "THETAUSDT_1612454400000_1614643200000",
+      "sym": "THETAUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 608,
+      "ppN": 609
+    },
+    {
+      "id": "THETAUSDT_1618243200000_1619193600000",
+      "sym": "THETAUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "TRBUSDT_1612454400000_1614700800000",
+      "sym": "TRBUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 624,
+      "ppN": 625
+    },
+    {
+      "id": "TRBUSDT_1617264000000_1619222400000",
+      "sym": "TRBUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 543,
+      "ppN": 545
+    },
+    {
+      "id": "TRBUSDT_1704009600000_1704960000000",
+      "sym": "TRBUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "TRXUSDT_1612828800000_1614614400000",
+      "sym": "TRXUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 496,
+      "ppN": 497
+    },
+    {
+      "id": "TRXUSDT_1618128000000_1619366400000",
+      "sym": "TRXUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 340,
+      "ppN": 345
+    },
+    {
+      "id": "TSTUSDT_1745539200000_1746489600000",
+      "sym": "TSTUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "UNIUSDT_1612771200000_1614700800000",
+      "sym": "UNIUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 536,
+      "ppN": 537
+    },
+    {
+      "id": "VETUSDT_1609660800000_1611129600000",
+      "sym": "VETUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 409,
+      "ppN": 409
+    },
+    {
+      "id": "VETUSDT_1612454400000_1614700800000",
+      "sym": "VETUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 624,
+      "ppN": 625
+    },
+    {
+      "id": "WIFUSDT_1705795200000_1708819200000",
+      "sym": "WIFUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 841
+    },
+    {
+      "id": "WIFUSDT_1708977600000_1711296000000",
+      "sym": "WIFUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 459,
+      "ppN": 645
+    },
+    {
+      "id": "XLMUSDT_1610150400000_1611100800000",
+      "sym": "XLMUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "XLMUSDT_1611849600000_1614700800000",
+      "sym": "XLMUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 792,
+      "ppN": 793
+    },
+    {
+      "id": "XLMUSDT_1618243200000_1619395200000",
+      "sym": "XLMUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 316,
+      "ppN": 321
+    },
+    {
+      "id": "XRPUSDT_1609632000000_1610582400000",
+      "sym": "XRPUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "XRPUSDT_1612713600000_1613664000000",
+      "sym": "XRPUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 264,
+      "ppN": 265
+    },
+    {
+      "id": "XRPUSDT_1613692800000_1614643200000",
+      "sym": "XRPUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "XRPUSDT_1618444800000_1619395200000",
+      "sym": "XRPUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 260,
+      "ppN": 265
+    },
+    {
+      "id": "XTZUSDT_1612828800000_1614614400000",
+      "sym": "XTZUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 496,
+      "ppN": 497
+    },
+    {
+      "id": "XTZUSDT_1617580800000_1618531200000",
+      "sym": "XTZUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "YFIUSDT_1612771200000_1614614400000",
+      "sym": "YFIUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 512,
+      "ppN": 513
+    },
+    {
+      "id": "YFIUSDT_1609920000000_1610870400000",
+      "sym": "YFIUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ZECUSDT_1612857600000_1614700800000",
+      "sym": "ZECUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 512,
+      "ppN": 513
+    },
+    {
+      "id": "ZENUSDT_1609660800000_1610611200000",
+      "sym": "ZENUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ZENUSDT_1612425600000_1614700800000",
+      "sym": "ZENUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 632,
+      "ppN": 633
+    },
+    {
+      "id": "ZILUSDT_1609660800000_1611129600000",
+      "sym": "ZILUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 409,
+      "ppN": 409
+    },
+    {
+      "id": "ZILUSDT_1612425600000_1614700800000",
+      "sym": "ZILUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 632,
+      "ppN": 633
+    },
+    {
+      "id": "ZILUSDT_1618300800000_1619251200000",
+      "sym": "ZILUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "ZRXUSDT_1610150400000_1611100800000",
+      "sym": "ZRXUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 265,
+      "ppN": 265
+    },
+    {
+      "id": "ZRXUSDT_1612713600000_1614700800000",
+      "sym": "ZRXUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 552,
+      "ppN": 553
+    },
+    {
+      "id": "ZRXUSDT_1618300800000_1619251200000",
+      "sym": "ZRXUSDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 263,
+      "ppN": 265
+    },
+    {
+      "id": "币安人生USDT_1760932800000_1762171200000",
+      "sym": "币安人生USDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 338
+    },
+    {
+      "id": "币安人生USDT_1762660800000_1763611200000",
+      "sym": "币安人生USDT",
+      "kind": "POS",
+      "status": "ok",
+      "spN": 0,
+      "ppN": 265
+    }
+  ]
+}

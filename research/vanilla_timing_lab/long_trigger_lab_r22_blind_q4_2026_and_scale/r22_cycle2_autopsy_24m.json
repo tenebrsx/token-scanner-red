@@ -1,0 +1,420 @@
+{
+  "cycle": "R22_CYCLE2_Q4_AUTOPSY_AND_UNIFIED_24M_LEDGER",
+  "totalBars24m": 154158062,
+  "r20c12WorstQ4": [
+    {
+      "sym": "PORTALUSDT",
+      "t": "2026-11-27T11:01",
+      "vault": "B_NOV26_DEC26",
+      "tot": -100,
+      "dir": -100,
+      "fund": 0.012,
+      "liq": true,
+      "prevN8": 0.01,
+      "qvEn": 1402960,
+      "inv": 91.327
+    },
+    {
+      "sym": "EULUSDT",
+      "t": "2026-11-30T00:11",
+      "vault": "B_NOV26_DEC26",
+      "tot": -78.571,
+      "dir": -65.087,
+      "fund": -13.484,
+      "liq": false,
+      "prevN8": 0.01,
+      "qvEn": 332973,
+      "inv": 77.513
+    },
+    {
+      "sym": "BLESSUSDT",
+      "t": "2026-11-16T09:40",
+      "vault": "A_SEP28_NOV25",
+      "tot": -63.997,
+      "dir": -64.34,
+      "fund": 0.343,
+      "liq": false,
+      "prevN8": 0.01,
+      "qvEn": 1064409,
+      "inv": 62.942
+    },
+    {
+      "sym": "IOTXUSDT",
+      "t": "2026-12-09T11:43",
+      "vault": "B_NOV26_DEC26",
+      "tot": -55.406,
+      "dir": -43.977,
+      "fund": -11.429,
+      "liq": false,
+      "prevN8": 0.01,
+      "qvEn": 1693710,
+      "inv": 54.432
+    },
+    {
+      "sym": "CLOUSDT",
+      "t": "2026-12-16T11:59",
+      "vault": "B_NOV26_DEC26",
+      "tot": -41.853,
+      "dir": -42.248,
+      "fund": 0.395,
+      "liq": false,
+      "prevN8": 0.049,
+      "qvEn": 463393,
+      "inv": 40.886
+    },
+    {
+      "sym": "EVAAUSDT",
+      "t": "2026-12-11T04:49",
+      "vault": "B_NOV26_DEC26",
+      "tot": -37.773,
+      "dir": -38.049,
+      "fund": 0.276,
+      "liq": false,
+      "prevN8": 0.079,
+      "qvEn": 983851,
+      "inv": 36.823
+    },
+    {
+      "sym": "BRUSDT",
+      "t": "2026-12-14T15:16",
+      "vault": "B_NOV26_DEC26",
+      "tot": -31.238,
+      "dir": -31.307,
+      "fund": 0.069,
+      "liq": false,
+      "prevN8": 0.01,
+      "qvEn": 223621,
+      "inv": 30.315
+    },
+    {
+      "sym": "MEMEUSDT",
+      "t": "2026-12-02T10:16",
+      "vault": "B_NOV26_DEC26",
+      "tot": -27.25,
+      "dir": -13.766,
+      "fund": -13.485,
+      "liq": false,
+      "prevN8": 0.01,
+      "qvEn": 2637766,
+      "inv": 26.397
+    }
+  ],
+  "r20c24WorstQ4": [
+    {
+      "sym": "AVAAIUSDT",
+      "t": "2026-12-06T02:54",
+      "vault": "B_NOV26_DEC26",
+      "tot": -100,
+      "dir": -100,
+      "fund": 0.303,
+      "liq": true,
+      "prevN8": 0.01,
+      "qvEn": 136825,
+      "inv": 15.194
+    },
+    {
+      "sym": "EVAAUSDT",
+      "t": "2026-11-29T20:46",
+      "vault": "B_NOV26_DEC26",
+      "tot": -100,
+      "dir": -100,
+      "fund": 0.631,
+      "liq": true,
+      "prevN8": 0.066,
+      "qvEn": 4568779,
+      "inv": 154.085
+    },
+    {
+      "sym": "PORTALUSDT",
+      "t": "2026-11-27T11:01",
+      "vault": "B_NOV26_DEC26",
+      "tot": -100,
+      "dir": -100,
+      "fund": 0.012,
+      "liq": true,
+      "prevN8": 0.01,
+      "qvEn": 1402960,
+      "inv": -27.066
+    },
+    {
+      "sym": "ZETAUSDT",
+      "t": "2026-12-07T13:53",
+      "vault": "B_NOV26_DEC26",
+      "tot": -63.07,
+      "dir": -63.047,
+      "fund": -0.023,
+      "liq": false,
+      "prevN8": 0.015,
+      "qvEn": 1736758,
+      "inv": 62.019
+    },
+    {
+      "sym": "EULUSDT",
+      "t": "2026-11-30T00:11",
+      "vault": "B_NOV26_DEC26",
+      "tot": -55.209,
+      "dir": -24.918,
+      "fund": -30.291,
+      "liq": false,
+      "prevN8": 0.01,
+      "qvEn": 332973,
+      "inv": 54.312
+    },
+    {
+      "sym": "IOTXUSDT",
+      "t": "2026-12-09T11:43",
+      "vault": "B_NOV26_DEC26",
+      "tot": -53.879,
+      "dir": -30.863,
+      "fund": -23.015,
+      "liq": false,
+      "prevN8": 0.01,
+      "qvEn": 1693710,
+      "inv": 52.957
+    },
+    {
+      "sym": "龙虾USDT",
+      "t": "2026-12-21T23:13",
+      "vault": "B_NOV26_DEC26",
+      "tot": -52.596,
+      "dir": -52.946,
+      "fund": 0.35,
+      "liq": false,
+      "prevN8": 0.01,
+      "qvEn": 247675,
+      "inv": 51.586
+    },
+    {
+      "sym": "EVAAUSDT",
+      "t": "2026-12-11T04:49",
+      "vault": "B_NOV26_DEC26",
+      "tot": -44.111,
+      "dir": -44.635,
+      "fund": 0.524,
+      "liq": false,
+      "prevN8": 0.079,
+      "qvEn": 983851,
+      "inv": 43.135
+    }
+  ],
+  "r20c12Q4_exLiqDiagnostic": {
+    "n": 58,
+    "mean": -0.589,
+    "med": 6.785,
+    "wr": 63.79
+  },
+  "r20cFundShock": {
+    "r21_pctPaidGt2": 8.81,
+    "r22_pctPaidGt2": 15.25,
+    "r21_meanFund": -0.434,
+    "r22_meanFund": -1.105,
+    "r22_maxNegFund": -13.48
+  },
+  "c6Q4Autopsy": {
+    "worst5Days": [
+      {
+        "day": "2026-11-28",
+        "n": 6,
+        "mean": -12.61,
+        "usd20": -15.13
+      },
+      {
+        "day": "2026-12-13",
+        "n": 5,
+        "mean": -10.95,
+        "usd20": -10.95
+      },
+      {
+        "day": "2026-12-15",
+        "n": 9,
+        "mean": -5.68,
+        "usd20": -10.23
+      },
+      {
+        "day": "2026-12-03",
+        "n": 10,
+        "mean": -4.07,
+        "usd20": -8.14
+      },
+      {
+        "day": "2026-12-21",
+        "n": 6,
+        "mean": -6.78,
+        "usd20": -8.13
+      }
+    ],
+    "best5Days": [
+      {
+        "day": "2026-12-04",
+        "n": 205,
+        "mean": 0.87,
+        "usd20": 35.62
+      },
+      {
+        "day": "2026-12-01",
+        "n": 6,
+        "mean": 11.94,
+        "usd20": 14.33
+      },
+      {
+        "day": "2026-12-22",
+        "n": 3,
+        "mean": 14.26,
+        "usd20": 8.56
+      },
+      {
+        "day": "2026-12-24",
+        "n": 5,
+        "mean": 7.46,
+        "usd20": 7.46
+      },
+      {
+        "day": "2026-11-30",
+        "n": 5,
+        "mean": 5.16,
+        "usd20": 5.16
+      }
+    ],
+    "lt25k": {
+      "n": 79,
+      "mean": -0.804
+    },
+    "ge25k": {
+      "n": 299,
+      "mean": 0.133
+    },
+    "fngGe40_Q4": {
+      "n": 8,
+      "mean": 3.566
+    }
+  },
+  "chained24m_COMBO_12H_PF2": {
+    "r21_21mEq": 1473.15,
+    "r22_q4Mult": 0.939,
+    "chainedEq": 1383.04,
+    "retPct": 38.3,
+    "note": "Chained fixed-$1k R21*R22 (Q4 reset to $1k); exact continuous monthly compounded PF would be slightly different."
+  },
+  "unified24m": {
+    "C6_12H_RAW": {
+      "n": 2551,
+      "coins": 462,
+      "days": 546,
+      "liqs": 0,
+      "wr": 52.61,
+      "pf": 1.32,
+      "mean": 1.13,
+      "dir": 0.99,
+      "fund": 0.14,
+      "med": 0.443,
+      "trm5": 0.609,
+      "dayT": 1.66,
+      "exTop5": {
+        "n": 2369,
+        "mean": 0.665,
+        "med": 0.364
+      },
+      "exTop10": {
+        "n": 2224,
+        "mean": 0.362,
+        "med": 0.268
+      }
+    },
+    "C6_12H_FNG_LT40": {
+      "n": 1285,
+      "coins": 365,
+      "days": 311,
+      "liqs": 0,
+      "wr": 57.04,
+      "pf": 1.63,
+      "mean": 2.334,
+      "dir": 2.168,
+      "fund": 0.166,
+      "med": 1.545,
+      "trm5": 1.495,
+      "dayT": 1.88,
+      "exTop5": {
+        "n": 1154,
+        "mean": 1.574,
+        "med": 1.588
+      },
+      "exTop10": {
+        "n": 1049,
+        "mean": 1.125,
+        "med": 1.44
+      }
+    },
+    "R20C_12H_RAW": {
+      "n": 449,
+      "coins": 225,
+      "days": 275,
+      "liqs": 6,
+      "wr": 63.03,
+      "pf": 1.11,
+      "mean": 0.756,
+      "dir": 1.581,
+      "fund": -0.881,
+      "med": 4.528,
+      "trm5": 2.376,
+      "dayT": 1.8,
+      "exTop5": {
+        "n": 424,
+        "mean": -0.235,
+        "med": 3.813
+      },
+      "exTop10": {
+        "n": 412,
+        "mean": -0.871,
+        "med": 3.441
+      }
+    },
+    "R20C_12H_FV": {
+      "n": 377,
+      "coins": 205,
+      "days": 252,
+      "liqs": 4,
+      "wr": 64.46,
+      "pf": 1.24,
+      "mean": 1.566,
+      "dir": 2.094,
+      "fund": -0.539,
+      "med": 5.448,
+      "trm5": 3.043,
+      "dayT": 2.15,
+      "exTop5": {
+        "n": 354,
+        "mean": 0.432,
+        "med": 4.646
+      },
+      "exTop10": {
+        "n": 341,
+        "mean": -0.249,
+        "med": 4.148
+      }
+    },
+    "R20C_24H_FV": {
+      "n": 373,
+      "coins": 205,
+      "days": 251,
+      "liqs": 10,
+      "wr": 68.1,
+      "pf": 1.29,
+      "mean": 2.263,
+      "dir": 3.211,
+      "fund": -0.965,
+      "med": 7.889,
+      "trm5": 4.532,
+      "dayT": 2.51,
+      "exTop5": {
+        "n": 350,
+        "mean": 1.086,
+        "med": 7.107
+      },
+      "exTop10": {
+        "n": 337,
+        "mean": 0.313,
+        "med": 6.336
+      }
+    }
+  }
+}

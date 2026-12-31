@@ -1,0 +1,14 @@
+{
+  "capturedAtUtc": "2026-12-30T00:05:39.630Z",
+  "count": 7,
+  "mismatches": 0,
+  "hashes": {
+    "src/engine/stateMachine.js": "636ff6fdccbab3b819ea51bd13dd5a857b9402ce15f2874652ca54e14e921fd8",
+    "src/engine/liveTape.js": "fa3415d9bbb2497bfab6f3218e26944c0c309cac1706f0d760e6f11ecbb6b776",
+    "research/vanilla_timing_lab/long_trigger_lab_r9_first_principles/lab_r9.mjs": "3a3ac0e542c83b54d58501e57d0bf466912a05f7e0a7672da81316d5a805a3fc",
+    "research/vanilla_timing_lab/long_trigger_lab_r10_synthesis/lab_r10.mjs": "1635a9f326a6a4a8e0723d5e76be95ae16888696676b20f63f18a6d512e6805e",
+    "research/vanilla_timing_lab/long_trigger_lab_r11_unified/lab_r11.mjs": "a897333cb23b88fd4499fe96fce48dc4d9a84101bdf232e2a7fd1452b494903e",
+    "research/vanilla_timing_lab/long_trigger_lab_r11_unified/pipeline_r11.mjs": "4e1d7d6f3b496caa5f77cc041e5b59a8898482db209b66440060ae2faa39b874",
+    "research/vanilla_timing_lab/long_trigger_lab_r11_unified/run_and_test_r11.mjs": "565a0856c4a21010bb22f24f29031224cff19e6ab557a0d7973eaf6d62391407"
+  }
+}

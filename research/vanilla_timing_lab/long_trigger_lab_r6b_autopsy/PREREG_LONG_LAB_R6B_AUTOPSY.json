@@ -1,0 +1,52 @@
+{
+  "preregId": "PREREG_LONG_LAB_R6B_AUTOPSY",
+  "status": "QUEUED_FRESH_EVIDENCE_ONLY_INACTIVE",
+  "frozenAtUtc": "2026-12-29T23:33:00Z",
+  "reconciledTrialLedger": {
+    "sharedRound3Prior": 247,
+    "longLabsR1ToR4New": 259,
+    "shortLabsR1ToR5New": 104,
+    "shortLabR6New": 28,
+    "confirmedPriorGlobalBeforeR6b": 638,
+    "sourceConfirmation": "research/vanilla_timing_lab/short_lab_r6/PREREG_SHORT_LAB_R6.json:25",
+    "queuedLongR5R6Reserved": 6,
+    "r6bFactorialCells": 4,
+    "conservativeGlobalForCi": 648,
+    "longTrackTotalWithQueued": 517
+  },
+  "ownerTargetCorrected": {
+    "statement": "$1,000 -> $2,000 EVERY 30 days for 18 consecutive months compounding without reset",
+    "endingEquityUsd": 262144000,
+    "multiple": 262144,
+    "dailyGeomPct": 2.3374,
+    "e1_300tradesPer30d_reqNetPctPerTrade": 4.626,
+    "status": "UNPROVEN_AND_CAPACITY_IMPOSSIBLE_LATE_MONTHS"
+  },
+  "factorial2x2Design": {
+    "purpose": "Test signal quality and trigger timing independently on identical eligible non-equity universe, fixed $50/5% slot, max 20 conc, 1.0x gross, identical E1 (48h/SL15) exits, exact fixed-qty financing/fees, matched opportunity & frequency, untouched holdouts.",
+    "cells": {
+      "Y00_ORIG_SIG_ORIG_TRIG": "Frozen conditional R4 H3 precursor (or Vanilla ref) + original trigger timing",
+      "Y10_NEW_SIG_ORIG_TRIG": "New continuous evidence score (M_ACCUM_TRANSITION_V1 E_t, frequency-matched) + original trigger timing (isolates SIGNAL effect: Y10 - Y00)",
+      "Y01_ORIG_SIG_NEW_TRIG": "Original signal + new causal first-episode post-receipt timing (isolates TIMING effect: Y01 - Y00)",
+      "Y11_NEW_SIG_NEW_TRIG": "Both new continuous evidence score + new causal first-episode post-receipt timing (joint & interaction: Y11 - Y10 - Y01 + Y00)"
+    },
+    "independentMetrics": [
+      "Signal prediction: precision, recall, AUC, Brier, calibration bins (completely separate from P&L)",
+      "Execution timing: actual receipt-adjusted entry delay vs Vanilla, fill rate, partial-first-bar block count",
+      "Economic outcomes: paired per-episode deltaDir, deltaNet, deltaLeadMin, priceNoSlip, slSlip, exact fee, exact funding (±15s & intrabar SL/TP bounds), 2x stress, ex-best-5%, ex-top-10, 15% synced MTM kill with exact accrued funding & fees"
+    ],
+    "stressSuite": ["SIGN_FLIP_SHORT_FUNDING_CHECK", "MISSING_BOOK_OI_MARK_1M_GAP", "DUPLICATE_AND_CONFLICT_QUARANTINE", "STALE_AND_TIMESTAMP_SHIFT", "LOW_LIQUIDITY_SIZE_AND_PARTIAL_BAND", "TOP_WINNER_REMOVAL_EX5_EX10", "COST_DOUBLING_2X", "SYNC_PERMANENT_15PCT_MTM_KILL"]
+  },
+  "nextDistinctAlternativeIfFailed": {
+    "name": "M_CROSS_VENUE_SPOT_PERP_LIQ_EXHAUSTION_V1",
+    "rule": "Do NOT tune M_ACCUM thresholds! If M_ACCUM fails on fresh data, derive an orthogonal mechanism using genuine same-timestamp spot-taker absorption vs perp forced-liquidation exhaustion (requires real exchange liquidation stream + unblended spot aggTrades + synced perp book bands — currently NOT collected; remains design-only)."
+  },
+  "constraints": {
+    "noArchiveReads": true,
+    "noNetwork": true,
+    "noCollector": true,
+    "noLiveOrPaperOrders": true,
+    "pilotUntouched": true,
+    "keepFrozenR6Untouched": true
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "lab": "phase214_05_xvenue_bn_byb_60d",
+  "symsTested": 32,
+  "ivVerify": {
+    "POWRUSDT": {
+      "bnDtH": 4,
+      "bnLastFrBps": 0.35,
+      "byDtH": 4,
+      "byLastFrBps": -1.97,
+      "byApiIvH": 4
+    },
+    "IDUSDT": {
+      "bnDtH": 4,
+      "bnLastFrBps": -17.79,
+      "byDtH": 1,
+      "byLastFrBps": -4.93,
+      "byApiIvH": 1
+    },
+    "MAGMAUSDT": {
+      "bnDtH": 4,
+      "bnLastFrBps": 41.1,
+      "byDtH": 4,
+      "byLastFrBps": 5.97,
+      "byApiIvH": 4
+    },
+    "BTWUSDT": {
+      "bnDtH": 1,
+      "bnLastFrBps": -14.25,
+      "byDtH": 1,
+      "byLastFrBps": 42.04,
+      "byApiIvH": 1
+    }
+  },
+  "arms": {
+    "XV_25_FF10": {
+      "n": 90,
+      "coins": 24,
+      "avgHoldH": 7.69,
+      "basis": -0.019,
+      "fund": 0.037,
+      "M20": -0.182,
+      "T44": -0.422,
+      "T88": -0.862,
+      "wrT44": 3.33,
+      "dayT44": -15.13,
+      "worstBasisPct": -0.6,
+      "pf10": {
+        "n": 90,
+        "eq": 962.05,
+        "dd": 3.8
+      }
+    },
+    "XV_50_FF10": {
+      "n": 37,
+      "coins": 16,
+      "avgHoldH": 6.68,
+      "basis": -0.068,
+      "fund": 0.01,
+      "M20": -0.258,
+      "T44": -0.498,
+      "T88": -0.938,
+      "wrT44": 0,
+      "dayT44": -12.93,
+      "worstBasisPct": -1.03,
+      "pf10": {
+        "n": 36,
+        "eq": 982.09,
+        "dd": 1.79
+      }
+    },
+    "XV_50_48H": {
+      "n": 33,
+      "coins": 14,
+      "avgHoldH": 48,
+      "basis": -0.126,
+      "fund": -0.026,
+      "M20": -0.351,
+      "T44": -0.591,
+      "T88": -1.031,
+      "wrT44": 3.03,
+      "dayT44": -8.14,
+      "worstBasisPct": -1.15,
+      "pf10": {
+        "n": 24,
+        "eq": 985.38,
+        "dd": 1.46
+      }
+    },
+    "XV_100_FF20": {
+      "n": 22,
+      "coins": 12,
+      "avgHoldH": 5.64,
+      "basis": -0.065,
+      "fund": -0.007,
+      "M20": -0.272,
+      "T44": -0.512,
+      "T88": -0.952,
+      "wrT44": 0,
+      "dayT44": -9.1,
+      "worstBasisPct": -1.03,
+      "pf10": {
+        "n": 22,
+        "eq": 988.74,
+        "dd": 1.13
+      }
+    },
+    "XV_50_FF10_D2H": {
+      "n": 37,
+      "coins": 16,
+      "avgHoldH": 7.14,
+      "basis": 0,
+      "fund": 0.01,
+      "M20": -0.19,
+      "T44": -0.43,
+      "T88": -0.87,
+      "wrT44": 5.41,
+      "dayT44": -9.89,
+      "worstBasisPct": -0.75,
+      "pf10": {
+        "n": 36,
+        "eq": 984.55,
+        "dd": 1.56
+      }
+    },
+    "XV_50_PX_GUARD": {
+      "n": 35,
+      "coins": 16,
+      "avgHoldH": 7.51,
+      "basis": 0.013,
+      "fund": 0.032,
+      "M20": -0.155,
+      "T44": -0.395,
+      "T88": -0.835,
+      "wrT44": 2.86,
+      "dayT44": -11.7,
+      "worstBasisPct": -0.56,
+      "pf10": {
+        "n": 34,
+        "eq": 986.7,
+        "dd": 1.33
+      }
+    }
+  },
+  "xv50Coins": [
+    {
+      "s": "POWRUSDT",
+      "n": 1,
+      "sum": -0.27,
+      "avg": -0.27
+    },
+    {
+      "s": "TWSTUSDT",
+      "n": 1,
+      "sum": -0.33,
+      "avg": -0.33
+    },
+    {
+      "s": "BMNRUSDT",
+      "n": 1,
+      "sum": -0.34,
+      "avg": -0.34
+    },
+    {
+      "s": "ZRXUSDT",
+      "n": 1,
+      "sum": -0.37,
+      "avg": -0.37
+    },
+    {
+      "s": "EBAYUSDT",
+      "n": 1,
+      "sum": -0.37,
+      "avg": -0.37
+    },
+    {
+      "s": "SAHARAUSDT",
+      "n": 1,
+      "sum": -0.44,
+      "avg": -0.44
+    },
+    {
+      "s": "EIDOUSDT",
+      "n": 1,
+      "sum": -0.5,
+      "avg": -0.5
+    },
+    {
+      "s": "EDENUSDT",
+      "n": 1,
+      "sum": -0.51,
+      "avg": -0.51
+    },
+    {
+      "s": "AMGNUSDT",
+      "n": 1,
+      "sum": -0.55,
+      "avg": -0.55
+    },
+    {
+      "s": "OUSDT",
+      "n": 2,
+      "sum": -0.62,
+      "avg": -0.31
+    },
+    {
+      "s": "SKDDUSDT",
+      "n": 2,
+      "sum": -0.71,
+      "avg": -0.36
+    },
+    {
+      "s": "JELLYJELLYUSDT",
+      "n": 1,
+      "sum": -1.09,
+      "avg": -1.09
+    },
+    {
+      "s": "IDUSDT",
+      "n": 2,
+      "sum": -1.44,
+      "avg": -0.72
+    },
+    {
+      "s": "MEMEUSDT",
+      "n": 4,
+      "sum": -1.97,
+      "avg": -0.49
+    },
+    {
+      "s": "BARDUSDT",
+      "n": 7,
+      "sum": -3.41,
+      "avg": -0.49
+    },
+    {
+      "s": "BTWUSDT",
+      "n": 10,
+      "sum": -5.49,
+      "avg": -0.55
+    }
+  ]
+}
