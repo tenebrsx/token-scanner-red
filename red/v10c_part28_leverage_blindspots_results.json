@@ -1,0 +1,3292 @@
+{
+  "btc_target_vol": 30.28,
+  "results": [
+    {
+      "name": "MI-1: Wide Poker-8 Kelly (1.00x, N100/G150)",
+      "REAL": {
+        "n": 562,
+        "wr": 50.2,
+        "pf": 1.57,
+        "net_pct": 397.22,
+        "max_dd": 7.41,
+        "calmar": 37.69,
+        "sharpe": 3.93,
+        "avg_gross_pct": 8.5,
+        "peak_gross_pct": 123.7,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 82.5,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-12",
+            1913.3
+          ],
+          [
+            "2026-11",
+            801.3
+          ],
+          [
+            "2026-10",
+            244.7
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            639.8
+          ],
+          [
+            "BTWUSDT",
+            414.7
+          ],
+          [
+            "FIGHTUSDT",
+            367.2
+          ]
+        ]
+      },
+      "STRESS": {
+        "n": 562,
+        "wr": 49.3,
+        "pf": 1.51,
+        "net_pct": 332.51,
+        "max_dd": 8.33,
+        "calmar": 28.55,
+        "sharpe": 3.62,
+        "avg_gross_pct": 8.5,
+        "peak_gross_pct": 123.7,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 82.5,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-12",
+            1612.8
+          ],
+          [
+            "2026-11",
+            683.5
+          ],
+          [
+            "2026-10",
+            204.7
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            553.0
+          ],
+          [
+            "BTWUSDT",
+            349.5
+          ],
+          [
+            "FIGHTUSDT",
+            317.5
+          ]
+        ]
+      },
+      "BRUTAL": {
+        "n": 562,
+        "wr": 47.7,
+        "pf": 1.36,
+        "net_pct": 208.3,
+        "max_dd": 11.33,
+        "calmar": 13.68,
+        "sharpe": 2.86,
+        "avg_gross_pct": 8.5,
+        "peak_gross_pct": 123.7,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 82.5,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-12",
+            1058.2
+          ],
+          [
+            "2026-11",
+            459.3
+          ],
+          [
+            "2026-02",
+            143.7
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            387.3
+          ],
+          [
+            "BTWUSDT",
+            228.2
+          ],
+          [
+            "FIGHTUSDT",
+            219.5
+          ]
+        ]
+      },
+      "D1_120b": {
+        "n": 555,
+        "wr": 45.8,
+        "pf": 1.19,
+        "net_pct": 94.1,
+        "max_dd": 21.54,
+        "calmar": 3.42,
+        "sharpe": 1.81,
+        "avg_gross_pct": 8.3,
+        "peak_gross_pct": 122.9,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 83.0,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-12",
+            510.4
+          ],
+          [
+            "2026-11",
+            223.9
+          ],
+          [
+            "2026-10",
+            100.4
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            304.2
+          ],
+          [
+            "IDOLUSDT",
+            109.4
+          ],
+          [
+            "STRKUSDT",
+            106.7
+          ]
+        ]
+      },
+      "No1M": {
+        "n": 483,
+        "wr": 48.4,
+        "pf": 1.44,
+        "net_pct": 168.79,
+        "max_dd": 8.33,
+        "calmar": 15.31,
+        "sharpe": 2.91,
+        "avg_gross_pct": 7.3,
+        "peak_gross_pct": 124.1,
+        "peak_net_pct": 98.5,
+        "min_margin_buf_pct": 83.7,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-11",
+            677.3
+          ],
+          [
+            "2026-10",
+            202.8
+          ],
+          [
+            "2026-02",
+            198.8
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            219.6
+          ],
+          [
+            "PLAYUSDT",
+            133.3
+          ],
+          [
+            "ESPORTSUSDT",
+            128.7
+          ]
+        ]
+      },
+      "No3C": {
+        "n": 524,
+        "wr": 48.7,
+        "pf": 1.42,
+        "net_pct": 205.12,
+        "max_dd": 11.05,
+        "calmar": 13.83,
+        "sharpe": 3.04,
+        "avg_gross_pct": 8.2,
+        "peak_gross_pct": 123.7,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 81.6,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-11",
+            667.5
+          ],
+          [
+            "2026-12",
+            310.9
+          ],
+          [
+            "2026-02",
+            298.2
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            223.7
+          ],
+          [
+            "STRKUSDT",
+            200.5
+          ],
+          [
+            "ALGOUSDT",
+            146.1
+          ]
+        ]
+      },
+      "MC20": {
+        "str_med": 308.7,
+        "dd_med": 8.96,
+        "dd_max": 10.77,
+        "calm_med": 24.79,
+        "bru_med": 191.1,
+        "wins_vs_f4b": null
+      }
+    },
+    {
+      "name": "F4-B: MI-1 + 1.25x Base Slot (N100/G150)",
+      "REAL": {
+        "n": 560,
+        "wr": 50.2,
+        "pf": 1.58,
+        "net_pct": 609.43,
+        "max_dd": 9.02,
+        "calmar": 45.44,
+        "sharpe": 3.9,
+        "avg_gross_pct": 10.3,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 78.8,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-12",
+            3181.9
+          ],
+          [
+            "2026-11",
+            1228.3
+          ],
+          [
+            "2026-10",
+            355.5
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            1098.7
+          ],
+          [
+            "BTWUSDT",
+            673.2
+          ],
+          [
+            "FIGHTUSDT",
+            625.4
+          ]
+        ]
+      },
+      "STRESS": {
+        "n": 560,
+        "wr": 49.3,
+        "pf": 1.51,
+        "net_pct": 496.57,
+        "max_dd": 10.04,
+        "calmar": 34.01,
+        "sharpe": 3.59,
+        "avg_gross_pct": 10.4,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 78.8,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-12",
+            2596.2
+          ],
+          [
+            "2026-11",
+            1019.0
+          ],
+          [
+            "2026-10",
+            289.8
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            919.7
+          ],
+          [
+            "BTWUSDT",
+            549.9
+          ],
+          [
+            "FIGHTUSDT",
+            525.2
+          ]
+        ]
+      },
+      "BRUTAL": {
+        "n": 560,
+        "wr": 47.7,
+        "pf": 1.36,
+        "net_pct": 291.55,
+        "max_dd": 13.77,
+        "calmar": 15.33,
+        "sharpe": 2.83,
+        "avg_gross_pct": 10.4,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 78.8,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-12",
+            1572.9
+          ],
+          [
+            "2026-11",
+            639.8
+          ],
+          [
+            "2026-10",
+            169.6
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            595.7
+          ],
+          [
+            "FIGHTUSDT",
+            338.1
+          ],
+          [
+            "BTWUSDT",
+            333.1
+          ]
+        ]
+      },
+      "D1_120b": {
+        "n": 552,
+        "wr": 45.5,
+        "pf": 1.18,
+        "net_pct": 109.11,
+        "max_dd": 26.35,
+        "calmar": 3.21,
+        "sharpe": 1.73,
+        "avg_gross_pct": 10.3,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 78.8,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-12",
+            567.1
+          ],
+          [
+            "2026-11",
+            289.1
+          ],
+          [
+            "2026-10",
+            125.9
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            412.7
+          ],
+          [
+            "STRKUSDT",
+            156.3
+          ],
+          [
+            "FIGHTUSDT",
+            147.9
+          ]
+        ]
+      },
+      "No1M": {
+        "n": 481,
+        "wr": 48.2,
+        "pf": 1.43,
+        "net_pct": 230.85,
+        "max_dd": 10.04,
+        "calmar": 16.97,
+        "sharpe": 2.89,
+        "avg_gross_pct": 9.0,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 83.5,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-11",
+            1000.5
+          ],
+          [
+            "2026-10",
+            284.6
+          ],
+          [
+            "2026-08",
+            231.5
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            315.5
+          ],
+          [
+            "ESPORTSUSDT",
+            174.2
+          ],
+          [
+            "PLAYUSDT",
+            171.5
+          ]
+        ]
+      },
+      "No3C": {
+        "n": 523,
+        "wr": 48.9,
+        "pf": 1.43,
+        "net_pct": 285.21,
+        "max_dd": 11.86,
+        "calmar": 17.44,
+        "sharpe": 3.05,
+        "avg_gross_pct": 10.1,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 81.1,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-11",
+            974.6
+          ],
+          [
+            "2026-12",
+            523.8
+          ],
+          [
+            "2026-02",
+            325.4
+          ]
+        ],
+        "top_coins": [
+          [
+            "STRKUSDT",
+            309.1
+          ],
+          [
+            "IDOLUSDT",
+            274.5
+          ],
+          [
+            "ALGOUSDT",
+            221.7
+          ]
+        ]
+      },
+      "MC20": {
+        "str_med": 460.3,
+        "dd_med": 10.6,
+        "dd_max": 13.35,
+        "calm_med": 30.45,
+        "bru_med": 267.9,
+        "wins_vs_f4b": null
+      }
+    },
+    {
+      "name": "L1-WAVE3: F4-B + 2h Wave Cap <= 3 Longs",
+      "REAL": {
+        "n": 559,
+        "wr": 50.3,
+        "pf": 1.58,
+        "net_pct": 610.25,
+        "max_dd": 9.02,
+        "calmar": 45.49,
+        "sharpe": 3.9,
+        "avg_gross_pct": 10.3,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 78.8,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            3185.6
+          ],
+          [
+            "2026-11",
+            1229.7
+          ],
+          [
+            "2026-10",
+            355.9
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            1100.0
+          ],
+          [
+            "BTWUSDT",
+            674.0
+          ],
+          [
+            "FIGHTUSDT",
+            626.1
+          ]
+        ]
+      },
+      "STRESS": {
+        "n": 559,
+        "wr": 49.4,
+        "pf": 1.51,
+        "net_pct": 497.45,
+        "max_dd": 10.04,
+        "calmar": 34.06,
+        "sharpe": 3.59,
+        "avg_gross_pct": 10.4,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 78.8,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            2600.0
+          ],
+          [
+            "2026-11",
+            1020.5
+          ],
+          [
+            "2026-10",
+            290.3
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            921.0
+          ],
+          [
+            "BTWUSDT",
+            550.7
+          ],
+          [
+            "FIGHTUSDT",
+            526.0
+          ]
+        ]
+      },
+      "BRUTAL": {
+        "n": 559,
+        "wr": 47.8,
+        "pf": 1.36,
+        "net_pct": 292.47,
+        "max_dd": 13.57,
+        "calmar": 15.6,
+        "sharpe": 2.83,
+        "avg_gross_pct": 10.4,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 78.7,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            1576.6
+          ],
+          [
+            "2026-11",
+            641.3
+          ],
+          [
+            "2026-10",
+            170.0
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            597.1
+          ],
+          [
+            "FIGHTUSDT",
+            338.9
+          ],
+          [
+            "BTWUSDT",
+            333.9
+          ]
+        ]
+      },
+      "D1_120b": {
+        "n": 551,
+        "wr": 45.6,
+        "pf": 1.18,
+        "net_pct": 109.8,
+        "max_dd": 26.35,
+        "calmar": 3.23,
+        "sharpe": 1.73,
+        "avg_gross_pct": 10.3,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 78.8,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            568.9
+          ],
+          [
+            "2026-11",
+            290.1
+          ],
+          [
+            "2026-10",
+            126.3
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            414.0
+          ],
+          [
+            "STRKUSDT",
+            156.8
+          ],
+          [
+            "FIGHTUSDT",
+            148.3
+          ]
+        ]
+      },
+      "No1M": {
+        "n": 480,
+        "wr": 48.3,
+        "pf": 1.43,
+        "net_pct": 231.33,
+        "max_dd": 10.04,
+        "calmar": 17.01,
+        "sharpe": 2.89,
+        "avg_gross_pct": 9.0,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 83.5,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-11",
+            1002.0
+          ],
+          [
+            "2026-10",
+            285.0
+          ],
+          [
+            "2026-08",
+            231.8
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            316.0
+          ],
+          [
+            "ESPORTSUSDT",
+            174.3
+          ],
+          [
+            "PLAYUSDT",
+            171.7
+          ]
+        ]
+      },
+      "No3C": {
+        "n": 522,
+        "wr": 49.0,
+        "pf": 1.43,
+        "net_pct": 285.77,
+        "max_dd": 11.86,
+        "calmar": 17.47,
+        "sharpe": 3.05,
+        "avg_gross_pct": 10.1,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 81.1,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-11",
+            976.1
+          ],
+          [
+            "2026-12",
+            524.6
+          ],
+          [
+            "2026-02",
+            325.8
+          ]
+        ],
+        "top_coins": [
+          [
+            "STRKUSDT",
+            309.6
+          ],
+          [
+            "IDOLUSDT",
+            274.9
+          ],
+          [
+            "ALGOUSDT",
+            222.0
+          ]
+        ]
+      },
+      "MC20": {
+        "str_med": 461.1,
+        "dd_med": 10.56,
+        "dd_max": 13.35,
+        "calm_med": 30.54,
+        "bru_med": 268.8,
+        "wins_vs_f4b": [
+          20,
+          20,
+          20
+        ]
+      }
+    },
+    {
+      "name": "L1-WAVE2: F4-B + 2h Wave Cap <= 2 Longs",
+      "REAL": {
+        "n": 555,
+        "wr": 50.8,
+        "pf": 1.61,
+        "net_pct": 645.86,
+        "max_dd": 9.02,
+        "calmar": 47.84,
+        "sharpe": 3.81,
+        "avg_gross_pct": 10.2,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 82.2,
+        "wick_liqs": 0,
+        "wave_blocks": 35,
+        "top_months": [
+          [
+            "2026-12",
+            3559.1
+          ],
+          [
+            "2026-11",
+            1202.1
+          ],
+          [
+            "2026-10",
+            357.3
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            1132.3
+          ],
+          [
+            "BTWUSDT",
+            689.3
+          ],
+          [
+            "FIGHTUSDT",
+            652.7
+          ]
+        ]
+      },
+      "STRESS": {
+        "n": 555,
+        "wr": 49.9,
+        "pf": 1.54,
+        "net_pct": 529.1,
+        "max_dd": 10.04,
+        "calmar": 36.0,
+        "sharpe": 3.52,
+        "avg_gross_pct": 10.2,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 82.2,
+        "wick_liqs": 0,
+        "wave_blocks": 35,
+        "top_months": [
+          [
+            "2026-12",
+            2929.0
+          ],
+          [
+            "2026-11",
+            997.3
+          ],
+          [
+            "2026-10",
+            291.6
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            949.4
+          ],
+          [
+            "BTWUSDT",
+            563.9
+          ],
+          [
+            "FIGHTUSDT",
+            549.4
+          ]
+        ]
+      },
+      "BRUTAL": {
+        "n": 555,
+        "wr": 48.3,
+        "pf": 1.39,
+        "net_pct": 315.81,
+        "max_dd": 13.49,
+        "calmar": 16.83,
+        "sharpe": 2.81,
+        "avg_gross_pct": 10.2,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 82.2,
+        "wick_liqs": 0,
+        "wave_blocks": 35,
+        "top_months": [
+          [
+            "2026-12",
+            1814.0
+          ],
+          [
+            "2026-11",
+            626.1
+          ],
+          [
+            "2026-10",
+            171.1
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            617.2
+          ],
+          [
+            "FIGHTUSDT",
+            355.7
+          ],
+          [
+            "IDOLUSDT",
+            352.0
+          ]
+        ]
+      },
+      "D1_120b": {
+        "n": 547,
+        "wr": 46.1,
+        "pf": 1.18,
+        "net_pct": 107.42,
+        "max_dd": 26.35,
+        "calmar": 3.17,
+        "sharpe": 1.7,
+        "avg_gross_pct": 10.1,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 81.5,
+        "wick_liqs": 0,
+        "wave_blocks": 13,
+        "top_months": [
+          [
+            "2026-12",
+            549.6
+          ],
+          [
+            "2026-11",
+            277.6
+          ],
+          [
+            "2026-10",
+            127.1
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            410.2
+          ],
+          [
+            "STRKUSDT",
+            164.3
+          ],
+          [
+            "FIGHTUSDT",
+            147.4
+          ]
+        ]
+      },
+      "No1M": {
+        "n": 478,
+        "wr": 48.3,
+        "pf": 1.42,
+        "net_pct": 230.12,
+        "max_dd": 10.04,
+        "calmar": 16.92,
+        "sharpe": 2.89,
+        "avg_gross_pct": 8.9,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 83.5,
+        "wick_liqs": 0,
+        "wave_blocks": 6,
+        "top_months": [
+          [
+            "2026-11",
+            979.2
+          ],
+          [
+            "2026-10",
+            286.3
+          ],
+          [
+            "2026-08",
+            232.9
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            315.8
+          ],
+          [
+            "ESPORTSUSDT",
+            175.0
+          ],
+          [
+            "PLAYUSDT",
+            172.5
+          ]
+        ]
+      },
+      "No3C": {
+        "n": 518,
+        "wr": 49.2,
+        "pf": 1.43,
+        "net_pct": 288.31,
+        "max_dd": 11.86,
+        "calmar": 17.61,
+        "sharpe": 3.07,
+        "avg_gross_pct": 10.0,
+        "peak_gross_pct": 150.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 81.1,
+        "wick_liqs": 0,
+        "wave_blocks": 8,
+        "top_months": [
+          [
+            "2026-11",
+            953.0
+          ],
+          [
+            "2026-12",
+            562.2
+          ],
+          [
+            "2026-02",
+            327.3
+          ]
+        ],
+        "top_coins": [
+          [
+            "STRKUSDT",
+            308.4
+          ],
+          [
+            "IDOLUSDT",
+            274.5
+          ],
+          [
+            "ALGOUSDT",
+            221.2
+          ]
+        ]
+      },
+      "MC20": {
+        "str_med": 475.5,
+        "dd_med": 10.52,
+        "dd_max": 13.35,
+        "calm_med": 30.55,
+        "bru_med": 279.9,
+        "wins_vs_f4b": [
+          12,
+          13,
+          13
+        ]
+      }
+    },
+    {
+      "name": "L2-HOUSE: House-Money (1.20->1.50x, N100/G160)",
+      "REAL": {
+        "n": 560,
+        "wr": 50.2,
+        "pf": 1.59,
+        "net_pct": 709.08,
+        "max_dd": 9.58,
+        "calmar": 48.95,
+        "sharpe": 3.77,
+        "avg_gross_pct": 10.7,
+        "peak_gross_pct": 160.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 77.8,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-12",
+            4055.5
+          ],
+          [
+            "2026-11",
+            1361.8
+          ],
+          [
+            "2026-10",
+            398.9
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            1263.1
+          ],
+          [
+            "BTWUSDT",
+            769.0
+          ],
+          [
+            "FIGHTUSDT",
+            730.5
+          ]
+        ]
+      },
+      "STRESS": {
+        "n": 560,
+        "wr": 49.3,
+        "pf": 1.53,
+        "net_pct": 569.17,
+        "max_dd": 10.28,
+        "calmar": 37.51,
+        "sharpe": 3.48,
+        "avg_gross_pct": 10.6,
+        "peak_gross_pct": 160.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 77.8,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-12",
+            3268.9
+          ],
+          [
+            "2026-11",
+            1109.5
+          ],
+          [
+            "2026-10",
+            308.7
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            1039.7
+          ],
+          [
+            "BTWUSDT",
+            624.3
+          ],
+          [
+            "FIGHTUSDT",
+            597.3
+          ]
+        ]
+      },
+      "BRUTAL": {
+        "n": 560,
+        "wr": 47.7,
+        "pf": 1.38,
+        "net_pct": 327.43,
+        "max_dd": 13.81,
+        "calmar": 16.99,
+        "sharpe": 2.78,
+        "avg_gross_pct": 10.4,
+        "peak_gross_pct": 160.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 77.8,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-12",
+            1924.1
+          ],
+          [
+            "2026-11",
+            687.5
+          ],
+          [
+            "2026-10",
+            180.5
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            635.2
+          ],
+          [
+            "FIGHTUSDT",
+            363.9
+          ],
+          [
+            "BTWUSDT",
+            356.5
+          ]
+        ]
+      },
+      "D1_120b": {
+        "n": 551,
+        "wr": 46.1,
+        "pf": 1.21,
+        "net_pct": 138.77,
+        "max_dd": 25.79,
+        "calmar": 4.12,
+        "sharpe": 1.93,
+        "avg_gross_pct": 10.2,
+        "peak_gross_pct": 160.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 77.8,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-12",
+            845.6
+          ],
+          [
+            "2026-11",
+            307.3
+          ],
+          [
+            "2026-10",
+            127.0
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            505.1
+          ],
+          [
+            "STRKUSDT",
+            251.9
+          ],
+          [
+            "FIGHTUSDT",
+            190.7
+          ]
+        ]
+      },
+      "No1M": {
+        "n": 482,
+        "wr": 48.3,
+        "pf": 1.43,
+        "net_pct": 235.98,
+        "max_dd": 10.28,
+        "calmar": 16.91,
+        "sharpe": 2.8,
+        "avg_gross_pct": 9.2,
+        "peak_gross_pct": 154.1,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 83.2,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-11",
+            1089.1
+          ],
+          [
+            "2026-10",
+            303.0
+          ],
+          [
+            "2026-08",
+            232.9
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            300.8
+          ],
+          [
+            "WLFIUSDT",
+            183.3
+          ],
+          [
+            "BIRBUSDT",
+            168.9
+          ]
+        ]
+      },
+      "No3C": {
+        "n": 524,
+        "wr": 48.9,
+        "pf": 1.42,
+        "net_pct": 285.29,
+        "max_dd": 12.46,
+        "calmar": 16.61,
+        "sharpe": 2.92,
+        "avg_gross_pct": 10.3,
+        "peak_gross_pct": 160.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 81.2,
+        "wick_liqs": 0,
+        "wave_blocks": 0,
+        "top_months": [
+          [
+            "2026-11",
+            1057.3
+          ],
+          [
+            "2026-12",
+            494.3
+          ],
+          [
+            "2026-10",
+            331.2
+          ]
+        ],
+        "top_coins": [
+          [
+            "STRKUSDT",
+            278.1
+          ],
+          [
+            "IDOLUSDT",
+            265.1
+          ],
+          [
+            "ALGOUSDT",
+            234.0
+          ]
+        ]
+      },
+      "MC20": {
+        "str_med": 515.0,
+        "dd_med": 10.73,
+        "dd_max": 13.2,
+        "calm_med": 32.77,
+        "bru_med": 295.5,
+        "wins_vs_f4b": [
+          20,
+          19,
+          20
+        ]
+      }
+    },
+    {
+      "name": "L3-CORR-EXP: 1.40x + Wave-3 + N100/G180",
+      "REAL": {
+        "n": 557,
+        "wr": 50.3,
+        "pf": 1.58,
+        "net_pct": 774.96,
+        "max_dd": 10.08,
+        "calmar": 50.28,
+        "sharpe": 3.89,
+        "avg_gross_pct": 11.5,
+        "peak_gross_pct": 173.5,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 78.2,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            4225.4
+          ],
+          [
+            "2026-11",
+            1552.0
+          ],
+          [
+            "2026-10",
+            435.0
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            1483.8
+          ],
+          [
+            "BTWUSDT",
+            882.0
+          ],
+          [
+            "FIGHTUSDT",
+            840.0
+          ]
+        ]
+      },
+      "STRESS": {
+        "n": 557,
+        "wr": 49.4,
+        "pf": 1.51,
+        "net_pct": 621.58,
+        "max_dd": 10.88,
+        "calmar": 38.35,
+        "sharpe": 3.58,
+        "avg_gross_pct": 11.5,
+        "peak_gross_pct": 173.5,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 78.2,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            3385.6
+          ],
+          [
+            "2026-11",
+            1266.6
+          ],
+          [
+            "2026-10",
+            349.4
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            1219.1
+          ],
+          [
+            "BTWUSDT",
+            707.3
+          ],
+          [
+            "FIGHTUSDT",
+            693.4
+          ]
+        ]
+      },
+      "BRUTAL": {
+        "n": 557,
+        "wr": 47.8,
+        "pf": 1.36,
+        "net_pct": 351.62,
+        "max_dd": 14.62,
+        "calmar": 17.12,
+        "sharpe": 2.82,
+        "avg_gross_pct": 11.5,
+        "peak_gross_pct": 173.6,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 78.2,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            1962.2
+          ],
+          [
+            "2026-11",
+            764.2
+          ],
+          [
+            "2026-10",
+            197.1
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            754.5
+          ],
+          [
+            "FIGHTUSDT",
+            428.2
+          ],
+          [
+            "BTWUSDT",
+            409.9
+          ]
+        ]
+      },
+      "D1_120b": {
+        "n": 549,
+        "wr": 45.4,
+        "pf": 1.17,
+        "net_pct": 120.28,
+        "max_dd": 29.13,
+        "calmar": 3.19,
+        "sharpe": 1.68,
+        "avg_gross_pct": 11.4,
+        "peak_gross_pct": 172.5,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 78.2,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            673.6
+          ],
+          [
+            "2026-11",
+            319.1
+          ],
+          [
+            "2026-10",
+            136.5
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            482.5
+          ],
+          [
+            "STRKUSDT",
+            193.4
+          ],
+          [
+            "FIGHTUSDT",
+            177.9
+          ]
+        ]
+      },
+      "No1M": {
+        "n": 478,
+        "wr": 48.3,
+        "pf": 1.43,
+        "net_pct": 278.12,
+        "max_dd": 10.88,
+        "calmar": 18.59,
+        "sharpe": 2.9,
+        "avg_gross_pct": 10.0,
+        "peak_gross_pct": 174.5,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 82.1,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-11",
+            1250.4
+          ],
+          [
+            "2026-10",
+            344.9
+          ],
+          [
+            "2026-08",
+            274.0
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            376.6
+          ],
+          [
+            "ESPORTSUSDT",
+            207.0
+          ],
+          [
+            "PLAYUSDT",
+            197.6
+          ]
+        ]
+      },
+      "No3C": {
+        "n": 520,
+        "wr": 49.2,
+        "pf": 1.44,
+        "net_pct": 334.07,
+        "max_dd": 13.02,
+        "calmar": 18.35,
+        "sharpe": 3.0,
+        "avg_gross_pct": 11.2,
+        "peak_gross_pct": 173.5,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 79.7,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-11",
+            1199.2
+          ],
+          [
+            "2026-12",
+            599.5
+          ],
+          [
+            "2026-10",
+            373.7
+          ]
+        ],
+        "top_coins": [
+          [
+            "STRKUSDT",
+            389.4
+          ],
+          [
+            "IDOLUSDT",
+            337.1
+          ],
+          [
+            "ALGOUSDT",
+            286.5
+          ]
+        ]
+      },
+      "MC20": {
+        "str_med": 587.0,
+        "dd_med": 11.43,
+        "dd_max": 14.88,
+        "calm_med": 34.72,
+        "bru_med": 330.2,
+        "wins_vs_f4b": [
+          20,
+          20,
+          20
+        ]
+      }
+    },
+    {
+      "name": "L4-PERLEG: Risk-Parity Legs + Wave-3 (N100/G160)",
+      "REAL": {
+        "n": 557,
+        "wr": 50.3,
+        "pf": 1.58,
+        "net_pct": 661.96,
+        "max_dd": 9.43,
+        "calmar": 46.78,
+        "sharpe": 3.93,
+        "avg_gross_pct": 10.8,
+        "peak_gross_pct": 160.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 79.1,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            3524.8
+          ],
+          [
+            "2026-11",
+            1298.5
+          ],
+          [
+            "2026-10",
+            408.2
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            1231.4
+          ],
+          [
+            "BTWUSDT",
+            726.6
+          ],
+          [
+            "FIGHTUSDT",
+            656.0
+          ]
+        ]
+      },
+      "STRESS": {
+        "n": 557,
+        "wr": 49.4,
+        "pf": 1.51,
+        "net_pct": 537.92,
+        "max_dd": 10.23,
+        "calmar": 35.85,
+        "sharpe": 3.62,
+        "avg_gross_pct": 10.8,
+        "peak_gross_pct": 160.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 79.1,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            2865.7
+          ],
+          [
+            "2026-11",
+            1072.8
+          ],
+          [
+            "2026-10",
+            333.4
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            1026.7
+          ],
+          [
+            "BTWUSDT",
+            590.7
+          ],
+          [
+            "FIGHTUSDT",
+            548.9
+          ]
+        ]
+      },
+      "BRUTAL": {
+        "n": 557,
+        "wr": 47.8,
+        "pf": 1.36,
+        "net_pct": 315.13,
+        "max_dd": 14.41,
+        "calmar": 15.72,
+        "sharpe": 2.86,
+        "avg_gross_pct": 10.8,
+        "peak_gross_pct": 160.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 79.1,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            1725.5
+          ],
+          [
+            "2026-11",
+            668.6
+          ],
+          [
+            "2026-10",
+            197.4
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            660.1
+          ],
+          [
+            "BTWUSDT",
+            354.9
+          ],
+          [
+            "FIGHTUSDT",
+            351.3
+          ]
+        ]
+      },
+      "D1_120b": {
+        "n": 549,
+        "wr": 45.4,
+        "pf": 1.17,
+        "net_pct": 113.56,
+        "max_dd": 26.51,
+        "calmar": 3.32,
+        "sharpe": 1.73,
+        "avg_gross_pct": 10.7,
+        "peak_gross_pct": 160.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 79.1,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            611.3
+          ],
+          [
+            "2026-11",
+            298.2
+          ],
+          [
+            "2026-10",
+            135.7
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            441.1
+          ],
+          [
+            "STRKUSDT",
+            179.9
+          ],
+          [
+            "FIGHTUSDT",
+            146.1
+          ]
+        ]
+      },
+      "No1M": {
+        "n": 478,
+        "wr": 48.3,
+        "pf": 1.43,
+        "net_pct": 245.07,
+        "max_dd": 10.23,
+        "calmar": 17.6,
+        "sharpe": 2.92,
+        "avg_gross_pct": 9.4,
+        "peak_gross_pct": 160.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 82.7,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-11",
+            1053.6
+          ],
+          [
+            "2026-10",
+            327.5
+          ],
+          [
+            "2026-08",
+            233.2
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            349.6
+          ],
+          [
+            "PLAYUSDT",
+            190.3
+          ],
+          [
+            "ESPORTSUSDT",
+            178.7
+          ]
+        ]
+      },
+      "No3C": {
+        "n": 520,
+        "wr": 49.0,
+        "pf": 1.43,
+        "net_pct": 303.32,
+        "max_dd": 12.65,
+        "calmar": 17.3,
+        "sharpe": 3.06,
+        "avg_gross_pct": 10.5,
+        "peak_gross_pct": 160.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 80.4,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-11",
+            1024.0
+          ],
+          [
+            "2026-12",
+            586.1
+          ],
+          [
+            "2026-10",
+            354.8
+          ]
+        ],
+        "top_coins": [
+          [
+            "STRKUSDT",
+            345.3
+          ],
+          [
+            "IDOLUSDT",
+            305.4
+          ],
+          [
+            "ALGOUSDT",
+            252.4
+          ]
+        ]
+      },
+      "MC20": {
+        "str_med": 498.4,
+        "dd_med": 10.99,
+        "dd_max": 13.85,
+        "calm_med": 31.28,
+        "bru_med": 289.6,
+        "wins_vs_f4b": [
+          20,
+          19,
+          20
+        ]
+      }
+    },
+    {
+      "name": "L5-VOLTARGET: Causal BTC-14d VolTarget + Wave-3",
+      "REAL": {
+        "n": 561,
+        "wr": 50.3,
+        "pf": 1.57,
+        "net_pct": 462.56,
+        "max_dd": 7.88,
+        "calmar": 40.68,
+        "sharpe": 3.93,
+        "avg_gross_pct": 9.0,
+        "peak_gross_pct": 132.4,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 82.5,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            2191.1
+          ],
+          [
+            "2026-11",
+            936.1
+          ],
+          [
+            "2026-10",
+            323.7
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            731.0
+          ],
+          [
+            "BTWUSDT",
+            486.4
+          ],
+          [
+            "FIGHTUSDT",
+            419.7
+          ]
+        ]
+      },
+      "STRESS": {
+        "n": 561,
+        "wr": 49.4,
+        "pf": 1.51,
+        "net_pct": 383.68,
+        "max_dd": 8.74,
+        "calmar": 30.98,
+        "sharpe": 3.62,
+        "avg_gross_pct": 9.0,
+        "peak_gross_pct": 132.5,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 82.5,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            1826.2
+          ],
+          [
+            "2026-11",
+            789.2
+          ],
+          [
+            "2026-10",
+            267.3
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            624.5
+          ],
+          [
+            "BTWUSDT",
+            405.2
+          ],
+          [
+            "FIGHTUSDT",
+            359.0
+          ]
+        ]
+      },
+      "BRUTAL": {
+        "n": 561,
+        "wr": 47.8,
+        "pf": 1.36,
+        "net_pct": 234.67,
+        "max_dd": 10.87,
+        "calmar": 15.91,
+        "sharpe": 2.85,
+        "avg_gross_pct": 9.0,
+        "peak_gross_pct": 132.5,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 82.5,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            1164.1
+          ],
+          [
+            "2026-11",
+            514.9
+          ],
+          [
+            "2026-10",
+            160.8
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            424.7
+          ],
+          [
+            "BTWUSDT",
+            256.6
+          ],
+          [
+            "FIGHTUSDT",
+            241.3
+          ]
+        ]
+      },
+      "D1_120b": {
+        "n": 554,
+        "wr": 45.8,
+        "pf": 1.19,
+        "net_pct": 107.44,
+        "max_dd": 21.81,
+        "calmar": 3.83,
+        "sharpe": 1.8,
+        "avg_gross_pct": 8.9,
+        "peak_gross_pct": 135.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 82.9,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            554.1
+          ],
+          [
+            "2026-11",
+            256.9
+          ],
+          [
+            "2026-10",
+            128.0
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            328.7
+          ],
+          [
+            "SKYAIUSDT",
+            121.0
+          ],
+          [
+            "FIGHTUSDT",
+            117.0
+          ]
+        ]
+      },
+      "No1M": {
+        "n": 482,
+        "wr": 48.5,
+        "pf": 1.44,
+        "net_pct": 198.33,
+        "max_dd": 8.74,
+        "calmar": 16.95,
+        "sharpe": 2.92,
+        "avg_gross_pct": 7.8,
+        "peak_gross_pct": 132.8,
+        "peak_net_pct": 99.7,
+        "min_margin_buf_pct": 83.5,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-11",
+            782.0
+          ],
+          [
+            "2026-10",
+            264.9
+          ],
+          [
+            "2026-08",
+            211.2
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            244.8
+          ],
+          [
+            "PLAYUSDT",
+            159.9
+          ],
+          [
+            "BIRBUSDT",
+            155.5
+          ]
+        ]
+      },
+      "No3C": {
+        "n": 523,
+        "wr": 48.8,
+        "pf": 1.42,
+        "net_pct": 235.53,
+        "max_dd": 11.17,
+        "calmar": 15.54,
+        "sharpe": 3.04,
+        "avg_gross_pct": 8.7,
+        "peak_gross_pct": 132.5,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 81.6,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-11",
+            763.3
+          ],
+          [
+            "2026-12",
+            347.3
+          ],
+          [
+            "2026-02",
+            305.3
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            248.9
+          ],
+          [
+            "STRKUSDT",
+            222.9
+          ],
+          [
+            "SKYAIUSDT",
+            173.3
+          ]
+        ]
+      },
+      "MC20": {
+        "str_med": 356.1,
+        "dd_med": 9.49,
+        "dd_max": 12.64,
+        "calm_med": 25.87,
+        "bru_med": 215.5,
+        "wins_vs_f4b": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "L6-HYBRID: Wave-3 + N100/G180 + House (1.25->1.50x)",
+      "REAL": {
+        "n": 558,
+        "wr": 50.2,
+        "pf": 1.59,
+        "net_pct": 744.04,
+        "max_dd": 9.83,
+        "calmar": 49.74,
+        "sharpe": 3.78,
+        "avg_gross_pct": 10.9,
+        "peak_gross_pct": 167.3,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 77.8,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            4253.7
+          ],
+          [
+            "2026-11",
+            1427.4
+          ],
+          [
+            "2026-10",
+            414.6
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            1353.3
+          ],
+          [
+            "BTWUSDT",
+            813.8
+          ],
+          [
+            "FIGHTUSDT",
+            770.3
+          ]
+        ]
+      },
+      "STRESS": {
+        "n": 558,
+        "wr": 49.3,
+        "pf": 1.52,
+        "net_pct": 600.27,
+        "max_dd": 10.47,
+        "calmar": 38.62,
+        "sharpe": 3.5,
+        "avg_gross_pct": 10.9,
+        "peak_gross_pct": 167.3,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 77.8,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            3438.9
+          ],
+          [
+            "2026-11",
+            1171.7
+          ],
+          [
+            "2026-10",
+            335.4
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            1117.7
+          ],
+          [
+            "BTWUSDT",
+            660.7
+          ],
+          [
+            "FIGHTUSDT",
+            639.1
+          ]
+        ]
+      },
+      "BRUTAL": {
+        "n": 558,
+        "wr": 47.7,
+        "pf": 1.37,
+        "net_pct": 341.94,
+        "max_dd": 14.0,
+        "calmar": 17.44,
+        "sharpe": 2.79,
+        "avg_gross_pct": 10.8,
+        "peak_gross_pct": 161.2,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 77.8,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            2011.6
+          ],
+          [
+            "2026-11",
+            715.0
+          ],
+          [
+            "2026-10",
+            186.8
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            674.1
+          ],
+          [
+            "FIGHTUSDT",
+            388.7
+          ],
+          [
+            "BTWUSDT",
+            375.4
+          ]
+        ]
+      },
+      "D1_120b": {
+        "n": 549,
+        "wr": 46.1,
+        "pf": 1.21,
+        "net_pct": 138.52,
+        "max_dd": 26.69,
+        "calmar": 3.97,
+        "sharpe": 1.89,
+        "avg_gross_pct": 10.6,
+        "peak_gross_pct": 160.0,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 77.8,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-12",
+            850.0
+          ],
+          [
+            "2026-11",
+            311.2
+          ],
+          [
+            "2026-10",
+            129.4
+          ]
+        ],
+        "top_coins": [
+          [
+            "OUSDT",
+            513.7
+          ],
+          [
+            "STRKUSDT",
+            251.1
+          ],
+          [
+            "FIGHTUSDT",
+            194.8
+          ]
+        ]
+      },
+      "No1M": {
+        "n": 480,
+        "wr": 48.3,
+        "pf": 1.43,
+        "net_pct": 249.74,
+        "max_dd": 10.47,
+        "calmar": 17.49,
+        "sharpe": 2.82,
+        "avg_gross_pct": 9.4,
+        "peak_gross_pct": 160.5,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 83.2,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-11",
+            1149.8
+          ],
+          [
+            "2026-10",
+            329.1
+          ],
+          [
+            "2026-08",
+            246.4
+          ]
+        ],
+        "top_coins": [
+          [
+            "IDOLUSDT",
+            323.3
+          ],
+          [
+            "WLFIUSDT",
+            190.7
+          ],
+          [
+            "BIRBUSDT",
+            185.9
+          ]
+        ]
+      },
+      "No3C": {
+        "n": 522,
+        "wr": 49.0,
+        "pf": 1.43,
+        "net_pct": 301.09,
+        "max_dd": 12.21,
+        "calmar": 17.8,
+        "sharpe": 2.94,
+        "avg_gross_pct": 10.6,
+        "peak_gross_pct": 167.3,
+        "peak_net_pct": 100.0,
+        "min_margin_buf_pct": 81.1,
+        "wick_liqs": 0,
+        "wave_blocks": 1,
+        "top_months": [
+          [
+            "2026-11",
+            1105.5
+          ],
+          [
+            "2026-12",
+            547.0
+          ],
+          [
+            "2026-10",
+            344.5
+          ]
+        ],
+        "top_coins": [
+          [
+            "STRKUSDT",
+            307.2
+          ],
+          [
+            "IDOLUSDT",
+            278.4
+          ],
+          [
+            "ALGOUSDT",
+            252.0
+          ]
+        ]
+      },
+      "MC20": {
+        "str_med": 545.4,
+        "dd_med": 11.03,
+        "dd_max": 13.71,
+        "calm_med": 33.73,
+        "bru_med": 307.1,
+        "wins_vs_f4b": [
+          20,
+          20,
+          20
+        ]
+      }
+    }
+  ],
+  "mbb": {
+    "MI-1: Wide Poker-8 Kelly (1.00x, N100/G150)": {
+      "STRESS": {
+        "B5": {
+          "block_size": 5,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 99.95,
+          "prob_dd_gt_20_pct": 0.6,
+          "prob_dd_gt_25_pct": 0.05,
+          "prob_dd_gt_30_pct": 0.0,
+          "net_p01": 95.02,
+          "net_p05": 141.41,
+          "net_p25": 232.39,
+          "net_p50": 329.21,
+          "net_p75": 446.08,
+          "net_p95": 710.51,
+          "dd_p50": 9.94,
+          "dd_p75": 11.79,
+          "dd_p90": 14.05,
+          "dd_p95": 15.54,
+          "dd_p99": 19.22,
+          "dd_max": 25.95,
+          "calmar_p05": 8.3,
+          "calmar_p50": 23.23,
+          "calmar_p95": 56.01,
+          "sharpe_p50": 3.62
+        },
+        "B10": {
+          "block_size": 10,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 100.0,
+          "prob_dd_gt_20_pct": 0.1,
+          "prob_dd_gt_25_pct": 0.0,
+          "prob_dd_gt_30_pct": 0.0,
+          "net_p01": 88.04,
+          "net_p05": 129.62,
+          "net_p25": 217.02,
+          "net_p50": 309.85,
+          "net_p75": 457.78,
+          "net_p95": 802.77,
+          "dd_p50": 9.52,
+          "dd_p75": 11.28,
+          "dd_p90": 13.35,
+          "dd_p95": 14.48,
+          "dd_p99": 17.53,
+          "dd_max": 22.21,
+          "calmar_p05": 8.67,
+          "calmar_p50": 23.13,
+          "calmar_p95": 66.78,
+          "sharpe_p50": 3.63
+        }
+      },
+      "BRUTAL": {
+        "B5": {
+          "block_size": 5,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 99.95,
+          "prob_net_gt_25_pct": 99.75,
+          "prob_dd_gt_20_pct": 3.9,
+          "prob_dd_gt_25_pct": 0.6,
+          "prob_dd_gt_30_pct": 0.1,
+          "net_p01": 45.1,
+          "net_p05": 76.73,
+          "net_p25": 140.62,
+          "net_p50": 208.21,
+          "net_p75": 288.6,
+          "net_p95": 468.77,
+          "dd_p50": 11.95,
+          "dd_p75": 14.57,
+          "dd_p90": 17.33,
+          "dd_p95": 19.12,
+          "dd_p99": 24.06,
+          "dd_max": 34.17,
+          "calmar_p05": 3.82,
+          "calmar_p50": 12.71,
+          "calmar_p95": 33.37,
+          "sharpe_p50": 2.88
+        },
+        "B10": {
+          "block_size": 10,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 99.7,
+          "prob_dd_gt_20_pct": 3.0,
+          "prob_dd_gt_25_pct": 0.3,
+          "prob_dd_gt_30_pct": 0.0,
+          "net_p01": 41.77,
+          "net_p05": 69.71,
+          "net_p25": 132.3,
+          "net_p50": 198.8,
+          "net_p75": 300.11,
+          "net_p95": 531.82,
+          "dd_p50": 11.79,
+          "dd_p75": 14.34,
+          "dd_p90": 17.03,
+          "dd_p95": 18.84,
+          "dd_p99": 22.74,
+          "dd_max": 29.48,
+          "calmar_p05": 3.7,
+          "calmar_p50": 12.43,
+          "calmar_p95": 38.04,
+          "sharpe_p50": 2.88
+        }
+      }
+    },
+    "F4-B: MI-1 + 1.25x Base Slot (N100/G150)": {
+      "STRESS": {
+        "B5": {
+          "block_size": 5,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 99.95,
+          "prob_dd_gt_20_pct": 3.65,
+          "prob_dd_gt_25_pct": 0.5,
+          "prob_dd_gt_30_pct": 0.05,
+          "net_p01": 126.69,
+          "net_p05": 192.97,
+          "net_p25": 330.32,
+          "net_p50": 491.54,
+          "net_p75": 699.48,
+          "net_p95": 1190.56,
+          "dd_p50": 12.29,
+          "dd_p75": 14.53,
+          "dd_p90": 17.29,
+          "dd_p95": 19.13,
+          "dd_p99": 23.51,
+          "dd_max": 31.52,
+          "calmar_p05": 9.08,
+          "calmar_p50": 26.84,
+          "calmar_p95": 70.62,
+          "sharpe_p50": 3.59
+        },
+        "B10": {
+          "block_size": 10,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 100.0,
+          "prob_dd_gt_20_pct": 2.0,
+          "prob_dd_gt_25_pct": 0.1,
+          "prob_dd_gt_30_pct": 0.0,
+          "net_p01": 115.51,
+          "net_p05": 174.06,
+          "net_p25": 305.37,
+          "net_p50": 462.25,
+          "net_p75": 719.51,
+          "net_p95": 1373.35,
+          "dd_p50": 11.78,
+          "dd_p75": 13.91,
+          "dd_p90": 16.4,
+          "dd_p95": 17.79,
+          "dd_p99": 21.49,
+          "dd_max": 27.2,
+          "calmar_p05": 9.31,
+          "calmar_p50": 26.72,
+          "calmar_p95": 84.65,
+          "sharpe_p50": 3.6
+        }
+      },
+      "BRUTAL": {
+        "B5": {
+          "block_size": 5,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 99.95,
+          "prob_net_gt_25_pct": 99.75,
+          "prob_dd_gt_20_pct": 14.25,
+          "prob_dd_gt_25_pct": 3.3,
+          "prob_dd_gt_30_pct": 0.75,
+          "net_p01": 53.47,
+          "net_p05": 98.63,
+          "net_p25": 188.72,
+          "net_p50": 291.02,
+          "net_p75": 424.12,
+          "net_p95": 732.14,
+          "dd_p50": 14.75,
+          "dd_p75": 17.88,
+          "dd_p90": 21.21,
+          "dd_p95": 23.41,
+          "dd_p99": 29.3,
+          "dd_max": 42.11,
+          "calmar_p05": 3.85,
+          "calmar_p50": 14.0,
+          "calmar_p95": 40.07,
+          "sharpe_p50": 2.85
+        },
+        "B10": {
+          "block_size": 10,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 99.75,
+          "prob_dd_gt_20_pct": 13.1,
+          "prob_dd_gt_25_pct": 2.35,
+          "prob_dd_gt_30_pct": 0.3,
+          "net_p01": 51.35,
+          "net_p05": 87.52,
+          "net_p25": 175.64,
+          "net_p50": 277.04,
+          "net_p75": 439.44,
+          "net_p95": 848.03,
+          "dd_p50": 14.54,
+          "dd_p75": 17.62,
+          "dd_p90": 20.9,
+          "dd_p95": 22.91,
+          "dd_p99": 27.61,
+          "dd_max": 35.6,
+          "calmar_p05": 3.75,
+          "calmar_p50": 13.63,
+          "calmar_p95": 46.37,
+          "sharpe_p50": 2.85
+        }
+      }
+    },
+    "L2-HOUSE: House-Money (1.20->1.50x, N100/G160)": {
+      "STRESS": {
+        "B5": {
+          "block_size": 5,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 100.0,
+          "prob_dd_gt_20_pct": 5.3,
+          "prob_dd_gt_25_pct": 0.95,
+          "prob_dd_gt_30_pct": 0.05,
+          "net_p01": 125.94,
+          "net_p05": 200.12,
+          "net_p25": 357.13,
+          "net_p50": 557.95,
+          "net_p75": 850.56,
+          "net_p95": 1576.04,
+          "dd_p50": 12.89,
+          "dd_p75": 15.27,
+          "dd_p90": 18.08,
+          "dd_p95": 20.22,
+          "dd_p99": 24.8,
+          "dd_max": 33.23,
+          "calmar_p05": 9.09,
+          "calmar_p50": 29.02,
+          "calmar_p95": 85.42,
+          "sharpe_p50": 3.5
+        },
+        "B10": {
+          "block_size": 10,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 100.0,
+          "prob_dd_gt_20_pct": 2.8,
+          "prob_dd_gt_25_pct": 0.15,
+          "prob_dd_gt_30_pct": 0.0,
+          "net_p01": 112.37,
+          "net_p05": 177.79,
+          "net_p25": 329.58,
+          "net_p50": 525.58,
+          "net_p75": 878.33,
+          "net_p95": 1846.77,
+          "dd_p50": 12.36,
+          "dd_p75": 14.57,
+          "dd_p90": 17.09,
+          "dd_p95": 18.53,
+          "dd_p99": 22.22,
+          "dd_max": 28.82,
+          "calmar_p05": 9.28,
+          "calmar_p50": 28.53,
+          "calmar_p95": 102.84,
+          "sharpe_p50": 3.51
+        }
+      },
+      "BRUTAL": {
+        "B5": {
+          "block_size": 5,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 99.95,
+          "prob_net_gt_25_pct": 99.75,
+          "prob_dd_gt_20_pct": 17.15,
+          "prob_dd_gt_25_pct": 4.35,
+          "prob_dd_gt_30_pct": 1.0,
+          "net_p01": 50.17,
+          "net_p05": 101.27,
+          "net_p25": 202.72,
+          "net_p50": 326.27,
+          "net_p75": 505.59,
+          "net_p95": 939.25,
+          "dd_p50": 15.33,
+          "dd_p75": 18.55,
+          "dd_p90": 21.95,
+          "dd_p95": 24.46,
+          "dd_p99": 29.94,
+          "dd_max": 42.87,
+          "calmar_p05": 4.0,
+          "calmar_p50": 15.07,
+          "calmar_p95": 46.97,
+          "sharpe_p50": 2.82
+        },
+        "B10": {
+          "block_size": 10,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 99.75,
+          "prob_dd_gt_20_pct": 15.45,
+          "prob_dd_gt_25_pct": 3.0,
+          "prob_dd_gt_30_pct": 0.55,
+          "net_p01": 51.58,
+          "net_p05": 89.35,
+          "net_p25": 188.67,
+          "net_p50": 313.31,
+          "net_p75": 530.35,
+          "net_p95": 1125.11,
+          "dd_p50": 14.94,
+          "dd_p75": 18.1,
+          "dd_p90": 21.56,
+          "dd_p95": 23.61,
+          "dd_p99": 28.16,
+          "dd_max": 36.56,
+          "calmar_p05": 3.81,
+          "calmar_p50": 14.65,
+          "calmar_p95": 56.33,
+          "sharpe_p50": 2.83
+        }
+      }
+    },
+    "L3-CORR-EXP: 1.40x + Wave-3 + N100/G180": {
+      "STRESS": {
+        "B5": {
+          "block_size": 5,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 100.0,
+          "prob_dd_gt_20_pct": 7.05,
+          "prob_dd_gt_25_pct": 1.4,
+          "prob_dd_gt_30_pct": 0.1,
+          "net_p01": 147.28,
+          "net_p05": 227.63,
+          "net_p25": 401.76,
+          "net_p50": 617.83,
+          "net_p75": 895.85,
+          "net_p95": 1608.72,
+          "dd_p50": 13.62,
+          "dd_p75": 16.06,
+          "dd_p90": 19.13,
+          "dd_p95": 21.17,
+          "dd_p99": 26.02,
+          "dd_max": 34.69,
+          "calmar_p05": 9.65,
+          "calmar_p50": 29.54,
+          "calmar_p95": 81.59,
+          "sharpe_p50": 3.59
+        },
+        "B10": {
+          "block_size": 10,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 100.0,
+          "prob_dd_gt_20_pct": 4.05,
+          "prob_dd_gt_25_pct": 0.45,
+          "prob_dd_gt_30_pct": 0.05,
+          "net_p01": 134.24,
+          "net_p05": 204.82,
+          "net_p25": 370.54,
+          "net_p50": 576.78,
+          "net_p75": 924.68,
+          "net_p95": 1858.67,
+          "dd_p50": 13.04,
+          "dd_p75": 15.36,
+          "dd_p90": 18.12,
+          "dd_p95": 19.62,
+          "dd_p99": 23.83,
+          "dd_max": 30.09,
+          "calmar_p05": 9.85,
+          "calmar_p50": 29.34,
+          "calmar_p95": 98.32,
+          "sharpe_p50": 3.6
+        }
+      },
+      "BRUTAL": {
+        "B5": {
+          "block_size": 5,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 99.95,
+          "prob_net_gt_25_pct": 99.75,
+          "prob_dd_gt_20_pct": 23.75,
+          "prob_dd_gt_25_pct": 6.1,
+          "prob_dd_gt_30_pct": 1.6,
+          "net_p01": 58.88,
+          "net_p05": 113.53,
+          "net_p25": 222.43,
+          "net_p50": 350.44,
+          "net_p75": 523.44,
+          "net_p95": 949.5,
+          "dd_p50": 16.33,
+          "dd_p75": 19.75,
+          "dd_p90": 23.27,
+          "dd_p95": 25.88,
+          "dd_p99": 32.07,
+          "dd_max": 45.51,
+          "calmar_p05": 3.96,
+          "calmar_p50": 15.09,
+          "calmar_p95": 44.28,
+          "sharpe_p50": 2.85
+        },
+        "B10": {
+          "block_size": 10,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 99.75,
+          "prob_dd_gt_20_pct": 21.75,
+          "prob_dd_gt_25_pct": 5.05,
+          "prob_dd_gt_30_pct": 1.1,
+          "net_p01": 56.38,
+          "net_p05": 100.45,
+          "net_p25": 206.15,
+          "net_p50": 334.54,
+          "net_p75": 546.2,
+          "net_p95": 1114.59,
+          "dd_p50": 16.01,
+          "dd_p75": 19.39,
+          "dd_p90": 22.92,
+          "dd_p95": 25.05,
+          "dd_p99": 30.32,
+          "dd_max": 39.05,
+          "calmar_p05": 3.91,
+          "calmar_p50": 14.67,
+          "calmar_p95": 52.22,
+          "sharpe_p50": 2.85
+        }
+      }
+    },
+    "L4-PERLEG: Risk-Parity Legs + Wave-3 (N100/G160)": {
+      "STRESS": {
+        "B5": {
+          "block_size": 5,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 99.95,
+          "prob_dd_gt_20_pct": 4.15,
+          "prob_dd_gt_25_pct": 0.5,
+          "prob_dd_gt_30_pct": 0.05,
+          "net_p01": 132.92,
+          "net_p05": 201.57,
+          "net_p25": 353.35,
+          "net_p50": 529.35,
+          "net_p75": 761.21,
+          "net_p95": 1336.43,
+          "dd_p50": 12.46,
+          "dd_p75": 14.82,
+          "dd_p90": 17.64,
+          "dd_p95": 19.4,
+          "dd_p99": 23.77,
+          "dd_max": 32.89,
+          "calmar_p05": 9.47,
+          "calmar_p50": 28.39,
+          "calmar_p95": 76.08,
+          "sharpe_p50": 3.61
+        },
+        "B10": {
+          "block_size": 10,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 100.0,
+          "prob_dd_gt_20_pct": 2.15,
+          "prob_dd_gt_25_pct": 0.1,
+          "prob_dd_gt_30_pct": 0.0,
+          "net_p01": 121.89,
+          "net_p05": 185.29,
+          "net_p25": 323.31,
+          "net_p50": 496.82,
+          "net_p75": 777.86,
+          "net_p95": 1489.77,
+          "dd_p50": 11.98,
+          "dd_p75": 14.12,
+          "dd_p90": 16.51,
+          "dd_p95": 18.04,
+          "dd_p99": 21.43,
+          "dd_max": 27.71,
+          "calmar_p05": 9.45,
+          "calmar_p50": 28.02,
+          "calmar_p95": 89.62,
+          "sharpe_p50": 3.62
+        }
+      },
+      "BRUTAL": {
+        "B5": {
+          "block_size": 5,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 99.95,
+          "prob_net_gt_25_pct": 99.8,
+          "prob_dd_gt_20_pct": 15.9,
+          "prob_dd_gt_25_pct": 3.55,
+          "prob_dd_gt_30_pct": 0.8,
+          "net_p01": 57.5,
+          "net_p05": 104.32,
+          "net_p25": 202.03,
+          "net_p50": 312.94,
+          "net_p75": 459.56,
+          "net_p95": 807.11,
+          "dd_p50": 15.03,
+          "dd_p75": 18.21,
+          "dd_p90": 21.51,
+          "dd_p95": 23.9,
+          "dd_p99": 29.43,
+          "dd_max": 42.25,
+          "calmar_p05": 4.15,
+          "calmar_p50": 14.62,
+          "calmar_p95": 41.96,
+          "sharpe_p50": 2.88
+        },
+        "B10": {
+          "block_size": 10,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 99.75,
+          "prob_dd_gt_20_pct": 14.4,
+          "prob_dd_gt_25_pct": 2.85,
+          "prob_dd_gt_30_pct": 0.3,
+          "net_p01": 52.81,
+          "net_p05": 93.28,
+          "net_p25": 187.43,
+          "net_p50": 298.08,
+          "net_p75": 476.19,
+          "net_p95": 922.3,
+          "dd_p50": 14.79,
+          "dd_p75": 17.81,
+          "dd_p90": 21.1,
+          "dd_p95": 23.28,
+          "dd_p99": 27.65,
+          "dd_max": 36.15,
+          "calmar_p05": 3.99,
+          "calmar_p50": 14.3,
+          "calmar_p95": 49.03,
+          "sharpe_p50": 2.89
+        }
+      }
+    },
+    "L5-VOLTARGET: Causal BTC-14d VolTarget + Wave-3": {
+      "STRESS": {
+        "B5": {
+          "block_size": 5,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 100.0,
+          "prob_dd_gt_20_pct": 1.5,
+          "prob_dd_gt_25_pct": 0.15,
+          "prob_dd_gt_30_pct": 0.0,
+          "net_p01": 103.77,
+          "net_p05": 153.8,
+          "net_p25": 261.11,
+          "net_p50": 380.6,
+          "net_p75": 526.57,
+          "net_p95": 843.52,
+          "dd_p50": 10.99,
+          "dd_p75": 13.16,
+          "dd_p90": 15.72,
+          "dd_p95": 17.42,
+          "dd_p99": 21.03,
+          "dd_max": 27.21,
+          "calmar_p05": 8.31,
+          "calmar_p50": 23.73,
+          "calmar_p95": 59.46,
+          "sharpe_p50": 3.61
+        },
+        "B10": {
+          "block_size": 10,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 100.0,
+          "prob_dd_gt_20_pct": 0.6,
+          "prob_dd_gt_25_pct": 0.05,
+          "prob_dd_gt_30_pct": 0.0,
+          "net_p01": 99.03,
+          "net_p05": 149.16,
+          "net_p25": 248.86,
+          "net_p50": 362.84,
+          "net_p75": 535.58,
+          "net_p95": 928.59,
+          "dd_p50": 10.58,
+          "dd_p75": 12.48,
+          "dd_p90": 14.55,
+          "dd_p95": 16.06,
+          "dd_p99": 19.25,
+          "dd_max": 25.22,
+          "calmar_p05": 8.77,
+          "calmar_p50": 24.08,
+          "calmar_p95": 67.35,
+          "sharpe_p50": 3.62
+        }
+      },
+      "BRUTAL": {
+        "B5": {
+          "block_size": 5,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 99.95,
+          "prob_net_gt_25_pct": 99.85,
+          "prob_dd_gt_20_pct": 7.85,
+          "prob_dd_gt_25_pct": 1.6,
+          "prob_dd_gt_30_pct": 0.2,
+          "net_p01": 44.29,
+          "net_p05": 82.94,
+          "net_p25": 155.89,
+          "net_p50": 236.35,
+          "net_p75": 332.0,
+          "net_p95": 541.44,
+          "dd_p50": 13.28,
+          "dd_p75": 16.1,
+          "dd_p90": 19.27,
+          "dd_p95": 21.38,
+          "dd_p99": 26.54,
+          "dd_max": 33.62,
+          "calmar_p05": 3.74,
+          "calmar_p50": 12.79,
+          "calmar_p95": 33.91,
+          "sharpe_p50": 2.88
+        },
+        "B10": {
+          "block_size": 10,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 99.7,
+          "prob_dd_gt_20_pct": 6.3,
+          "prob_dd_gt_25_pct": 0.75,
+          "prob_dd_gt_30_pct": 0.05,
+          "net_p01": 44.69,
+          "net_p05": 79.08,
+          "net_p25": 149.67,
+          "net_p50": 226.28,
+          "net_p75": 342.47,
+          "net_p95": 603.9,
+          "dd_p50": 12.98,
+          "dd_p75": 15.66,
+          "dd_p90": 18.65,
+          "dd_p95": 20.46,
+          "dd_p99": 24.5,
+          "dd_max": 32.05,
+          "calmar_p05": 3.73,
+          "calmar_p50": 12.77,
+          "calmar_p95": 39.12,
+          "sharpe_p50": 2.86
+        }
+      }
+    },
+    "L6-HYBRID: Wave-3 + N100/G180 + House (1.25->1.50x)": {
+      "STRESS": {
+        "B5": {
+          "block_size": 5,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 100.0,
+          "prob_dd_gt_20_pct": 5.85,
+          "prob_dd_gt_25_pct": 1.15,
+          "prob_dd_gt_30_pct": 0.1,
+          "net_p01": 133.35,
+          "net_p05": 209.14,
+          "net_p25": 376.98,
+          "net_p50": 588.3,
+          "net_p75": 899.41,
+          "net_p95": 1662.99,
+          "dd_p50": 13.2,
+          "dd_p75": 15.59,
+          "dd_p90": 18.55,
+          "dd_p95": 20.66,
+          "dd_p99": 25.27,
+          "dd_max": 33.93,
+          "calmar_p05": 9.28,
+          "calmar_p50": 29.67,
+          "calmar_p95": 87.19,
+          "sharpe_p50": 3.52
+        },
+        "B10": {
+          "block_size": 10,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 100.0,
+          "prob_net_gt_25_pct": 100.0,
+          "prob_dd_gt_20_pct": 3.2,
+          "prob_dd_gt_25_pct": 0.2,
+          "prob_dd_gt_30_pct": 0.0,
+          "net_p01": 117.89,
+          "net_p05": 188.63,
+          "net_p25": 346.91,
+          "net_p50": 556.88,
+          "net_p75": 924.17,
+          "net_p95": 1934.38,
+          "dd_p50": 12.66,
+          "dd_p75": 14.88,
+          "dd_p90": 17.49,
+          "dd_p95": 18.98,
+          "dd_p99": 22.76,
+          "dd_max": 29.41,
+          "calmar_p05": 9.41,
+          "calmar_p50": 29.2,
+          "calmar_p95": 105.87,
+          "sharpe_p50": 3.54
+        }
+      },
+      "BRUTAL": {
+        "B5": {
+          "block_size": 5,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 99.95,
+          "prob_net_gt_25_pct": 99.8,
+          "prob_dd_gt_20_pct": 19.4,
+          "prob_dd_gt_25_pct": 5.1,
+          "prob_dd_gt_30_pct": 1.3,
+          "net_p01": 52.56,
+          "net_p05": 104.71,
+          "net_p25": 211.62,
+          "net_p50": 342.08,
+          "net_p75": 528.27,
+          "net_p95": 995.05,
+          "dd_p50": 15.7,
+          "dd_p75": 19.0,
+          "dd_p90": 22.4,
+          "dd_p95": 25.07,
+          "dd_p99": 30.57,
+          "dd_max": 43.65,
+          "calmar_p05": 4.06,
+          "calmar_p50": 15.27,
+          "calmar_p95": 47.52,
+          "sharpe_p50": 2.83
+        },
+        "B10": {
+          "block_size": 10,
+          "n_trials": 2000,
+          "n_days": 440,
+          "prob_profit_pct": 99.95,
+          "prob_net_gt_25_pct": 99.75,
+          "prob_dd_gt_20_pct": 17.15,
+          "prob_dd_gt_25_pct": 3.75,
+          "prob_dd_gt_30_pct": 0.65,
+          "net_p01": 53.63,
+          "net_p05": 92.63,
+          "net_p25": 196.58,
+          "net_p50": 324.65,
+          "net_p75": 551.71,
+          "net_p95": 1173.25,
+          "dd_p50": 15.33,
+          "dd_p75": 18.54,
+          "dd_p90": 22.02,
+          "dd_p95": 24.05,
+          "dd_p99": 28.84,
+          "dd_max": 37.53,
+          "calmar_p05": 3.86,
+          "calmar_p50": 14.8,
+          "calmar_p95": 57.26,
+          "sharpe_p50": 2.83
+        }
+      }
+    }
+  },
+  "queue_stress": {
+    "F4-B: MI-1 + 1.25x Base Slot (N100/G150)": {
+      "M20": {
+        "str_med": 366.6,
+        "dd_med": 11.39,
+        "calm_med": 23.62,
+        "bru_med": 212.5,
+        "wick_liqs": 0
+      },
+      "M35": {
+        "str_med": 315.6,
+        "dd_med": 11.3,
+        "calm_med": 20.1,
+        "bru_med": 162.9,
+        "wick_liqs": 0
+      }
+    },
+    "L3-CORR-EXP: 1.40x + Wave-3 + N100/G180": {
+      "M20": {
+        "str_med": 461.4,
+        "dd_med": 12.54,
+        "calm_med": 26.42,
+        "bru_med": 253.3,
+        "wick_liqs": 0
+      },
+      "M35": {
+        "str_med": 389.2,
+        "dd_med": 12.39,
+        "calm_med": 21.92,
+        "bru_med": 196.0,
+        "wick_liqs": 0
+      }
+    },
+    "L5-VOLTARGET: Causal BTC-14d VolTarget + Wave-3": {
+      "M20": {
+        "str_med": 284.2,
+        "dd_med": 9.57,
+        "calm_med": 21.58,
+        "bru_med": 170.2,
+        "wick_liqs": 0
+      },
+      "M35": {
+        "str_med": 253.9,
+        "dd_med": 9.63,
+        "calm_med": 17.58,
+        "bru_med": 132.0,
+        "wick_liqs": 0
+      }
+    },
+    "L6-HYBRID: Wave-3 + N100/G180 + House (1.25->1.50x)": {
+      "M20": {
+        "str_med": 424.2,
+        "dd_med": 11.93,
+        "calm_med": 25.75,
+        "bru_med": 231.1,
+        "wick_liqs": 0
+      },
+      "M35": {
+        "str_med": 363.7,
+        "dd_med": 11.96,
+        "calm_med": 21.98,
+        "bru_med": 193.1,
+        "wick_liqs": 0
+      }
+    }
+  }
+}
